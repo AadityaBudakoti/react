@@ -1,0 +1,33 @@
+{
+  "name": "@lib/three",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@lib/core": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsup --config ../../tsup.config.ts",
+    "prepack": "node ../../scripts/publish-fields.mjs add",
+    "postpack": "node ../../scripts/publish-fields.mjs remove"
+  },
+  "publishConfig": {
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./styles.css": "./dist/index.css"
+    }
+  },
+  "peerDependencies": {
+    "three": ">=0.160"
+  },
+  "files": [
+    "dist"
+  ]
+}

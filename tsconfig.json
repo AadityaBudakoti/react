@@ -1,0 +1,46 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "allowImportingTsExtensions": false,
+    "types": [
+      "vite/client"
+    ],
+    "baseUrl": ".",
+    "paths": {
+      "@lib/core": [
+        "packages/core/src/index.ts"
+      ],
+      "@lib/three": [
+        "packages/three/src/index.ts"
+      ],
+      "@lib/react": [
+        "packages/react/src/index.ts"
+      ],
+      "@lib/react-three": [
+        "packages/react-three/src/index.ts"
+      ],
+      "@lib/editor": [
+        "packages/editor/src/index.ts"
+      ],
+      "@lib/social": [
+        "packages/social/src/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "packages/*/src",
+    "apps/preview/src"
+  ]
+}

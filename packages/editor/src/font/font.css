@@ -1,0 +1,89 @@
+@layer lk {
+/* Pop-up button: the macOS "select" look (value + chevron), used by pickers. */
+.lk-popup {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  height: 28px;
+  padding: 0 8px 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--lk-surface);
+  box-shadow: inset 0 0 0 1px var(--lk-field-border);
+  color: var(--lk-text);
+  font-family: var(--lk-font);
+  font-size: 13px;
+  cursor: default;
+}
+.lk-popup:focus-visible { outline: 3px solid var(--lk-focus); outline-offset: 1px; }
+.lk-popup[data-state="open"] { box-shadow: inset 0 0 0 1px var(--lk-tone); }
+.lk-popup__value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: start; }
+.lk-popup__mixed { color: var(--lk-text-secondary); font-family: var(--lk-font); }
+.lk-popup__chev { flex: none; width: 13px; height: 13px; color: var(--lk-text-secondary); }
+@media (pointer: coarse) {
+  .lk-popup { height: 36px; }
+}
+
+.lk-fontpicker { width: 280px; }
+.lk-fontpicker__panel { display: flex; flex-direction: column; max-height: min(420px, var(--radix-popover-content-available-height, 420px)); }
+.lk-fontpicker__search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 8px 4px;
+  padding: 0 8px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--lk-fill);
+  color: var(--lk-text-secondary);
+}
+.lk-fontpicker__search svg { width: 15px; height: 15px; flex: none; }
+.lk-fontpicker__search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--lk-text);
+  font: inherit;
+  font-family: var(--lk-font);
+  font-size: 13px;
+}
+.lk-fontpicker__list { overflow-y: auto; overscroll-behavior: contain; padding: 0 5px 6px; }
+.lk-fontpicker__heading { padding: 8px 10px 3px; font-size: 11px; font-weight: 600; color: var(--lk-text-secondary); font-family: var(--lk-font); }
+.lk-fontpicker__option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 10px 0 4px;
+  border-radius: 6px;
+  cursor: default;
+  scroll-margin: 6px;
+}
+.lk-fontpicker__option[data-active] { background: var(--lk-tone-fill); color: var(--lk-tone-on-fill); }
+.lk-fontpicker__check { display: inline-grid; place-items: center; width: 18px; flex: none; }
+.lk-fontpicker__check svg { width: 14px; height: 14px; }
+.lk-fontpicker__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+.lk-fontpicker__missing { flex: none; font-family: var(--lk-font); font-size: 11px; color: var(--lk-text-secondary); }
+.lk-fontpicker__option[data-active] .lk-fontpicker__missing { color: inherit; opacity: 0.85; }
+.lk-fontpicker__empty { margin: 0; padding: 20px 12px; text-align: center; color: var(--lk-text-secondary); font-family: var(--lk-font); font-size: 13px; }
+
+.lk-fontsize { display: inline-flex; align-items: center; gap: 2px; }
+.lk-fontsize__menu {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--lk-text-secondary);
+  cursor: default;
+}
+.lk-fontsize__menu svg { width: 13px; height: 13px; }
+.lk-fontsize__menu:hover, .lk-fontsize__menu[data-state="open"] { background: var(--lk-fill); }
+}

@@ -1,0 +1,52 @@
+@layer lk {
+/* ---------- tray ---------- */
+.lks-tray { display: flex; gap: 12px; margin: 0; padding: 6px 12px 10px; list-style: none; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.lks-tray::-webkit-scrollbar { display: none; }
+.lks-tray__item { flex: none; }
+.lks-tray__btn { display: grid; justify-items: center; gap: 5px; width: 74px; padding: 0; border: 0; background: none; color: var(--lk-text); font: 400 12px var(--lk-font); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.lks-tray__btn:focus-visible { outline: none; }
+.lks-tray__btn:focus-visible .lks-avatar { outline: 3px solid var(--lk-focus); outline-offset: 2px; }
+.lks-tray__name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lks-tray__name[data-seen] { color: var(--lk-text-secondary); }
+.lks-tray__av { position: relative; display: grid; }
+.lks-tray__plus { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #0a84ff; color: #fff; box-shadow: 0 0 0 3px var(--lks-bg, var(--lk-bg)); }
+
+/* ---------- viewer ---------- */
+.lks-sv { position: fixed; inset: 0; z-index: var(--lk-z-modal, 60); outline: none; color: #fff; font: 400 14px var(--lk-font); touch-action: none; }
+.lks-sv--contained { position: absolute; z-index: 45; }
+.lks-sv__dim { position: absolute; inset: 0; background: #000; }
+.lks-sv__card { position: absolute; inset: 0; overflow: hidden; background: #000; transform-origin: 50% 0%; }
+.lks-sv__cube { position: absolute; inset: 0; perspective: 1100px; }
+.lks-sv__face { position: absolute; inset: 0; backface-visibility: hidden; }
+.lks-sv__media { position: absolute; inset: 0; overflow: hidden; }
+.lks-sv__media::after { content: ""; position: absolute; inset: 0 0 auto; height: 160px; background: linear-gradient(rgb(0 0 0 / 0.45), transparent); }
+.lks-sv__touch { position: absolute; inset: 0 0 76px; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+.lks-sv__zone { position: absolute; top: 0; bottom: 0; width: 30%; padding: 0; border: 0; background: none; opacity: 0; cursor: pointer; }
+.lks-sv__zone[data-side="prev"] { inset-inline-start: 0; }
+.lks-sv__zone[data-side="next"] { inset-inline-end: 0; width: 70%; }
+.lks-sv__zone:focus-visible { opacity: 1; outline: 3px solid #fff; outline-offset: -6px; border-radius: 20px; }
+.lks-sv__chrome { position: absolute; inset: 0 0 auto; padding: max(54px, env(safe-area-inset-top)) 10px 0; pointer-events: none; }
+.lks-sv--contained .lks-sv__chrome { padding-top: 54px; }
+.lks-sv__chrome > * { pointer-events: auto; }
+.lks-sv__bars { display: flex; gap: 3px; pointer-events: none; }
+.lks-sv__bar { flex: 1; height: 2.5px; overflow: hidden; border-radius: 2px; background: rgb(255 255 255 / 0.36); }
+.lks-sv__fill { display: block; height: 100%; background: #fff; transform-origin: 0 50%; }
+.lks-sv__bar:dir(rtl) .lks-sv__fill { transform-origin: 100% 50%; }
+.lks-sv__head { display: flex; align-items: center; gap: 8px; padding: 8px 0 0 4px; }
+.lks-sv__head .lks-avatar { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.3); border-radius: 50%; }
+.lks-sv__who { flex: 1; display: flex; align-items: center; gap: 5px; min-width: 0; margin: 0; text-shadow: 0 1px 3px rgb(0 0 0 / 0.4); white-space: nowrap; }
+.lks-sv__who strong { overflow: hidden; text-overflow: ellipsis; }
+.lks-sv__time { opacity: 0.75; }
+.lks-sv__cf { padding: 1px 6px; border-radius: 6px; background: #30d158; color: #fff; font-size: 11px; font-weight: 600; }
+.lks-sv__icon { color: #fff; filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.4)); }
+.lks-sv__icon:focus-visible { outline-color: #fff; }
+.lks-sv__reply { position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 6px; padding: 10px 10px max(28px, env(safe-area-inset-bottom)); }
+.lks-sv__input {
+  flex: 1; min-width: 0; height: 44px; padding: 0 18px; border: 1px solid rgb(255 255 255 / 0.55); border-radius: 22px;
+  background: rgb(0 0 0 / 0.18); color: #fff; font: 15px var(--lk-font); outline: none;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.lks-sv__input::placeholder { color: rgb(255 255 255 / 0.8); }
+.lks-sv__input:focus-visible { border-color: #fff; box-shadow: 0 0 0 2px rgb(255 255 255 / 0.5); }
+.lks-sv__reply .lks-like__btn[data-on], .lks-sv__reply [aria-pressed="true"] { color: #ff2d55; }
+}

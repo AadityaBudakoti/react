@@ -1,0 +1,48 @@
+@layer lk {
+.lk-togglerow {
+  display: inline-flex;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 9px;
+  background: var(--lk-fill);
+}
+.lk-togglerow__btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--lk-text);
+  cursor: default;
+  transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+}
+.lk-togglerow__btn > svg { width: 16px; height: 16px; }
+.lk-togglerow__btn.lk-focusable:focus-visible { outline-offset: 0; }
+@media (hover: hover) {
+  .lk-togglerow__btn[data-state="off"]:not(:disabled):hover { background: var(--lk-fill-hover); }
+}
+.lk-togglerow__btn:not(:disabled):active { transform: scale(0.95); }
+.lk-togglerow__btn[data-state="on"] { background: var(--lk-thumb); box-shadow: var(--lk-thumb-shadow); color: var(--lk-tone); }
+/* Mixed: half-lit with a small bar, like a partially-checked box. */
+.lk-togglerow__btn[data-state="mixed"] { background: color-mix(in srgb, var(--lk-thumb) 55%, transparent); color: var(--lk-tone); }
+.lk-togglerow__btn[data-state="mixed"]::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  width: 10px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.lk-togglerow__btn:disabled { opacity: 0.35; }
+@media (pointer: coarse) {
+  .lk-togglerow__btn { width: 42px; height: 36px; }
+}
+@media (forced-colors: active) {
+  .lk-togglerow__btn[data-state="on"] { background: Highlight; color: HighlightText; }
+}
+}

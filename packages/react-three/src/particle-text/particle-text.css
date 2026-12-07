@@ -1,0 +1,24 @@
+@layer lk {
+.lk-ptext {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  font-family: var(--lk-font);
+  letter-spacing: -0.04em;
+  touch-action: pan-y;
+}
+.lk-ptext > div { position: absolute !important; inset: 0; }
+.lk-ptext__fallback {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: clamp(40px, 12vw, 140px);
+  line-height: 1;
+  text-align: center;
+}
+.lk-ptext__fallback[style*="linear-gradient"] {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+}

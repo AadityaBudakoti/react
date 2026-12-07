@@ -1,0 +1,15 @@
+{
+  "name": "preview",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "@lib/core": "workspace:*",
+    "@lib/react": "workspace:*",
+    "@lib/react-three": "workspace:*",
+    "katex": "^0.16.47"
+  }
+}
