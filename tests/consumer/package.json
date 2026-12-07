@@ -1,0 +1,36 @@
+{
+  "name": "consumer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@lib/core": "file:/tmp/packs/lib-core-0.0.0.tgz",
+    "@lib/editor": "file:/tmp/packs/lib-editor-0.0.0.tgz",
+    "@lib/react": "file:/tmp/packs/lib-react-0.0.0.tgz",
+    "@lib/react-three": "file:/tmp/packs/lib-react-three-0.0.0.tgz",
+    "@lib/three": "file:/tmp/packs/lib-three-0.0.0.tgz",
+    "@react-three/drei": "*",
+    "@react-three/fiber": "*",
+    "@react-three/uikit": "*",
+    "katex": "^0.19.1",
+    "motion": "*",
+    "radix-ui": "*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "*",
+    "@lib/social": "file:/tmp/packs/lib-social-0.0.0.tgz"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4",
+    "@vitejs/plugin-react": "*",
+    "tailwindcss": "^4",
+    "vite": "*"
+  },
+  "overrides": {
+    "@lib/core": "file:/tmp/packs/lib-core-0.0.0.tgz",
+    "@lib/three": "file:/tmp/packs/lib-three-0.0.0.tgz",
+    "@lib/react": "file:/tmp/packs/lib-react-0.0.0.tgz"
+  }
+}
