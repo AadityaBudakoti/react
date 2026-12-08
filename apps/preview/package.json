@@ -4,7 +4,10 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
-    "dev": "vite"
+    "dev": "vite",
+    "gallery:build": "vite build -c vite.gallery.config.ts",
+    "gallery": "vite build -c vite.gallery.config.ts && vite preview -c vite.gallery.config.ts",
+    "gallery:dev": "vite -c vite.gallery.config.ts"
   },
   "dependencies": {
     "@lib/core": "workspace:*",

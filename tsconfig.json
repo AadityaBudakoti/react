@@ -43,7 +43,8 @@
       "@lib/dating": [
         "packages/dating/src/index.ts"
       ]
-    }
+    },
+    "resolveJsonModule": true
   },
   "include": [
     "packages/*/src",

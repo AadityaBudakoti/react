@@ -48,3 +48,6 @@ export { NumberField } from "./primitives/NumberField";
 export type { NumberFieldProps } from "./primitives/NumberField";
 export { BottomSheet } from "./sheet/BottomSheet";
 export type { BottomSheetProps } from "./sheet/BottomSheet";
+export { Reveal, Stagger } from "./motion/Reveal";
+export type { RevealProps, StaggerProps } from "./motion/Reveal";
+export { useViewTransition, useScrollSpy } from "./motion/transitions";

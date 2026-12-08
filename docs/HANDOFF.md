@@ -4,7 +4,9 @@ Read this first when picking the project up in a new chat or as a new contributo
 
 ## Working agreement
 
-- **Flow for every batch:** list the elements → build → send an HTML preview (`apps/preview/dist/index.html`, one self-contained file) → owner approves → only then commit and push.
+- **Flow for every batch:** list the elements → build → send a preview (the gallery: `pnpm gallery`, zipped `apps/preview/dist-gallery`, plus the single-file `apps/preview/dist/index.html`) → owner approves → only then commit and push.
+- **Commits and pushes are the owner's:** author and committer `Aaditya Budakoti <234888000+AadityaBudakoti@users.noreply.github.com>`, and no `Co-Authored-By` or other AI attribution lines in messages.
+- **Every new component gets a gallery entry** (demo in `apps/preview/src/gallery/demos/<kit>.tsx`, metadata in `gallery/meta/<kit>.ts`).
 - Be critical: think through edge cases (empty, huge numbers, long names, RTL, offline/failure, slow devices, keyboard-only, screen readers) and list them in the preview's "Edge cases handled" section.
 - Demo content uses **generic made-up people and posts**. No real people, brands or photos. Artwork is generated (gradients + SVG scenes).
 - **No emoji dataset.** A handful of hard-coded system emoji glyphs (reaction sets, quick reactions) is fine.
@@ -45,7 +47,12 @@ Read this first when picking the project up in a new chat or as a new contributo
 | **6a** | **Dating (`@lib/dating`, `lkd-`): swipe deck, action row, deck card, full profile (like a photo/prompt + comment or rose), voice intro, match %, active, lifestyle facts, interest chips, couples/groups, preferences sheet, modes** | Done, approved |
 | **6b** | **Dating: likes-you grid (locked/unlocked), match celebration, expiry avatars, matches list (sort, unmatch), icebreaker/note sheet, daily picks, crossed paths timeline + map, nearby grid with taps and favourites** | Done, approved |
 | **6c** | **Dating: photo grid (drag + menu reorder), prompt editor, completeness ring, report flow, share my date, safety toolkit, selfie verification, mood, rating feedback, boost timer, plan cards; 3D: deck depth (CSS 3D), `ActionDiscs3D`, `MatchBurst3D`** | Done, approved |
-| **7a** | Media (`@lib/media`, `lkm-`): mini player, now playing, queue, lyrics, output picker, sleep timer, video controls (real playback via a supplied media element) | **Next** |
+| **2.0** | **Gallery v2** (Untitled-style grouped sidebar, overview pages, code-split `pnpm gallery`, view transitions and morphs) and the **motion layer** in `@lib/react`: `Reveal`, `Stagger`, `useViewTransition`, `useScrollSpy` | Done, approved |
+| 2.1 | Form basics: field/label/hint/error, text input, textarea, input with add-ons, select, combobox, multi-select, radio group, checkbox group, date and range pickers, time picker, OTP, phone, file upload, error summary, example form | **Next** |
+| 2.2 | App shell and data: header and sidebar navigation, breadcrumbs, pagination, data table, accordion, alerts, empty states, skeletons, progress, tree view, more charts | Planned |
+| 2.3 | Consistency audit: one naming scheme for props, merge duplicate avatars/badges/icons/sheets, spacing and type review | Planned |
+| 2.4 | Motion and effects (calm by default): text animations, backgrounds, spotlight cards, floating dock, marquee, scroll reveals | Planned |
+| 7a | Media (`@lib/media`, `lkm-`): mini player, now playing, queue, lyrics, output picker, sleep timer, video controls (real playback via a supplied media element) | After 2.4 |
 | 7b | Media: hero rotator, rows, top 10, continue watching, title page, episodes, my list, remind me, rent/buy, profiles, pill tabs, mood tiles, downloads | Planned |
 | 7c | Stores and games: app listing, Get progress, editorial card, charts, library grid/list, collections, download monitor, sign-in approval, devices, 2FA; 3D: cover flow, record disc, game shelf | Planned |
 
