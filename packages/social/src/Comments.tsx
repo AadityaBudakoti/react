@@ -104,10 +104,12 @@ export interface CommentsSheetProps {
   contained?: boolean;
   /** Quick-insert reactions above the field. */
   quick?: string[];
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** Comments in a bottom sheet: threads that expand, comment likes, pinned/creator-liked markers, reply-to chip. */
-export function CommentsSheet({ open, onOpenChange, comments, me, creator, total, onPost, onLike, now, locale, contained, quick = ["❤️", "\u{1F64C}", "\u{1F525}", "\u{1F44F}", "\u{1F622}", "\u{1F60D}", "\u{1F62E}", "\u{1F602}"] }: CommentsSheetProps) {
+export function CommentsSheet({ open, onOpenChange, comments, me, creator, total, onPost, onLike, now, locale, contained, quick = ["❤️", "\u{1F64C}", "\u{1F525}", "\u{1F44F}", "\u{1F622}", "\u{1F60D}", "\u{1F62E}", "\u{1F602}"], className }: CommentsSheetProps) {
   const [text, setText] = useState("");
   const [replyTo, setReplyTo] = useState<CommentData | null>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -123,7 +125,7 @@ export function CommentsSheet({ open, onOpenChange, comments, me, creator, total
     input.current?.focus();
   };
   return (
-    <BottomSheet open={open} onOpenChange={onOpenChange} title={total != null ? `Comments (${formatCount(total, locale)})` : "Comments"} detents={[0.62, 0.94]} contained={contained}>
+    <BottomSheet className={className} open={open} onOpenChange={onOpenChange} title={total != null ? `Comments (${formatCount(total, locale)})` : "Comments"} detents={[0.62, 0.94]} contained={contained}>
       <div className="lks-cmtsheet">
         {comments.length ? (
           <ul className="lks-cmts">

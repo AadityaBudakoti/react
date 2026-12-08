@@ -213,7 +213,7 @@ function Checkout({ currency }: { currency: Currency }) {
                 <CartLineItem
                   key={l.id}
                   line={l}
-                  onQtyChange={(q) => setLines((s) => s.map((x) => (x.id === l.id ? { ...x, qty: q } : x)))}
+                  onQuantityChange={(q) => setLines((s) => s.map((x) => (x.id === l.id ? { ...x, qty: q } : x)))}
                   onRemove={() => remove(l, "cart")}
                   onSaveForLater={() => {
                     setLines((s) => s.filter((x) => x.id !== l.id));
@@ -266,8 +266,8 @@ function Checkout({ currency }: { currency: Currency }) {
         )}
         {step === 1 && (
           <div className="shp-padx shp-col shp-col--lg">
-            <AddressList addresses={list} value={addr} onChange={setAddr} undeliverable={UNDELIVERABLE[shop.market]} onEdit={(a) => setEditing(a)} onAdd={() => setEditing("new")} />
-            <DeliverySlotPicker days={SLOT_DAYS} slots={slots} value={slot} onChange={setSlot} />
+            <AddressList addresses={list} value={addr} onValueChange={setAddr} undeliverable={UNDELIVERABLE[shop.market]} onEdit={(a) => setEditing(a)} onAdd={() => setEditing("new")} />
+            <DeliverySlotPicker days={SLOT_DAYS} slots={slots} value={slot} onValueChange={setSlot} />
           </div>
         )}
         {step === 2 && (
@@ -275,12 +275,12 @@ function Checkout({ currency }: { currency: Currency }) {
             <PaymentMethodPicker
               methods={methods}
               value={method}
-              onChange={(m) => (setMethod(m), setErr(""))}
+              onValueChange={(m) => (setMethod(m), setErr(""))}
               renderDetails={(m) =>
                 m.kind === "upi" ? (
                   <UpiField
                     value={upi}
-                    onChange={(v) => (setUpi(v), setUpiName(""))}
+                    onValueChange={(v) => (setUpi(v), setUpiName(""))}
                     verifying={verifying}
                     verifiedName={upiName}
                     apps={["PhonePe", "Google Pay", "Paytm", "BHIM"]}
@@ -291,7 +291,7 @@ function Checkout({ currency }: { currency: Currency }) {
                     }}
                   />
                 ) : m.kind === "card" ? (
-                  <CardForm value={card} onChange={setCard} showErrors={cardTried} />
+                  <CardForm value={card} onValueChange={setCard} showErrors={cardTried} />
                 ) : m.kind === "cod" ? (
                   <p className="shp-note">Keep exact change ready, or pay by UPI to the delivery partner. A {shop.format(M(25, currency))} fee applies.</p>
                 ) : m.kind === "netbanking" ? (
@@ -428,7 +428,7 @@ function Forms() {
       <div className="sd-card">
         <h3>Card form</h3>
         <p>Grouped number, brand, Luhn, MM/YY, CVV length by brand, cc-* autofill. Pre-filled with mistakes.</p>
-        <CardForm value={card} onChange={setCard} showErrors />
+        <CardForm value={card} onValueChange={setCard} showErrors />
       </div>
     </div>
   );

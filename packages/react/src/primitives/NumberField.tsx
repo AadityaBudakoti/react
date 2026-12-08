@@ -14,7 +14,9 @@ export interface NumberFieldProps {
   label?: string;
   "aria-label"?: string;
   disabled?: boolean;
-  /** Width of the text box in characters. */
+  /** Width of the text box in characters. Default 4. */
+  width?: number;
+  /** @deprecated Use `width` (`size` is reserved for "sm" | "md" | "lg" across the kit). */
   size?: number;
   /** Shown when value is NaN, e.g. a selection with mixed sizes. */
   placeholder?: string;
@@ -27,7 +29,7 @@ const decimalsOf = (n: number) => (String(n).split(".")[1] ?? "").length;
  * Number box with stepper arrows (Pages/Keynote style). Accepts "12", "12pt", "12,5";
  * Up/Down step, Shift ×10, Enter commits, Esc reverts, bad input reverts on blur.
  */
-export function NumberField({ value, onValueChange, min = -Infinity, max = Infinity, step = 1, unit, label, disabled, size = 4, placeholder = "–", className, ...rest }: NumberFieldProps) {
+export function NumberField({ value, onValueChange, min = -Infinity, max = Infinity, step = 1, unit, label, disabled, width, size: sizeDeprecated, placeholder = "–", className, ...rest }: NumberFieldProps) {
   const id = useId();
   const decimals = Math.max(decimalsOf(step), decimalsOf(value));
   const fmt = (v: number) => (Number.isFinite(v) ? String(Number(v.toFixed(decimals))) : "");
@@ -115,7 +117,7 @@ export function NumberField({ value, onValueChange, min = -Infinity, max = Infin
           aria-valuetext={!Number.isFinite(value) ? "Mixed" : unit ? `${fmt(value)} ${unit}` : undefined}
           placeholder={placeholder}
           aria-label={rest["aria-label"]}
-          size={size}
+          size={width ?? sizeDeprecated ?? 4}
           value={text}
           disabled={disabled}
           autoComplete="off"

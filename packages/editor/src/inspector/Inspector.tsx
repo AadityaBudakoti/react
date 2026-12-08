@@ -44,15 +44,17 @@ export interface InspectorSectionProps {
   defaultOpen?: boolean;
   /** Optional control on the right of the header (e.g. a style menu). */
   accessory?: ReactNode;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** Collapsible group. The disclosure triangle rotates; content height animates. */
-export function InspectorSection({ title, children, defaultOpen = true, accessory }: InspectorSectionProps) {
+export function InspectorSection({ title, children, defaultOpen = true, accessory, className }: InspectorSectionProps) {
   const [open, setOpen] = useState(defaultOpen);
   const reduced = useReducedMotion();
   const id = useId();
   return (
-    <section className="lk-insp-section">
+    <section className={cx("lk-insp-section", className)}>
       <div className="lk-insp-section__head">
         <button type="button" className="lk-insp-section__toggle lk-focusable" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
           <svg className="lk-insp-section__tri" data-open={open || undefined} viewBox="0 0 10 10" aria-hidden="true">
@@ -81,10 +83,10 @@ export function InspectorSection({ title, children, defaultOpen = true, accessor
 }
 
 /** Label + control on one line. Groups the label with the control for screen readers. */
-export function InspectorRow({ label, children }: { label: string; children: ReactNode }) {
+export function InspectorRow({ label, children, className }: { label: string; children: ReactNode ; className?: string }) {
   const id = useId();
   return (
-    <div className="lk-insp-row" role="group" aria-labelledby={id}>
+    <div className={cx("lk-insp-row", className)} role="group" aria-labelledby={id}>
       <span id={id} className="lk-insp-row__label">{label}</span>
       <div className="lk-insp-row__control">{children}</div>
     </div>

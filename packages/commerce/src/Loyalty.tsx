@@ -354,14 +354,16 @@ export interface SaveToListSheetProps {
   inLists: string[];
   onToggle: (listId: string, on: boolean) => void;
   onCreate: (name: string) => void;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** "Save to…" after tapping the heart: tick one or more lists, or start a new one. */
-export function SaveToListSheet({ open, onOpenChange, product, lists, inLists, onToggle, onCreate }: SaveToListSheetProps) {
+export function SaveToListSheet({ open, onOpenChange, product, lists, inLists, onToggle, onCreate, className }: SaveToListSheetProps) {
   const [creating, setCreating] = useState(false);
   return (
     <>
-      <BottomSheet open={open && !creating} onOpenChange={onOpenChange} title="Save to list" detents={[0.5]} contained>
+      <BottomSheet className={className} open={open && !creating} onOpenChange={onOpenChange} title="Save to list" detents={[0.5]} contained>
         <div className="lkc-savelist">
           {product && (
             <p className="lkc-savelist__product">

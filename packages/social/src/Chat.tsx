@@ -42,10 +42,10 @@ export interface ChatMessage {
 /* Ticks / status                                                       */
 /* ------------------------------------------------------------------ */
 
-export function DeliveryTicks({ status }: { status: DeliveryStatus }) {
+export function DeliveryTicks({ status, className }: { status: DeliveryStatus ; className?: string }) {
   const label = { sending: "Sending", sent: "Sent", delivered: "Delivered", read: "Read", failed: "Not delivered" }[status];
   return (
-    <span className="lks-ticks" data-status={status} role="img" aria-label={label}>
+    <span className={cx("lks-ticks", className)} data-status={status} role="img" aria-label={label}>
       {status === "sending" ? <Icon name="clock" size={13} strokeWidth={2.2} /> : status === "failed" ? <Icon name="alert" filled size={14} /> : <Icon name={status === "sent" ? "check" : "checks"} size={15} strokeWidth={2.4} />}
     </span>
   );
@@ -56,11 +56,11 @@ export function DeliveryTicks({ status }: { status: DeliveryStatus }) {
 /* ------------------------------------------------------------------ */
 
 /** Three bouncing dots in a bubble. Announces "Theo is typing" politely. */
-export function TypingIndicator({ people }: { people: SocialPerson[] }) {
+export function TypingIndicator({ people, className }: { people: SocialPerson[] ; className?: string }) {
   if (!people.length) return null;
   const who = people.length === 1 ? `${people[0]!.name} is typing` : people.length === 2 ? `${people[0]!.name} and ${people[1]!.name} are typing` : "Several people are typing";
   return (
-    <motion.div className="lks-typing" initial={{ opacity: 0, scale: 0.6, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.6 }} transition={{ type: "spring", stiffness: 500, damping: 30 }}>
+    <motion.div className={cx("lks-typing", className)} initial={{ opacity: 0, scale: 0.6, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.6 }} transition={{ type: "spring", stiffness: 500, damping: 30 }}>
       <span className="lks-typing__bubble" aria-hidden="true">
         <i />
         <i />
@@ -75,7 +75,7 @@ export function TypingIndicator({ people }: { people: SocialPerson[] }) {
 /* Voice bubble                                                         */
 /* ------------------------------------------------------------------ */
 
-export function VoiceBubble({ duration, waveform, mine }: { duration: number; waveform: number[]; mine?: boolean }) {
+export function VoiceBubble({ duration, waveform, mine, className }: { duration: number; waveform: number[]; mine?: boolean ; className?: string }) {
   const [playing, setPlaying] = useState(false);
   const [pos, setPos] = useState(0);
   const [rate, setRate] = useState(1);
@@ -100,7 +100,7 @@ export function VoiceBubble({ duration, waveform, mine }: { duration: number; wa
   }, [playing, rate, duration]);
   const frac = pos / duration;
   return (
-    <span className="lks-voice" data-mine={mine || undefined}>
+    <span className={cx("lks-voice", className)} data-mine={mine || undefined}>
       <Pressable className="lks-voice__play" aria-label={playing ? "Pause voice message" : "Play voice message"} onClick={() => setPlaying(!playing)} magnetic={false} pressScale={0.85}>
         <Icon name={playing ? "pause" : "play"} filled size={20} />
       </Pressable>
@@ -591,7 +591,10 @@ function MessageMenu({ message, rect, container, mine, reactions, meId, actions,
 
 export interface MessageComposerProps {
   value: string;
-  onChange: (v: string) => void;
+  /** Called with the new draft text on every keystroke. */
+  onValueChange?: (v: string) => void;
+  /** @deprecated Use `onValueChange`. */
+  onChange?: (v: string) => void;
   onSend: (text: string) => void;
   onSendVoice?: (duration: number, waveform: number[]) => void;
   onAttach?: () => void;
@@ -606,6 +609,8 @@ export interface MessageComposerProps {
   getLevel?: () => number;
   /** Shortest voice note that sends, in seconds. */
   minVoice?: number;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 const CANCEL_AT = 110;
@@ -617,7 +622,8 @@ const LOCK_AT = 70;
  * to cancel, slide up to lock hands-free. Tap the mic (or press Enter on it) to
  * record locked. Enter sends with a keyboard; on touch screens Enter is a new line.
  */
-export function MessageComposer({ value, onChange, onSend, onSendVoice, onAttach, onCamera, replyTo, onCancelReply, editing, onCancelEdit, placeholder = "Message", getLevel, minVoice = 0.8 }: MessageComposerProps) {
+export function MessageComposer({ value, onValueChange, onChange: onChangeDeprecated, onSend, onSendVoice, onAttach, onCamera, replyTo, onCancelReply, editing, onCancelEdit, placeholder = "Message", getLevel, minVoice = 0.8, className }: MessageComposerProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const reduced = useReducedMotion();
   const ta = useRef<HTMLTextAreaElement>(null);
   const [rec, setRec] = useState<null | { start: number; locked: boolean; dx: number; dy: number; levels: number[] }>(null);
@@ -697,7 +703,7 @@ export function MessageComposer({ value, onChange, onSend, onSendVoice, onAttach
   };
 
   return (
-    <div className="lks-composer" data-recording={rec ? true : undefined}>
+    <div className={cx("lks-composer", className)} data-recording={rec ? true : undefined}>
       <AnimatePresence initial={false}>
         {(replyTo || editing) && (
           <motion.div key="ctx" className="lks-composer__ctx" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 500, damping: 40 }}>
@@ -889,10 +895,10 @@ export const defaultAttachmentOptions: AttachmentOption[] = [
   { id: "poll", label: "Poll", icon: "poll", color: "#ff375f" },
 ];
 
-export function AttachmentSheet({ open, onOpenChange, onPick, options = defaultAttachmentOptions, contained }: { open: boolean; onOpenChange: (o: boolean) => void; onPick: (id: string) => void; options?: AttachmentOption[]; contained?: boolean }) {
+export function AttachmentSheet({ open, onOpenChange, onPick, options = defaultAttachmentOptions, contained, className }: { open: boolean; onOpenChange: (o: boolean) => void; onPick: (id: string) => void; options?: AttachmentOption[]; contained?: boolean ; className?: string }) {
   const reduced = useReducedMotion();
   return (
-    <BottomSheet open={open} onOpenChange={onOpenChange} title="Attach" hideTitle detents={[0.36]} contained={contained}>
+    <BottomSheet className={className} open={open} onOpenChange={onOpenChange} title="Attach" hideTitle detents={[0.36]} contained={contained}>
       <ul className="lks-attach">
         {options.map((o, i) => (
           <motion.li key={o.id} initial={reduced ? false : { opacity: 0, y: 16, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: "spring", stiffness: 500, damping: 30, delay: reduced ? 0 : 0.03 * i }}>
@@ -921,9 +927,9 @@ export function AttachmentSheet({ open, onOpenChange, onPick, options = defaultA
 /* Chat header                                                          */
 /* ------------------------------------------------------------------ */
 
-export function ChatHeader({ person, subtitle, onBack, onCall, onVideo, online, backLabel = "Back", unread }: { person: SocialPerson; subtitle?: string; onBack?: () => void; onCall?: () => void; onVideo?: () => void; online?: boolean; backLabel?: string; unread?: number }) {
+export function ChatHeader({ person, subtitle, onBack, onCall, onVideo, online, backLabel = "Back", unread, className }: { person: SocialPerson; subtitle?: string; onBack?: () => void; onCall?: () => void; onVideo?: () => void; online?: boolean; backLabel?: string; unread?: number ; className?: string }) {
   return (
-    <header className="lks-chathead">
+    <header className={cx("lks-chathead", className)}>
       {onBack && (
         <Pressable className="lks-chathead__back" aria-label={unread ? `${backLabel}, ${unread} unread` : backLabel} onClick={onBack} magnetic={false}>
           <Icon name="chevronLeft" size={26} strokeWidth={2.4} />
@@ -988,6 +994,8 @@ export interface ChatListProps {
   onAction: (c: ChatSummary, a: ChatAction) => void;
   now?: number;
   locale?: string;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 const TRAIL_W = 74 * 3;
@@ -999,11 +1007,11 @@ const LEAD_W = 74 * 2;
  * one row stays open. Right-click or the menu key opens the actions for keyboard
  * and mouse users.
  */
-export function ChatList({ chats, onOpen, onAction, now, locale }: ChatListProps) {
+export function ChatList({ chats, onOpen, onAction, now, locale, className }: ChatListProps) {
   const [openId, setOpenId] = useState<string | null>(null);
   const sorted = useMemo(() => [...chats].sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || b.time - a.time), [chats]);
   return (
-    <ul className="lks-chats" aria-label="Conversations">
+    <ul className={cx("lks-chats", className)} aria-label="Conversations">
       <AnimatePresence initial={false}>
         {sorted.map((c) => (
           <ChatRow key={c.id} c={c} open={openId === c.id} setOpen={(o) => setOpenId(o ? c.id : null)} anyOpen={openId !== null} onOpen={onOpen} onAction={(a) => { setOpenId(null); onAction(c, a); }} now={now ?? Date.now()} locale={locale} />

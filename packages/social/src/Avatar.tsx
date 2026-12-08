@@ -80,9 +80,9 @@ export function Avatar({ person, size = 40, ring = "none", online, uploading, cl
 }
 
 /** Our own verification mark (a rounded rosette), not any platform's badge. */
-export function VerifiedBadge({ size = 16, label = "Verified", tone = "blue" }: { size?: number; label?: string; tone?: "blue" | "gold" | "gray" }) {
+export function VerifiedBadge({ size = 16, label = "Verified", tone = "blue", className }: { size?: number; label?: string; tone?: "blue" | "gold" | "gray" ; className?: string }) {
   return (
-    <svg className="lks-verified" data-tone={tone} viewBox="0 0 20 20" width={size} height={size} role="img" aria-label={label}>
+    <svg className={cx("lks-verified", className)} data-tone={tone} viewBox="0 0 20 20" width={size} height={size} role="img" aria-label={label}>
       <path
         d="M10 1.5l2.1 1.6 2.6-.3 1 2.4 2.4 1-.3 2.6 1.6 2.1-1.6 2.1.3 2.6-2.4 1-1 2.4-2.6-.3L10 18.5l-2.1-1.6-2.6.3-1-2.4-2.4-1 .3-2.6L.6 10l1.6-2.1-.3-2.6 2.4-1 1-2.4 2.6.3z"
         fill="currentColor"
@@ -103,10 +103,10 @@ export function LiveBadge({ viewers, className }: { viewers?: number; className?
 }
 
 /** Red count badge or dot. Pops when the number changes. 99+ cap. */
-export function CountBadge({ count, dot, max = 99, label }: { count?: number; dot?: boolean; max?: number; label?: string }) {
+export function CountBadge({ count, dot, max = 99, label, className }: { count?: number; dot?: boolean; max?: number; label?: string ; className?: string }) {
   if (!dot && !count) return null;
   return (
-    <span className="lks-badge" data-dot={dot || undefined} key={dot ? "dot" : count} aria-label={label} role={label ? "status" : undefined}>
+    <span className={cx("lks-badge", className)} data-dot={dot || undefined} key={dot ? "dot" : count} aria-label={label} role={label ? "status" : undefined}>
       {dot ? null : count! > max ? `${max}+` : count}
     </span>
   );

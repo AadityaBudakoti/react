@@ -198,7 +198,10 @@ export function TableToolbar({
 export interface ColumnResizerProps {
   /** Column widths in px. */
   widths: number[];
-  onChange: (widths: number[]) => void;
+  /** Called with the new widths while a divider is dragged or moved with the keyboard. */
+  onWidthsChange?: (widths: number[]) => void;
+  /** @deprecated Use `onWidthsChange`. */
+  onChange?: (widths: number[]) => void;
   /** Called once when a drag (or a keyboard nudge run) finishes — commit to history here. */
   onCommit?: (widths: number[]) => void;
   minWidth?: number;
@@ -212,7 +215,8 @@ export interface ColumnResizerProps {
  * neighbours (the table keeps its width). Arrow keys nudge 4px, Shift = 20px.
  * Double-click a handle to make its two columns equal.
  */
-export function ColumnResizer({ widths, onChange, onCommit, minWidth = 32, height, className }: ColumnResizerProps) {
+export function ColumnResizer({ widths, onWidthsChange, onChange: onChangeDeprecated, onCommit, minWidth = 32, height, className }: ColumnResizerProps) {
+  const onChange = onWidthsChange ?? onChangeDeprecated ?? (() => {});
   const latest = useRef(widths);
   latest.current = widths;
   const [dragging, setDragging] = useState<number | null>(null);

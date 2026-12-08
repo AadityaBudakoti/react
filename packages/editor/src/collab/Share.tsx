@@ -38,6 +38,8 @@ export interface ShareDialogProps {
   onLinkExpiresChange?: (d: Date | null) => void;
   /** Domains allowed to be invited (e.g. ["northwind.com"]); empty = any. */
   allowedDomains?: string[];
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 const ROLE_LABEL: Record<ShareRole | "owner", string> = { viewer: "Can view", commenter: "Can comment", editor: "Can edit", owner: "Owner" };
@@ -129,6 +131,7 @@ export function ShareDialog(p: ShareDialogProps) {
 
   return (
     <Dialog
+      className={p.className}
       open={p.open}
       onOpenChange={p.onOpenChange}
       title={`Share “${p.documentName}”`}

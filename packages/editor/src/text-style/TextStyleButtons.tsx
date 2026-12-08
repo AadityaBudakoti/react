@@ -19,6 +19,8 @@ export interface ToggleRowProps {
   value: Record<string, Tri>;
   onToggle: (key: string, next: boolean) => void;
   disabled?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
@@ -26,9 +28,9 @@ export interface ToggleRowProps {
  * (half the selection is bold): announced as partially pressed, shown with a dash bar,
  * and clicking it turns the style ON for everything, like Pages and Word.
  */
-export function ToggleRow({ items, value, onToggle, disabled, ...rest }: ToggleRowProps) {
+export function ToggleRow({ items, value, onToggle, disabled, className, ...rest }: ToggleRowProps) {
   return (
-    <div className="lk-togglerow" role="group" aria-label={rest["aria-label"]}>
+    <div className={cx("lk-togglerow", className)} role="group" aria-label={rest["aria-label"]}>
       {items.map((it) => {
         const v = value[it.key] ?? false;
         return (
@@ -62,9 +64,11 @@ export interface TextStyleButtonsProps {
   value: Partial<Record<"bold" | "italic" | "underline" | "strike", Tri>>;
   onToggle: (key: "bold" | "italic" | "underline" | "strike", next: boolean) => void;
   disabled?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** B / I / U / S. */
-export function TextStyleButtons({ value, onToggle, disabled }: TextStyleButtonsProps) {
-  return <ToggleRow aria-label="Text style" items={TEXT_STYLES} value={value} onToggle={(k, n) => onToggle(k as never, n)} disabled={disabled} />;
+export function TextStyleButtons({ value, onToggle, disabled, className }: TextStyleButtonsProps) {
+  return <ToggleRow className={className} aria-label="Text style" items={TEXT_STYLES} value={value} onToggle={(k, n) => onToggle(k as never, n)} disabled={disabled} />;
 }

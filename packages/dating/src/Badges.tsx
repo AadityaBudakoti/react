@@ -130,6 +130,9 @@ export interface InterestChipsProps {
   options: InterestOption[];
   /** Picked ids. Omit `onChange` for a read-only list. */
   value?: string[];
+  /** Called with the new value. */
+  onValueChange?: (ids: string[]) => void;
+  /** @deprecated Use `onValueChange`. */
   onChange?: (ids: string[]) => void;
   /** Most that can be picked. */
   max?: number;
@@ -147,7 +150,8 @@ export interface InterestChipsProps {
  * tinted (shared/highlighted). Picking uses real checkboxes; at the limit the rest
  * become unavailable and say why. Read-only mode is a plain list.
  */
-export function InterestChips({ options, value = [], onChange, max, highlight = [], label, showLabel = true, className }: InterestChipsProps) {
+export function InterestChips({ options, value = [], onValueChange, onChange: onChangeDeprecated, max, highlight = [], label, showLabel = true, className }: InterestChipsProps) {
+  const onChange = onValueChange ?? onChangeDeprecated;
   const id = useId();
   const [hit, setHit] = useState(0);
   const full = max != null && value.length >= max;

@@ -71,7 +71,10 @@ export function defaultPaymentMethods(market: Market, codFee?: Money): PaymentMe
 export interface PaymentMethodPickerProps {
   methods: PaymentMethod[];
   value: string | null;
-  onChange: (id: string) => void;
+  /** Called with the id of the method the user picks. */
+  onValueChange?: (id: string) => void;
+  /** @deprecated Use `onValueChange`. */
+  onChange?: (id: string) => void;
   /** Details for the selected method (a UPI field, a card form, a bank list…). */
   renderDetails?: (m: PaymentMethod) => ReactNode;
   legend?: string;
@@ -83,7 +86,8 @@ export interface PaymentMethodPickerProps {
  * Unavailable methods stay listed (disabled) with the reason, fees are shown up
  * front, and offers are labelled.
  */
-export function PaymentMethodPicker({ methods, value, onChange, renderDetails, legend = "Payment method", className }: PaymentMethodPickerProps) {
+export function PaymentMethodPicker({ methods, value, onValueChange, onChange: onChangeDeprecated, renderDetails, legend = "Payment method", className }: PaymentMethodPickerProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const shop = useShop();
   const reduced = useReducedMotion();
   const name = useId();
@@ -138,7 +142,10 @@ export const UPI_PATTERN = /^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z][a-zA-Z0-9]{1,63}$/;
 
 export interface UpiFieldProps {
   value: string;
-  onChange: (v: string) => void;
+  /** Called with the new UPI ID on every keystroke. */
+  onValueChange?: (v: string) => void;
+  /** @deprecated Use `onValueChange`. */
+  onChange?: (v: string) => void;
   /** Called with the ID when the user taps Verify; set `verified` when it checks out. */
   onVerify?: (id: string) => void;
   verifying?: boolean;
@@ -148,16 +155,19 @@ export interface UpiFieldProps {
   /** Apps to offer as one-tap options (names only). */
   apps?: string[];
   onApp?: (app: string) => void;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** UPI ID with format check and Verify, or pay with an app. */
-export function UpiField({ value, onChange, onVerify, verifying, verifiedName, error, apps, onApp }: UpiFieldProps) {
+export function UpiField({ value, onValueChange, onChange: onChangeDeprecated, onVerify, verifying, verifiedName, error, apps, onApp, className }: UpiFieldProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const id = useId();
   const [touched, setTouched] = useState(false);
   const fmtErr = touched && value && !UPI_PATTERN.test(value) ? "Enter a UPI ID like name@bank" : "";
   const err = error || fmtErr;
   return (
-    <div className="lkc-upi">
+    <div className={cx("lkc-upi", className)}>
       {apps && apps.length > 0 && (
         <div className="lkc-upi__apps" role="group" aria-label="Pay with a UPI app">
           {apps.map((a) => (
@@ -266,11 +276,16 @@ export interface CardDetails {
 
 export interface CardFormProps {
   value: CardDetails;
-  onChange: (v: CardDetails) => void;
+  /** Called with the updated card details on every edit. */
+  onValueChange?: (v: CardDetails) => void;
+  /** @deprecated Use `onValueChange`. */
+  onChange?: (v: CardDetails) => void;
   /** Show errors (after a submit attempt). */
   showErrors?: boolean;
   /** "Save this card for faster checkout" (tokenised by your payment provider). */
   allowSave?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** Validation for a card form; returns field → message. */
@@ -297,7 +312,8 @@ export function cardErrors(v: CardDetails, now = new Date()): Partial<Record<key
  * brand), name. Real cc-* autocomplete tokens so the browser/password manager can
  * fill it. Your payment provider should tokenise these; this form never stores them.
  */
-export function CardForm({ value, onChange, showErrors, allowSave = true }: CardFormProps) {
+export function CardForm({ value, onValueChange, onChange: onChangeDeprecated, showErrors, allowSave = true, className }: CardFormProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const id = useId();
   const brand = cardBrand(value.number);
   const errs = showErrors ? cardErrors(value) : {};
@@ -317,7 +333,7 @@ export function CardForm({ value, onChange, showErrors, allowSave = true }: Card
   );
   const aria = (k: keyof CardDetails) => ({ "aria-invalid": errs[k] ? true : undefined, "aria-describedby": errs[k] ? `${id}-${k}-e` : undefined });
   return (
-    <div className="lkc-cardform">
+    <div className={cx("lkc-cardform", className)}>
       {field(
         "number",
         "Card number",

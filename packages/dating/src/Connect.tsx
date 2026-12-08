@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { BottomSheet, Button, SegmentedControl, cx, useReducedMotion } from "@lib/react";
 import { ActionSheet, VerifiedBadge, haptic } from "@lib/social";
@@ -97,7 +97,10 @@ export function LikesYouGrid({ likes, locked, onOpen, onUpgrade, planName = "Plu
 
 export interface MatchCelebrationProps {
   open: boolean;
-  onClose: () => void;
+  /** Called with `false` when the user dismisses it (close button, Escape, backdrop). */
+  onOpenChange?: (open: boolean) => void;
+  /** @deprecated Use `onOpenChange`. */
+  onClose?: () => void;
   me: { name: string; photo: string };
   them: DatingProfile;
   /** One-tap openers. */
@@ -106,6 +109,8 @@ export interface MatchCelebrationProps {
   /** Replace the two photos with your own art (e.g. MatchBurst3D). Decorative. */
   visual?: ReactNode;
   contained?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
@@ -113,7 +118,8 @@ export interface MatchCelebrationProps {
  * with one-tap openers sits right there (the best time to say hi is now). A modal
  * dialog: focus goes to the message, Esc or Keep browsing closes, focus returns.
  */
-export function MatchCelebration({ open, onClose, me, them, suggestions = [], onSend, visual, contained }: MatchCelebrationProps) {
+export function MatchCelebration({ open, onOpenChange, onClose: onCloseDeprecated, me, them, suggestions = [], onSend, visual, contained, className }: MatchCelebrationProps) {
+  const onClose = useCallback(() => (onOpenChange ? onOpenChange(false) : onCloseDeprecated?.()), [onOpenChange, onCloseDeprecated]);
   const reduced = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const anchor = useRef<HTMLSpanElement>(null);
@@ -130,7 +136,7 @@ export function MatchCelebration({ open, onClose, me, them, suggestions = [], on
   }, [open]);
   const name = profileName(them);
   const ui = open ? (
-    <div className="lkd-match-cel" data-contained={contained || undefined} data-still={reduced || undefined}>
+    <div className={cx("lkd-match-cel", className)} data-contained={contained || undefined} data-still={reduced || undefined}>
       <div ref={ref} className="lkd-match-cel__panel" role="dialog" aria-modal="true" aria-labelledby={`${id}-t`} aria-describedby={`${id}-d`} tabIndex={-1}>
         <div className="lkd-match-cel__hearts" aria-hidden="true">
           {Array.from({ length: 9 }, (_, i) => (
@@ -411,13 +417,15 @@ export interface IcebreakerSheetProps {
   maxLength?: number;
   onSend: (text: string) => void;
   contained?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
  * Message someone before you match (a compliment or a note attached to a like).
  * One-tap starters, a counter, and the weekly allowance in plain words.
  */
-export function IcebreakerSheet({ open, onOpenChange, profile, kind = "Compliment", suggestions = [], remaining, maxLength = 150, onSend, contained }: IcebreakerSheetProps) {
+export function IcebreakerSheet({ open, onOpenChange, profile, kind = "Compliment", suggestions = [], remaining, maxLength = 150, onSend, contained , className }: IcebreakerSheetProps) {
   const [text, setText] = useState("");
   const id = useId();
   const field = useRef<HTMLTextAreaElement>(null);
@@ -438,7 +446,7 @@ export function IcebreakerSheet({ open, onOpenChange, profile, kind = "Complimen
   const none = remaining === 0;
   return (
     <InFrame contained={contained}>
-    <BottomSheet open={open} onOpenChange={onOpenChange} title={`${kind} for ${name}`} detents={[0.66]} contained={contained}>
+    <BottomSheet className={className} open={open} onOpenChange={onOpenChange} title={`${kind} for ${name}`} detents={[0.66]} contained={contained}>
       <form
         className="lkd-ice"
         onSubmit={(e) => {

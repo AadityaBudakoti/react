@@ -191,11 +191,16 @@ export interface CallControlButtonProps {
   caption?: string;
   /** Toggle state. Leave undefined for a plain (non-toggle) button. */
   active?: boolean;
+  /** Called when the button is pressed (not while `unavailable`). */
+  onClick?: () => void;
+  /** @deprecated Use `onClick`. */
   onPress?: () => void;
   /** Present but unusable (e.g. "Camera access is off"). Still focusable so the reason can be read. */
   unavailable?: string;
   onUnavailablePress?: () => void;
   /** "glass" over video/blur (default), "plain" on a normal surface. */
+  variant?: "glass" | "plain";
+  /** @deprecated Use `variant` (`tone` is for colours). */
   tone?: "glass" | "plain";
   size?: number;
   /** Hide the visible label (still announced). */
@@ -208,7 +213,9 @@ export interface CallControlButtonProps {
  * underneath. Toggles expose aria-pressed. Unavailable controls stay focusable
  * and explain why.
  */
-export function CallControlButton({ icon, activeIcon, label, caption, active, onPress, unavailable, onUnavailablePress, tone = "glass", size = 64, hideLabel, className }: CallControlButtonProps) {
+export function CallControlButton({ icon, activeIcon, label, caption, active, onClick, onPress: onPressDeprecated, unavailable, onUnavailablePress, variant, tone: toneDeprecated, size = 64, hideLabel, className }: CallControlButtonProps) {
+  const onPress = onClick ?? onPressDeprecated;
+  const tone = variant ?? toneDeprecated ?? "glass";
   const descId = useId();
   return (
     <span className={cx("lks-cbtn", className)} data-tone={tone} style={{ ["--cb" as string]: `${size}px` }}>
@@ -259,18 +266,24 @@ export interface CallActionButtonProps {
   label?: string;
   /** Full accessible name when the short label isn't enough ("Accept video call from Mira"). */
   accessibleLabel?: string;
-  onPress: () => void;
+  /** Called when the button is pressed. */
+  onClick?: () => void;
+  /** @deprecated Use `onClick`. */
+  onPress?: () => void;
   size?: number;
   disabled?: boolean;
   hideLabel?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** The red End/Decline and green Accept buttons. */
-export function CallActionButton({ kind, label, accessibleLabel, onPress, size = 72, disabled, hideLabel }: CallActionButtonProps) {
+export function CallActionButton({ kind, label, accessibleLabel, onClick, onPress: onPressDeprecated, size = 72, disabled, hideLabel, className }: CallActionButtonProps) {
+  const onPress = onClick ?? onPressDeprecated ?? (() => {});
   const a = ACTION[kind];
   const text = label ?? a.label;
   return (
-    <span className="lks-cbtn lks-cact" data-kind={kind} style={{ ["--cb" as string]: `${size}px` }}>
+    <span className={cx("lks-cbtn lks-cact", className)} data-kind={kind} style={{ ["--cb" as string]: `${size}px` }}>
       <Pressable className="lks-cbtn__btn" aria-label={accessibleLabel ?? text} hapticKind={a.haptic} pressScale={0.9} disabled={disabled} onClick={onPress}>
         <Icon name={a.icon} filled size={Math.round(size * 0.44)} strokeWidth={2.4} />
       </Pressable>
@@ -421,49 +434,62 @@ export interface AudioRouteSheetProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   value: AudioRoute;
-  onChange: (route: AudioRoute) => void;
+  /** Called with the route the user picks. */
+  onValueChange?: (route: AudioRoute) => void;
+  /** @deprecated Use `onValueChange`. */
+  onChange?: (route: AudioRoute) => void;
   available: AudioRoute[];
   /** Device names, e.g. { bluetooth: "Car audio", phone: "This phone" }. */
   names?: Partial<Record<AudioRoute, string>>;
   contained?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** Choose where call audio plays. Built on ActionSheet; the current route is ticked. */
-export function AudioRouteSheet({ open, onOpenChange, value, onChange, available, names, contained }: AudioRouteSheetProps) {
+export function AudioRouteSheet({ open, onOpenChange, value, onValueChange, onChange: onChangeDeprecated, available, names, contained, className }: AudioRouteSheetProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const actions: ActionSheetAction[] = available.map((r) => ({
     label: names?.[r] ?? ROUTE[r].label,
     icon: ROUTE[r].icon,
     checked: r === value,
     onSelect: () => onChange(r),
   }));
-  return <ActionSheet open={open} onOpenChange={onOpenChange} title="Audio output" actions={actions} contained={contained} />;
+  return <ActionSheet className={className} open={open} onOpenChange={onOpenChange} title="Audio output" actions={actions} contained={contained} />;
 }
 
 export interface AudioRouteButtonProps extends Omit<AudioRouteSheetProps, "open" | "onOpenChange"> {
-  tone?: CallControlButtonProps["tone"];
+  /** "glass" over video/blur (default), "plain" on a normal surface. */
+  variant?: CallControlButtonProps["variant"];
+  /** @deprecated Use `variant`. */
+  tone?: CallControlButtonProps["variant"];
+  /** Diameter of the round button in px. Default 64. */
   size?: number;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
  * The "Speaker" control. With only phone + speaker it toggles; with headphones or
  * Bluetooth connected it opens the route sheet and shows the current device (iOS).
  */
-export function AudioRouteButton({ value, onChange, available, names, contained, tone, size }: AudioRouteButtonProps) {
+export function AudioRouteButton({ value, onValueChange, onChange: onChangeDeprecated, available, names, contained, variant, tone, size, className }: AudioRouteButtonProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const [open, setOpen] = useState(false);
   const simple = available.every((r) => r === "phone" || r === "speaker");
   const label = simple ? "Speaker" : names?.[value] ?? ROUTE[value].label;
   return (
     <>
-      <CallControlButton
+      <CallControlButton className={className}
         icon={simple ? "speaker" : ROUTE[value].icon}
         label={simple ? "Speaker" : `Audio output: ${label}`}
         caption={label}
         active={simple ? value === "speaker" : value !== "phone"}
-        tone={tone}
+        variant={variant ?? tone}
         size={size}
-        onPress={() => (simple ? onChange(value === "speaker" ? "phone" : "speaker") : setOpen(true))}
+        onClick={() => (simple ? onChange(value === "speaker" ? "phone" : "speaker") : setOpen(true))}
       />
-      {!simple && <AudioRouteSheet open={open} onOpenChange={setOpen} value={value} onChange={onChange} available={available} names={names} contained={contained} />}
+      {!simple && <AudioRouteSheet open={open} onOpenChange={setOpen} value={value} onValueChange={onChange} available={available} names={names} contained={contained} />}
     </>
   );
 }
@@ -493,14 +519,16 @@ export interface CallNoticeProps {
   tone?: "neutral" | "warning";
   action?: { label: string; onPress: () => void };
   onDismiss?: () => void;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** Small pill banner over the call ("Poor connection", "You're sharing your screen"). Announced politely. */
-export function CallNotice({ children, icon = "alert", tone = "neutral", action, onDismiss }: CallNoticeProps) {
+export function CallNotice({ children, icon = "alert", tone = "neutral", action, onDismiss, className }: CallNoticeProps) {
   const reduced = useReducedMotion();
   return (
     <motion.div
-      className="lks-cnotice"
+      className={cx("lks-cnotice", className)}
       data-tone={tone}
       role="status"
       initial={reduced ? { opacity: 0 } : { opacity: 0, y: -12, scale: 0.96 }}
@@ -602,10 +630,10 @@ export function CallVideo({ stream, fallback, mirror, muted = true, fit = "cover
 }
 
 /** Blurred backdrop built from the person (photo or colour). Solid with Reduce Transparency. */
-export function CallBackdrop({ person, dim = 0.35 }: { person: SocialPerson; dim?: number }) {
+export function CallBackdrop({ person, dim = 0.35, className }: { person: SocialPerson; dim?: number ; className?: string }) {
   const color = person.color ?? "#3a3a3c";
   return (
-    <span className="lks-cbackdrop" aria-hidden="true" style={{ ["--cb-c" as string]: color, ["--cb-dim" as string]: dim }}>
+    <span className={cx("lks-cbackdrop", className)} aria-hidden="true" style={{ ["--cb-c" as string]: color, ["--cb-dim" as string]: dim }}>
       {person.avatar ? <img src={person.avatar} alt="" draggable={false} /> : <span className="lks-cbackdrop__wash" />}
     </span>
   );
@@ -622,10 +650,12 @@ export interface CallKeypadProps {
   value: string;
   onDigit: (d: string) => void;
   onHide: () => void;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** In-call keypad (tones for menus). Accepts typed digits too. */
-export function CallKeypad({ value, onDigit, onHide }: CallKeypadProps) {
+export function CallKeypad({ value, onDigit, onHide, className }: CallKeypadProps) {
   const reduced = useReducedMotion();
   const first = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -633,7 +663,7 @@ export function CallKeypad({ value, onDigit, onHide }: CallKeypadProps) {
   }, []);
   return (
     <motion.div
-      className="lks-ckeypad"
+      className={cx("lks-ckeypad", className)}
       role="group"
       aria-label="Keypad"
       initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
@@ -773,9 +803,9 @@ export function IncomingCallScreen({
           <SlideToAnswer label={`Slide to answer ${what} from ${caller.name}`} onAnswer={onAccept} onDecline={onDecline} />
         ) : (
           <div className="lks-incoming__actions">
-            <CallActionButton kind="decline" accessibleLabel={`Decline ${what} from ${caller.name}`} onPress={onDecline} />
+            <CallActionButton kind="decline" accessibleLabel={`Decline ${what} from ${caller.name}`} onClick={onDecline} />
             <span data-answer="" style={{ display: "contents" }}>
-              <CallActionButton kind={kind === "video" ? "acceptVideo" : "accept"} accessibleLabel={`Accept ${what} from ${caller.name}`} onPress={onAccept} />
+              <CallActionButton kind={kind === "video" ? "acceptVideo" : "accept"} accessibleLabel={`Accept ${what} from ${caller.name}`} onClick={onAccept} />
             </span>
           </div>
         )}
@@ -961,25 +991,25 @@ export function VoiceCallScreen(p: VoiceCallScreenProps) {
           />
         ) : canRedial ? (
           <motion.div key="redial" className="lks-acall__redial" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-            <CallActionButton kind="decline" label="Close" accessibleLabel="Close" onPress={() => onClose?.()} />
-            <CallActionButton kind="redial" accessibleLabel={`Call ${peer.name} again`} onPress={() => onRedial?.()} />
+            <CallActionButton kind="decline" label="Close" accessibleLabel="Close" onClick={() => onClose?.()} />
+            <CallActionButton kind="redial" accessibleLabel={`Call ${peer.name} again`} onClick={() => onRedial?.()} />
           </motion.div>
         ) : (
           <motion.div key="grid" initial={false} animate={{ opacity: 1 }} className="lks-acall__controls">
             <CallControlsTray layout="grid">
-              <AudioRouteButton value={route} onChange={onRouteChange} available={routes} names={routeNames} contained />
-              {onVideo ? <CallControlButton icon="video" label="Video" onPress={onVideo} /> : <span />}
-              <CallControlButton icon="mic" activeIcon="micOff" label="Mute" active={muted} unavailable={micUnavailable} onPress={() => onMutedChange(!muted)} />
-              {onAddPerson ? <CallControlButton icon="userPlus" label="Add" onPress={onAddPerson} /> : <span />}
-              <CallActionButton kind="end" accessibleLabel={`End call with ${peer.name}`} onPress={onEnd} disabled={ended} />
-              {onDigit ? <CallControlButton icon="keypad" label="Keypad" onPress={() => setKeypad(true)} /> : <span />}
+              <AudioRouteButton value={route} onValueChange={onRouteChange} available={routes} names={routeNames} contained />
+              {onVideo ? <CallControlButton icon="video" label="Video" onClick={onVideo} /> : <span />}
+              <CallControlButton icon="mic" activeIcon="micOff" label="Mute" active={muted} unavailable={micUnavailable} onClick={() => onMutedChange(!muted)} />
+              {onAddPerson ? <CallControlButton icon="userPlus" label="Add" onClick={onAddPerson} /> : <span />}
+              <CallActionButton kind="end" accessibleLabel={`End call with ${peer.name}`} onClick={onEnd} disabled={ended} />
+              {onDigit ? <CallControlButton icon="keypad" label="Keypad" onClick={() => setKeypad(true)} /> : <span />}
             </CallControlsTray>
           </motion.div>
         )}
       </AnimatePresence>
       {keypad && (
         <div className="lks-acall__padend">
-          <CallActionButton kind="end" hideLabel accessibleLabel={`End call with ${peer.name}`} onPress={onEnd} />
+          <CallActionButton kind="end" hideLabel accessibleLabel={`End call with ${peer.name}`} onClick={onEnd} />
         </div>
       )}
     </div>
@@ -1175,11 +1205,11 @@ export function VideoCallScreen(p: VideoCallScreenProps) {
 
       <div className="lks-vcall__bottom">
         <CallControlsTray hidden={!chrome.visible} layout="row">
-          <CallControlButton icon="video" activeIcon="videoOff" label="Camera off" active={!cameraOn} unavailable={cameraUnavailable} onPress={() => onCameraChange(!cameraOn)} size={52} hideLabel />
-          <CallControlButton icon="mic" activeIcon="micOff" label="Mute" active={muted} unavailable={micUnavailable} onPress={() => onMutedChange(!muted)} size={52} hideLabel />
-          <AudioRouteButton value={route} onChange={onRouteChange} available={routes} names={routeNames} contained size={52} />
-          {onScreenShareChange && <CallControlButton icon="screenShare" label="Share screen" active={!!screenSharing} onPress={() => onScreenShareChange(!screenSharing)} size={52} hideLabel />}
-          <CallActionButton kind="end" hideLabel size={52} accessibleLabel={title ? "Leave call" : `End call with ${peer.name}`} onPress={onEnd} disabled={state === "ended"} />
+          <CallControlButton icon="video" activeIcon="videoOff" label="Camera off" active={!cameraOn} unavailable={cameraUnavailable} onClick={() => onCameraChange(!cameraOn)} size={52} hideLabel />
+          <CallControlButton icon="mic" activeIcon="micOff" label="Mute" active={muted} unavailable={micUnavailable} onClick={() => onMutedChange(!muted)} size={52} hideLabel />
+          <AudioRouteButton value={route} onValueChange={onRouteChange} available={routes} names={routeNames} contained size={52} />
+          {onScreenShareChange && <CallControlButton icon="screenShare" label="Share screen" active={!!screenSharing} onClick={() => onScreenShareChange(!screenSharing)} size={52} hideLabel />}
+          <CallActionButton kind="end" hideLabel size={52} accessibleLabel={title ? "Leave call" : `End call with ${peer.name}`} onClick={onEnd} disabled={state === "ended"} />
         </CallControlsTray>
       </div>
     </div>

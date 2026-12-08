@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { AnchoredPopover, Button, Tooltip } from "@lib/react";
+import { AnchoredPopover, Button, Tooltip, cx } from "@lib/react";
 import type { Rect } from "../floating/FloatingToolbar";
 import "./insert.css";
 
@@ -48,13 +48,15 @@ export interface LinkPopoverProps {
   onRemove?: () => void;
   /** Called on Esc / after saving, to return focus to the document. */
   onDone?: () => void;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
  * Insert/edit link popover. Validates as you type (quietly) and on save (loudly),
  * and shows exactly what will be linked.
  */
-export function LinkPopover({ open, onOpenChange, rect, href = "", text = "", showText = true, onSave, onRemove, onDone }: LinkPopoverProps) {
+export function LinkPopover({ open, onOpenChange, rect, href = "", text = "", showText = true, onSave, onRemove, onDone, className }: LinkPopoverProps) {
   const [url, setUrl] = useState(href);
   const [label, setLabel] = useState(text);
   const [tried, setTried] = useState(false);
@@ -89,7 +91,7 @@ export function LinkPopover({ open, onOpenChange, rect, href = "", text = "", sh
   };
 
   return (
-    <AnchoredPopover rect={rect} open={open} onOpenChange={onOpenChange} side="bottom" align="start" label={href ? "Edit link" : "Add link"} className="lk-linkpop">
+    <AnchoredPopover rect={rect} open={open} onOpenChange={onOpenChange} side="bottom" align="start" label={href ? "Edit link" : "Add link"} className={cx("lk-linkpop", className)}>
       <form
         className="lk-linkpop__form"
         onSubmit={(e) => {

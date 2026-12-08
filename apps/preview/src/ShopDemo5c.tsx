@@ -245,7 +245,7 @@ function InStore({ currency }: { currency: Currency }) {
           </span>
         </div>
         <div className="shp-padx shp-col shp-col--lg">
-          <StorePicker stores={STORES[shop.market]} value={store} onChange={setStore} legend="Pick up from" />
+          <StorePicker stores={STORES[shop.market]} value={store} onValueChange={setStore} legend="Pick up from" />
           <AppointmentPicker
             services={[
               { id: "fit", label: "Shoe fitting", duration: "20 min" },
@@ -255,7 +255,7 @@ function InStore({ currency }: { currency: Currency }) {
             days={DAYS}
             slots={SLOTS}
             value={appt}
-            onChange={setAppt}
+            onValueChange={setAppt}
           />
           <Button variant="filled" size="lg" disabled={!appt.service || !appt.slot} onClick={() => toast({ title: "Booked. See you there." })}>
             Book appointment
@@ -264,7 +264,7 @@ function InStore({ currency }: { currency: Currency }) {
       </div>
       <Scanner
         open={scan}
-        onClose={() => setScan(false)}
+        onOpenChange={() => setScan(false)}
         onCode={lookup}
         result={
           found === undefined ? undefined : found ? (

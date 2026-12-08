@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from "react";
+import { useCallback, useEffect, useId, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Button, Tooltip, useReducedMotion, cx } from "@lib/react";
 import { Icons } from "../icons";
@@ -7,7 +7,10 @@ import "./review.css";
 
 export interface FindReplaceBarProps {
   open: boolean;
-  onClose: () => void;
+  /** Called with `false` when the user dismisses it (close button, Escape, backdrop). */
+  onOpenChange?: (open: boolean) => void;
+  /** @deprecated Use `onOpenChange`. */
+  onClose?: () => void;
   query: string;
   onQueryChange: (q: string) => void;
   replacement?: string;
@@ -36,7 +39,8 @@ export interface FindReplaceBarProps {
  */
 export function FindReplaceBar({
   open,
-  onClose,
+  onOpenChange,
+  onClose: onCloseDeprecated,
   query,
   onQueryChange,
   replacement = "",
@@ -54,6 +58,7 @@ export function FindReplaceBar({
   error,
   className,
 }: FindReplaceBarProps) {
+  const onClose = useCallback(() => (onOpenChange ? onOpenChange(false) : onCloseDeprecated?.()), [onOpenChange, onCloseDeprecated]);
   const reduced = useReducedMotion();
   const findRef = useRef<HTMLInputElement>(null);
   const errId = useId();

@@ -84,9 +84,9 @@ export function KeyboardToolbar({ children, mode = "keyboard", inset, trailing, 
   );
 }
 
-export function KeyboardToolbarButton({ label, icon, pressed, onClick, disabled }: { label: string; icon: ReactNode; pressed?: boolean; onClick?: () => void; disabled?: boolean }) {
+export function KeyboardToolbarButton({ label, icon, pressed, onClick, disabled, className }: { label: string; icon: ReactNode; pressed?: boolean; onClick?: () => void; disabled?: boolean ; className?: string }) {
   return (
-    <button type="button" className="lk-kbbar__btn" aria-label={label} aria-pressed={pressed} disabled={disabled} onClick={onClick}>
+    <button type="button" className={cx("lk-kbbar__btn", className)} aria-label={label} aria-pressed={pressed} disabled={disabled} onClick={onClick}>
       {icon}
     </button>
   );

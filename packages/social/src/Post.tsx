@@ -23,24 +23,30 @@ import "./post.css";
 
 export interface LikeButtonProps {
   liked: boolean;
-  onPress: () => void;
+  /** Called when the button is pressed; flip `liked` in response. */
+  onClick?: () => void;
+  /** @deprecated Use `onClick`. */
+  onPress?: () => void;
   /** Bump to play the "failed" shake. */
   failed?: number;
   size?: number;
   /** Bump to play the particle trail without a press (e.g. after a double-tap). */
   celebrate?: number;
   label?: string;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** Heart that pops and throws a ring of particles when liked; shakes if the like failed. */
-export function LikeButton({ liked, onPress, failed = 0, size = 26, celebrate = 0, label = "Like" }: LikeButtonProps) {
+export function LikeButton({ liked, onClick, onPress: onPressDeprecated, failed = 0, size = 26, celebrate = 0, label = "Like", className }: LikeButtonProps) {
+  const onPress = onClick ?? onPressDeprecated ?? (() => {});
   const reduced = useReducedMotion();
   const [burst, setBurst] = useState(0);
   useEffect(() => {
     if (celebrate) setBurst(celebrate);
   }, [celebrate]);
   return (
-    <span className="lks-like">
+    <span className={cx("lks-like", className)}>
       <motion.span key={failed} animate={failed && !reduced ? { x: [0, -6, 6, -4, 4, 0] } : undefined} transition={{ duration: 0.4 }} style={{ display: "inline-grid" }}>
         <Pressable
           aria-label={label}
@@ -251,6 +257,8 @@ export interface PostCardProps extends RichTextHandlers {
   saveTarget?: () => Element | null;
   /** Feed position for aria-posinset in a feed. */
   position?: { index: number; total: number };
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
@@ -258,7 +266,7 @@ export interface PostCardProps extends RichTextHandlers {
  * like (big heart where you tapped), action row, "Liked by", caption with more,
  * comment preview and time. Likes and saves are optimistic.
  */
-export function PostCard({ post, now, locale, onLikeChange, onSaveChange, onComment, onShare, onMore, onAuthor, onLikes, saveTarget, position, ...rich }: PostCardProps) {
+export function PostCard({ post, now, locale, onLikeChange, onSaveChange, onComment, onShare, onMore, onAuthor, onLikes, saveTarget, position, className, ...rich }: PostCardProps) {
   const headId = useId();
   const like = useOptimisticToggle(post.liked, post.likes, onLikeChange);
   const save = useOptimisticToggle(post.saved, 0, onSaveChange);
@@ -280,7 +288,7 @@ export function PostCard({ post, now, locale, onLikeChange, onSaveChange, onComm
   const a = post.author;
   const others = post.likedBy?.length ? like.count - 1 : 0;
   return (
-    <article className="lks-post" aria-labelledby={headId} aria-posinset={position ? position.index + 1 : undefined} aria-setsize={position?.total}>
+    <article className={cx("lks-post", className)} aria-labelledby={headId} aria-posinset={position ? position.index + 1 : undefined} aria-setsize={position?.total}>
       <header className="lks-post__head">
         <button type="button" className="lks-post__who" onClick={onAuthor} aria-label={`${a.name}${a.verified ? ", verified" : ""}, view profile`}>
           <Avatar person={a} size={34} ring={post.ring ?? "none"} />
@@ -310,7 +318,7 @@ export function PostCard({ post, now, locale, onLikeChange, onSaveChange, onComm
       ) : null}
 
       <div className="lks-post__actions">
-        <LikeButton liked={like.on} onPress={() => like.toggle()} failed={like.failed} celebrate={celebrate} />
+        <LikeButton liked={like.on} onClick={() => like.toggle()} failed={like.failed} celebrate={celebrate} />
         {onComment && (
           <Pressable aria-label={`Comment, ${fullCount(post.comments, "comment", "comments", locale)}`} onClick={onComment}>
             <Icon name="comment" size={25} />
@@ -393,10 +401,12 @@ export interface VoteControlProps {
   onVote: (v: Vote) => void;
   orientation?: "horizontal" | "vertical";
   locale?: string;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** Up/down vote pill (forums). Tapping your current vote clears it. */
-export function VoteControl({ score, vote, onVote, orientation = "horizontal", locale }: VoteControlProps) {
+export function VoteControl({ score, vote, onVote, orientation = "horizontal", locale, className }: VoteControlProps) {
   const reduced = useReducedMotion();
   const shown = score;
   const btn = (dir: "up" | "down") => {
@@ -417,7 +427,7 @@ export function VoteControl({ score, vote, onVote, orientation = "horizontal", l
     );
   };
   return (
-    <div className="lks-vote" data-orientation={orientation} data-vote={vote ?? undefined} role="group" aria-label="Votes">
+    <div className={cx("lks-vote", className)} data-orientation={orientation} data-vote={vote ?? undefined} role="group" aria-label="Votes">
       {btn("up")}
       <RollingCount className="lks-vote__n" value={shown} locale={locale} label={fullCount(shown, "point", "points", locale)} />
       {btn("down")}
@@ -447,7 +457,10 @@ export const defaultReactions: Reaction[] = [
 
 export interface ReactionButtonProps {
   value: string | null;
-  onChange: (id: string | null) => void;
+  /** Called with the chosen reaction id, or null when the reaction is removed. */
+  onValueChange?: (id: string | null) => void;
+  /** @deprecated Use `onValueChange`. */
+  onChange?: (id: string | null) => void;
   reactions?: Reaction[];
   /** Content of the button when nothing is chosen. */
   idleIcon?: IconName;
@@ -463,7 +476,8 @@ const SLOT = 46;
  * a springy trail and the hovered glyph grows — then lift to choose. Sliding far
  * off the bar cancels. Keyboard: arrows, Enter, Esc.
  */
-export function ReactionButton({ value, onChange, reactions = defaultReactions, idleIcon = "heart", idleLabel = "React", className }: ReactionButtonProps) {
+export function ReactionButton({ value, onValueChange, onChange: onChangeDeprecated, reactions = defaultReactions, idleIcon = "heart", idleLabel = "React", className }: ReactionButtonProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const reduced = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [hi, setHi] = useState(-1);

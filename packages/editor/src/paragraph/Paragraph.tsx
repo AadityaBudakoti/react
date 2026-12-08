@@ -100,9 +100,9 @@ export function ParagraphStyleList({ value, onValueChange, styles = defaultParag
 
 export type Alignment = "left" | "center" | "right" | "justify";
 
-export function AlignmentControl({ value, onValueChange }: { value: Alignment; onValueChange: (a: Alignment) => void }) {
+export function AlignmentControl({ value, onValueChange, className }: { value: Alignment; onValueChange: (a: Alignment) => void ; className?: string }) {
   return (
-    <SegmentedControl
+    <SegmentedControl className={className}
       aria-label="Alignment"
       iconOnly
       size="sm"
@@ -140,14 +140,16 @@ export interface ListStylePickerProps {
   onOutdent?: () => void;
   canIndent?: boolean;
   canOutdent?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** Bullets & lists: thumbnail grid plus indent/outdent. */
-export function ListStylePicker({ value, onValueChange, onIndent, onOutdent, canIndent = true, canOutdent = true }: ListStylePickerProps) {
+export function ListStylePicker({ value, onValueChange, onIndent, onOutdent, canIndent = true, canOutdent = true, className }: ListStylePickerProps) {
   const [open, setOpen] = useState(false);
   const current = LISTS.find((l) => l.id === value)!;
   return (
-    <div className="lk-lists">
+    <div className={cx("lk-lists", className)}>
       <Popover
         open={open}
         onOpenChange={setOpen}
@@ -211,11 +213,11 @@ export interface SpacingValue {
   after: number;
 }
 
-export function SpacingControl({ value, onValueChange }: { value: SpacingValue; onValueChange: (v: SpacingValue) => void }) {
+export function SpacingControl({ value, onValueChange, className }: { value: SpacingValue; onValueChange: (v: SpacingValue) => void ; className?: string }) {
   const set = (patch: Partial<SpacingValue>) => onValueChange({ ...value, ...patch });
   const isPt = value.mode !== "lines";
   return (
-    <div className="lk-spacing">
+    <div className={cx("lk-spacing", className)}>
       <div className="lk-spacing__line">
         <DropdownMenu
           items={[
@@ -234,11 +236,11 @@ export function SpacingControl({ value, onValueChange }: { value: SpacingValue; 
             <Icons.chevronDown className="lk-popup__chev" />
           </button>
         </DropdownMenu>
-        <NumberField aria-label="Line spacing" value={value.line} onValueChange={(line) => set({ line })} min={isPt ? 1 : 0.5} max={isPt ? 1000 : 10} step={isPt ? 1 : 0.05} unit={isPt ? "pt" : "×"} size={3} />
+        <NumberField aria-label="Line spacing" value={value.line} onValueChange={(line) => set({ line })} min={isPt ? 1 : 0.5} max={isPt ? 1000 : 10} step={isPt ? 1 : 0.05} unit={isPt ? "pt" : "×"} width={3} />
       </div>
       <div className="lk-spacing__pair">
-        <NumberField label="Before" value={value.before} onValueChange={(before) => set({ before })} min={0} max={1000} step={1} unit="pt" size={3} />
-        <NumberField label="After" value={value.after} onValueChange={(after) => set({ after })} min={0} max={1000} step={1} unit="pt" size={3} />
+        <NumberField label="Before" value={value.before} onValueChange={(before) => set({ before })} min={0} max={1000} step={1} unit="pt" width={3} />
+        <NumberField label="After" value={value.after} onValueChange={(after) => set({ after })} min={0} max={1000} step={1} unit="pt" width={3} />
       </div>
     </div>
   );

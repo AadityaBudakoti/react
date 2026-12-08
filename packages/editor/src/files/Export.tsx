@@ -27,6 +27,8 @@ export interface ExportDialogProps {
   /** The document has tracked changes / comments (shows those options). */
   hasChanges?: boolean;
   hasComments?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 const FMT: Record<ExportFormat, { label: string; ext: string; note: string }> = {
@@ -50,7 +52,7 @@ export function checkFileName(name: string): string | null {
 }
 
 /** Export sheet: pick a format, see what it keeps, set its options and the file name. */
-export function ExportDialog({ open, onOpenChange, documentName, onExport, formats = ["pdf", "docx", "odt", "md", "html", "txt"], hasChanges, hasComments }: ExportDialogProps) {
+export function ExportDialog({ open, onOpenChange, documentName, onExport, formats = ["pdf", "docx", "odt", "md", "html", "txt"], hasChanges, hasComments, className }: ExportDialogProps) {
   const [format, setFormat] = useState<ExportFormat>(formats[0] ?? "pdf");
   const [name, setName] = useState(documentName);
   const [quality, setQuality] = useState<"good" | "better" | "best">("better");
@@ -66,7 +68,7 @@ export function ExportDialog({ open, onOpenChange, documentName, onExport, forma
   const f = FMT[format];
 
   return (
-    <Dialog
+    <Dialog className={className}
       open={open}
       onOpenChange={onOpenChange}
       title="Export"

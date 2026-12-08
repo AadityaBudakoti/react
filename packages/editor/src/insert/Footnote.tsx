@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Button, Popover } from "@lib/react";
+import { Button, Popover, cx } from "@lib/react";
 import "./insert.css";
 
 export interface FootnoteMarkerProps {
@@ -12,13 +12,15 @@ export interface FootnoteMarkerProps {
   onEdit?: (text: string) => void;
   onDelete?: () => void;
   kind?: "footnote" | "endnote";
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
  * Superscript footnote reference. Click (or Enter) shows the note in a popover
  * so readers don't lose their place; editors can change the note in place.
  */
-export function FootnoteMarker({ label, text, onGoTo, onEdit, onDelete, kind = "footnote" }: FootnoteMarkerProps) {
+export function FootnoteMarker({ label, text, onGoTo, onEdit, onDelete, kind = "footnote", className }: FootnoteMarkerProps) {
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(text);
@@ -33,7 +35,7 @@ export function FootnoteMarker({ label, text, onGoTo, onEdit, onDelete, kind = "
       onOpenChange={setOpen}
       side="top"
       label={`${name} ${label}`}
-      className="lk-fn"
+      className={cx("lk-fn", className)}
       content={
         <div className="lk-fn__body">
           <p className="lk-fn__head">{name} {label}</p>

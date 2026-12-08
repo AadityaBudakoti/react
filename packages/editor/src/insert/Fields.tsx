@@ -101,10 +101,12 @@ export interface InsertFieldMenuProps {
   pages?: number;
   now?: Date;
   locale?: string;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** "Insert ▸ Date & Time / Page Number" menu showing live previews of each format. */
-export function InsertFieldMenu({ children, onInsert, page = 3, pages = 12, now, locale }: InsertFieldMenuProps) {
+export function InsertFieldMenu({ children, onInsert, page = 3, pages = 12, now, locale, className }: InsertFieldMenuProps) {
   const [auto, setAuto] = useState(true);
   const items: MenuEntry[] = useMemo(() => {
     const d = now ?? new Date();
@@ -120,5 +122,5 @@ export function InsertFieldMenu({ children, onInsert, page = 3, pages = 12, now,
       { label: `Page ${page} of ${pages}`, onSelect: () => onInsert({ kind: "pageOfCount", format: { id: "decimal" }, autoUpdate: true }) },
     ];
   }, [auto, now, locale, page, pages, onInsert]);
-  return <DropdownMenu items={items}>{children}</DropdownMenu>;
+  return <DropdownMenu className={className} items={items}>{children}</DropdownMenu>;
 }

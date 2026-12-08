@@ -64,9 +64,11 @@ export interface ColorPanelProps {
   /** Show the opacity slider. */
   alpha?: boolean;
   recent?: string[];
+  /** Extra class on the root element. */
+  className?: string;
 }
 
-export function ColorPanel({ value, onValueChange, allowNone, alpha, recent = [] }: ColorPanelProps) {
+export function ColorPanel({ value, onValueChange, allowNone, alpha, recent = [], className }: ColorPanelProps) {
   const [hsv, setHsv] = useState<HSV>(() => hexToHsv(value ?? "#007aff") ?? { h: 211, s: 1, v: 1, a: 1 });
   const [hexText, setHexText] = useState(value ?? "");
   const areaRef = useRef<HTMLDivElement>(null);
@@ -139,7 +141,7 @@ export function ColorPanel({ value, onValueChange, allowNone, alpha, recent = []
   const hueColor = hsvToHex({ h: hsv.h, s: 1, v: 1, a: 1 });
 
   return (
-    <div className="lk-color">
+    <div className={cx("lk-color", className)}>
       {allowNone && (
         <button type="button" className="lk-color__none lk-focusable" aria-pressed={value === null} onClick={() => onValueChange(null)}>
           <span className="lk-swatch lk-swatch--none" aria-hidden="true" />

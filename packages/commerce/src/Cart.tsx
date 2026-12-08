@@ -27,6 +27,9 @@ export interface CartLine {
 
 export interface CartLineItemProps {
   line: CartLine;
+  /** Called with the new value. */
+  onQuantityChange?: (q: number) => void;
+  /** @deprecated Use `onQuantityChange`. */
   onQtyChange?: (q: number) => void;
   onRemove: () => void;
   onSaveForLater?: () => void;
@@ -45,7 +48,8 @@ const ACTION_W = 88;
  * for later, Remove). Swipe left to reveal Save / Delete, or swipe all the way to
  * delete; the parent shows "Undo". Every swipe action is also a visible button.
  */
-export function CartLineItem({ line, onQtyChange, onRemove, onSaveForLater, saved, onMoveToCart, swipe = true, className }: CartLineItemProps) {
+export function CartLineItem({ line, onQuantityChange, onQtyChange: onQtyChangeDeprecated, onRemove, onSaveForLater, saved, onMoveToCart, swipe = true, className }: CartLineItemProps) {
+  const onQtyChange = onQuantityChange ?? onQtyChangeDeprecated;
   const reduced = useReducedMotion();
   const shop = useShop(line.product.price.currency);
   const x = useMotionValue(0);
@@ -153,7 +157,7 @@ export function CartLineItem({ line, onQtyChange, onRemove, onSaveForLater, save
             ) : (
               onQtyChange &&
               !line.unavailable && (
-                <AddButton quantity={line.qty} onQuantityChange={(q) => (q === 0 ? onRemove() : onQtyChange(q))} name={p.title} max={Math.min(p.maxQty ?? 10, p.stock ?? 10)} size="sm" variant="filled" />
+                <AddButton value={line.qty} onValueChange={(q) => (q === 0 ? onRemove() : onQtyChange(q))} name={p.title} max={Math.min(p.maxQty ?? 10, p.stock ?? 10)} size="sm" variant="filled" />
               )
             )}
             {onSaveForLater && !saved && (

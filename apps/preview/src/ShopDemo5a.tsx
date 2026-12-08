@@ -86,7 +86,7 @@ function QuickHome({ currency, eta }: { currency: Currency; eta: EtaState }) {
           end={<CartButton ref={cartBtn} count={count} icon="cart" onClick={() => toast({ title: `${count} items in cart` })} />}
         />
         <div className="shp-pad">
-          <ShopSearch value={q} onChange={setQ} onSubmit={(v) => toast({ title: `Search: ${v || "(empty)"}` })} hints={["milk", "bread", "curd", "eggs", "bananas"]} onVoice={() => toast({ title: "Listening…" })} onScan={() => toast({ title: "Scanner opens here (5c)." })} />
+          <ShopSearch value={q} onValueChange={setQ} onSubmit={(v) => toast({ title: `Search: ${v || "(empty)"}` })} hints={["milk", "bread", "curd", "eggs", "bananas"]} onVoice={() => toast({ title: "Listening…" })} onScan={() => toast({ title: "Scanner opens here (5c)." })} />
         </div>
         <div className="shp-pad">
           <TrustChips />
@@ -195,7 +195,7 @@ function SearchResults({ currency }: { currency: Currency }) {
         <div className="shp-searchhead">
           <ShopSearch
             value={q}
-            onChange={setQ}
+            onValueChange={setQ}
             onSubmit={(v) => {
               setSubmitted(v);
               if (v && !recent.includes(v)) setRecent((r) => [v, ...r].slice(0, 4));
@@ -261,7 +261,7 @@ function SearchResults({ currency }: { currency: Currency }) {
           )}
         </div>
       </div>
-      <FilterSheet open={open} onOpenChange={setOpen} sections={sections} values={values} onChange={setValues} resultCount={results.length} initialSection={sec} contained />
+      <FilterSheet open={open} onOpenChange={setOpen} sections={sections} value={values} onValueChange={setValues} resultCount={results.length} initialSection={sec} contained />
     </div>
   );
 }
@@ -345,11 +345,11 @@ function ProductPage({ currency }: { currency: Currency }) {
             <Price price={p.price} was={p.was} size="lg" showTaxNote />
             <Countdown endsAt={Date.now() + 26 * 3600e3 + 125e3} label="Sale ends in" variant="plain" />
           </div>
-          <SwatchPicker options={COLOURS} value={colour} onChange={setColour} />
+          <SwatchPicker options={COLOURS} value={colour} onValueChange={setColour} />
           <SizePicker
             options={SIZES}
             value={size}
-            onChange={(s) => {
+            onValueChange={(s) => {
               setSize(s);
               setErr("");
             }}
@@ -491,8 +491,8 @@ function Pieces() {
         <h3>Add, heart, cart</h3>
         <p>Add becomes − 1 + in place; the limit here is 3. The badge pops when the count rises.</p>
         <div className="sd-col shp-start">
-          <AddButton quantity={q} onQuantityChange={setQ} name="Toned Milk" max={3} />
-          <AddButton quantity={q} onQuantityChange={setQ} name="Toned Milk (filled)" max={3} variant="filled" />
+          <AddButton value={q} onValueChange={setQ} name="Toned Milk" max={3} />
+          <AddButton value={q} onValueChange={setQ} name="Toned Milk (filled)" max={3} variant="filled" />
           <div className="shp-wrap">
             <WishlistButton saved={saved} onSavedChange={setSaved} name="Cloudrun shoes" />
             <WishlistButton saved={!saved} onSavedChange={(v) => setSaved(!v)} name="Crew T-shirt" variant="plain" />

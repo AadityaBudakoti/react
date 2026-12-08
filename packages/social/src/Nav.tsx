@@ -243,13 +243,15 @@ export interface ActionSheetProps {
   actions: ActionSheetAction[];
   cancelLabel?: string;
   contained?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
  * iOS action sheet: a stack of choices plus a separate Cancel, rising from the
  * bottom. Esc, backdrop tap or Cancel close it; focus moves in and returns.
  */
-export function ActionSheet({ open, onOpenChange, title, message, actions, cancelLabel = "Cancel", contained }: ActionSheetProps) {
+export function ActionSheet({ open, onOpenChange, title, message, actions, cancelLabel = "Cancel", contained, className }: ActionSheetProps) {
   const reduced = useReducedMotion();
   const panel = useRef<HTMLDivElement>(null);
   const back = useRef<HTMLElement | null>(null);
@@ -265,7 +267,7 @@ export function ActionSheet({ open, onOpenChange, title, message, actions, cance
   }, [open]);
   const close = () => onOpenChange(false);
   return (
-    <div className={cx("lks-asheetroot", contained && "lks-asheetroot--contained")} data-open={open || undefined}>
+    <div className={cx("lks-asheetroot", contained && "lks-asheetroot--contained", className)} data-open={open || undefined}>
       <AnimatePresence>
         {open && (
           <>
@@ -348,15 +350,21 @@ export function ActionSheet({ open, onOpenChange, title, message, actions, cance
 
 export interface SearchFieldProps {
   value: string;
-  onChange: (v: string) => void;
+  /** Called with the new text on every keystroke. */
+  onValueChange?: (v: string) => void;
+  /** @deprecated Use `onValueChange`. */
+  onChange?: (v: string) => void;
   placeholder?: string;
   /** Called on Enter. */
   onSubmit?: (v: string) => void;
   label?: string;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** iOS search field: grey capsule, clear button, and a Cancel that slides in while focused. */
-export function SearchField({ value, onChange, placeholder = "Search", onSubmit, label = "Search" }: SearchFieldProps) {
+export function SearchField({ value, onValueChange, onChange: onChangeDeprecated, placeholder = "Search", onSubmit, label = "Search", className }: SearchFieldProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const reduced = useReducedMotion();
   const [focus, setFocus] = useState(false);
   const input = useRef<HTMLInputElement>(null);
@@ -364,7 +372,7 @@ export function SearchField({ value, onChange, placeholder = "Search", onSubmit,
     <form
       role="search"
       aria-label={label}
-      className="lks-search"
+      className={cx("lks-search", className)}
       onSubmit={(e) => {
         e.preventDefault();
         onSubmit?.(value);
