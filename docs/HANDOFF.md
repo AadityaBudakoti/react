@@ -42,12 +42,41 @@ Read this first when picking the project up in a new chat or as a new contributo
 | **5a** | **Commerce: browse and buy (`@lib/commerce`): money/markets, prices, product cards, Add ⇄ stepper, fly-to-cart, cart button, mini cart, ETA/delivery header, search with suggestions, categories, filter bar and sheet, swatches, sizes, PIN check, coupons, trust chips, buy bar** | Done, approved |
 | **5b** | **Cart and checkout: bag rows (swipe), free-delivery progress, price details, coupon, steps, addresses + form, delivery slots, payment methods, UPI, card form, place-order bar, confirmation, tracker, order cards, returns** | Done, approved |
 | **5c** | **Loyalty and extras: coins, wallet, buy again, wishlists, save-to-list, compare table, store picker, scanner, reviews, quote card, appointments; 3D: `ProductSpin3D`, `GlassCard3D`, `CartDrop3D`** | Done, approved |
+| **6a** | **Dating (`@lib/dating`, `lkd-`): swipe deck, action row, deck card, full profile (like a photo/prompt + comment or rose), voice intro, match %, active, lifestyle facts, interest chips, couples/groups, preferences sheet, modes** | Done, approved |
+| **6b** | Dating: likes-you grid, match celebration, matches with expiry, message-before-match, crossings timeline + map, nearby grid, taps, favourites, daily batch | **Next** |
+| 6c | Dating: profile editor, selfie verification, safety (report/block/share date), mood, rating feedback, boost timer, plans; 3D: swipe deck, match burst, action row | Planned |
+| 7a | Media (`@lib/media`, `lkm-`): mini player, now playing, queue, lyrics, output picker, sleep timer, video controls (real playback via a supplied media element) | Planned |
+| 7b | Media: hero rotator, rows, top 10, continue watching, title page, episodes, my list, remind me, rent/buy, profiles, pill tabs, mood tiles, downloads | Planned |
+| 7c | Stores and games: app listing, Get progress, editorial card, charts, library grid/list, collections, download monitor, sign-in approval, devices, 2FA; 3D: cover flow, record disc, game shelf | Planned |
 
 At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violations (light and dark), 122 components server-render on React 18 and 19 with no warnings, consumer app (React 19 + Tailwind v4) OK in all three engines.
 
 4c: 92/92 interaction checks in Chromium, WebKit and Firefox (`calls_4c.py`), 0 axe violations light and dark across 19 open states (`a11y_4c.py`), 142 components server-render on React 19 with no warnings (from source; the packed React 18 run is still to do).
 
 5a–5c (approved): `shop_5a.py` 67/67, `shop_5b.py` 64/64, `shop_5c.py` 61/61 (60 in WebKit/Firefox) in Chromium, WebKit and Firefox; `a11y_5.py all` 0 violations light and dark across the open states of all three sub-batches and all three currencies; 184 SSR cases (all commerce components in ₹, $ and €) render with no warnings; `pnpm build` OK. 4ab/4c suites re-run after the shared changes: 111/111, 92/92, axe 0.
+
+6a (approved): `dating_6a.py` 61/61 in Chromium and WebKit, 60/60 in Firefox (the quick-flick check is skipped there: headless Firefox spaces synthetic moves ~150 ms apart); `a11y_6.py` 0 violations light and dark across 12 states; 193 SSR cases render; `pnpm build` OK; 4ab, 4c, 5b, 5c and batch 1–2 suites re-run green in Chromium, 5a in all three engines.
+
+### 6a notes
+
+- **Profiles are never single-person by type:** `DatingProfile.members[]` (1 = single, 2+ = couple/group). Use `profileName` ("Robin & Sky"), `profileAges` ("29 · 31") and `profileSpoken` ("Robin, 29 and Sky, 31"). Member `photo` drives the little face stack.
+- **SwipeDeck is generic** (`items`, `renderCard`, `onDecision`, `getLabel`). The parent owns the list; remove the item in `onDecision`. `deckRef.swipe(d)` drives it from the action row. Undo: put the item back first and pass `returning={id, from, n}` so it flies back in from the side it left.
+- **Drag physics:** tilt and stamps come from CSS variables set during the drag (no re-render per move). A decision is past 28% of the width (22% of the height for up), or a flick (> 0.6 px/ms measured over the last ~120 ms of movement, ignored if the finger rested). The decided card is drawn as a short-lived "ghost" so the next card is usable immediately.
+- **Gotcha:** `calc(<length> * <angle>)` is invalid and silently kills the whole `transform`. Pass rotation as a unitless variable and multiply by `1deg`.
+- **Gotcha:** after a drag, the browser may not fire a click; clear the "swallow the next click" flag on a timer or it eats the next real tap.
+- **Contained sheets inside a scrolling card** (profile → like composer, ⋯ menu) are portalled to the nearest `[data-lks-bounds]` so they size to the frame, not the tall card (`useBoundsHost`).
+- **Accessibility choices:** deck is a focusable region with ←/→/↑ and a hint; each decision is announced with the next name; lower cards are `aria-hidden` + `inert` (`inertAttr()` works on React 18 and 19); the action row is a toolbar with one Tab stop; locked items stay focusable and explain; chips at their limit say why; locked filters are named by their visible text with a "Needs Plus" description.
+- **RangeSlider moved to `@lib/react`** (classes `lk-range*`, optional `accent`); `@lib/commerce` re-exports it, so existing imports keep working.
+- Generic "adult" pieces per the plan: `InterestChips` with `max` covers desires/tribes/kink grids; single-choice chips (role picker) use the same `.lkd-chip` styles with radios. Preview labels are neutral.
+
+### Batch 6–7 plan (from the owner's dating and entertainment inventories, Dec 2026)
+
+- Order: dating (6a → 6c), then media (7a → 7c). Two packages: `@lib/dating`, `@lib/media`.
+- Players do **real playback**: controls drive an `HTMLMediaElement` the app passes in; the preview uses generated audio/video. No DRM or streaming service.
+- Adult-oriented pieces (kink grid, private albums, tribes) are built as **generic** components (chip grid with a pick limit, per-person locked album, role picker) and shown with **neutral demo labels**.
+- No real logos, brand names or trademarked shapes; accents are parameters.
+- Same rules as before: DOM for anything interactive, 3D only for showpieces with fallbacks; no `react-spring` (use motion and our springs). Reuse social (reels, stories, live, comments, calls), commerce (scanner, ratings, wishlists, range slider) and the 4c glass tab bar.
+- Follow Apple's current (iOS 26, "Liquid Glass") look; the inventory's "iOS 19" is outdated.
 
 ### 5 notes
 

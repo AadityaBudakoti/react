@@ -21,7 +21,8 @@
     "react-dom": "^19.0.0",
     "three": "*",
     "@lib/social": "file:/tmp/packs/lib-social-0.0.0.tgz",
-    "@lib/commerce": "file:/tmp/packs/lib-commerce-0.0.0.tgz"
+    "@lib/commerce": "file:/tmp/packs/lib-commerce-0.0.0.tgz",
+    "@lib/dating": "file:/tmp/packs/lib-dating-0.0.0.tgz"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4",

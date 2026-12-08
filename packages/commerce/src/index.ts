@@ -8,8 +8,8 @@ export { Price, RatingStars, ProductBadge, StockNote, Countdown, TrustChips, DEF
 export type { PriceProps, RatingStarsProps, BadgeTone, ProductBadgeProps, StockNoteProps, CountdownProps, TrustItem, TrustChipsProps } from "./Price";
 export { WishlistButton, AddButton, ProductCard, SwatchPicker, SizePicker, CartButton, flyToCart, MiniCartBar, BuyBar } from "./Product";
 export type { Product, WishlistButtonProps, AddButtonProps, ProductCardProps, SwatchOption, SwatchPickerProps, SizeOption, SizePickerProps, CartButtonProps, MiniCartBarProps, BuyBarProps } from "./Product";
-export { EtaBadge, DeliveryHeader, ShopSearch, CategoryGrid, FilterBar, RangeSlider, FilterSheet, countFilters, CouponChip, DeliveryEstimate } from "./Discover";
-export type { EtaState, EtaBadgeProps, DeliveryHeaderProps, SearchSuggestion, ShopSearchProps, Category, CategoryGridProps, FilterSection, FilterValues, QuickChip, FilterBarProps, RangeSliderProps, FilterSheetProps, CouponState, CouponChipProps, DeliveryCheckResult, DeliveryEstimateProps } from "./Discover";
+export { EtaBadge, DeliveryHeader, ShopSearch, CategoryGrid, FilterBar, FilterSheet, countFilters, CouponChip, DeliveryEstimate } from "./Discover";
+export type { EtaState, EtaBadgeProps, DeliveryHeaderProps, SearchSuggestion, ShopSearchProps, Category, CategoryGridProps, FilterSection, FilterValues, QuickChip, FilterBarProps, FilterSheetProps, CouponState, CouponChipProps, DeliveryCheckResult, DeliveryEstimateProps } from "./Discover";
 // 5b
 export { CartLineItem, FreeDeliveryProgress, OrderSummary, CouponInput, CheckoutSteps, PlaceOrderBar } from "./Cart";
 export type { CartLine, CartLineItemProps, FreeDeliveryProgressProps, SummaryLine, OrderSummaryProps, CouponInputProps, CheckoutStepsProps, PlaceOrderBarProps } from "./Cart";
@@ -24,3 +24,6 @@ export { CoinBalance, WalletCard, BuyAgainShelf, WishlistCollections, SaveToList
 export type { CoinBalanceProps, WalletEntry, WalletCardProps, BuyAgainShelfProps, WishList, WishlistCollectionsProps, SaveToListSheetProps } from "./Loyalty";
 export { CompareTable, StorePicker, ScanButton, Scanner, RatingSummary, ReviewCard, QuoteCard, AppointmentPicker } from "./Extras";
 export type { CompareAttribute, CompareTableProps, Store, StorePickerProps, ScanButtonProps, ScannerProps, RatingSummaryProps, Review, ReviewCardProps, QuoteFactor, QuoteCardProps, AppointmentService, AppointmentPickerProps } from "./Extras";
+// RangeSlider moved to @lib/react in 6a; re-exported here so existing imports keep working.
+export { RangeSlider } from "@lib/react";
+export type { RangeSliderProps } from "@lib/react";

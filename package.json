@@ -5,7 +5,7 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "preview:build": "pnpm --filter preview build",
-    "build": "pnpm -r --filter ./packages/core --filter ./packages/three --filter ./packages/react --filter ./packages/react-three --filter ./packages/editor --filter ./packages/social --filter ./packages/commerce --workspace-concurrency=1 run build"
+    "build": "pnpm -r --filter ./packages/core --filter ./packages/three --filter ./packages/react --filter ./packages/react-three --filter ./packages/editor --filter ./packages/social --filter ./packages/commerce --filter ./packages/dating --workspace-concurrency=1 run build"
   },
   "devDependencies": {
     "@types/react": "^19.3.3",

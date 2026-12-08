@@ -1,0 +1,29 @@
+/* Demo only (batch 6). */
+.dt-units { margin-bottom: 8px; }
+.dt-app { background: var(--lkd-page); }
+.dt-scroll { padding-bottom: 40px; }
+.dt-discover { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 50px 14px 26px; gap: 10px; }
+.dt-top { display: flex; align-items: center; justify-content: space-between; }
+.dt-h { margin: 0 4px; font: 700 28px/1.1 var(--lk-font); letter-spacing: -0.02em; color: var(--lk-text); }
+.dt-iconbtn { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--lkd-card); color: var(--lk-text); box-shadow: 0 0 0 0.5px var(--lkd-line); cursor: pointer; }
+.dt-iconbtn:focus-visible { outline: 3px solid var(--lk-focus); outline-offset: 2px; }
+.dt-dot { position: absolute; top: -2px; right: -2px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: var(--lkd-like); color: #fff; font: 700 11px/18px var(--lk-font); text-align: center; }
+.dt-mode { margin: 0 2px; }
+.dt-deck { flex: 1; min-height: 0; }
+.dt-deck .lkd-deck__stack { min-height: 0; }
+.dt-actions { flex: none; gap: 12px; }
+.dt-empty { display: grid; justify-items: center; gap: 10px; padding: 24px; color: var(--lk-text-secondary); }
+.dt-empty p { margin: 0; }
+.dt-empty strong { color: var(--lk-text); }
+.dt-empty__btns { display: flex; gap: 10px; }
+.dt-pill { min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--lkd-card); box-shadow: 0 0 0 0.5px var(--lkd-line); color: var(--lk-text); font: 600 15px var(--lk-font); cursor: pointer; }
+.dt-pill:focus-visible { outline: 3px solid var(--lk-focus); outline-offset: 2px; }
+.dt-back { position: sticky; top: 0; z-index: 2; display: inline-flex; align-items: center; gap: 2px; min-height: 44px; margin: -6px 0 0 6px; padding: 0 10px 0 4px; border: 0; border-radius: 22px; background: color-mix(in srgb, var(--lkd-page) 80%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: var(--lkd-like); font: 500 17px var(--lk-font); cursor: pointer; }
+.dt-back:focus-visible { outline: 3px solid var(--lk-focus); outline-offset: 2px; }
+.dt-gallery { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.dt-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px; }
+.dt-radios { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; }
+.dt-radios legend { margin-bottom: 10px; padding: 0; font: 600 15px var(--lk-font); }
+.dt-floatcard { background-size: cover; background-position: center; color: #fff; }
+.dt-floatcard h3 { color: #fff; text-shadow: 0 1px 4px rgb(0 0 0 / 0.5); }
+.sd-card.dt-floatcard > p.dt-onphoto { color: #fff; text-shadow: 0 1px 4px rgb(0 0 0 / 0.6); min-height: 1em; }

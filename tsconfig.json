@@ -39,6 +39,9 @@
       ],
       "@lib/commerce": [
         "packages/commerce/src/index.ts"
+      ],
+      "@lib/dating": [
+        "packages/dating/src/index.ts"
       ]
     }
   },

@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { BottomSheet, Button, Checkbox, Switch, cx, useReducedMotion } from "@lib/react";
+import { BottomSheet, Button, Checkbox, RangeSlider, Switch, cx, useReducedMotion } from "@lib/react";
 import { Pressable } from "@lib/social";
 import { useShop, money } from "./money";
 import type { Money } from "./money";
@@ -406,56 +406,6 @@ export function FilterBar({ applied, onOpenFilters, sortLabel, onOpenSort, chips
   );
 }
 
-export interface RangeSliderProps {
-  min: number;
-  max: number;
-  step?: number;
-  value: [number, number];
-  onChange: (v: [number, number]) => void;
-  /** Text for a value ("₹500"). */
-  format?: (n: number) => string;
-  label: string;
-  className?: string;
-}
-
-/** Two-thumb range: two native sliders on one track (each keyboard- and screen-reader-operable). */
-export function RangeSlider({ min, max, step = 1, value, onChange, format = String, label, className }: RangeSliderProps) {
-  const [a, b] = value;
-  const pa = ((a - min) / (max - min)) * 100;
-  const pb = ((b - min) / (max - min)) * 100;
-  const gap = step;
-  return (
-    <div className={cx("lkc-range", className)} role="group" aria-label={label}>
-      <div className="lkc-range__vals" aria-hidden="true">
-        <span>{format(a)}</span>
-        <span>{b >= max ? `${format(max)}+` : format(b)}</span>
-      </div>
-      <div className="lkc-range__track" style={{ ["--a" as string]: `${pa}%`, ["--b" as string]: `${pb}%` }}>
-        <input
-          type="range"
-          min={min}
-          max={max}
-          step={step}
-          value={a}
-          aria-label={`Minimum ${label.toLowerCase()}`}
-          aria-valuetext={format(a)}
-          onChange={(e) => onChange([Math.min(+e.target.value, b - gap), b])}
-        />
-        <input
-          type="range"
-          min={min}
-          max={max}
-          step={step}
-          value={b}
-          aria-label={`Maximum ${label.toLowerCase()}`}
-          aria-valuetext={b >= max ? `${format(max)} or more` : format(b)}
-          onChange={(e) => onChange([a, Math.max(+e.target.value, a + gap)])}
-        />
-      </div>
-    </div>
-  );
-}
-
 export interface FilterSheetProps {
   open: boolean;
   onOpenChange: (o: boolean) => void;
@@ -540,7 +490,7 @@ export function FilterSheet({ open, onOpenChange, sections, values, onChange, re
               </fieldset>
             )}
             {current?.kind === "range" && (
-              <RangeSlider label={current.label} min={current.min} max={current.max} step={current.step} value={(values[current.id] as [number, number]) ?? [current.min, current.max]} onChange={(v) => set(current.id, v)} format={fmt} />
+              <RangeSlider label={current.label} min={current.min} max={current.max} step={current.step} value={(values[current.id] as [number, number]) ?? [current.min, current.max]} onChange={(v) => set(current.id, v)} format={fmt} accent="var(--lkc-accent)" />
             )}
             {current?.kind === "multi" && (
               <div className="lkc-fsheet__set">

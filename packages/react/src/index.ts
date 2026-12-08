@@ -19,6 +19,8 @@ export { Checkbox } from "./checkbox/Checkbox";
 export type { CheckboxProps } from "./checkbox/Checkbox";
 export { Slider } from "./slider/Slider";
 export type { SliderProps } from "./slider/Slider";
+export { RangeSlider } from "./slider/RangeSlider";
+export type { RangeSliderProps } from "./slider/RangeSlider";
 export { Dialog } from "./dialog/Dialog";
 export type { DialogProps } from "./dialog/Dialog";
 export { ToastProvider, useToast } from "./toast/Toast";

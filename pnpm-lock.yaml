@@ -102,6 +102,27 @@ importers:
 
   packages/core: {}
 
+  packages/dating:
+    dependencies:
+      '@lib/core':
+        specifier: workspace:*
+        version: link:../core
+      '@lib/react':
+        specifier: workspace:*
+        version: link:../react
+      '@lib/social':
+        specifier: workspace:*
+        version: link:../social
+      motion:
+        specifier: '>=11'
+        version: 15.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: '>=18.2'
+        version: 19.3.1
+      react-dom:
+        specifier: '>=18.2'
+        version: 19.3.1(react@19.3.1)
+
   packages/editor:
     dependencies:
       '@lib/core':

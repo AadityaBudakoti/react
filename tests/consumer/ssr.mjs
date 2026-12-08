@@ -6,6 +6,7 @@ import * as E from "@lib/editor";
 import * as T from "@lib/react-three";
 import * as S from "@lib/social";
 import * as C from "@lib/commerce";
+import * as D from "@lib/dating";
 
 const noop = () => {};
 const cases = {
@@ -178,6 +179,22 @@ const cases = {
     };
     return Object.entries(all).map(([k, el]) => [`5:${cur}:${k}`, W(el)]);
   })),
+  // ---- 6a: dating
+  ...(() => {
+    const P = { id: "p", members: [{ name: "A", age: 27, pronouns: "she/her" }], photos: [{ id: "1", src: "a.png", alt: "A" }, { id: "2", src: "b.png", alt: "B" }], prompts: [{ id: "q", question: "Q?", answer: "A." }], voice: { duration: 10 }, verified: true, distanceKm: 3, facts: [{ kind: "height", value: "170" }, { kind: "drinks", value: "Sometimes" }], interests: ["x"], match: 88, active: "now", isNew: true };
+    const Pair = { ...P, id: "pp", members: [{ name: "R", age: 29, photo: "r.png" }, { name: "S", age: 31, photo: "s.png" }] };
+    return {
+      "6:Deck": h(D.SwipeDeck, { items: [P, Pair], getLabel: D.profileSpoken, onDecision: noop, renderCard: (p) => h(D.DeckCard, { profile: p, units: "mi", onOpen: noop }) }),
+      "6:DeckEmpty": h(D.SwipeDeck, { items: [], getLabel: D.profileSpoken, onDecision: noop, renderCard: () => null, empty: "none" }),
+      "6:Actions": h(D.ActionRow, { actions: [{ kind: "undo", onPress: noop, disabled: true }, { kind: "pass", onPress: noop }, { kind: "super", onPress: noop, remaining: 2 }, { kind: "like", onPress: noop }, { kind: "boost", onPress: noop, locked: true }] }),
+      "6:Profile": h(D.DatingProfileCard, { profile: P, onSendLike: noop, onPass: noop, onHide: noop, onReport: noop, rosesLeft: 1, myInterests: ["x"], contained: true }),
+      "6:Couple": h(D.DatingProfileCard, { profile: Pair, units: "mi" }),
+      "6:Composer": h(D.LikeComposer, { open: true, onOpenChange: noop, profile: P, target: { kind: "prompt", prompt: P.prompts[0] }, onSend: noop, rosesLeft: 0 }),
+      "6:Bits": h("div", null, h(D.MatchPercent, { value: 42 }), h(D.ActiveBadge, { active: "today" }), h(D.LifestyleFacts, { facts: P.facts, units: "mi", layout: "row" }), h(D.InterestChips, { label: "I", options: [{ id: "a", label: "A" }], value: ["a"], onChange: noop, max: 1 }), h(D.PromptCard, { prompt: P.prompts[0] }), h(D.VoiceIntro, { voice: { duration: 5, src: "x.wav" }, name: "A" })),
+      "6:Filters": h(D.DiscoveryFilters, { open: true, onOpenChange: noop, value: D.DEFAULT_FILTERS, onChange: noop, intentOptions: [{ id: "l", label: "Long" }], locked: ["heightCm"], resultCount: 3, units: "mi" }),
+      "6:Mode": h(D.ModeSwitch, { value: "date", onChange: noop }),
+    };
+  })(),
   SComments: h(S.CommentsSheet, { open: false, onOpenChange: noop, comments: [], me: { id: "m", name: "M" }, onPost: noop }),
 };
 let fail = 0;
