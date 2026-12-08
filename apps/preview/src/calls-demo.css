@@ -1,0 +1,35 @@
+/* Demo only (batch 4c). */
+.cd-cam { position: absolute; inset: 0; display: block; background: linear-gradient(170deg, var(--room), var(--room2)); overflow: hidden; }
+.cd-cam svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cd-cam__body { transform-origin: 50% 100%; animation: cd-sway 6s ease-in-out infinite; }
+.cd-cam[data-still] .cd-cam__body { animation: none; }
+@keyframes cd-sway { 0%, 100% { transform: translateX(0) rotate(0); } 30% { transform: translateX(1.2px) rotate(0.6deg); } 70% { transform: translateX(-1px) rotate(-0.5deg); } }
+@media (prefers-reduced-motion: reduce) { .cd-cam__body { animation: none; } }
+
+.cd-sims { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 8px; font: 14px var(--lk-font); color: var(--lk-text); }
+.cd-sims fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0; padding: 10px 14px; border: 0.5px solid color-mix(in srgb, var(--lk-text) 18%, transparent); border-radius: 14px; max-width: 520px; }
+.cd-sims legend { padding: 0 4px; color: var(--lk-text-secondary); font-weight: 600; font-size: 12px; }
+.cd-sims label { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
+.cd-sims select { font: inherit; }
+.cd-btn { min-height: 36px; padding: 0 14px; border: 0; border-radius: 18px; background: var(--lks-accent, #0071e3); color: #fff; font: 600 14px var(--lk-font); cursor: pointer; }
+.cd-btn:focus-visible { outline: 3px solid var(--lk-focus); outline-offset: 2px; }
+.cd-range { display: inline-flex; align-items: center; gap: 8px; }
+
+.cd-phoneapp { --lks-bg: var(--lk-bg); }
+.cd-pillslot { position: sticky; top: -50px; z-index: 30; margin: -50px 0 0; padding-top: 50px; background: #1f7a35; }
+.sd-scroll[data-pill] .lks-navbar { top: -6px; }
+
+.sd-card.cd-dark { background: #1c1c1e; color: #fff; --lk-text: #fff; --lk-text-secondary: rgb(255 255 255 / 0.72); }
+.sd-card.cd-dark > p { color: rgb(255 255 255 / 0.72); }
+.cd-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
+.cd-status .lks-cstatus { text-align: start; font-size: 15px; }
+.cd-status .lks-cstatus__line { justify-content: flex-start; }
+.cd-note { margin: 10px 0 0; color: var(--lk-text-secondary); font: 14px var(--lk-font); text-align: center; }
+
+.cd-burstbox { position: relative; display: grid; place-items: end center; height: 320px; padding: 18px; border-radius: 24px; background: radial-gradient(70% 80% at 50% 30%, color-mix(in srgb, #ff375f 18%, var(--lk-surface)), var(--lk-surface)); box-shadow: 0 0 0 0.5px var(--lk-border, rgb(0 0 0 / 0.1)); cursor: pointer; overflow: visible; }
+.cd-reacts { position: relative; z-index: 6; display: flex; gap: 6px; padding: 6px; border-radius: 30px; background: var(--lk-surface); box-shadow: 0 6px 24px rgb(0 0 0 / 0.14), 0 0 0 0.5px rgb(0 0 0 / 0.08); }
+.cd-react { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; font-size: 28px; cursor: pointer; transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.cd-react:hover { transform: scale(1.18) translateY(-3px); }
+.cd-react:active { transform: scale(0.92); }
+.cd-react:focus-visible { outline: 3px solid var(--lk-focus); }
+.cd-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 70px; padding: 40px 0 10px; }

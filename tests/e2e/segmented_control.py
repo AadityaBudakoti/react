@@ -12,7 +12,7 @@ async def main():
         for eng in ["chromium", "webkit", "firefox"]:
             b = await getattr(p, eng).launch(**(chromium_kw() if eng == "chromium" else {}))
             bad = []
-            for view in ["", "?view=review", "?view=editor", "?view=components"]:
+            for view in ["?view=collab", "?view=review", "?view=editor", "?view=components"]:
                 for vw in [1440, 390]:
                     pg = await b.new_page(viewport={"width": vw, "height": 900})
                     await pg.goto(PREVIEW + view); await pg.wait_for_timeout(700)

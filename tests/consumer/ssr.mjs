@@ -132,6 +132,28 @@ const cases = {
   SComposer: h(S.MessageComposer, { value: "", onChange: noop, onSend: noop, onAttach: noop, replyTo: { name: "A", text: "t" } }),
   SChatHead: h(S.ChatHeader, { person: { id: "a", name: "A" }, subtitle: "typing…", onBack: noop, onCall: noop }),
   SAttach: h(S.AttachmentSheet, { open: false, onOpenChange: noop, onPick: noop }),
+  // ---- 4c: calls
+  CCtrl: h(S.CallControlButton, { icon: "mic", activeIcon: "micOff", label: "Mute", active: true, onPress: noop }),
+  CCtrlNA: h(S.CallControlButton, { icon: "video", label: "Camera", unavailable: "Camera access is off" }),
+  CAction: h(S.CallActionButton, { kind: "end", onPress: noop }),
+  CTray: h(S.CallControlsTray, { hidden: true }, h(S.CallActionButton, { kind: "accept", onPress: noop })),
+  CStatus: h(S.CallStatus, { state: "active", startedAt: 0 }),
+  CStatusEnd: h(S.CallStatus, { state: "ended", endReason: "busy" }),
+  CRoute: h(S.AudioRouteButton, { value: "bluetooth", onChange: noop, available: ["phone", "speaker", "bluetooth"] }),
+  CQuality: h(S.ConnectionQuality, { level: "poor", showLabel: true }),
+  CNotice: h(S.CallNotice, { action: { label: "Fix", onPress: noop } }, "Poor connection"),
+  CRing: h(S.SpeakingRing, { level: 0.5, size: 40 }, h("span", null, "a")),
+  CKeypad: h(S.CallKeypad, { value: "12", onDigit: noop, onHide: noop }),
+  CIncoming: h(S.IncomingCallScreen, { caller: { id: "a", name: "A B" }, kind: "video", onAccept: noop, onDecline: noop, answerStyle: "slide", quickReplies: ["x"], reminders: ["y"] }),
+  CVoice: h(S.VoiceCallScreen, { peer: { id: "a", name: "A" }, state: "active", startedAt: 0, muted: false, onMutedChange: noop, route: "phone", onRouteChange: noop, onEnd: noop, onDigit: noop, onVideo: noop, onMinimize: noop, quality: "good" }),
+  CVideo: h(S.VideoCallScreen, { peer: { id: "a", name: "A" }, self: { id: "m", name: "M" }, state: "reconnecting", startedAt: 0, cameraOn: false, onCameraChange: noop, muted: true, onMutedChange: noop, remoteCameraOff: true, route: "speaker", onRouteChange: noop, onEnd: noop, quality: "poor", onAudioOnly: noop, screenSharing: true, onScreenShareChange: noop }),
+  CGroup: h(S.GroupCallGrid, { activeSpeakerId: "p8", participants: Array.from({ length: 9 }, (_, i) => ({ person: { id: `p${i}`, name: `P ${i}` }, self: i === 0, muted: i === 2 })) }),
+  CPill: h(S.OngoingCallPill, { name: "A", startedAt: 0, muted: true, onReturn: noop }),
+  CHistory: h(S.CallHistoryList, { now: 86400000 * 3, items: [{ id: "1", person: { id: "a", name: "A" }, direction: "missed", kind: "video", at: 0, count: 2 }], onCall: noop, onInfo: noop }),
+  // ---- 4c: 3D showpieces (render their DOM layer on the server)
+  TGlassBar: h(T.GlassTabBar3D, { items: [{ id: "a", label: "A", icon: "a", badge: 3 }, { id: "b", label: "B", icon: "b" }], value: "a", onValueChange: noop }),
+  TBurst: h(T.ReactionBurst3D, { trigger: 0 }),
+  TCard: h(T.ProfileCard3D, { person: { name: "A B", handle: "@ab", verified: true }, stats: [{ label: "Posts", value: 1200 }], bio: "Hi", details: [{ label: "Joined", value: "2020" }] }),
   SComments: h(S.CommentsSheet, { open: false, onOpenChange: noop, comments: [], me: { id: "m", name: "M" }, onPost: noop }),
 };
 let fail = 0;

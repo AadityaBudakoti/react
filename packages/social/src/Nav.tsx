@@ -230,6 +230,8 @@ export interface ActionSheetAction {
   destructive?: boolean;
   icon?: IconName;
   disabled?: boolean;
+  /** Marks the current choice with a tick (e.g. the active audio route). */
+  checked?: boolean;
 }
 
 export interface ActionSheetProps {
@@ -316,6 +318,8 @@ export function ActionSheet({ open, onOpenChange, title, message, actions, cance
                     type="button"
                     className="lks-asheet__btn"
                     data-destructive={a.destructive || undefined}
+                    data-checked={a.checked || undefined}
+                    aria-current={a.checked ? "true" : undefined}
                     disabled={a.disabled}
                     onClick={() => {
                       haptic(a.destructive ? "warning" : "light");
@@ -325,6 +329,7 @@ export function ActionSheet({ open, onOpenChange, title, message, actions, cance
                   >
                     {a.icon && <Icon name={a.icon} size={20} />}
                     {a.label}
+                    {a.checked && <Icon name="check" size={18} strokeWidth={2.4} className="lks-icon lks-asheet__tick" />}
                   </button>
                 ))}
               </div>

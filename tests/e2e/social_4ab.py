@@ -1,7 +1,7 @@
 import sys, asyncio, re
 from _env import PREVIEW, chromium_kw, axe_source
 from playwright.async_api import async_playwright, expect
-URL = PREVIEW
+URL = PREVIEW + "?view=social"
 results = []
 def ok(name, cond, extra=""):
     results.append((name, bool(cond)))

@@ -1,0 +1,97 @@
+@layer lk {
+/* ================================================================ glass tab bar */
+.lk-gtb { position: relative; overflow: hidden; border-radius: 28px; isolation: isolate; background: #0b1020; font-family: var(--lk-font); }
+.lk-gtb__canvas { position: absolute !important; inset: 0; z-index: 1; }
+.lk-gtb__bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(80% 90% at 20% 10%, #5e5ce6 0%, transparent 60%), radial-gradient(70% 80% at 90% 30%, #ff375f 0%, transparent 60%), radial-gradient(90% 70% at 50% 100%, #0a84ff 0%, transparent 70%), #101326; }
+.lk-gtb__bg span { position: absolute; border-radius: 50%; filter: blur(2px); }
+.lk-gtb__bg span:nth-child(1) { width: 70px; height: 70px; left: 18%; bottom: 14px; background: #ff375f; }
+.lk-gtb__bg span:nth-child(2) { width: 46px; height: 46px; left: 48%; bottom: 24px; background: #ffd60a; }
+.lk-gtb__bg span:nth-child(3) { width: 56px; height: 56px; right: 16%; bottom: 10px; border-radius: 14px; background: #30d158; }
+.lk-gtb__bar {
+  position: absolute; z-index: 2; left: 50%; bottom: 18px; transform: translateX(-50%);
+  display: flex; align-items: stretch; width: min(calc(100% - 32px), 420px); height: 64px; padding: 0 4px; box-sizing: border-box;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  border-radius: 32px; color: #fff;
+  /* CSS glass (fallback); transparent once the 3D glass is drawn */
+  /* smoked glass: white labels stay readable over any backdrop colour */
+  background: rgb(20 20 30 / 0.55); box-shadow: inset 0 0.5px 0 rgb(255 255 255 / 0.4), inset 0 0 0 0.5px rgb(255 255 255 / 0.18), 0 10px 30px rgb(0 0 0 / 0.25);
+  -webkit-backdrop-filter: blur(22px) saturate(1.8); backdrop-filter: blur(22px) saturate(1.8);
+}
+.lk-gtb[data-mode="3d"] .lk-gtb__bar { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.lk-gtb[data-mode="3d"] .lk-gtb__bg { display: none; }
+[data-lk-transparency="reduce"] .lk-gtb__bar { background: #2c2c2e; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.lk-gtb__pill { position: absolute; left: 0; top: 5px; bottom: 5px; border-radius: 27px; background: rgb(255 255 255 / 0.2); box-shadow: inset 0 0.5px 0 rgb(255 255 255 / 0.6);
+  transition: transform 380ms cubic-bezier(0.25, 1, 0.5, 1), width 300ms ease, background-color 200ms ease; pointer-events: none; }
+.lk-gtb__pill[data-dragging] { transition: background-color 200ms ease; background: rgb(255 255 255 / 0.3); }
+.lk-gtb__pill[data-reduced] { transition: none; }
+.lk-gtb[data-mode="3d"] .lk-gtb__pill { opacity: 0; }
+[data-lk-transparency="reduce"] .lk-gtb__pill { background: #48484a; box-shadow: none; }
+.lk-gtb__cell { position: relative; z-index: 1; flex: 1; min-width: 44px; display: grid; }
+.lk-gtb__tab { position: relative; z-index: 1; min-width: 44px; display: grid; place-content: center; justify-items: center; gap: 2px; padding: 0; border: 0; background: none; color: rgb(255 255 255 / 0.78); font: inherit; cursor: pointer; border-radius: 28px; -webkit-tap-highlight-color: transparent; text-shadow: 0 1px 2px rgb(0 0 0 / 0.35); }
+.lk-gtb__tab svg { filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35)); }
+.lk-gtb__tab[aria-current="page"] { color: #fff; }
+/* while dragging, the tab under the lens previews as selected */
+.lk-gtb[data-dragging] .lk-gtb__tab[aria-current="page"] { color: rgb(255 255 255 / 0.78); }
+.lk-gtb[data-dragging] .lk-gtb__cell[data-hover] .lk-gtb__tab { color: #fff; }
+.lk-gtb[data-dragging] .lk-gtb__bar { cursor: grabbing; }
+.lk-gtb__tab:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
+.lk-gtb__icon { position: relative; display: grid; place-items: center; transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.lk-gtb__tab[aria-current="page"] .lk-gtb__icon { transform: scale(1.04); }
+.lk-gtb__label { font: 600 10px/1.1 var(--lk-font); letter-spacing: 0.01em; }
+.lk-gtb__badge { position: absolute; z-index: 2; top: 9px; left: calc(50% + 6px); pointer-events: none; min-width: 17px; height: 17px; padding: 0 4px; box-sizing: border-box; display: grid; place-items: center; border-radius: 9px; background: #ff3b30; color: #fff; font: 700 10px/1 var(--lk-font); text-shadow: none; }
+.lk-gtb__badge[data-dot] { min-width: 9px; width: 9px; height: 9px; padding: 0; }
+@media (prefers-reduced-motion: reduce) { .lk-gtb__icon { transition: none; } }
+
+/* ================================================================ reaction burst */
+.lk-rb3 { position: absolute; inset: 0; z-index: 5; pointer-events: none; overflow: visible; }
+.lk-rb3__canvas { position: absolute !important; inset: -120px; width: calc(100% + 240px) !important; height: calc(100% + 240px) !important; pointer-events: none; }
+.lk-rb3__glyph { position: absolute; translate: -50% -50%; font: 22px/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; user-select: none; }
+.lk-rb3__glyph--hero { font-size: 72px; filter: drop-shadow(0 6px 16px rgb(0 0 0 / 0.25)); }
+
+/* ================================================================ profile card */
+.lk-pcard { display: grid; justify-items: center; gap: 14px; font-family: var(--lk-font); }
+.lk-pcard__stage { position: relative; perspective: 1200px; cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; user-select: none; }
+.lk-pcard__canvas { position: absolute !important; inset: -60px; width: calc(100% + 120px) !important; height: calc(100% + 120px) !important; z-index: 1; }
+/* The canvas overhangs the card (room to tilt); it must never take clicks from what's around it. */
+.lk-pcard__canvas, .lk-pcard__canvas *, .lk-rb3__canvas, .lk-rb3__canvas * { pointer-events: none !important; }
+.lk-pcard__flip { position: relative; z-index: 2; }
+.lk-pcard__dom { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 700ms cubic-bezier(0.34, 1.3, 0.5, 1); }
+.lk-pcard__dom[data-flipped] { transform: rotateY(180deg); }
+.lk-pcard__dom[data-reduced] { transition: none; transform: none; }
+.lk-pcard[data-mode="3d"] .lk-pcard__dom { opacity: 0; transition: none; }
+.lk-pcard__face {
+  position: absolute; inset: 0; display: grid; align-content: start; justify-items: center; padding: 7%; box-sizing: border-box; border-radius: 7%/5%; overflow: hidden;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  background: linear-gradient(135deg, var(--c0), var(--c1) 55%, var(--c2));
+  box-shadow: 0 20px 50px -12px rgb(0 0 0 / 0.4), inset 0 0 0 0.5px rgb(255 255 255 / 0.4);
+}
+.lk-pcard__back { transform: rotateY(180deg); background: linear-gradient(225deg, var(--c0), var(--c1) 55%, var(--c2)); }
+.lk-pcard__dom[data-reduced] .lk-pcard__face { transition: opacity 250ms ease; }
+.lk-pcard__dom[data-reduced] .lk-pcard__back { transform: none; opacity: 0; }
+.lk-pcard__dom[data-reduced][data-flipped] .lk-pcard__back { opacity: 1; }
+.lk-pcard__dom[data-reduced][data-flipped] .lk-pcard__front { opacity: 0; }
+.lk-pcard__avatar { display: grid; place-items: center; width: 36%; aspect-ratio: 1; margin: 9% 0 7%; border-radius: 50%; overflow: hidden; color: #fff; font: 600 40px var(--lk-font); box-shadow: 0 0 0 5px rgb(255 255 255 / 0.9); }
+.lk-pcard__avatar img { width: 100%; height: 100%; object-fit: cover; }
+.lk-pcard__panel { align-self: stretch; display: grid; justify-items: center; align-content: start; gap: 2px; width: 100%; padding: 16px 12px; box-sizing: border-box; border-radius: 16px; background: rgb(255 255 255 / 0.86); color: #1d1d1f; box-shadow: 0 4px 16px rgb(0 0 0 / 0.12); }
+.lk-pcard__front .lk-pcard__panel { flex: 1; }
+.lk-pcard__panel--back { height: 100%; justify-items: stretch; text-align: start; gap: 10px; }
+.lk-pcard__name { display: flex; align-items: center; gap: 4px; max-width: 100%; margin: 0; font: 700 22px/1.2 var(--lk-font); }
+.lk-pcard__nametext { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lk-pcard__verified { flex: none; color: #0066cc; }
+.lk-pcard__handle { margin: 0; color: #55555b; font: 500 15px var(--lk-font); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lk-pcard__stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: 100%; margin: 14px 0 0; padding-top: 12px; border-top: 1px solid rgb(0 0 0 / 0.08); text-align: center; }
+.lk-pcard__stats div { display: flex; flex-direction: column-reverse; min-width: 0; }
+.lk-pcard__stats dt { color: #55555b; font: 500 12px var(--lk-font); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lk-pcard__stats dd { margin: 0; font: 700 20px var(--lk-font); font-variant-numeric: tabular-nums; }
+.lk-pcard__bio { margin: 0; font: 15px/1.4 var(--lk-font); display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.lk-pcard__details { display: grid; gap: 6px; margin: 0; }
+.lk-pcard__details div { display: flex; justify-content: space-between; gap: 10px; min-width: 0; }
+.lk-pcard__details dt { color: #55555b; font: 500 12px var(--lk-font); flex: none; }
+.lk-pcard__details dd { margin: 0; font: 600 13px var(--lk-font); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lk-pcard__code { display: grid; justify-items: center; gap: 4px; margin: auto 0 0; color: #55555b; font: 500 11px var(--lk-font); }
+.lk-pcard__code canvas { width: 88px; height: 88px; }
+.lk-pcard__flip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: color-mix(in srgb, var(--lk-text) 9%, transparent); color: var(--lk-text); font: 600 15px var(--lk-font); cursor: pointer; }
+.lk-pcard__flip:focus-visible { outline: 3px solid var(--lk-focus); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .lk-pcard__flip:hover { background: color-mix(in srgb, var(--lk-text) 14%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .lk-pcard__dom { transition: none; } }
+}

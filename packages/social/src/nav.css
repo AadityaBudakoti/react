@@ -50,7 +50,7 @@
 .lks-ftabs[data-variant="underline"] { gap: 0; box-shadow: inset 0 -0.5px 0 color-mix(in srgb, var(--lk-text) 18%, transparent); }
 .lks-ftab {
   position: relative; display: grid; place-items: center; flex: none; min-height: 44px; padding: 0 2px;
-  border: 0; background: none; color: color-mix(in srgb, var(--lk-text) 50%, transparent); font: 600 17px var(--lk-font); cursor: pointer;
+  border: 0; background: none; color: color-mix(in srgb, var(--lk-text) 64%, transparent); font: 600 17px var(--lk-font); cursor: pointer;
   -webkit-tap-highlight-color: transparent; transition: color 200ms ease;
 }
 .lks-ftabs[data-variant="underline"] .lks-ftab { flex: 1; font-size: 15px; }
@@ -83,6 +83,8 @@
 .lks-asheet__btn:focus-visible { outline: 3px solid var(--lk-focus); outline-offset: -3px; }
 .lks-asheet__btn:disabled { opacity: 0.4; }
 .lks-asheet__cancel { font-weight: 600; }
+.lks-asheet__btn[data-checked] { font-weight: 600; }
+.lks-asheet__tick { margin-inline-start: 2px; }
 /* ---------- search field ---------- */
 .lks-search { display: flex; align-items: center; gap: 8px; }
 .lks-search__box { flex: 1; display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 8px; border-radius: 10px; background: color-mix(in srgb, var(--lk-text) 9%, transparent); color: var(--lk-text-secondary); }

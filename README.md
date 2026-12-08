@@ -11,9 +11,9 @@ Open-source UI components for React DOM, React Three Fiber and plain Three.js, w
 | `@lib/core` | Design tokens (`--lk-*` CSS variables), colour tones, glass surfaces, base styles |
 | `@lib/three` | Plain Three.js pieces (gradient renderer) |
 | `@lib/react` | Buttons, tabs, switch, checkbox, slider, dialog, toasts, command palette, menus, tooltips, toolbar, segmented control, number field, bottom sheet, stat card, sparkline, bar chart, tilt card, magnetic hover |
-| `@lib/react-three` | 3D components with 2D fallbacks: gradient hero, particle text, 3D bar chart, model viewer, glass panel |
+| `@lib/react-three` | 3D components with 2D fallbacks: gradient hero, particle text, 3D bar chart, model viewer, glass panel, glass tab bar, reaction burst, 3D profile card |
 | `@lib/editor` | Document editor kit: title bar, toolbar, menus, inspector, find/replace, ruler, tables, equations (KaTeX), comments and suggestions, version history, collaboration (cursors, presence, sharing), file browser, import/export, mobile keyboard bar and selection handles, diff view, code blocks |
-| `@lib/social` | Social and messaging UI: tab bar, large-title nav bar, posts, likes, reactions, votes, media carousel, stories, vertical video and live, profiles, follow buttons, notifications, comments, chat list, message thread, composer with voice notes |
+| `@lib/social` | Social and messaging UI: tab bar, large-title nav bar, posts, likes, reactions, votes, media carousel, stories, vertical video and live, profiles, follow buttons, notifications, comments, chat list, message thread, composer with voice notes, call controls, incoming/voice/video/group call screens, return-to-call bar, call history |
 
 ## Getting started (this repo)
 
@@ -27,7 +27,7 @@ pnpm --filter preview dev   # live preview at http://localhost:5173
 pnpm build              # builds every package into packages/*/dist
 ```
 
-The preview app has a page picker at the top: Social (4ab), Collaboration (3c), Review (3b), Editor (3a) and All components (batches 1–2). Add `?view=collab`, `?view=review`, `?view=editor` or `?view=components` to the URL to open a page directly.
+The preview app has a page picker at the top: Calls & 3D (4c), Social (4ab), Collaboration (3c), Review (3b), Editor (3a) and All components (batches 1–2). Add `?view=calls`, `?view=social`, `?view=collab`, `?view=review`, `?view=editor` or `?view=components` to the URL to open a page directly.
 
 ## Using the packages in an app
 

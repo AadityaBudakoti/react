@@ -16,13 +16,14 @@ Each takes the engine as an argument (`chromium`, `webkit` or `firefox`) and pri
 
 | Script | Covers |
 | --- | --- |
+| `calls_4c.py` | Batch 4c: recents, outgoing/incoming calls (buttons and slide), voice call, route sheet, keypad, return-to-call bar, video call (auto-hiding controls, shortcuts, picture-in-picture), group grid, 3D showpieces and their fallbacks |
 | `social_4ab.py` | Batch 4ab: feed, stories, reels, live, profile, activity, chat list, message thread, composer, reactions, votes |
 | `collab_3c.py` | Batch 3c: cursors, presence, sharing, connection states, files, mobile, extras |
 | `review_3b.py` | Batch 3b: comments, suggestions, versions, insert, layout |
 | `editor_3a.py` | Batch 3a editor kit |
 | `components_2.py` | Batches 1–2 components |
 | `segmented_control.py` | Segmented control layout in all views and widths (runs all three engines) |
-| `a11y_4ab.py`, `a11y_3c.py`, `a11y_3b.py` | axe audits in light and dark across many open states; expect `TOTAL 0` |
+| `a11y_4c.py`, `a11y_4ab.py`, `a11y_3c.py`, `a11y_3b.py` | axe audits in light and dark across many open states; expect `TOTAL 0` |
 | `consumer_app.py` | The packed packages inside a real app (see below) |
 
 Run them one at a time; running engines in parallel on a small machine makes timing-based checks flaky.

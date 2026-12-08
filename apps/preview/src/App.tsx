@@ -31,6 +31,7 @@ import { EditorDemo } from "./EditorDemo";
 import { ReviewDemo } from "./ReviewDemo";
 import { CollabDemo } from "./CollabDemo";
 import { SocialDemo } from "./SocialDemo";
+import { CallsDemo } from "./CallsDemo";
 import { Section, Checks } from "./pv-ui";
 import "./editor-demo.css";
 
@@ -82,8 +83,8 @@ export function App() {
   const [transparency, setTransparency] = useState<"normal" | "reduce">("normal");
   const [webgl, setWebgl] = useState<"auto" | "off">("auto");
   const [dir, setDir] = useState<"ltr" | "rtl">("ltr");
-  const [pageView, setPageView] = useState<"social" | "collab" | "review" | "editor" | "components">(
-    only || params.get("view") === "components" ? "components" : params.get("view") === "editor" ? "editor" : params.get("view") === "review" ? "review" : params.get("view") === "collab" ? "collab" : "social",
+  const [pageView, setPageView] = useState<"calls" | "social" | "collab" | "review" | "editor" | "components">(
+    only || params.get("view") === "components" ? "components" : params.get("view") === "editor" ? "editor" : params.get("view") === "review" ? "review" : params.get("view") === "collab" ? "collab" : params.get("view") === "social" ? "social" : "calls",
   );
 
   useEffect(() => {
@@ -99,9 +100,9 @@ export function App() {
     <LibProvider reducedMotion={motion} webgl={webgl}>
       <ToastProvider>
         <div className="pv-bar lk-glass" role="region" aria-label="Preview settings">
-          <strong className="pv-bar__title">Batch 4ab · Preview</strong>
+          <strong className="pv-bar__title">Batch 4c · Preview</strong>
           <div className="pv-bar__controls">
-            <Control label="Page" value={pageView} onChange={setPageView} options={[["social", "Social: feed, stories, messaging (4ab)"], ["collab", "Collaboration, Files & Mobile (3c)"], ["review", "Review, Insert & Layout (3b)"], ["editor", "Editor kit (3a)"], ["components", "All components"]]} />
+            <Control label="Page" value={pageView} onChange={setPageView} options={[["calls", "Calls & 3D showpieces (4c)"], ["social", "Social: feed, stories, messaging (4ab)"], ["collab", "Collaboration, Files & Mobile (3c)"], ["review", "Review, Insert & Layout (3b)"], ["editor", "Editor kit (3a)"], ["components", "All components"]]} />
             <Control label="Theme" value={theme} onChange={setTheme} options={[["system", "System"], ["light", "Light"], ["dark", "Dark"]]} />
             <Control label="Motion" value={motion} onChange={setMotion} options={[["user", "System"], ["always", "Reduced"], ["never", "Full"]]} />
             <Control label="Transparency" value={transparency} onChange={setTransparency} options={[["normal", "Normal"], ["reduce", "Reduced"]]} />
@@ -109,7 +110,12 @@ export function App() {
             <Control label="Direction" value={dir} onChange={setDir} options={[["ltr", "LTR"], ["rtl", "RTL"]]} />
           </div>
         </div>
-        {pageView === "social" ? (
+        {pageView === "calls" ? (
+          <main className="pv-main pv-main--wide">
+            <h1 className="lk-sr-only">Calls and 3D showpieces preview</h1>
+            <CallsDemo />
+          </main>
+        ) : pageView === "social" ? (
           <main className="pv-main pv-main--wide">
             <h1 className="lk-sr-only">Social components preview</h1>
             <SocialDemo />

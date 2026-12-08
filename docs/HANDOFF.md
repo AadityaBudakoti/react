@@ -38,9 +38,26 @@ Read this first when picking the project up in a new chat or as a new contributo
 | 3b | Review, insert, layout (comments, suggestions, versions, tables, equations, ruler, page setup, print) | Done |
 | 3c | Collaboration, files, mobile editing, extras | Done |
 | 4ab | Social: navigation, posts, profiles, stories, reels/live, messaging, comments | Done, approved |
-| **4c** | **Call controls and call screen; 3D showpieces (glass tab bar, reaction burst, 3D profile card)** | **Next** |
+| 4c | Call controls and call screens (incoming, voice, video, group), return-to-call bar, call history; 3D showpieces (glass tab bar, reaction burst, 3D profile card) | Done, approved |
+| **5a** | **Commerce: browse and buy (`@lib/commerce`)** | **Next** |
+| 5b | Commerce: cart and checkout | Planned |
+| 5c | Commerce: loyalty, extras, 3D showpieces | Planned |
 
 At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violations (light and dark), 122 components server-render on React 18 and 19 with no warnings, consumer app (React 19 + Tailwind v4) OK in all three engines.
+
+4c: 92/92 interaction checks in Chromium, WebKit and Firefox (`calls_4c.py`), 0 axe violations light and dark across 19 open states (`a11y_4c.py`), 142 components server-render on React 19 with no warnings (from source; the packed React 18 run is still to do).
+
+### 4c notes
+
+- **Calls are UI only.** No signalling or WebRTC inside the library. Every screen takes optional `MediaStream`s (`remoteStream`, `localStream`, per-participant `stream`); `useAudioLevel(stream)` drives the speaking ring. The preview uses generated "camera" scenes and an opt-in "Use my camera / microphone".
+- **Call screens are dark by design** (like iOS); action sheets opened from them switch to dark tokens.
+- **Keyboard on video calls:** M mute, V camera, ← → across the controls, arrow keys move the picture-in-picture. Controls auto-hide after 4 s except while a control has keyboard focus.
+- **Glass tab bar (after review):** Apple-style, not jelly: thin bevelled capsules (`glassCapsuleGeometry`), frosted smoked bar, lighter frosted selection that lifts into a clear lens only while dragged. Drag anywhere on the bar to move the selection; release snaps to the nearest tab (works in the CSS fallback too).
+- **Profile card faces are unlit** (`MeshBasicMaterial`, no tone mapping) so text contrast is exactly what's drawn on every GPU; the only gloss is a faint additive sheen. Lit/emissive faces washed out on real GPUs.
+- **3D showpieces keep the DOM as the source of truth:** buttons/text are real DOM laid over (or under) the canvas; WebGL off, Reduce Transparency (glass bar), Reduce Motion (card, burst) or a lost context fall back to CSS. Reflections use a generated studio environment (no HDR download).
+- **Gotcha:** class names must be unique across the package: `.lks-voice` is the voice-note bubble, so the voice-call screen is `.lks-acall`.
+- **Gotcha:** canvases that overhang their box (card tilt room, burst spread) must be `pointer-events: none` all the way down, or they swallow clicks on nearby buttons.
+- Small changes to 4ab pieces: `ActionSheetAction.checked` (tick + `aria-current`), inactive `FeedTabs` text raised to 64% for 4.5:1, new icons (bluetooth, cameraFlip, keypad, callIn/Out/Missed, collapse, info, speaker, hand, flip).
 
 ## Later
 

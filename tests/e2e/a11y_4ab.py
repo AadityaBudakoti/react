@@ -9,7 +9,7 @@ async def main():
     b=await p.chromium.launch(**chromium_kw())
     for scheme in ["light","dark"]:
       pg=await b.new_page(viewport={"width":1440,"height":1000},color_scheme=scheme)
-      await pg.goto(PREVIEW); await pg.wait_for_timeout(1200)
+      await pg.goto(PREVIEW + "?view=social"); await pg.wait_for_timeout(1200)
       await pg.add_script_tag(content=AXE)
       async def audit(label):
         nonlocal total
