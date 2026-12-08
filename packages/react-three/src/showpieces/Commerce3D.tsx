@@ -5,43 +5,9 @@ import { BoxGeometry, Color, DoubleSide, ExtrudeGeometry, MeshBasicMaterial, Mes
 import { cappedDpr, stepSpring, type SpringState } from "@lib/core";
 import { cx, useReducedMotion, useWebGL } from "@lib/react";
 import { useLatest, useVisible } from "../utils";
-import { PixelPerspective, StudioEnvironment, isLowPower, roundedRectShape, useReducedTransparency } from "./shared";
+import { PixelPerspective, StudioEnvironment, isLowPower, roundedRectShape, useReducedTransparency, useTextures } from "./shared";
 import "./showpieces.css";
 import "./commerce3d.css";
-
-function useTextures(urls: string[]): Texture[] | null {
-  const [tex, setTex] = useState<Texture[] | null>(null);
-  const key = urls.join("|");
-  useEffect(() => {
-    let live = true;
-    const loader = new TextureLoader();
-    Promise.all(
-      urls.map(
-        (u) =>
-          new Promise<Texture>((res, rej) =>
-            loader.load(
-              u,
-              (t) => {
-                t.colorSpace = SRGBColorSpace;
-                t.anisotropy = 8;
-                res(t);
-              },
-              undefined,
-              rej,
-            ),
-          ),
-      ),
-    )
-      .then((t) => live && setTex(t))
-      .catch(() => live && setTex(null));
-    return () => {
-      live = false;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
-  useEffect(() => () => tex?.forEach((t) => t.dispose()), [tex]);
-  return tex;
-}
 
 const onLost = (set: (v: boolean) => void) => ({ gl }: { gl: { domElement: HTMLCanvasElement } }) => {
   gl.domElement.addEventListener("webglcontextlost", (e) => {

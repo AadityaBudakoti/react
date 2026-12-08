@@ -33,4 +33,8 @@
 @keyframes lkd-fx-undo { 0% { transform: rotate(0); } 45% { transform: rotate(-60deg); } 100% { transform: rotate(0); } }
 @keyframes lkd-fx-bolt { 0%, 100% { filter: none; transform: scale(1); } 30% { filter: drop-shadow(0 0 6px var(--_c)); transform: scale(1.2); } }
 @media (prefers-reduced-motion: reduce) { .lkd-act__disc, .lkd-act__disc > svg { transition: none; animation: none !important; } .lkd-act:active .lkd-act__disc { transform: none; } }
+/* Under ActionDiscs3D (from @lib/react-three) the 3D discs draw the face; keep the DOM button for focus, names and counts. */
+.lk-discs[data-mode="3d"] .lkd-act__disc { background: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.lk-discs[data-mode="3d"] .lkd-act__disc > svg { opacity: 0; }
+.lk-discs[data-mode="3d"] .lkd-act:active .lkd-act__disc { transform: none; }
 }

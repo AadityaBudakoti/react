@@ -62,4 +62,10 @@
 .lkd-dcard__open:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) { .lkd-dcard__open:hover { background: rgb(255 255 255 / 0.32); } }
 @media (prefers-reduced-transparency: reduce) { .lkd-dcard__open, .lkd-dcard__active .lkd-active__item { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: rgb(30 30 32 / 0.92); } }
+/* Depth: real 3D turn + sheen */
+.lkd-deck[data-3d] .lkd-deck__stack { perspective: 1200px; perspective-origin: 50% 40%; }
+.lkd-deck[data-3d] .lkd-deck__card[data-depth="0"] { --ry: 0; --rx: 0; transform: translate3d(var(--dx), var(--dy), 0) rotate(calc(var(--r) * 0.5deg)) rotateY(calc(var(--ry) * 16deg)) rotateX(calc(var(--rx) * 8deg)); transform-style: preserve-3d; }
+.lkd-deck[data-3d] .lkd-deck__card[data-depth="0"] .lkd-dcard::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.28) 48%, transparent 62%); background-size: 260% 100%; background-position: calc(50% - var(--ry) * 60%) 0; opacity: calc(0.25 + (var(--like) + var(--pass)) * 0.75); mix-blend-mode: soft-light; }
+.lkd-deck[data-3d] .lkd-deck__card[data-depth="1"] { transform: translateY(calc(10px * (1 - var(--p)))) translateZ(calc(-40px * (1 - var(--p)))) scale(calc(0.955 + 0.045 * var(--p))); }
+.lkd-deck[data-3d] .lkd-dcard { box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 calc(18px + var(--like) * 10px) calc(40px + var(--like) * 20px) -18px rgb(0 0 0 / 0.5); }
 }

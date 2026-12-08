@@ -29,6 +29,8 @@ export interface SwipeDeckProps<T extends { id: string }> {
   empty?: ReactNode;
   label?: string;
   deckRef?: Ref<SwipeDeckHandle>;
+  /** Real 3D tilt: the card turns on its vertical axis as you drag and a light sheen slides across it (CSS 3D; off with Reduced Motion). */
+  depth?: boolean;
   className?: string;
 }
 
@@ -49,7 +51,7 @@ const WORD: Record<Decision, string> = { like: "Liked", pass: "Passed on", super
  * from the keyboard (← → ↑ on the focused deck) and from the action row via
  * `deckRef.swipe()`. Each decision is announced with the next profile's name.
  */
-export function SwipeDeck<T extends { id: string }>({ items, renderCard, onDecision, getLabel, allowSuper = true, returning, empty, label = "Profiles", deckRef, className }: SwipeDeckProps<T>) {
+export function SwipeDeck<T extends { id: string }>({ items, renderCard, onDecision, getLabel, allowSuper = true, returning, empty, label = "Profiles", deckRef, depth, className }: SwipeDeckProps<T>) {
   const reduced = useReducedMotion();
   const region = useRef<HTMLDivElement>(null);
   const topEl = useRef<HTMLDivElement>(null);
@@ -68,6 +70,8 @@ export function SwipeDeck<T extends { id: string }>({ items, renderCard, onDecis
       el.style.setProperty("--dx", `${dx}px`);
       el.style.setProperty("--dy", `${dy}px`);
       el.style.setProperty("--r", `${dx * 0.055}`);
+      el.style.setProperty("--ry", `${Math.max(-1, Math.min(1, dx / (w * 0.5)))}`);
+      el.style.setProperty("--rx", `${Math.max(-1, Math.min(1, -dy / (h * 0.5)))}`);
       el.style.setProperty("--like", `${Math.max(0, Math.min(1, dx / (w * 0.28)))}`);
       el.style.setProperty("--pass", `${Math.max(0, Math.min(1, -dx / (w * 0.28)))}`);
       el.style.setProperty("--super", allowSuper ? `${Math.max(0, Math.min(1, -dy / (h * 0.22))) * (Math.abs(dx) < w * 0.2 ? 1 : 0)}` : "0");
@@ -106,6 +110,7 @@ export function SwipeDeck<T extends { id: string }>({ items, renderCard, onDecis
     <div
       ref={region}
       className={cx("lkd-deck", className)}
+      data-3d={depth && !reduced ? "" : undefined}
       role="region"
       aria-roledescription="card stack"
       aria-label={label}

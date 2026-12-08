@@ -17,6 +17,7 @@ Each takes the engine as an argument (`chromium`, `webkit` or `firefox`) and pri
 | Script | Covers |
 | --- | --- |
 | `dating_6a.py` | Batch 6a: swipe deck (drag, flick, keys, undo), action row, photo stepping, full profile, like composer (comment, rose), couples, preferences sheet, modes, chips with a limit, voice intro (real audio), units |
+| `dating_6bc.py` | Batches 6b–6c: likes you (locked/unlocked), match dialog, matches (sort, unmatch), daily picks, crossed paths list and map, nearby taps, photo grid reorder, prompt editor, mood, report, share my date, block, verification, boost, plans, rating feedback, 3D discs and burst with fallbacks |
 | `shop_5a.py` | Batch 5a: quick-commerce home (ETA, Add ⇄ stepper, fly-to-cart, mini cart), search with suggestions, filters sheet, results, product page (gallery, swatches, sizes, PIN check, coupons, buy bar) in ₹/€/$ |
 | `shop_5b.py` | Batch 5b: bag (swipe rows, undo, save for later), coupon, steps, addresses and form, slots, payment methods (UPI, card, COD), orders and tracking, returns, market-specific forms |
 | `shop_5c.py` | Batch 5c: wallet and coins, buy again, wishlists and save-to-list sheet, compare table, reviews, store and appointment pickers, scanner dialog, quote card, 3D showpieces and their fallbacks |

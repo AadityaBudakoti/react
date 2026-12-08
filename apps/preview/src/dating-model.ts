@@ -149,3 +149,69 @@ export function makeProfiles(): DatingProfile[] {
     },
   ];
 }
+
+/* ---------------- 6b/6c demo data ---------------- */
+import type { Crossing, LikeReceived, MatchItem, NearbyPerson } from "@lib/dating";
+
+export const ME = { name: "You", photo: portrait({ scene: "studio", skin: "#d6a27c", hair: "short", hairColor: "#2b1d16", shirt: "#3a6ea5", scale: 1.5 }) };
+
+const H = 3600e3;
+const M = 60e3;
+
+export function makeLikes(now: number): LikeReceived[] {
+  const p = makeProfiles();
+  const by = (id: string) => p.find((x) => x.id === id)!;
+  return [
+    { id: "l1", profile: by("kenji"), at: now - 12 * M, liked: "your photo at the lake", comment: "That view! Which trail is this?" },
+    { id: "l2", profile: by("zara"), at: now - 2 * H, rose: true, liked: "your answer about chai" },
+    { id: "l3", profile: by("leah"), at: now - 5 * H, liked: "your voice intro" },
+    { id: "l4", profile: by("arjun"), at: now - 26 * H, comment: "Fellow train-ride person, hello" },
+  ];
+}
+
+export function makeMatches(now: number): MatchItem[] {
+  const p = makeProfiles();
+  const by = (id: string) => p.find((x) => x.id === id)!;
+  const withFace = (id: string) => {
+    const x = by(id);
+    return { ...x, members: x.members.map((m) => ({ ...m, photo: m.photo ?? x.photos[0]!.src })) };
+  };
+  return [
+    { id: "m1", profile: withFace("maya"), matchedAt: now - 20 * H, expiresAt: now + 4 * H, yourTurn: true },
+    { id: "m2", profile: withFace("kenji"), matchedAt: now - 2 * H, expiresAt: now + 22 * H },
+    { id: "m3", profile: withFace("robin-sky"), matchedAt: now - 3 * 24 * H, lastMessage: { text: "Sunday works! Farmers' market at 10?", at: now - 25 * M, fromMe: false }, unread: 2, yourTurn: true },
+    { id: "m4", profile: withFace("zara"), matchedAt: now - 5 * 24 * H, expiresAt: now + 30 * H, lastMessage: { text: "Haha okay, you win the playlist argument", at: now - 3 * H, fromMe: true } },
+    { id: "m5", profile: withFace("arjun"), matchedAt: now - 9 * 24 * H, lastMessage: { text: "Good luck with the exam!", at: now - 2 * 24 * H, fromMe: false } },
+  ];
+}
+
+export function makeCrossings(now: number): Crossing[] {
+  const p = makeProfiles();
+  const by = (id: string) => p.find((x) => x.id === id)!;
+  return [
+    { id: "c1", profile: by("maya"), place: "Café on Rajpur Road", at: now - 11 * M, times: 3, x: 0.3, y: 0.34 },
+    { id: "c2", profile: by("leah"), place: "Paltan Bazaar", at: now - 2 * H, times: 1, x: 0.62, y: 0.56 },
+    { id: "c3", profile: by("kenji"), place: "Gandhi Park", at: now - 6 * H, times: 2, x: 0.78, y: 0.24, mutual: true, charmed: true },
+    { id: "c4", profile: by("zara"), place: "Clock Tower", at: now - 26 * H, times: 1, x: 0.45, y: 0.7 },
+  ];
+}
+
+const FACES: [string, string, "short" | "long" | "bun" | "curly" | "buzz" | "wavy", string, string, number, number][] = [
+  ["ishaan", "Ishaan", "short", "#a8714a", "#1a1a1a", 25, 0.4],
+  ["noor", "Noor", "long", "#c68c5c", "#2a1a14", 29, 0.7],
+  ["tom", "Tom", "buzz", "#f0c7a4", "#7a4a22", 31, 1.1],
+  ["aiko", "Aiko", "bun", "#e8c39e", "#141010", 27, 1.6],
+  ["dev", "Dev", "curly", "#8d5a3b", "#0f0b09", 30, 2.2],
+  ["lena", "Lena", "wavy", "#f3d2bf", "#c46a2a", 26, 2.9],
+  ["omar", "Omar", "short", "#6b4128", "#0f0b09", 33, 3.4],
+  ["mia", "Mia", "long", "#f0c7a4", "#d9a066", 24, 4.8],
+  ["raj", "Raj", "short", "#c68c5c", "#141010", 28, 6.5],
+];
+const SHIRTS = ["#3b6ea8", "#e46a4a", "#2e7d6b", "#6b5bd6", "#d8c35a", "#b23a48", "#1d1d1f", "#4a6b3a", "#f2efe9"];
+
+export function makeNearby(): NearbyPerson[] {
+  return FACES.map(([id, name, hair, skin, hairColor, age, km], i) => {
+    const src = portrait({ scene: (["studio", "city", "forest", "beach", "dusk", "cafe"] as const)[i % 6]!, skin, hair, hairColor, shirt: SHIRTS[i]!, scale: 1.35 });
+    return { id, online: i % 3 !== 2, profile: { id, members: [{ name, age }], photos: [{ id: `${id}1`, src, alt: `${name}'s photo` }], distanceKm: km } };
+  });
+}

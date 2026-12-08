@@ -16,3 +16,16 @@ export type { PromptCardProps, VoiceIntroProps, LikeTarget, SentLike, LikeCompos
 export { DiscoveryFilters, DEFAULT_FILTERS, ModeSwitch, DEFAULT_MODES } from "./Filters";
 export type { DiscoveryFilterValues, FilterKey, DiscoveryFiltersProps, DatingMode, ModeSwitchProps } from "./Filters";
 export { VerifiedBadge } from "@lib/social";
+// 6b
+export { LikesYouGrid, MatchCelebration, ExpiryAvatar, MatchesList, IcebreakerSheet, DailyBatch } from "./Connect";
+export type { LikeReceived, LikesYouGridProps, MatchCelebrationProps, ExpiryAvatarProps, MatchItem, MatchSort, MatchesListProps, IcebreakerSheetProps, DailyBatchProps } from "./Connect";
+export { CrossingsTimeline, CrossingsMap, NearbyGrid, TAP_LABEL } from "./Places";
+export type { Crossing, CrossingActions, CrossingsTimelineProps, CrossingsMapProps, TapKind, NearbyPerson, NearbyGridProps } from "./Places";
+// 6c
+export { PhotoGrid, PromptEditor, CompletenessRing } from "./Editor";
+export type { PhotoGridProps, PromptEditorProps, CompletenessRingProps } from "./Editor";
+export { ReportFlow, DEFAULT_REPORT_REASONS, ShareDateSheet, SafetyToolkit, SelfieVerification } from "./Safety";
+export type { ReportReason, ReportSubmission, ReportFlowProps, DatePlan, ShareDateSheetProps, SafetyToolkitProps, VerifyStatus, SelfieVerificationProps } from "./Safety";
+export { MoodPicker, MoodBadge, DEFAULT_MOODS, RatingFeedback, BoostTimer, PlanCards } from "./Extras";
+export type { Mood, MoodPickerProps, RatingCategory, RatingFeedbackProps, BoostTimerProps, Plan, PlanCardsProps } from "./Extras";
+export { InFrame } from "./InFrame";

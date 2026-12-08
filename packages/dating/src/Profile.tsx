@@ -210,8 +210,15 @@ export function LikeComposer({ open, onOpenChange, profile, target, onSend, rose
     setComment("");
     setRose(false);
     // The sheet focuses itself first; then put the caret in the comment.
-    const t = setTimeout(() => field.current?.focus({ preventScroll: true }), 80);
-    return () => clearTimeout(t);
+    // The sheet focuses itself first (timing differs by engine); then put the caret in the field.
+    const go = () => {
+      const f = field.current;
+      const a = document.activeElement;
+      if (f && a !== f && (!a || a === document.body || f.closest("[role=dialog]")?.contains(a))) f.focus({ preventScroll: true });
+    };
+    const t1 = setTimeout(go, 80);
+    const t2 = setTimeout(go, 320);
+    return () => (clearTimeout(t1), clearTimeout(t2));
   }, [open, target]);
   if (!profile || !target) return <BottomSheet open={false} onOpenChange={onOpenChange} title="Send a like" contained={contained}>{null}</BottomSheet>;
   const first = profile.members[0]?.name ?? "";

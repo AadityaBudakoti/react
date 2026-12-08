@@ -195,6 +195,36 @@ const cases = {
       "6:Mode": h(D.ModeSwitch, { value: "date", onChange: noop }),
     };
   })(),
+  // ---- 6b–6c: dating
+  ...(() => {
+    const P = { id: "p", members: [{ name: "A", age: 27, photo: "a.png" }], photos: [{ id: "1", src: "a.png", alt: "A" }], prompts: [{ id: "q", question: "Q?", answer: "A." }], verified: true, distanceKm: 3 };
+    const now = 1_700_000_000_000;
+    return {
+      "6:Likes": h(D.LikesYouGrid, { likes: [{ id: "l", profile: P, at: now, rose: true, comment: "hi" }], onOpen: noop }),
+      "6:LikesLocked": h(D.LikesYouGrid, { likes: [{ id: "l", profile: P, at: now }], locked: true, onUpgrade: noop }),
+      "6:Match": h(D.MatchCelebration, { open: true, onClose: noop, me: { name: "M", photo: "m.png" }, them: P, suggestions: ["Hi"], onSend: noop }),
+      "6:Matches": h(D.MatchesList, { matches: [{ id: "m", profile: P, matchedAt: now - 1e6, expiresAt: now + 1e6, yourTurn: true }, { id: "n", profile: P, matchedAt: now, lastMessage: { text: "hey", at: now, fromMe: true }, unread: 1 }], onOpen: noop, onUnmatch: noop, onSortChange: noop }),
+      "6:Ice": h(D.IcebreakerSheet, { open: true, onOpenChange: noop, profile: P, suggestions: ["x"], remaining: 0, onSend: noop }),
+      "6:Batch": h(D.DailyBatch, { profiles: [P], nextAt: now + 3600e3, seen: ["p"], onOpen: noop }),
+      "6:Cross": h(D.CrossingsTimeline, { crossings: [{ id: "c", profile: P, place: "Cafe", at: now, times: 2, x: 0.5, y: 0.5, mutual: true }], onCharm: noop, onPass: noop, onSave: noop }),
+      "6:Map": h(D.CrossingsMap, { crossings: [{ id: "c", profile: P, place: "Cafe", at: now, times: 1, x: 0.5, y: 0.5 }], area: "Town" }),
+      "6:Nearby": h(D.NearbyGrid, { people: [{ id: "n", profile: P, online: true, tapped: "hot" }], units: "mi", onTap: noop, onFavourite: noop }),
+      "6:Photos": h(D.PhotoGrid, { photos: P.photos, onChange: noop, onAdd: noop }),
+      "6:Prompts": h(D.PromptEditor, { questions: ["Q?", "R?"], value: P.prompts, onChange: noop }),
+      "6:Complete": h(D.CompletenessRing, { value: 80, next: "Add a voice intro", onNext: noop }),
+      "6:Report": h(D.ReportFlow, { open: true, onOpenChange: noop, name: "A", onSubmit: noop }),
+      "6:Share": h(D.ShareDateSheet, { open: true, onOpenChange: noop, withName: "A" }),
+      "6:Kit": h(D.SafetyToolkit, { name: "A", emergency: "112", onReport: noop, onBlock: noop, onShareDate: noop, onUnmatch: noop, onTips: noop }),
+      "6:Verify": h(D.SelfieVerification, { status: "camera", onStart: noop, onCapture: noop, onRetry: noop }),
+      "6:Mood": h("div", null, h(D.MoodPicker, { value: "coffee", onChange: noop }), h(D.MoodBadge, { mood: D.DEFAULT_MOODS[0] })),
+      "6:Rate": h(D.RatingFeedback, { subject: "A", onSubmit: noop }),
+      "6:Boost": h(D.BoostTimer, { endsAt: null, onStart: noop, remaining: 0, onUpgrade: noop }),
+      "6:Plans": h(D.PlanCards, { plans: [{ id: "p", name: "Plus", price: 499, currency: "INR", period: "month", features: ["x"], badge: "Popular" }], value: "p", onChange: noop, onContinue: noop }),
+      "6:DeckDepth": h(D.SwipeDeck, { depth: true, items: [P], getLabel: D.profileSpoken, onDecision: noop, renderCard: (p) => h(D.DeckCard, { profile: p }) }),
+      "6:Discs3D": h(T.ActionDiscs3D, { discs: [{ id: "like", glyph: "heart", color: "#f00", filled: true }] }, h(D.ActionRow, { actions: [{ kind: "like", onPress: noop }] })),
+      "6:Burst3D": h(T.MatchBurst3D, { a: "a.png", b: "b.png" }),
+    };
+  })(),
   SComments: h(S.CommentsSheet, { open: false, onOpenChange: noop, comments: [], me: { id: "m", name: "M" }, onPost: noop }),
 };
 let fail = 0;

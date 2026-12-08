@@ -1,0 +1,11 @@
+@layer lk {
+.lk-discs { position: relative; }
+.lk-discs__canvas, .lk-discs__canvas * { pointer-events: none !important; }
+.lk-discs__canvas { position: absolute !important; inset: -24px -24px -24px -24px; width: auto !important; height: auto !important; }
+.lk-discs__dom { position: relative; }
+.lk-mburst { position: relative; margin: 0 auto; }
+.lk-mburst__canvas { position: absolute !important; inset: -40% -10% -10%; width: auto !important; height: auto !important; pointer-events: none; }
+.lk-mburst__flat { display: flex; justify-content: center; align-items: center; height: 100%; }
+.lk-mburst__flat img { width: 42%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px #fff, 0 14px 30px -10px rgb(0 0 0 / 0.5); }
+.lk-mburst__flat img + img { margin-inline-start: -6%; }
+}

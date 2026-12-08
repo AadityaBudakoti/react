@@ -30,6 +30,7 @@ import { Phone } from "./SocialDemo";
 import { Checks, Section } from "./pv-ui";
 import { INTENTS, INTERESTS, MY_INTERESTS, makeProfiles } from "./dating-model";
 import { thing, voiceClip } from "./dating-art";
+import { Dating6b, Dating6c } from "./DatingDemo6bc";
 import "./social-demo.css";
 import "./dating-demo.css";
 
@@ -336,6 +337,8 @@ export function DatingDemo() {
       <Section id="dt-6a-pieces" title="Pieces" badge="6a" note="The building blocks on their own.">
         <Gallery units={units} voice={voice} />
       </Section>
+      <Dating6b units={units} />
+      <Dating6c />
     </>
   );
 }

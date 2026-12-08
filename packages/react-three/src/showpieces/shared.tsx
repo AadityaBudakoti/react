@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useThree } from "@react-three/fiber";
-import { ExtrudeGeometry, PMREMGenerator, PerspectiveCamera, Shape, ShapeGeometry } from "three";
+import { ExtrudeGeometry, PMREMGenerator, PerspectiveCamera, SRGBColorSpace, Shape, ShapeGeometry, TextureLoader, type Texture } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { MEDIA, subscribeMedia, matchMediaSafe } from "@lib/core";
 
@@ -178,4 +178,39 @@ export function fitLine(ctx: CanvasRenderingContext2D, text: string, maxWidth: n
   let t = text;
   while (t.length > 1 && ctx.measureText(`${t}…`).width > maxWidth) t = t.slice(0, -1);
   return [`${t.trimEnd()}…`, s];
+}
+
+/** Load image URLs as sRGB textures; null until all load (or if any fail). Disposed on change. */
+export function useTextures(urls: string[]): Texture[] | null {
+  const [tex, setTex] = useState<Texture[] | null>(null);
+  const key = urls.join("|");
+  useEffect(() => {
+    let live = true;
+    const loader = new TextureLoader();
+    Promise.all(
+      urls.map(
+        (u) =>
+          new Promise<Texture>((res, rej) =>
+            loader.load(
+              u,
+              (t) => {
+                t.colorSpace = SRGBColorSpace;
+                t.anisotropy = 8;
+                res(t);
+              },
+              undefined,
+              rej,
+            ),
+          ),
+      ),
+    )
+      .then((t) => live && setTex(t))
+      .catch(() => live && setTex(null));
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  useEffect(() => () => tex?.forEach((t) => t.dispose()), [tex]);
+  return tex;
 }

@@ -43,9 +43,9 @@ Read this first when picking the project up in a new chat or as a new contributo
 | **5b** | **Cart and checkout: bag rows (swipe), free-delivery progress, price details, coupon, steps, addresses + form, delivery slots, payment methods, UPI, card form, place-order bar, confirmation, tracker, order cards, returns** | Done, approved |
 | **5c** | **Loyalty and extras: coins, wallet, buy again, wishlists, save-to-list, compare table, store picker, scanner, reviews, quote card, appointments; 3D: `ProductSpin3D`, `GlassCard3D`, `CartDrop3D`** | Done, approved |
 | **6a** | **Dating (`@lib/dating`, `lkd-`): swipe deck, action row, deck card, full profile (like a photo/prompt + comment or rose), voice intro, match %, active, lifestyle facts, interest chips, couples/groups, preferences sheet, modes** | Done, approved |
-| **6b** | Dating: likes-you grid, match celebration, matches with expiry, message-before-match, crossings timeline + map, nearby grid, taps, favourites, daily batch | **Next** |
-| 6c | Dating: profile editor, selfie verification, safety (report/block/share date), mood, rating feedback, boost timer, plans; 3D: swipe deck, match burst, action row | Planned |
-| 7a | Media (`@lib/media`, `lkm-`): mini player, now playing, queue, lyrics, output picker, sleep timer, video controls (real playback via a supplied media element) | Planned |
+| **6b** | **Dating: likes-you grid (locked/unlocked), match celebration, expiry avatars, matches list (sort, unmatch), icebreaker/note sheet, daily picks, crossed paths timeline + map, nearby grid with taps and favourites** | Done, approved |
+| **6c** | **Dating: photo grid (drag + menu reorder), prompt editor, completeness ring, report flow, share my date, safety toolkit, selfie verification, mood, rating feedback, boost timer, plan cards; 3D: deck depth (CSS 3D), `ActionDiscs3D`, `MatchBurst3D`** | Done, approved |
+| **7a** | Media (`@lib/media`, `lkm-`): mini player, now playing, queue, lyrics, output picker, sleep timer, video controls (real playback via a supplied media element) | **Next** |
 | 7b | Media: hero rotator, rows, top 10, continue watching, title page, episodes, my list, remind me, rent/buy, profiles, pill tabs, mood tiles, downloads | Planned |
 | 7c | Stores and games: app listing, Get progress, editorial card, charts, library grid/list, collections, download monitor, sign-in approval, devices, 2FA; 3D: cover flow, record disc, game shelf | Planned |
 
@@ -56,6 +56,19 @@ At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violat
 5a–5c (approved): `shop_5a.py` 67/67, `shop_5b.py` 64/64, `shop_5c.py` 61/61 (60 in WebKit/Firefox) in Chromium, WebKit and Firefox; `a11y_5.py all` 0 violations light and dark across the open states of all three sub-batches and all three currencies; 184 SSR cases (all commerce components in ₹, $ and €) render with no warnings; `pnpm build` OK. 4ab/4c suites re-run after the shared changes: 111/111, 92/92, axe 0.
 
 6a (approved): `dating_6a.py` 61/61 in Chromium and WebKit, 60/60 in Firefox (the quick-flick check is skipped there: headless Firefox spaces synthetic moves ~150 ms apart); `a11y_6.py` 0 violations light and dark across 12 states; 193 SSR cases render; `pnpm build` OK; 4ab, 4c, 5b, 5c and batch 1–2 suites re-run green in Chromium, 5a in all three engines.
+
+6b–6c (approved): `dating_6bc.py` 85/85 in Chromium and WebKit, 84/84 in Firefox (the long-press check is skipped there, same synthetic-timing reason as the flick); `dating_6a.py` still 61/61; `a11y_6.py` 0 violations light and dark across 32 states (it skips the preview's fake phone status bar, which is demo chrome); 216 SSR cases render; `pnpm build` OK; 4c and 5c re-run after moving `useTextures` into `shared.tsx`.
+
+### 6b–6c notes
+
+- **Sheets from inside scrolling content** use `InFrame` (exported) to portal into the nearest `[data-lks-bounds]`; `MatchCelebration` does the same and only starts its focus trap once the host exists.
+- **Rows that are one button** (likes tiles, matches, new-match faces) hide their visible text from the accessibility tree and carry one full sentence instead, so nothing is read twice ("Robin, 29 and Sky, 31. Robin: Sunday works!… 2 unread. Your turn.").
+- **Times:** `useNow`, `timeAgo`/`timeAgoSpoken`, `timeLeft`/`timeLeftSpoken`, `clock` in `utils.ts`. Countdowns are `role="timer"` with `aria-live="off"`; starts/ends are announced separately.
+- **Modals inside the package:** `useModalFocus` (focus in, trap Tab, Esc, focus back).
+- **Field focus after a sheet opens** retries once (80 ms and 320 ms) because WebKit focuses the sheet later than Chromium.
+- **PhotoGrid** reorders by drag (nearest slot under the pointer) or its menu; the next empty slot is the only file input (other empty slots are decorative), badges sit outside the button so the name matches the visible text rule.
+- **Live headings:** put `role="alert"`/`"status"` on a wrapper, not on an `h2` (axe `aria-allowed-role`).
+- **3D:** `ActionDiscs3D` measures `[data-kind]` buttons in its children and draws discs under them; `@lib/dating`'s CSS hides the CSS disc faces when `.lk-discs[data-mode="3d"]`. `MatchBurst3D` renders on demand only for the 3 s of the burst. The deck's "depth" is CSS 3D (rotateY/X + sheen), off with Reduced Motion. `useTextures` now lives in `showpieces/shared.tsx`.
 
 ### 6a notes
 

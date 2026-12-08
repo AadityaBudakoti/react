@@ -104,7 +104,7 @@ export function App() {
         <div className="pv-bar lk-glass" role="region" aria-label="Preview settings">
           <strong className="pv-bar__title">Batch 6 · Preview</strong>
           <div className="pv-bar__controls">
-            <Control label="Page" value={pageView} onChange={setPageView} options={[["dating", "Dating (6a)"], ["shop", "Commerce (5a–5c)"], ["calls", "Calls & 3D showpieces (4c)"], ["social", "Social: feed, stories, messaging (4ab)"], ["collab", "Collaboration, Files & Mobile (3c)"], ["review", "Review, Insert & Layout (3b)"], ["editor", "Editor kit (3a)"], ["components", "All components"]]} />
+            <Control label="Page" value={pageView} onChange={setPageView} options={[["dating", "Dating (6a–6c)"], ["shop", "Commerce (5a–5c)"], ["calls", "Calls & 3D showpieces (4c)"], ["social", "Social: feed, stories, messaging (4ab)"], ["collab", "Collaboration, Files & Mobile (3c)"], ["review", "Review, Insert & Layout (3b)"], ["editor", "Editor kit (3a)"], ["components", "All components"]]} />
             <Control label="Theme" value={theme} onChange={setTheme} options={[["system", "System"], ["light", "Light"], ["dark", "Dark"]]} />
             <Control label="Motion" value={motion} onChange={setMotion} options={[["user", "System"], ["always", "Reduced"], ["never", "Full"]]} />
             <Control label="Transparency" value={transparency} onChange={setTransparency} options={[["normal", "Normal"], ["reduce", "Reduced"]]} />

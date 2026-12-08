@@ -20,3 +20,5 @@ export { ProfileCard3D } from "./showpieces/ProfileCard3D";
 export type { ProfileCard3DProps, ProfileCardPerson } from "./showpieces/ProfileCard3D";
 export { ProductSpin3D, GlassCard3D, CartDrop3D } from "./showpieces/Commerce3D";
 export type { ProductSpin3DProps, ProductSpin3DFaces, GlassCard3DProps, CartDrop3DProps } from "./showpieces/Commerce3D";
+export { ActionDiscs3D, MatchBurst3D } from "./showpieces/Dating3D";
+export type { ActionDiscs3DProps, Disc, DiscGlyph, MatchBurst3DProps } from "./showpieces/Dating3D";
