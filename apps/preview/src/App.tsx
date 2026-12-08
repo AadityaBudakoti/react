@@ -37,7 +37,7 @@ import { DatingDemo } from "./DatingDemo";
 import { Section, Checks } from "./pv-ui";
 import "./editor-demo.css";
 
-type Theme = "system" | "light" | "dark";
+export type Theme = "system" | "light" | "dark";
 
 // ?only=chart,model renders just those sections (handy for testing one piece).
 const params = typeof location !== "undefined" ? new URLSearchParams(location.search) : new URLSearchParams();
@@ -169,13 +169,42 @@ export function App() {
   );
 }
 
+// ---------------------------------------------------------------- showcase pages (used by the gallery)
+export type ShowcaseView = "dating" | "shop" | "calls" | "social" | "collab" | "review" | "editor" | "components";
+
+/** One full demo page, without the old settings bar. Theme and motion come from the gallery. */
+export function ShowcasePage({ view, theme }: { view: ShowcaseView; theme: Theme }) {
+  if (view === "dating") return <DatingDemo />;
+  if (view === "shop") return <ShopDemo />;
+  if (view === "calls") return <CallsDemo />;
+  if (view === "social") return <SocialDemo />;
+  if (view === "collab") return <CollabDemo />;
+  if (view === "review") return <><ReviewDemo /><ReviewNotes /></>;
+  if (view === "editor") return <EditorDemo />;
+  return (
+    <>
+      <Hero />
+      <ButtonsSection />
+      <TabsSection />
+      <ControlsSection />
+      <OverlaysSection />
+      <StatsSection />
+      <ParticleSection />
+      <ChartSection />
+      <ModelSection />
+      <PanelSection theme={theme} />
+      <TiltSection />
+    </>
+  );
+}
+
 // ---------------------------------------------------------------- sections
 function Hero() {
   const [status, setStatus] = useState("starting");
   return (
     <GradientHero palette="aurora" className="pv-hero" onStatusChange={setStatus}>
       <div className="pv-hero__inner">
-        <p className="pv-eyebrow">Batch 3a</p>
+        <p className="pv-eyebrow">Batches 1–2</p>
         <h1>Everything, in motion.</h1>
         <p className="pv-lede">Ten colours, toggles, magnetic buttons, form controls, overlays, data and four new 3D pieces.</p>
         <div className="pv-row pv-row--center">

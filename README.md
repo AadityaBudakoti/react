@@ -24,12 +24,17 @@ Needs Node 20+ and pnpm 10.
 ```bash
 pnpm install
 pnpm typecheck          # TypeScript, strict
-pnpm preview:build      # builds apps/preview/dist/index.html (one self-contained file)
-pnpm --filter preview dev   # live preview at http://localhost:5173
+pnpm gallery            # builds the component gallery and opens it at http://localhost:4321
+pnpm gallery:dev        # the gallery with live reload while you edit
+pnpm preview:build      # builds apps/preview/dist/index.html (one self-contained file, used by the tests)
 pnpm build              # builds every package into packages/*/dist
 ```
 
-The preview app has a page picker at the top: Dating (6a–6c, the default), Commerce (5a–5c), Calls & 3D (4c), Social (4ab), Collaboration (3c), Review (3b), Editor (3a) and All components (batches 1–2). Add `?view=dating`, `?view=shop`, `?view=calls`, `?view=social`, `?view=collab`, `?view=review`, `?view=editor` or `?view=components` to the URL to open a page directly.
+The preview app is a **component gallery** (`apps/preview/src/gallery`): a sidebar grouped like Untitled UI's docs (Get started, Foundations, Base components, one group per kit, 3D), an overview page per group, and a page per component with a live preview (theme, RTL, width and reset controls), copy-paste code, generated props tables, edge cases and accessibility notes. ⌘K / Ctrl+K searches everything. Props tables come from the TypeScript types (`node scripts/extract-props.mjs`, run automatically by the gallery scripts).
+
+Adding a component to the gallery: write a demo function in `gallery/demos/<kit>.tsx` and one entry in `gallery/meta/<kit>.ts`.
+
+The original batch pages are still there as Showcases, and directly with `?view=dating`, `?view=shop`, `?view=calls`, `?view=social`, `?view=collab`, `?view=review`, `?view=editor` or `?view=components` (the e2e and accessibility suites use these).
 
 ## Using the packages in an app
 

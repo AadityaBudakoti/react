@@ -4,8 +4,12 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "preview:build": "pnpm --filter preview build",
-    "build": "pnpm -r --filter ./packages/core --filter ./packages/three --filter ./packages/react --filter ./packages/react-three --filter ./packages/editor --filter ./packages/social --filter ./packages/commerce --filter ./packages/dating --workspace-concurrency=1 run build"
+    "preview:build": "node scripts/extract-props.mjs && pnpm --filter preview build",
+    "build": "pnpm -r --filter ./packages/core --filter ./packages/three --filter ./packages/react --filter ./packages/react-three --filter ./packages/editor --filter ./packages/social --filter ./packages/commerce --filter ./packages/dating --workspace-concurrency=1 run build",
+    "gallery:props": "node scripts/extract-props.mjs",
+    "gallery": "node scripts/extract-props.mjs && pnpm --filter preview gallery",
+    "gallery:dev": "node scripts/extract-props.mjs && pnpm --filter preview gallery:dev",
+    "gallery:build": "node scripts/extract-props.mjs && pnpm --filter preview gallery:build"
   },
   "devDependencies": {
     "@types/react": "^19.3.3",
