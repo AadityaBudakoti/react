@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import { Button, Switch, cx, useReducedMotion } from "@lib/react";
@@ -111,7 +111,10 @@ export interface Store {
 export interface StorePickerProps {
   stores: Store[];
   value: string | null;
-  onChange: (id: string) => void;
+  /** Called with the id of the store the user picks. */
+  onValueChange?: (id: string) => void;
+  /** @deprecated Use `onValueChange`. */
+  onChange?: (id: string) => void;
   legend?: string;
   className?: string;
 }
@@ -119,7 +122,8 @@ export interface StorePickerProps {
 const STOCK: Record<NonNullable<Store["stock"]>, string> = { in: "In stock", low: "Only a few left", out: "Out of stock" };
 
 /** Nearby stores as radio cards: distance, open now, and stock for this item in words. */
-export function StorePicker({ stores, value, onChange, legend = "Choose a store", className }: StorePickerProps) {
+export function StorePicker({ stores, value, onValueChange, onChange: onChangeDeprecated, legend = "Choose a store", className }: StorePickerProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const shop = useShop();
   const name = useId();
   const km = (d: number) => (shop.market === "US" ? `${new Intl.NumberFormat(shop.locale, { maximumFractionDigits: 1 }).format(d * 0.621)} mi` : `${new Intl.NumberFormat(shop.locale, { maximumFractionDigits: 1 }).format(d)} km`);
@@ -176,7 +180,10 @@ export function ScanButton({ onClick, label = "Scan a product", size = 64, class
 
 export interface ScannerProps {
   open: boolean;
-  onClose: () => void;
+  /** Called with `false` when the user dismisses it (close button, Escape, backdrop). */
+  onOpenChange?: (open: boolean) => void;
+  /** @deprecated Use `onOpenChange`. */
+  onClose?: () => void;
   /** Camera stream (getUserMedia). Without one, a placeholder frame is shown. */
   stream?: MediaStream | null;
   /** Called with a code from the camera (your detector) or typed manually. */
@@ -194,7 +201,8 @@ export interface ScannerProps {
  * motion), torch-free instructions, and "Enter code manually" for people who
  * can't aim a camera. A modal dialog; Esc closes; focus returns.
  */
-export function Scanner({ open, onClose, stream, onCode, result, title = "Scan a barcode", pattern = /^\d{8,14}$/, className }: ScannerProps) {
+export function Scanner({ open, onOpenChange, onClose: onCloseDeprecated, stream, onCode, result, title = "Scan a barcode", pattern = /^\d{8,14}$/, className }: ScannerProps) {
+  const onClose = useCallback(() => (onOpenChange ? onOpenChange(false) : onCloseDeprecated?.()), [onOpenChange, onCloseDeprecated]);
   const reduced = useReducedMotion();
   const video = useRef<HTMLVideoElement>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -519,12 +527,16 @@ export interface AppointmentPickerProps {
   days: DeliveryDay[];
   slots: Record<string, DeliverySlot[]>;
   value: { service: string | null; day: string; slot: string | null };
-  onChange: (v: { service: string | null; day: string; slot: string | null }) => void;
+  /** Called with the new `{ service, day, slot }` on every pick. */
+  onValueChange?: (v: { service: string | null; day: string; slot: string | null }) => void;
+  /** @deprecated Use `onValueChange`. */
+  onChange?: (v: { service: string | null; day: string; slot: string | null }) => void;
   className?: string;
 }
 
 /** Book a store visit (eye test, repair, fitting): service, then day and time. */
-export function AppointmentPicker({ services, days, slots, value, onChange, className }: AppointmentPickerProps) {
+export function AppointmentPicker({ services, days, slots, value, onValueChange, onChange: onChangeDeprecated, className }: AppointmentPickerProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const id = useId();
   return (
     <div className={cx("lkc-appt", className)}>
@@ -542,7 +554,7 @@ export function AppointmentPicker({ services, days, slots, value, onChange, clas
           ))}
         </div>
       </fieldset>
-      <DeliverySlotPicker days={days} slots={slots} value={{ day: value.day, slot: value.slot }} onChange={(v) => onChange({ ...value, ...v })} dayLegend="Day" timeLegend="Time" />
+      <DeliverySlotPicker days={days} slots={slots} value={{ day: value.day, slot: value.slot }} onValueChange={(v) => onChange({ ...value, ...v })} dayLegend="Day" timeLegend="Time" />
     </div>
   );
 }

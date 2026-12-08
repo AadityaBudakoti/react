@@ -233,7 +233,7 @@ function MomentsApp({ failNext, setFailNext, initialTab = "home", name = "Moment
                 block
                 name="Mira Holt"
                 state={follow}
-                onChange={setFollow}
+                onStateChange={setFollow}
                 onUnfollowRequest={() =>
                   setSheet({
                     title: "Unfollow mira.holt?",
@@ -325,8 +325,8 @@ function MomentsApp({ failNext, setFailNext, initialTab = "home", name = "Moment
         users={storyUsers}
         startUser={storyOpen ?? 0}
         now={NOW}
-        onClose={() => setStoryOpen(null)}
-        onSeen={(u) => setSeen((s) => (s[storyUsers[u]!.person.id] ? s : { ...s, [storyUsers[u]!.person.id]: true }))}
+        onOpenChange={() => setStoryOpen(null)}
+        onSegmentView={(u) => setSeen((s) => (s[storyUsers[u]!.person.id] ? s : { ...s, [storyUsers[u]!.person.id]: true }))}
         onReply={(u) => toast({ title: `Reply sent to ${u.person.handle}` })}
       />
       <CommentsSheet
@@ -351,7 +351,7 @@ function MomentsApp({ failNext, setFailNext, initialTab = "home", name = "Moment
 
 function SearchBox({ label }: { label: string }) {
   const [q, setQ] = useState("");
-  return <SearchField value={q} onChange={setQ} placeholder="Search" label={label} />;
+  return <SearchField value={q} onValueChange={setQ} placeholder="Search" label={label} />;
 }
 
 /** One reel page; live ones get a simulated comment stream while on screen. */
@@ -471,7 +471,7 @@ function MessagesApp({ startChat }: { startChat?: string }) {
           </div>
           <MessageComposer
             value={draft}
-            onChange={setDraft}
+            onValueChange={setDraft}
             replyTo={reply ? { name: reply.from === meId ? "yourself" : ppl[reply.from as keyof typeof ppl]?.name ?? "", text: reply.text ?? (reply.voice ? "Voice message" : "Photo") } : null}
             onCancelReply={() => setReply(null)}
             editing={!!editing}
@@ -500,7 +500,7 @@ function MessagesApp({ startChat }: { startChat?: string }) {
     <div className="sd-app sd-msgs">
       <span className="sd-statusbg" aria-hidden="true" />
       <div ref={scroller} className="sd-scroll" tabIndex={-1}>
-        <LargeTitleBar title="Messages" scrollRef={scroller} trailing={<Pressable aria-label="New message"><Icon name="edit" size={22} /></Pressable>} accessory={<SearchField value={q} onChange={setQ} label={startChat ? "Search conversations (second phone)" : "Search conversations"} />} />
+        <LargeTitleBar title="Messages" scrollRef={scroller} trailing={<Pressable aria-label="New message"><Icon name="edit" size={22} /></Pressable>} accessory={<SearchField value={q} onValueChange={setQ} label={startChat ? "Search conversations (second phone)" : "Search conversations"} />} />
         <ChatList
           chats={shown}
           now={NOW}
@@ -544,7 +544,7 @@ function Gallery() {
           </div>
         </div>
         <div className="sd-row">
-          <ReactionButton value={reaction} onChange={setReaction} idleIcon="smile" />
+          <ReactionButton value={reaction} onValueChange={setReaction} idleIcon="smile" />
           <span className="sd-muted">{reaction ? "You reacted" : "No reaction"}</span>
         </div>
       </div>
@@ -564,7 +564,7 @@ function Gallery() {
             <div className="sd-row sd-person" key={i}>
               <Avatar person={[people.noor!, people.lucas!, people.theo!, people.lena!][i]!} size={36} />
               <span className="sd-grow">{[people.noor!, people.lucas!, people.theo!, people.lena!][i]!.name}</span>
-              <FollowButton size="sm" name="them" state={s} privateAccount={i === 3} onChange={(n) => setF((a) => a.map((x, j) => (j === i ? n : x)))} />
+              <FollowButton size="sm" name="them" state={s} privateAccount={i === 3} onStateChange={(n) => setF((a) => a.map((x, j) => (j === i ? n : x)))} />
             </div>
           ))}
         </div>
@@ -573,7 +573,7 @@ function Gallery() {
         <h3>Like</h3>
         <p>Pops, throws a trail, count rolls.</p>
         <div className="sd-row">
-          <LikeButton liked={like.on} onPress={() => like.toggle()} failed={like.failed} size={32} />
+          <LikeButton liked={like.on} onClick={() => like.toggle()} failed={like.failed} size={32} />
           <strong>{like.count}</strong>
         </div>
       </div>

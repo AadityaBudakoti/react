@@ -347,7 +347,7 @@ export function SlashMenuDemo() {
         style={{ font: "16px var(--lk-font)", padding: "10px 12px", borderRadius: 10, border: "1px solid var(--lk-field-border)", background: "transparent", color: "var(--lk-text)" }}
       />
       <p style={muted}>{last ? `Inserted: ${last}` : "Keep typing to filter (“/ta”), ↑ ↓ and Enter."}</p>
-      <SlashMenu open={!!rect} rect={rect} query={q.slice(1)} items={SLASH} onSelect={(it) => { setLast(it.title); setQ(""); setRect(null); }} onClose={() => setRect(null)} />
+      <SlashMenu open={!!rect} rect={rect} query={q.slice(1)} items={SLASH} onSelect={(it) => { setLast(it.title); setQ(""); setRect(null); }} onOpenChange={() => setRect(null)} />
     </div>
   );
 }
@@ -381,7 +381,7 @@ export function FindReplaceDemo() {
     <div style={{ ...col, width: "100%" }}>
       <FindReplaceBar
         open
-        onClose={() => setQuery("")}
+        onOpenChange={() => setQuery("")}
         query={query}
         onQueryChange={(q) => { setQuery(q); setHit(0); }}
         replacement={rep}
@@ -547,7 +547,7 @@ export function TableToolsDemo() {
               ))}
             </tbody>
           </table>
-          <ColumnResizer widths={widths} onChange={setWidths} height={size.rows * 37} />
+          <ColumnResizer widths={widths} onWidthsChange={setWidths} height={size.rows * 37} />
         </div>
       </div>
     </div>
@@ -568,7 +568,7 @@ export function ImageToolsDemo() {
         <ImageFrame width={size.width} height={size.height} selected={sel} maxWidth={480} onResize={setSize}>
           <span style={{ position: "relative", display: "block", width: size.width, height: size.height }}>
             <img src={IMG} alt={alt.decorative ? "" : alt.value} draggable={false} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-            {crop && <CropOverlay crop={crop} imageWidth={size.width} imageHeight={size.height} onChange={setCrop} onCancel={() => setCrop(null)} onDone={() => setCrop(null)} />}
+            {crop && <CropOverlay crop={crop} imageWidth={size.width} imageHeight={size.height} onCropChange={setCrop} onCancel={() => setCrop(null)} onDone={() => setCrop(null)} />}
           </span>
         </ImageFrame>
       </div>

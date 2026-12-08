@@ -42,7 +42,10 @@ const LABEL_ICON: Record<AddressLabel, ShopIconName> = { Home: "home", Work: "br
 export interface AddressListProps {
   addresses: Address[];
   value: string | null;
-  onChange: (id: string) => void;
+  /** Called with the id of the address the user picks. */
+  onValueChange?: (id: string) => void;
+  /** @deprecated Use `onValueChange`. */
+  onChange?: (id: string) => void;
   onEdit?: (a: Address) => void;
   onAdd?: () => void;
   /** Address ids that can't be delivered to, with reasons. */
@@ -52,7 +55,8 @@ export interface AddressListProps {
 }
 
 /** Saved addresses as radio cards (arrow keys move between them), with Edit and "Add a new address". */
-export function AddressList({ addresses, value, onChange, onEdit, onAdd, undeliverable = {}, legend = "Delivery address", className }: AddressListProps) {
+export function AddressList({ addresses, value, onValueChange, onChange: onChangeDeprecated, onEdit, onAdd, undeliverable = {}, legend = "Delivery address", className }: AddressListProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const shop = useShop();
   const name = useId();
   return (
@@ -386,14 +390,18 @@ export interface DeliverySlotPickerProps {
   days: DeliveryDay[];
   slots: Record<string, DeliverySlot[]>;
   value: { day: string; slot: string | null };
-  onChange: (v: { day: string; slot: string | null }) => void;
+  /** Called with the new `{ day, slot }` when the user picks a day or a slot. */
+  onValueChange?: (v: { day: string; slot: string | null }) => void;
+  /** @deprecated Use `onValueChange`. */
+  onChange?: (v: { day: string; slot: string | null }) => void;
   dayLegend?: string;
   timeLegend?: string;
   className?: string;
 }
 
 /** Day chips then time slots, both as native radio groups. Booked slots are disabled and say so; fees are shown. */
-export function DeliverySlotPicker({ days, slots, value, onChange, dayLegend = "Delivery day", timeLegend = "Time", className }: DeliverySlotPickerProps) {
+export function DeliverySlotPicker({ days, slots, value, onValueChange, onChange: onChangeDeprecated, dayLegend = "Delivery day", timeLegend = "Time", className }: DeliverySlotPickerProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const shop = useShop();
   const id = useId();
   const list = slots[value.day] ?? [];

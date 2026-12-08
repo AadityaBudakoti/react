@@ -95,15 +95,17 @@ export interface AutocorrectUndoProps {
   onUndo: () => void;
   /** Stop correcting this word (adds an exception). */
   onStop?: () => void;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
  * Small hint after an autocorrection ("teh" → "the"): Undo, or stop correcting it.
  * Never takes focus — typing continues; Cmd/Ctrl+Z is still the fast path.
  */
-export function AutocorrectUndo({ open, onOpenChange, rect, from, to, onUndo, onStop }: AutocorrectUndoProps) {
+export function AutocorrectUndo({ open, onOpenChange, rect, from, to, onUndo, onStop, className }: AutocorrectUndoProps) {
   return (
-    <AnchoredPopover rect={rect} open={open} onOpenChange={onOpenChange} side="bottom" align="start" label="Autocorrect" className="lk-acundo">
+    <AnchoredPopover rect={rect} open={open} onOpenChange={onOpenChange} side="bottom" align="start" label="Autocorrect" className={cx("lk-acundo", className)}>
       <div className="lk-acundo__row">
         <span className="lk-acundo__text">
           <s>{from}</s> → <b>{to}</b>

@@ -20,12 +20,14 @@ export interface PresencePopoverProps {
   following?: string | null;
   onFollowChange?: (id: string | null) => void;
   max?: number;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 const STATUS: Record<PresenceStatus, string> = { editing: "Editing", viewing: "Viewing", idle: "Away" };
 
 /** Avatar stack that opens a list of who's here, with Go To and Follow. */
-export function PresencePopover({ people, onGoTo, following, onFollowChange, max = 3 }: PresencePopoverProps) {
+export function PresencePopover({ people, onGoTo, following, onFollowChange, max = 3, className }: PresencePopoverProps) {
   const others = people.filter((p) => !p.isYou);
   const me = people.find((p) => p.isYou);
   const headId = useId();
@@ -33,7 +35,7 @@ export function PresencePopover({ people, onGoTo, following, onFollowChange, max
     <Popover
       label="People in this document"
       align="end"
-      className="lk-presence"
+      className={cx("lk-presence", className)}
       content={
         <div className="lk-presence__body">
           <p id={headId} className="lk-presence__head">
@@ -96,6 +98,8 @@ export interface ModeSwitcherProps {
   onValueChange: (m: EditMode) => void;
   /** Modes the current user's role allows. */
   allowed?: EditMode[];
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 const MODES: Record<EditMode, { label: string; hint: string; d: string }> = {
@@ -105,7 +109,7 @@ const MODES: Record<EditMode, { label: string; hint: string; d: string }> = {
 };
 
 /** Editing / Suggesting / Viewing switcher (Google Docs' mode menu). */
-export function ModeSwitcher({ value, onValueChange, allowed = ["editing", "suggesting", "viewing"] }: ModeSwitcherProps) {
+export function ModeSwitcher({ value, onValueChange, allowed = ["editing", "suggesting", "viewing"], className }: ModeSwitcherProps) {
   const items: MenuEntry[] = (Object.keys(MODES) as EditMode[]).map((m) => ({
     label: `${MODES[m].label} — ${MODES[m].hint}`,
     disabled: !allowed.includes(m),
@@ -113,7 +117,7 @@ export function ModeSwitcher({ value, onValueChange, allowed = ["editing", "sugg
     onSelect: () => onValueChange(m),
   }));
   return (
-    <DropdownMenu items={items} align="end">
+    <DropdownMenu className={className} items={items} align="end">
       <button type="button" className="lk-mode lk-focusable" data-mode={value} aria-label={`Mode: ${MODES[value].label}`}>
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={MODES[value].d} /></svg>
         <span>{MODES[value].label}</span>

@@ -193,6 +193,8 @@ export interface LikeComposerProps {
   rosesLeft?: number;
   maxComment?: number;
   contained?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
@@ -200,7 +202,7 @@ export interface LikeComposerProps {
  * more replies, so the field is right there and focused). Optionally send it as a
  * rose, which puts it at the top of their list.
  */
-export function LikeComposer({ open, onOpenChange, profile, target, onSend, rosesLeft, maxComment = 140, contained }: LikeComposerProps) {
+export function LikeComposer({ open, onOpenChange, profile, target, onSend, rosesLeft, maxComment = 140, contained, className }: LikeComposerProps) {
   const [comment, setComment] = useState("");
   const [rose, setRose] = useState(false);
   const id = useId();
@@ -220,11 +222,11 @@ export function LikeComposer({ open, onOpenChange, profile, target, onSend, rose
     const t2 = setTimeout(go, 320);
     return () => (clearTimeout(t1), clearTimeout(t2));
   }, [open, target]);
-  if (!profile || !target) return <BottomSheet open={false} onOpenChange={onOpenChange} title="Send a like" contained={contained}>{null}</BottomSheet>;
+  if (!profile || !target) return <BottomSheet className={className} open={false} onOpenChange={onOpenChange} title="Send a like" contained={contained}>{null}</BottomSheet>;
   const first = profile.members[0]?.name ?? "";
   const name = profileName(profile);
   return (
-    <BottomSheet open={open} onOpenChange={onOpenChange} title={`Like ${name}`} detents={[0.72]} contained={contained}>
+    <BottomSheet className={className} open={open} onOpenChange={onOpenChange} title={`Like ${name}`} detents={[0.72]} contained={contained}>
       <form
         className="lkd-compose"
         onSubmit={(e) => {

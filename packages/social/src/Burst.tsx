@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { useReducedMotion } from "@lib/react";
+import { useReducedMotion, cx } from "@lib/react";
 import { Icon } from "./icons";
 import type { IconName } from "./icons";
 import "./social.css";
@@ -16,6 +16,8 @@ export interface BurstProps {
   icon?: IconName;
   color?: string;
   count?: number;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
@@ -23,7 +25,7 @@ export interface BurstProps {
  * ring of small particles that fly out and fade (button press). Pointer-transparent.
  * With reduced motion it shows a brief, static fade instead.
  */
-export function Burst({ trigger, x, y, kind = "particles", icon = "heart", color = "#ff2d55", count = 7 }: BurstProps) {
+export function Burst({ trigger, x, y, kind = "particles", icon = "heart", color = "#ff2d55", count = 7, className }: BurstProps) {
   const reduced = useReducedMotion();
   const [shots, setShots] = useState<Array<{ id: number; x?: number; y?: number; seed: number }>>([]);
   useEffect(() => {
@@ -36,7 +38,7 @@ export function Burst({ trigger, x, y, kind = "particles", icon = "heart", color
   }, [trigger]);
 
   return (
-    <span className="lks-burst" aria-hidden="true">
+    <span className={cx("lks-burst", className)} aria-hidden="true">
       <AnimatePresence>
         {shots.map((s) => {
           const pos = { left: s.x ?? "50%", top: s.y ?? "50%" };

@@ -25,6 +25,8 @@ export interface SpellingPopoverProps {
   focusOnOpen?: boolean;
   /** Called after any action, so you can return focus to the document. */
   onDone?: () => void;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** Spelling & grammar suggestion popover, anchored to the flagged word. */
@@ -40,7 +42,7 @@ export function SpellingPopover({
   kind = "spelling",
   message,
   focusOnOpen,
-  onDone,
+  onDone, className
 }: SpellingPopoverProps) {
   const listRef = useRef<HTMLDivElement>(null);
   const shown = suggestions.filter((s) => s && s !== word).slice(0, 5);
@@ -79,7 +81,7 @@ export function SpellingPopover({
   };
 
   return (
-    <AnchoredPopover rect={rect} open={open} onOpenChange={onOpenChange} side="bottom" align="start" label={`Suggestions for ${word}`} className="lk-spell">
+    <AnchoredPopover rect={rect} open={open} onOpenChange={onOpenChange} side="bottom" align="start" label={`Suggestions for ${word}`} className={cx("lk-spell", className)}>
       <div ref={listRef} onKeyDown={onKeyDown}>
         <p className="lk-spell__head">
           <span className={cx("lk-spell__word", kind === "grammar" && "lk-spell__word--grammar")}>{word}</span>

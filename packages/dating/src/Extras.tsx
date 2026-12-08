@@ -27,14 +27,18 @@ export const DEFAULT_MOODS: Mood[] = [
 export interface MoodPickerProps {
   moods?: Mood[];
   value: string | null;
-  onChange: (id: string | null) => void;
+  /** Called with the chosen mood id, or null when cleared. */
+  onValueChange?: (id: string | null) => void;
+  /** @deprecated Use `onValueChange`. */
+  onChange?: (id: string | null) => void;
   /** "Shows for 24 hours". */
   note?: string;
   className?: string;
 }
 
 /** A status for how you feel right now, shown on your profile nearby. Radios as tiles, plus Clear. */
-export function MoodPicker({ moods = DEFAULT_MOODS, value, onChange, note = "Shows on your profile for 24 hours.", className }: MoodPickerProps) {
+export function MoodPicker({ moods = DEFAULT_MOODS, value, onValueChange, onChange: onChangeDeprecated, note = "Shows on your profile for 24 hours.", className }: MoodPickerProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const id = useId();
   return (
     <fieldset className={cx("lkd-mood", className)}>
@@ -289,7 +293,10 @@ export interface Plan {
 export interface PlanCardsProps {
   plans: Plan[];
   value: string;
-  onChange: (id: string) => void;
+  /** Called with the id of the plan the user picks. */
+  onValueChange?: (id: string) => void;
+  /** @deprecated Use `onValueChange`. */
+  onChange?: (id: string) => void;
   onContinue: (plan: Plan) => void;
   locale?: string;
   /** Small print under the button (renewal, cancel anytime). */
@@ -302,7 +309,8 @@ export interface PlanCardsProps {
  * text, not colour), a “Most popular” badge. The button repeats exactly what you'll
  * pay, and the renewal terms sit right under it.
  */
-export function PlanCards({ plans, value, onChange, onContinue, locale, terms = "Renews automatically. Cancel anytime in Settings.", className }: PlanCardsProps) {
+export function PlanCards({ plans, value, onValueChange, onChange: onChangeDeprecated, onContinue, locale, terms = "Renews automatically. Cancel anytime in Settings.", className }: PlanCardsProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const id = useId();
   const cur = plans.find((p) => p.id === value) ?? plans[0]!;
   const fmt = (p: Plan) => new Intl.NumberFormat(locale, { style: "currency", currency: p.currency, maximumFractionDigits: p.price % 1 ? 2 : 0 }).format(p.price);

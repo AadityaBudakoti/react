@@ -91,8 +91,14 @@ export function WishlistButton({ saved, onSavedChange, name, size = 36, variant 
 /* ================================================================== add / stepper */
 
 export interface AddButtonProps {
-  quantity: number;
-  onQuantityChange: (q: number) => void;
+  /** Quantity in the cart; 0 shows the Add button, more shows the − n + stepper. */
+  value?: number;
+  /** Called with the new quantity (0 removes it). */
+  onValueChange?: (q: number) => void;
+  /** @deprecated Use `value`. */
+  quantity?: number;
+  /** @deprecated Use `onValueChange`. */
+  onQuantityChange?: (q: number) => void;
   /** Product name for labels. */
   name: string;
   /** Upper limit (stock or per-order cap). */
@@ -111,9 +117,11 @@ export interface AddButtonProps {
  * after adding, back to "Add" after the last one goes). Counts are announced.
  */
 export const AddButton = forwardRef<HTMLButtonElement, AddButtonProps>(function AddButton(
-  { quantity, onQuantityChange, name, max = 99, label = "Add", size = "md", variant = "outline", disabled, className },
+  { value, onValueChange, quantity: quantityDeprecated, onQuantityChange: onQuantityChangeDeprecated, name, max = 99, label = "Add", size = "md", variant = "outline", disabled, className },
   ref,
 ) {
+  const quantity = value ?? quantityDeprecated ?? 0;
+  const onQuantityChange = onValueChange ?? onQuantityChangeDeprecated ?? (() => {});
   const reduced = useReducedMotion();
   const plus = useRef<HTMLButtonElement>(null);
   const add = useRef<HTMLButtonElement | null>(null);
@@ -282,13 +290,13 @@ export function ProductCard({ product: p, variant = "grid", onOpen, href, quanti
         <StockNote stock={p.stock} onNotify={onNotify ? () => onNotify(p) : undefined} notified={notified} />
         {variant !== "compact" && onQuantityChange && !out && (
           <span className="lkc-card__actions">
-            <AddButton quantity={quantity ?? 0} onQuantityChange={(q) => onQuantityChange(q, p, img.current)} name={p.title} max={Math.min(p.maxQty ?? 99, p.stock ?? 99)} />
+            <AddButton value={quantity ?? 0} onValueChange={(q) => onQuantityChange(q, p, img.current)} name={p.title} max={Math.min(p.maxQty ?? 99, p.stock ?? 99)} />
           </span>
         )}
         {variant === "compact" && onQuantityChange && !out && (
           // After the title and price in reading order; placed over the photo's corner by CSS.
           <span className="lkc-card__addfloat">
-            <AddButton size="sm" quantity={quantity ?? 0} onQuantityChange={(q) => onQuantityChange(q, p, img.current)} name={p.title} max={Math.min(p.maxQty ?? 99, p.stock ?? 99)} />
+            <AddButton size="sm" value={quantity ?? 0} onValueChange={(q) => onQuantityChange(q, p, img.current)} name={p.title} max={Math.min(p.maxQty ?? 99, p.stock ?? 99)} />
           </span>
         )}
         {variant === "row" && onSavedChange && <WishlistButton className="lkc-card__wishrow" variant="plain" saved={!!saved} onSavedChange={(v) => onSavedChange(v, p)} name={p.title} size={36} />}
@@ -310,13 +318,17 @@ export interface SwatchOption {
 export interface SwatchPickerProps {
   options: SwatchOption[];
   value: string | null;
-  onChange: (id: string) => void;
+  /** Called with the id of the swatch the user picks. */
+  onValueChange?: (id: string) => void;
+  /** @deprecated Use `onValueChange`. */
+  onChange?: (id: string) => void;
   label?: string;
   className?: string;
 }
 
 /** Colour choice: native radios (arrow keys for free), the chosen name shown beside the label. */
-export function SwatchPicker({ options, value, onChange, label = "Colour", className }: SwatchPickerProps) {
+export function SwatchPicker({ options, value, onValueChange, onChange: onChangeDeprecated, label = "Colour", className }: SwatchPickerProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const name = useId();
   const current = options.find((o) => o.id === value);
   return (
@@ -352,7 +364,10 @@ export interface SizeOption {
 export interface SizePickerProps {
   options: SizeOption[];
   value: string | null;
-  onChange: (id: string) => void;
+  /** Called with the id of the size the user picks. */
+  onValueChange?: (id: string) => void;
+  /** @deprecated Use `onValueChange`. */
+  onChange?: (id: string) => void;
   label?: string;
   onSizeGuide?: () => void;
   /** Error to show (e.g. "Select a size" after Add without one). */
@@ -361,7 +376,8 @@ export interface SizePickerProps {
 }
 
 /** Size chips as native radios. Sold-out sizes are struck and skipped; the guide link sits with the legend. */
-export function SizePicker({ options, value, onChange, label = "Size", onSizeGuide, error, className }: SizePickerProps) {
+export function SizePicker({ options, value, onValueChange, onChange: onChangeDeprecated, label = "Size", onSizeGuide, error, className }: SizePickerProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const name = useId();
   const errId = useId();
   const reduced = useReducedMotion();

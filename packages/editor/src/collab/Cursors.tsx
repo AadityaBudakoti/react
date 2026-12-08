@@ -92,13 +92,15 @@ export interface CursorEdgeMarkersProps {
   onJump: (personId: string) => void;
   /** Which edge. Put the "top" one first inside the scroll container and the "bottom" one last. */
   side: "top" | "bottom";
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
  * “Priya ↑ / Marcus ↓” pills for collaborators outside the visible area. Render it
  * as a direct child of the scroll container (it uses sticky positioning).
  */
-export function CursorEdgeMarkers({ cursors, viewport, onJump, side }: CursorEdgeMarkersProps) {
+export function CursorEdgeMarkers({ cursors, viewport, onJump, side, className }: CursorEdgeMarkersProps) {
   const reduced = useReducedMotion();
   const above = cursors.filter((c) => c.caret && c.caret.y + c.caret.height < viewport.top + 4);
   const below = cursors.filter((c) => c.caret && c.caret.y > viewport.top + viewport.height - 20);
@@ -118,7 +120,7 @@ export function CursorEdgeMarkers({ cursors, viewport, onJump, side }: CursorEdg
     </motion.button>
   );
   return (
-    <div className="lk-cursor-edge" data-side={side}>
+    <div className={cx("lk-cursor-edge", className)} data-side={side}>
       <AnimatePresence>{side === "top" ? above.map((c) => pill(c, "up")) : below.map((c) => pill(c, "down"))}</AnimatePresence>
     </div>
   );

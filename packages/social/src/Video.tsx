@@ -103,6 +103,8 @@ export interface VerticalVideoProps {
   /** Live broadcast: hides the scrubber, shows viewers, a comment stream and floating hearts. */
   live?: { viewers: number; comments: LiveComment[]; onSend?: (t: string) => void };
   locale?: string;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
@@ -177,7 +179,7 @@ export function VerticalVideo(props: VerticalVideoProps) {
   return (
     <div
       ref={root}
-      className="lks-vv"
+      className={cx("lks-vv", props.className)}
       style={{ background }}
       tabIndex={-1}
       onKeyDown={(e) => {
@@ -270,7 +272,7 @@ export function VerticalVideo(props: VerticalVideoProps) {
           </AnimatePresence>
         </span>
         <span className="lks-vv__act">
-          <LikeButton liked={like.on} onPress={() => like.toggle()} failed={like.failed} celebrate={celebrate} size={32} label={`Like, ${fullCount(like.count, "like", "likes", locale)}`} />
+          <LikeButton liked={like.on} onClick={() => like.toggle()} failed={like.failed} celebrate={celebrate} size={32} label={`Like, ${fullCount(like.count, "like", "likes", locale)}`} />
           <RollingCount className="lks-vv__n" value={like.count} locale={locale} />
         </span>
         {onComment && (

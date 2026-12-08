@@ -108,10 +108,12 @@ export interface WordCountDialogProps {
   showInStatusBar?: boolean;
   onShowInStatusBarChange?: (v: boolean) => void;
   locale?: string;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** Word count, split into selection and whole document when there's a selection. */
-export function WordCountDialog({ open, onOpenChange, stats, showInStatusBar, onShowInStatusBarChange, locale }: WordCountDialogProps) {
+export function WordCountDialog({ open, onOpenChange, stats, showInStatusBar, onShowInStatusBarChange, locale, className }: WordCountDialogProps) {
   const n = (v: number) => v.toLocaleString(locale);
   const sel = stats.selection;
   const rows: Array<[string, number, number | undefined]> = [
@@ -122,7 +124,7 @@ export function WordCountDialog({ open, onOpenChange, stats, showInStatusBar, on
     ["Pages", stats.pages, undefined],
   ];
   return (
-    <Dialog open={open} onOpenChange={onOpenChange} title="Word Count" width={400} footer={<Button magnetic={false} onClick={() => onOpenChange(false)}>Done</Button>}>
+    <Dialog className={className} open={open} onOpenChange={onOpenChange} title="Word Count" width={400} footer={<Button magnetic={false} onClick={() => onOpenChange(false)}>Done</Button>}>
       <table className="lk-wc">
         <thead>
           <tr>
@@ -204,15 +206,17 @@ export interface UnsavedChangesDialogProps {
   onDontSave: () => void;
   /** Saving in progress (keeps the dialog open). */
   saving?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
  * Close with unsaved changes, in Apple's order: Don't Save on the left, Cancel and
  * Save on the right; Save is the default (Enter) and Esc cancels.
  */
-export function UnsavedChangesDialog({ open, onOpenChange, documentName, onSave, onDontSave, saving }: UnsavedChangesDialogProps) {
+export function UnsavedChangesDialog({ open, onOpenChange, documentName, onSave, onDontSave, saving, className }: UnsavedChangesDialogProps) {
   return (
-    <Dialog
+    <Dialog className={className}
       open={open}
       onOpenChange={(o) => !saving && onOpenChange(o)}
       title={`Save changes to “${documentName}” before closing?`}

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Dialog, Kbd } from "@lib/react";
+import { Dialog, Kbd, cx } from "@lib/react";
 import "./shortcuts.css";
 
 export interface ShortcutGroup {
@@ -11,10 +11,12 @@ export interface ShortcutSheetProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   groups: ShortcutGroup[];
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** Searchable keyboard shortcut reference, rendered for the user's platform (⌘ vs Ctrl). */
-export function ShortcutSheet({ open, onOpenChange, groups }: ShortcutSheetProps) {
+export function ShortcutSheet({ open, onOpenChange, groups, className }: ShortcutSheetProps) {
   const [q, setQ] = useState("");
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
@@ -24,7 +26,7 @@ export function ShortcutSheet({ open, onOpenChange, groups }: ShortcutSheetProps
       .filter((g) => g.items.length);
   }, [groups, q]);
   return (
-    <Dialog open={open} onOpenChange={onOpenChange} title="Keyboard Shortcuts" width={640} className="lk-shortcuts" onAfterClose={() => setQ("")}>
+    <Dialog open={open} onOpenChange={onOpenChange} title="Keyboard Shortcuts" width={640} className={cx("lk-shortcuts", className)} onAfterClose={() => setQ("")}>
       <input className="lk-shortcuts__search" placeholder="Search shortcuts" aria-label="Search shortcuts" value={q} onChange={(e) => setQ(e.target.value)} autoFocus data-autofocus />
       <div className="lk-shortcuts__cols">
         {filtered.length === 0 && <p className="lk-shortcuts__empty">No shortcuts match “{q}”</p>}

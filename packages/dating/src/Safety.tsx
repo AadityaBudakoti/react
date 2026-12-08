@@ -39,6 +39,8 @@ export interface ReportFlowProps {
   /** Shown on the last step, e.g. a link to local help lines. */
   help?: ReactNode;
   contained?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
@@ -46,7 +48,7 @@ export interface ReportFlowProps {
  * already on, then a calm confirmation that says what happens next and that they
  * won't be told. Each step moves focus to its heading.
  */
-export function ReportFlow({ open, onOpenChange, name, reasons = DEFAULT_REPORT_REASONS, onSubmit, help, contained }: ReportFlowProps) {
+export function ReportFlow({ open, onOpenChange, name, reasons = DEFAULT_REPORT_REASONS, onSubmit, help, contained , className }: ReportFlowProps) {
   const [step, setStep] = useState(0);
   const [reason, setReason] = useState<string | null>(null);
   const [details, setDetails] = useState("");
@@ -71,7 +73,7 @@ export function ReportFlow({ open, onOpenChange, name, reasons = DEFAULT_REPORT_
   const r = reasons.find((x) => x.id === reason);
   return (
     <InFrame contained={contained}>
-      <BottomSheet open={open} onOpenChange={onOpenChange} title={`Report ${name}`} hideTitle detents={[0.9]} contained={contained}>
+      <BottomSheet className={className} open={open} onOpenChange={onOpenChange} title={`Report ${name}`} hideTitle detents={[0.9]} contained={contained}>
         <div className="lkd-report">
           <p className="lkd-report__step" aria-hidden="true">
             Step {Math.min(step + 1, 3)} of 3
@@ -185,10 +187,12 @@ export interface ShareDateSheetProps {
   /** Sends the summary to your contact. Defaults to the system share sheet, then copying. */
   onShare?: (text: string, plan: DatePlan) => void | Promise<void>;
   contained?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** Tell a friend who you're meeting, where and when, in one message. Fields are labelled, required ones say so, and the summary is shown before sending. */
-export function ShareDateSheet({ open, onOpenChange, withName = "", onShare, contained }: ShareDateSheetProps) {
+export function ShareDateSheet({ open, onOpenChange, withName = "", onShare, contained , className }: ShareDateSheetProps) {
   const [plan, setPlan] = useState<DatePlan>({ with: withName, where: "", when: "", contact: "" });
   const [errs, setErrs] = useState<Partial<Record<keyof DatePlan, string>>>({});
   const [said, setSaid] = useState("");
@@ -233,7 +237,7 @@ export function ShareDateSheet({ open, onOpenChange, withName = "", onShare, con
   );
   return (
     <InFrame contained={contained}>
-      <BottomSheet open={open} onOpenChange={onOpenChange} title="Share my date" detents={[0.92]} contained={contained}>
+      <BottomSheet className={className} open={open} onOpenChange={onOpenChange} title="Share my date" detents={[0.92]} contained={contained}>
         <form
           className="lkd-share"
           noValidate

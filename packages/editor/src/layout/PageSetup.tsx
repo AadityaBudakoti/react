@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useState } from "react";
-import { Button, Checkbox, Dialog, NumberField, SegmentedControl } from "@lib/react";
+import { Button, Checkbox, Dialog, NumberField, SegmentedControl, cx } from "@lib/react";
 import { PX, fromPx, toPx } from "./units";
 import type { Unit } from "./units";
 import "./layout.css";
@@ -51,10 +51,12 @@ export interface PageSetupDialogProps {
   onApply: (v: PageSetupValue) => void;
   unit: Unit;
   onUnitChange?: (u: Unit) => void;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** Paper size, orientation and margins with a live page thumbnail. */
-export function PageSetupDialog({ open, onOpenChange, value, onApply, unit, onUnitChange }: PageSetupDialogProps) {
+export function PageSetupDialog({ open, onOpenChange, value, onApply, unit, onUnitChange, className }: PageSetupDialogProps) {
   const [draft, setDraft] = useState(value);
   const marginsId = useId();
   useEffect(() => {
@@ -85,7 +87,7 @@ export function PageSetupDialog({ open, onOpenChange, value, onApply, unit, onUn
   const k = box / Math.max(pw, ph);
 
   return (
-    <Dialog
+    <Dialog className={className}
       open={open}
       onOpenChange={onOpenChange}
       title="Page Setup"
@@ -129,9 +131,9 @@ export function PageSetupDialog({ open, onOpenChange, value, onApply, unit, onUn
           <div className="lk-pagesetup__row">
             <span>Size</span>
             <span className="lk-pagesetup__pair">
-              <NumberField aria-label="Width" size={3} value={r(draft.width)} step={step} min={r(PX.in * 2)} max={r(PX.in * 48)} unit={unit} onValueChange={(v) => setDraft((d) => ({ ...d, width: toPx(v, unit) }))} />
+              <NumberField aria-label="Width" width={3} value={r(draft.width)} step={step} min={r(PX.in * 2)} max={r(PX.in * 48)} unit={unit} onValueChange={(v) => setDraft((d) => ({ ...d, width: toPx(v, unit) }))} />
               <span aria-hidden="true">×</span>
-              <NumberField aria-label="Height" size={3} value={r(draft.height)} step={step} min={r(PX.in * 2)} max={r(PX.in * 48)} unit={unit} onValueChange={(v) => setDraft((d) => ({ ...d, height: toPx(v, unit) }))} />
+              <NumberField aria-label="Height" width={3} value={r(draft.height)} step={step} min={r(PX.in * 2)} max={r(PX.in * 48)} unit={unit} onValueChange={(v) => setDraft((d) => ({ ...d, height: toPx(v, unit) }))} />
             </span>
           </div>
           <div className="lk-pagesetup__row">
@@ -150,10 +152,10 @@ export function PageSetupDialog({ open, onOpenChange, value, onApply, unit, onUn
           <div className="lk-pagesetup__row lk-pagesetup__row--top">
             <span id={marginsId}>Margins</span>
             <div className="lk-pagesetup__margins" role="group" aria-labelledby={marginsId}>
-              <NumberField label="Top" size={3} value={r(m.top)} step={step} min={0} unit={unit} onValueChange={setMargin("top")} />
-              <NumberField label="Bottom" size={3} value={r(m.bottom)} step={step} min={0} unit={unit} onValueChange={setMargin("bottom")} />
-              <NumberField label="Left" size={3} value={r(m.left)} step={step} min={0} unit={unit} onValueChange={setMargin("left")} />
-              <NumberField label="Right" size={3} value={r(m.right)} step={step} min={0} unit={unit} onValueChange={setMargin("right")} />
+              <NumberField label="Top" width={3} value={r(m.top)} step={step} min={0} unit={unit} onValueChange={setMargin("top")} />
+              <NumberField label="Bottom" width={3} value={r(m.bottom)} step={step} min={0} unit={unit} onValueChange={setMargin("bottom")} />
+              <NumberField label="Left" width={3} value={r(m.left)} step={step} min={0} unit={unit} onValueChange={setMargin("left")} />
+              <NumberField label="Right" width={3} value={r(m.right)} step={step} min={0} unit={unit} onValueChange={setMargin("right")} />
             </div>
           </div>
           {onUnitChange && (
@@ -204,6 +206,8 @@ export interface ColumnsPickerProps {
   unit: Unit;
   /** Text column width, to cap the count/gap. */
   textWidth: number;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 const PRESETS: Array<{ id: string; label: string; v: Partial<ColumnsValue>; cols: number[] }> = [
@@ -215,13 +219,13 @@ const PRESETS: Array<{ id: string; label: string; v: Partial<ColumnsValue>; cols
 ];
 
 /** Column layout presets plus count, gutter and a divider line. */
-export function ColumnsPicker({ value, onValueChange, unit, textWidth }: ColumnsPickerProps) {
+export function ColumnsPicker({ value, onValueChange, unit, textWidth, className }: ColumnsPickerProps) {
   const r = (px: number) => Number(fromPx(px, unit).toFixed(unit === "in" ? 2 : 1));
   const minCol = PX.in * 0.75;
   const maxCount = Math.max(1, Math.min(10, Math.floor((textWidth + value.gap) / (minCol + value.gap))));
   const activeId = value.count === 1 ? "1" : value.count === 2 ? (value.preset === "left" ? "left" : value.preset === "right" ? "right" : "2") : value.count === 3 && value.preset !== "left" && value.preset !== "right" ? "3" : null;
   return (
-    <div className="lk-columns">
+    <div className={cx("lk-columns", className)}>
       <div className="lk-columns__presets" role="radiogroup" aria-label="Columns">
         {PRESETS.map((p) => (
           <button

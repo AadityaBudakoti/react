@@ -10,7 +10,10 @@ import "./editor.css";
 
 export interface PhotoGridProps {
   photos: DatingPhoto[];
-  onChange: (photos: DatingPhoto[]) => void;
+  /** Called with the updated photo list after an add, remove or reorder. */
+  onPhotosChange?: (photos: DatingPhoto[]) => void;
+  /** @deprecated Use `onPhotosChange`. */
+  onChange?: (photos: DatingPhoto[]) => void;
   /** A file was picked for an empty slot. */
   onAdd?: (file: File) => void;
   /** Total slots (default 6). */
@@ -34,7 +37,8 @@ const move = <T,>(a: T[], from: number, to: number) => {
  * which works with any input. Empty slots open the file picker. Each move is
  * announced (“Moved to position 2 of 4”).
  */
-export function PhotoGrid({ photos, onChange, onAdd, slots = 6, min = 2, contained, className }: PhotoGridProps) {
+export function PhotoGrid({ photos, onPhotosChange, onChange: onChangeDeprecated, onAdd, slots = 6, min = 2, contained, className }: PhotoGridProps) {
+  const onChange = onPhotosChange ?? onChangeDeprecated ?? (() => {});
   const [menu, setMenu] = useState<number | null>(null);
   const dragged = useRef(false);
   const [said, setSaid] = useState("");
@@ -196,7 +200,10 @@ export interface PromptEditorProps {
   /** Questions to choose from. */
   questions: string[];
   value: DatingPrompt[];
-  onChange: (v: DatingPrompt[]) => void;
+  /** Called with the updated list of prompts. */
+  onValueChange?: (v: DatingPrompt[]) => void;
+  /** @deprecated Use `onValueChange`. */
+  onChange?: (v: DatingPrompt[]) => void;
   max?: number;
   maxAnswer?: number;
   contained?: boolean;
@@ -208,7 +215,8 @@ export interface PromptEditorProps {
  * Edit and Remove; “Add a prompt” opens a sheet: choose a question, then write the
  * answer with a counter. Questions already used aren't offered again.
  */
-export function PromptEditor({ questions, value, onChange, max = 3, maxAnswer = 150, contained, className }: PromptEditorProps) {
+export function PromptEditor({ questions, value, onValueChange, onChange: onChangeDeprecated, max = 3, maxAnswer = 150, contained, className }: PromptEditorProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<DatingPrompt | null>(null);
   const [q, setQ] = useState<string | null>(null);

@@ -94,7 +94,7 @@ export function LargeTitleBarDemo() {
         title="Messages"
         scrollRef={scroller}
         trailing={<Pressable aria-label="New message"><Icon name="edit" size={22} /></Pressable>}
-        accessory={<SearchField value={q} onChange={setQ} label="Search conversations" />}
+        accessory={<SearchField value={q} onValueChange={setQ} label="Search conversations" />}
       />
       <div style={{ padding: "8px 16px 40px", display: "grid", gap: 10 }}>
         {Array.from({ length: 14 }, (_, i) => (
@@ -121,7 +121,7 @@ export function LikeButtonDemo() {
   const like = useOptimisticToggle(false, 99, () => new Promise((r) => setTimeout(r, 300)));
   return (
     <div style={row}>
-      <LikeButton liked={like.on} onPress={() => like.toggle()} failed={like.failed} size={36} />
+      <LikeButton liked={like.on} onClick={() => like.toggle()} failed={like.failed} size={36} />
       <strong style={{ fontSize: 20, fontVariantNumeric: "tabular-nums" }}>
         <RollingCount value={like.count} label="likes" />
       </strong>
@@ -138,7 +138,7 @@ export function ReactionButtonDemo() {
         <span><strong>Lucas Ferreira</strong> moved the team lunch to Friday.</span>
       </div>
       <div style={row}>
-        <ReactionButton value={reaction} onChange={setReaction} idleIcon="smile" />
+        <ReactionButton value={reaction} onValueChange={setReaction} idleIcon="smile" />
         <span style={muted}>{reaction ? "You reacted" : "Tap, or press and slide"}</span>
       </div>
     </div>
@@ -165,7 +165,7 @@ export function FollowButtonDemo() {
         <div key={i} style={row}>
           <Avatar person={who[i]!} size={36} />
           <span style={{ flex: 1 }}>{who[i]!.name}</span>
-          <FollowButton size="sm" name={who[i]!.name} state={s} privateAccount={i === 3} onChange={(n) => setStates((a) => a.map((x, j) => (j === i ? n : x)))} />
+          <FollowButton size="sm" name={who[i]!.name} state={s} privateAccount={i === 3} onStateChange={(n) => setStates((a) => a.map((x, j) => (j === i ? n : x)))} />
         </div>
       ))}
       <div style={row}>
@@ -260,7 +260,7 @@ export function ProfileHeaderDemo() {
         mutuals={{ people: [people.theo!, people.ava!, people.kenji!], total: 14 }}
         actions={
           <>
-            <FollowButton block name="Mira Holt" state={follow} onChange={setFollow} />
+            <FollowButton block name="Mira Holt" state={follow} onStateChange={setFollow} />
             <PillButton block>Message</PillButton>
           </>
         }
@@ -336,7 +336,7 @@ export function StoryViewerDemo({ thumb }: DemoProps) {
         <StoryTray items={storyUsers.map((u) => ({ person: u.person, ring: "new" as RingState }))} onOpen={setOpen} />
         <p style={{ ...muted, padding: 16 }}>Tap a ring. In the viewer: tap sides, hold to pause, swipe sideways for the next person, swipe down to close.</p>
       </div>
-      <StoryViewer contained open={open !== null} users={storyUsers} startUser={open ?? 0} now={NOW} onClose={() => setOpen(null)} onReply={(u) => toast({ title: `Reply sent to ${u.person.handle}` })} />
+      <StoryViewer contained open={open !== null} users={storyUsers} startUser={open ?? 0} now={NOW} onOpenChange={() => setOpen(null)} onReply={(u) => toast({ title: `Reply sent to ${u.person.handle}` })} />
     </div>
   );
 }
@@ -379,7 +379,7 @@ export function SearchFieldDemo() {
   const [q, setQ] = useState("");
   return (
     <div style={{ ...col, width: 340 }}>
-      <SearchField value={q} onChange={setQ} placeholder="Search" label="Search people" />
+      <SearchField value={q} onValueChange={setQ} placeholder="Search" label="Search people" />
       <p style={muted}>{q ? `Searching for “${q}”` : "Cancel appears while focused, like iOS."}</p>
     </div>
   );
@@ -441,7 +441,7 @@ export function MessageThreadDemo() {
           onDelete={(m) => setMsgs((ms) => ms.map((x) => (x.id === m.id ? { ...x, deleted: true } : x)))}
         />
       </div>
-      <MessageComposer value={draft} onChange={setDraft} onSend={send} onSendVoice={() => undefined} />
+      <MessageComposer value={draft} onValueChange={setDraft} onSend={send} onSendVoice={() => undefined} />
     </div>
   );
 }
@@ -474,7 +474,7 @@ export function MessageComposerDemo({ thumb }: DemoProps) {
         {sent.map((t, i) => <p key={i} style={{ margin: 0, justifySelf: "end", padding: "8px 12px", borderRadius: 18, background: "var(--lk-blue-fill, #0a84ff)", color: "#fff" }}>{t}</p>)}
         {!sent.length && <p style={muted}>Type and press Enter, hold the mic to record (slide left to cancel, up to lock), or tap + for attachments.</p>}
       </div>
-      <MessageComposer value={draft} onChange={setDraft} onSend={(t) => { setSent((s) => [...s, t]); setDraft(""); }} onSendVoice={(d) => setSent((s) => [...s, `🎤 Voice note, ${d}s`])} onAttach={() => setAttach(true)} onCamera={() => undefined} />
+      <MessageComposer value={draft} onValueChange={setDraft} onSend={(t) => { setSent((s) => [...s, t]); setDraft(""); }} onSendVoice={(d) => setSent((s) => [...s, `🎤 Voice note, ${d}s`])} onAttach={() => setAttach(true)} onCamera={() => undefined} />
       <AttachmentSheet contained open={attach} onOpenChange={setAttach} onPick={(id) => { setAttach(false); setSent((s) => [...s, `📎 ${id}`]); }} />
     </div>
   );

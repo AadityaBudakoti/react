@@ -97,7 +97,10 @@ export interface SearchSuggestion {
 
 export interface ShopSearchProps {
   value: string;
-  onChange: (v: string) => void;
+  /** Called with the new query on every keystroke. */
+  onValueChange?: (v: string) => void;
+  /** @deprecated Use `onValueChange`. */
+  onChange?: (v: string) => void;
   onSubmit: (v: string) => void;
   /** Rotating examples: ["bread", "curd", "eggs"] → Search “bread”. */
   hints?: string[];
@@ -120,7 +123,8 @@ export interface ShopSearchProps {
  * buttons, and a suggestions list (a real combobox: ↑↓ to move, Enter to pick, Esc
  * to close). The hint stops rotating while you type or when motion is reduced.
  */
-export function ShopSearch({ value, onChange, onSubmit, hints, placeholder = "Search products", suggestions = [], onSelectSuggestion, onVoice, onImage, onScan, label = "Search products", variant = "fill", className }: ShopSearchProps) {
+export function ShopSearch({ value, onValueChange, onChange: onChangeDeprecated, onSubmit, hints, placeholder = "Search products", suggestions = [], onSelectSuggestion, onVoice, onImage, onScan, label = "Search products", variant = "fill", className }: ShopSearchProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const reduced = useReducedMotion();
   const input = useRef<HTMLInputElement>(null);
   const listId = useId();
@@ -407,11 +411,20 @@ export function FilterBar({ applied, onOpenFilters, sortLabel, onOpenSort, chips
 }
 
 export interface FilterSheetProps {
+  /** Whether the sheet is shown (controlled). */
   open: boolean;
+  /** Called with `false` when the sheet is dismissed. */
   onOpenChange: (o: boolean) => void;
+  /** The filter sections, shown as tabs down the side. */
   sections: FilterSection[];
-  values: FilterValues;
-  onChange: (v: FilterValues) => void;
+  /** Current filter values, keyed by section id (controlled). */
+  value?: FilterValues;
+  /** Called with the updated values on every change. */
+  onValueChange?: (v: FilterValues) => void;
+  /** @deprecated Use `value`. */
+  values?: FilterValues;
+  /** @deprecated Use `onValueChange`. */
+  onChange?: (v: FilterValues) => void;
   /** Live result count for the Apply button. */
   resultCount?: number;
   onApply?: () => void;
@@ -419,6 +432,8 @@ export interface FilterSheetProps {
   initialSection?: string;
   contained?: boolean;
   title?: string;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
@@ -426,7 +441,11 @@ export interface FilterSheetProps {
  * right), like the big Indian shopping apps, with "Clear all" and a live
  * "Show 128 results". Changes apply as you go; the button just closes.
  */
-export function FilterSheet({ open, onOpenChange, sections, values, onChange, resultCount, onApply, initialSection, contained, title = "Filters" }: FilterSheetProps) {
+const EMPTY_FILTERS: FilterValues = {};
+
+export function FilterSheet({ open, onOpenChange, sections, value, onValueChange, values: valuesDeprecated, onChange: onChangeDeprecated, resultCount, onApply, initialSection, contained, title = "Filters", className }: FilterSheetProps) {
+  const values = value ?? valuesDeprecated ?? EMPTY_FILTERS;
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const shop = useShop();
   const [sec, setSec] = useState(initialSection ?? sections[0]?.id);
   const [q, setQ] = useState("");
@@ -440,7 +459,7 @@ export function FilterSheet({ open, onOpenChange, sections, values, onChange, re
   const fmt = (n: number) => shop.format(money(n, shop.currency));
   const total = countFilters(sections, values);
   return (
-    <BottomSheet open={open} onOpenChange={onOpenChange} title={title} detents={[0.86]} contained={contained}>
+    <BottomSheet className={className} open={open} onOpenChange={onOpenChange} title={title} detents={[0.86]} contained={contained}>
       <div className="lkc-fsheet">
         <div className="lkc-fsheet__panes">
           <div role="tablist" aria-orientation="vertical" aria-label="Filter sections" className="lkc-fsheet__tabs"
@@ -490,7 +509,7 @@ export function FilterSheet({ open, onOpenChange, sections, values, onChange, re
               </fieldset>
             )}
             {current?.kind === "range" && (
-              <RangeSlider label={current.label} min={current.min} max={current.max} step={current.step} value={(values[current.id] as [number, number]) ?? [current.min, current.max]} onChange={(v) => set(current.id, v)} format={fmt} accent="var(--lkc-accent)" />
+              <RangeSlider label={current.label} min={current.min} max={current.max} step={current.step} value={(values[current.id] as [number, number]) ?? [current.min, current.max]} onValueChange={(v) => set(current.id, v)} format={fmt} accent="var(--lkc-accent)" />
             )}
             {current?.kind === "multi" && (
               <div className="lkc-fsheet__set">

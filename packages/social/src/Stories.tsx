@@ -27,13 +27,15 @@ export interface StoryTrayProps {
   self?: { person: SocialPerson; hasStory?: boolean; uploading?: boolean; onAdd: () => void; onOpen?: () => void };
   size?: number;
   label?: string;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** Horizontal row of story rings. Unseen first is the caller's job; seen rings turn grey. */
-export function StoryTray({ items, onOpen, self, size = 66, label = "Stories" }: StoryTrayProps) {
+export function StoryTray({ items, onOpen, self, size = 66, label = "Stories", className }: StoryTrayProps) {
   const reduced = useReducedMotion();
   return (
-    <ul className="lks-tray" aria-label={label}>
+    <ul className={cx("lks-tray", className)} aria-label={label}>
       {self && (
         <li className="lks-tray__item">
           <motion.button
@@ -102,14 +104,21 @@ export interface StoryViewerProps {
   open: boolean;
   users: StoryUser[];
   startUser?: number;
-  onClose: () => void;
+  /** Called with `false` when the user dismisses it (close button, Escape, backdrop). */
+  onOpenChange?: (open: boolean) => void;
+  /** @deprecated Use `onOpenChange`. */
+  onClose?: () => void;
   /** Called as each segment is shown (mark seen). */
+  onSegmentView?: (user: number, segment: number) => void;
+  /** @deprecated Use `onSegmentView`. */
   onSeen?: (user: number, segment: number) => void;
   onReply?: (user: StoryUser, text: string) => void;
   onLike?: (user: StoryUser, seg: StorySegment) => void;
   contained?: boolean;
   now?: number;
   locale?: string;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
@@ -118,7 +127,9 @@ export interface StoryViewerProps {
  * swipe down to close. Keyboard: ← → Space Esc. Pauses while typing a reply or
  * when the tab is hidden.
  */
-export function StoryViewer({ open, users, startUser = 0, onClose, onSeen, onReply, onLike, contained, now, locale }: StoryViewerProps) {
+export function StoryViewer({ open, users, startUser = 0, onOpenChange, onClose: onCloseDeprecated, onSegmentView, onSeen: onSeenDeprecated, onReply, onLike, contained, now, locale , className }: StoryViewerProps) {
+  const onClose = useCallback(() => (onOpenChange ? onOpenChange(false) : onCloseDeprecated?.()), [onOpenChange, onCloseDeprecated]);
+  const onSeen = onSegmentView ?? onSeenDeprecated;
   const reduced = useReducedMotion();
   const [u, setU] = useState(startUser);
   const [s, setS] = useState(0);
@@ -236,7 +247,7 @@ export function StoryViewer({ open, users, startUser = 0, onClose, onSeen, onRep
       {open && (
         <motion.div
           ref={root}
-          className={cx("lks-sv", contained && "lks-sv--contained")}
+          className={cx("lks-sv", contained && "lks-sv--contained", className)}
           role="dialog"
           aria-modal="true"
           aria-labelledby={labelId}

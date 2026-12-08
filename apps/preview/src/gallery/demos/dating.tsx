@@ -114,7 +114,7 @@ export function ActionRowDemo() {
     <div style={{ ...col, justifyItems: "center", padding: "40px 20px", borderRadius: 24, backgroundImage: `linear-gradient(rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.05) 60%), url("${thing("mountains")}")`, backgroundSize: "cover", color: "#fff", width: "min(420px, 100%)" }}>
       <ActionRow
         variant="float"
-        onLocked={() => toast({ title: "Needs a plan" })}
+        onLockedPress={() => toast({ title: "Needs a plan" })}
         actions={[
           { kind: "pass", onPress: () => toast({ title: "Pass" }) },
           { kind: "rose", onPress: () => toast({ title: "Rose" }), remaining: 1 },
@@ -224,7 +224,7 @@ export function InterestChipsDemo() {
   const [picked, setPicked] = useState(["a", "c"]);
   return (
     <div style={{ width: "min(440px, 100%)" }}>
-      <InterestChips label="Things you enjoy (up to 5)" options={PICKS} value={picked} onChange={setPicked} max={5} highlight={["g"]} />
+      <InterestChips label="Things you enjoy (up to 5)" options={PICKS} value={picked} onValueChange={setPicked} max={5} highlight={["g"]} />
     </div>
   );
 }
@@ -240,10 +240,10 @@ export function DiscoveryFiltersDemo({ thumb }: DemoProps) {
         open={open}
         onOpenChange={setOpen}
         value={filters}
-        onChange={setFilters}
+        onValueChange={setFilters}
         intentOptions={INTENTS}
         locked={["heightCm", "activeToday"]}
-        onLocked={() => toast({ title: "That filter is part of Plus" })}
+        onLockedPress={() => toast({ title: "That filter is part of Plus" })}
         resultCount={4}
         contained
       />
@@ -255,7 +255,7 @@ export function ModeSwitchDemo() {
   const [mode, setMode] = useState("date");
   return (
     <div style={{ ...col, width: 340 }}>
-      <ModeSwitch value={mode} onChange={setMode} />
+      <ModeSwitch value={mode} onValueChange={setMode} />
       <p style={muted}>Date, Friends and Network change the accent colour and the deck’s name.</p>
     </div>
   );
@@ -278,7 +278,7 @@ export function LikesYouDemo({ thumb }: DemoProps) {
         <LikesYouGrid likes={likes} locked={tier === "free"} onUpgrade={() => toast({ title: "Upgrade" })} onOpen={setMatch} />
       </div>
       {match && (
-        <MatchCelebration contained open me={ME} them={match.profile} suggestions={OPENERS} onClose={() => { setLikes((s) => s.filter((x) => x.id !== match.id)); setMatch(null); }} onSend={(t) => toast({ title: `Sent: “${t}”` })} />
+        <MatchCelebration contained open me={ME} them={match.profile} suggestions={OPENERS} onOpenChange={() => { setLikes((s) => s.filter((x) => x.id !== match.id)); setMatch(null); }} onSend={(t) => toast({ title: `Sent: “${t}”` })} />
       )}
     </div>
   );
@@ -360,8 +360,8 @@ export function ProfileEditorDemo() {
       <div style={{ padding: 16, display: "grid", gap: 14 }}>
         <h2 style={{ margin: 0, fontSize: 28 }}>Edit profile</h2>
         <CompletenessRing value={pct} next={prompts.length < 3 ? "Answer another prompt" : photos.length < 6 ? "Add more photos" : undefined} />
-        <PhotoGrid contained photos={photos} onChange={setPhotos} onAdd={(f) => setPhotos((s) => [...s, { id: `u${Date.now()}`, src: URL.createObjectURL(f), alt: f.name }])} />
-        <PromptEditor contained value={prompts} onChange={setPrompts} questions={["My simple pleasures", "We'll get along if", "A fact about me that surprises people", "The way to win me over is"]} />
+        <PhotoGrid contained photos={photos} onPhotosChange={setPhotos} onAdd={(f) => setPhotos((s) => [...s, { id: `u${Date.now()}`, src: URL.createObjectURL(f), alt: f.name }])} />
+        <PromptEditor contained value={prompts} onValueChange={setPrompts} questions={["My simple pleasures", "We'll get along if", "A fact about me that surprises people", "The way to win me over is"]} />
       </div>
     </div>
   );
@@ -372,7 +372,7 @@ export function MoodDemo() {
   const m = DEFAULT_MOODS.find((x) => x.id === mood);
   return (
     <div style={{ ...col, width: "min(400px, 100%)" }}>
-      <MoodPicker value={mood} onChange={setMood} />
+      <MoodPicker value={mood} onValueChange={setMood} />
       {m && <p style={muted}>Shown on your card as <MoodBadge mood={m} /></p>}
     </div>
   );
@@ -425,7 +425,7 @@ export function PlanCardsDemo() {
     <div style={{ width: "min(420px, 100%)" }}>
       <PlanCards
         value={plan}
-        onChange={setPlan}
+        onValueChange={setPlan}
         locale="en-IN"
         onContinue={(p) => toast({ title: `Checkout for ${p.name}` })}
         plans={[
