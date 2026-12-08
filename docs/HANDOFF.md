@@ -47,7 +47,7 @@ At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violat
 
 4c: 92/92 interaction checks in Chromium, WebKit and Firefox (`calls_4c.py`), 0 axe violations light and dark across 19 open states (`a11y_4c.py`), 142 components server-render on React 19 with no warnings (from source; the packed React 18 run is still to do).
 
-5a–5c (approved): `shop_5a.py` 67/67, `shop_5b.py` 64/64, `shop_5c.py` 55/55 (54 in WebKit/Firefox) in Chromium, WebKit and Firefox; `a11y_5.py all` 0 violations light and dark across the open states of all three sub-batches and all three currencies; 184 SSR cases (all commerce components in ₹, $ and €) render with no warnings; `pnpm build` OK. 4ab/4c suites re-run after the shared changes: 111/111, 92/92, axe 0.
+5a–5c (approved): `shop_5a.py` 67/67, `shop_5b.py` 64/64, `shop_5c.py` 61/61 (60 in WebKit/Firefox) in Chromium, WebKit and Firefox; `a11y_5.py all` 0 violations light and dark across the open states of all three sub-batches and all three currencies; 184 SSR cases (all commerce components in ₹, $ and €) render with no warnings; `pnpm build` OK. 4ab/4c suites re-run after the shared changes: 111/111, 92/92, axe 0.
 
 ### 5 notes
 
@@ -58,7 +58,10 @@ At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violat
 - **Forms:** errors appear on submit, are linked with `aria-describedby`, an error summary links to fields, and focus goes to the first invalid one. Form submit buttons stay enabled (a disabled button hides why).
 - **3D showpieces (5c)** follow the 4c rules: DOM is the source of truth, on-demand frames, pause off-screen, context-loss fallback. ProductSpin3D momentum is capped to a quarter turn so a fling always lands one side over. CartDrop3D skips the fall with Reduced Motion.
 - Small shared changes: tinted `Button` hover/press text now mixes toward `--lk-text` for 4.5:1 (`button.css`); `roundedRectShape` is exported from the showpieces `shared.tsx`.
-- **To decide on review:** whether `CoinBalance` should animate its number; whether to move `SegmentedControl`-style pill radios and `.lkc-field*` into `@lib/react`; real product photos vs the generated SVG art in the preview.
+- **CoinBalance animates** (decided after review): digits roll like an odometer (each digit a CSS-drawn 0–9 strip, keyed from the right so 999 → 1,000 rolls cleanly), the coin turns once, and a “+40” / “−500” chip floats off. The visual number is `aria-hidden`; screen readers get only the final number. Reduced Motion: the number just changes.
+- **Decided to keep in `@lib/commerce` for now:** the pill radios and `.lkc-field*` form styles. Only commerce uses them; move them into `@lib/react` when a second package needs them, not before.
+- **Preview art stays generated SVG** (no photo licensing or downloads).
+- **axe and animated text:** `a11y_5.py` skips search-hint words that are mid-fade (opacity < 1) at the moment of the audit; the resting word is still checked.
 
 ### 4c notes
 

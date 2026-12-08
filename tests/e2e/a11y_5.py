@@ -4,7 +4,8 @@ import asyncio, re, sys
 from _env import PREVIEW, chromium_kw, axe_source
 from playwright.async_api import async_playwright
 AXE = axe_source()
-RUN = "async()=>{const r=await axe.run(document,{resultTypes:['violations']});return r.violations.map(v=>({id:v.id,n:v.nodes.map(n=>n.target.join(' ').slice(-90)+' | '+(n.any[0]?.message||n.all[0]?.message||n.none[0]?.message||'').slice(0,140))}))}"
+# The search hint cross-fades every few seconds; a word caught mid-fade is not a real contrast failure, so skip only words that are partly transparent at that instant.
+RUN = "async()=>{document.querySelectorAll('.lkc-search__word').forEach(e=>{if(+getComputedStyle(e).opacity<1)e.setAttribute('data-axe-skip','');else e.removeAttribute('data-axe-skip')});const r=await axe.run({exclude:[['[data-axe-skip]']]},{resultTypes:['violations']});return r.violations.map(v=>({id:v.id,n:v.nodes.map(n=>n.target.join(' ').slice(-90)+' | '+(n.any[0]?.message||n.all[0]?.message||n.none[0]?.message||'').slice(0,140))}))}"
 WHICH = sys.argv[1] if len(sys.argv) > 1 else "all"
 
 async def main():

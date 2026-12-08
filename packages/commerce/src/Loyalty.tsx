@@ -21,17 +21,73 @@ export interface CoinBalanceProps {
   className?: string;
 }
 
-/** A brass coin token with the balance beside it on a small frosted plate. */
+/**
+ * Rolling digits: each digit is a 0–9 column that slides to its value, so a balance
+ * change reads like an odometer. Visual only (aria-hidden); the caller supplies the
+ * spoken text. Columns are keyed from the right so 999 → 1,000 rolls naturally.
+ */
+function RollingNumber({ text, still }: { text: string; still: boolean }) {
+  const chars = [...text];
+  return (
+    <span className="lkc-roll" aria-hidden="true" data-still={still || undefined}>
+      {chars.map((c, i) => {
+        const key = chars.length - i;
+        const d = c >= "0" && c <= "9" ? +c : -1;
+        return d < 0 ? (
+          <span key={`s${key}`} className="lkc-roll__sep">
+            {c}
+          </span>
+        ) : (
+          <span key={`d${key}`} className="lkc-roll__col">
+            {/* The 0–9 strip is drawn by CSS so it never ends up in copied or found text. */}
+            <span className="lkc-roll__strip" style={{ ["--d" as string]: d }} />
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
+/**
+ * A brass coin token with the balance beside it on a small frosted plate. When the
+ * count changes the digits roll, the coin turns over once, and a "+40" / "−500" chip
+ * floats off. Reduced Motion: the number just changes.
+ */
 export function CoinBalance({ count, unit = "coins", worth, size = "md", onClick, className }: CoinBalanceProps) {
   const shop = useShop(worth?.currency);
+  const reduced = useReducedMotion();
+  const prev = useRef(count);
+  const [delta, setDelta] = useState<{ n: number; key: number } | null>(null);
+  // Last turn of the coin; kept after the chip fades so the token isn't remounted again.
+  const [turn, setTurn] = useState<{ dir: "up" | "down"; key: number } | null>(null);
+  useEffect(() => {
+    const d = count - prev.current;
+    prev.current = count;
+    if (d === 0 || reduced) return;
+    const key = Date.now();
+    setDelta({ n: d, key });
+    setTurn({ dir: d > 0 ? "up" : "down", key });
+    const t = setTimeout(() => setDelta(null), 1100);
+    return () => clearTimeout(t);
+  }, [count, reduced]);
+  const n = shop.number(count);
   const inner = (
     <>
-      <span className="lkc-coin__token" aria-hidden="true">
+      <span key={`t${turn?.key ?? 0}`} className="lkc-coin__token" data-turn={turn?.dir} aria-hidden="true">
         <ShopIcon name="coin" size={size === "sm" ? 12 : 15} strokeWidth={2.2} />
       </span>
-      <span className="lkc-coin__n">{shop.number(count)}</span>
+      <span className="lkc-coin__n">
+        <RollingNumber text={n} still={reduced} />
+        <span className="lk-sr-only">{n}</span>
+      </span>
       <span className="lkc-coin__unit">{unit}</span>
       {worth && <span className="lkc-coin__worth">= {shop.format(worth)}</span>}
+      {delta && (
+        <span key={`d${delta.key}`} className="lkc-coin__delta" data-dir={delta.n > 0 ? "up" : "down"} aria-hidden="true">
+          {delta.n > 0 ? "+" : "−"}
+          {shop.number(Math.abs(delta.n))}
+        </span>
+      )}
     </>
   );
   return onClick ? (

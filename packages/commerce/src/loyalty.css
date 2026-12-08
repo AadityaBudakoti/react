@@ -8,6 +8,22 @@ button.lkc-coin:focus-visible { outline: 3px solid var(--lk-focus); outline-offs
 .lkc-coin__token { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: #6b4300;
   background: radial-gradient(circle at 35% 30%, #fff3c4 0%, #f5c451 38%, #c98a12 75%, #9a6400 100%); box-shadow: inset 0 -1px 2px rgb(0 0 0 / 0.25), 0 1px 3px rgb(154 100 0 / 0.4); }
 .lkc-coin[data-size="sm"] .lkc-coin__token { width: 18px; height: 18px; }
+.lkc-coin { position: relative; }
+.lkc-coin__n { display: inline-flex; }
+/* Rolling digits */
+.lkc-roll { display: inline-flex; height: 1.2em; line-height: 1.2em; overflow: hidden; }
+.lkc-roll__col { display: inline-block; width: 1ch; height: 1.2em; overflow: hidden; text-align: center; }
+.lkc-roll__strip { display: block; transform: translateY(calc(var(--d) * -1.2em)); transition: transform 620ms cubic-bezier(0.22, 1.2, 0.36, 1); }
+.lkc-roll__strip::before { content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9"; white-space: pre; display: block; line-height: 1.2em; }
+.lkc-roll[data-still] .lkc-roll__strip { transition: none; }
+/* One turn of the coin, and the floating delta */
+.lkc-coin__token[data-turn] { animation: lkc-coin-turn 620ms cubic-bezier(0.3, 0.9, 0.4, 1); }
+@keyframes lkc-coin-turn { 0% { transform: perspective(80px) rotateY(0); } 55% { transform: perspective(80px) rotateY(200deg) scale(1.12); } 100% { transform: perspective(80px) rotateY(360deg); } }
+.lkc-coin__delta { position: absolute; inset-inline-start: 22px; top: -4px; padding: 1px 6px; border-radius: 9px; font: 700 12px/1.3 var(--lk-font); font-variant-numeric: tabular-nums; pointer-events: none; animation: lkc-coin-float 1100ms ease-out forwards; }
+.lkc-coin__delta[data-dir="up"] { color: #fff; background: #b26b00; }
+.lkc-coin__delta[data-dir="down"] { color: var(--lk-text); background: var(--lkc-fill); box-shadow: 0 0 0 0.5px var(--lkc-line); }
+@keyframes lkc-coin-float { 0% { opacity: 0; transform: translateY(4px) scale(0.85); } 18% { opacity: 1; transform: translateY(-6px) scale(1); } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-22px); } }
+@media (prefers-reduced-motion: reduce) { .lkc-roll__strip { transition: none; } .lkc-coin__token[data-turn], .lkc-coin__delta { animation: none; } .lkc-coin__delta { display: none; } }
 .lkc-coin__unit { font-weight: 500; color: var(--lk-text-secondary); }
 .lkc-coin__worth { color: var(--lk-text-secondary); font-weight: 500; }
 

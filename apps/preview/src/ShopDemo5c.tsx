@@ -51,6 +51,9 @@ function Rewards({ currency }: { currency: Currency }) {
     { id: "w3", name: "Later", items: [] },
   ]);
   const [saving, setSaving] = useState<Product | null>(null);
+  const [coins, setCoins] = useState(1240);
+  const [checkedIn, setCheckedIn] = useState(false);
+  const coinWorth = amt(Math.floor(coins / 10), currency);
   const create = (name: string) => {
     const l = { id: `w${Date.now()}`, name, items: [] };
     setLists((s) => [...s, l]);
@@ -63,13 +66,23 @@ function Rewards({ currency }: { currency: Currency }) {
         <div className="shp-row">
           <h2 className="shp-h">Rewards</h2>
           <span className="shp-coinpad">
-            <CoinBalance count={1240} size="sm" worth={amt(124, currency)} onClick={() => toast({ title: "Coins: 10 coins = " + shop.format(amt(1, currency)) })} />
+            <CoinBalance
+              count={coins}
+              size="sm"
+              worth={coinWorth}
+              onClick={() => {
+                if (checkedIn) return toast({ title: "Already checked in today. 10 coins = " + shop.format(amt(1, currency)) });
+                setCheckedIn(true);
+                setCoins((c) => c + 40);
+                toast({ title: "Daily check-in: +40 coins" });
+              }}
+            />
           </span>
         </div>
         <div className="shp-padx shp-col">
           <WalletCard
             balance={amt(350, currency)}
-            coins={{ count: 1240, worth: amt(124, currency) }}
+            coins={{ count: coins, worth: coinWorth }}
             expiring={{ amount: amt(50, currency), date: "31 Dec" }}
             history={[
               { id: "1", label: "Refund for order A-1093", date: "28 Nov", amount: amt(400, currency) },
@@ -77,7 +90,11 @@ function Rewards({ currency }: { currency: Currency }) {
               { id: "3", label: "Cashback", date: "2 Dec", amount: amt(100, currency) },
             ]}
             onAddMoney={() => toast({ title: "Add money: UI only" })}
-            onRedeem={() => toast({ title: "Coins applied at checkout" })}
+            onRedeem={() => {
+              if (coins < 500) return toast({ title: "You need 500 coins to redeem" });
+              setCoins((c) => c - 500);
+              toast({ title: "500 coins will be applied at checkout" });
+            }}
           />
         </div>
         <BuyAgainShelf
@@ -350,7 +367,7 @@ export function Shop5c({ currency }: { currency: Currency }) {
         </div>
         <Checks
           items={[
-            "Coin balance is one button whose text says the count and what it’s worth, formatted for the market (1,240 · 1.240)",
+            "Coin balance: tap it to check in (+40). The digits roll like an odometer, the coin turns once and a +40 chip floats off; Redeem in the wallet takes 500 off. Screen readers get just the new number. Reduced Motion: it simply changes",
             "Wallet: balance, expiring amount with date, history with signed amounts (− for spends) read as words",
             "Buy again: the same Add ⇄ stepper as 5a, with a small ‘Every 3 days’ note; a horizontal list with a See all link",
             "Wishlists: collage covers, item counts, Shared marker; New list opens a sheet with a labelled field; an empty or duplicate name gets an inline error tied to the field",
