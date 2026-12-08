@@ -51,3 +51,7 @@ export type { BottomSheetProps } from "./sheet/BottomSheet";
 export { Reveal, Stagger } from "./motion/Reveal";
 export type { RevealProps, StaggerProps } from "./motion/Reveal";
 export { useViewTransition, useScrollSpy } from "./motion/transitions";
+// Batch 2.1 (forms), 2.2 (app shell and data), 2.4 (motion and effects)
+export * from "./forms";
+export * from "./shell";
+export * from "./effects";

@@ -8,6 +8,9 @@ import * as socialMeta from "./meta/social";
 import * as callsMeta from "./meta/calls";
 import * as commerceMeta from "./meta/commerce";
 import * as datingMeta from "./meta/dating";
+import * as formsMeta from "./meta/forms";
+import * as shellMeta from "./meta/shell";
+import * as effectsMeta from "./meta/effects";
 
 export interface PropDoc {
   name: string;
@@ -33,6 +36,9 @@ type DemoModule = Record<string, unknown>;
  */
 const files: { key: string; meta: { meta: Meta[]; defaults: FileDefaults }; load: () => Promise<DemoModule>; src: () => Promise<string> }[] = [
   { key: "core", meta: coreMeta, load: () => import("./demos/core"), src: () => import("./demos/core.tsx?raw").then((m) => m.default) },
+  { key: "forms", meta: formsMeta, load: () => import("./demos/forms"), src: () => import("./demos/forms.tsx?raw").then((m) => m.default) },
+  { key: "shell", meta: shellMeta, load: () => import("./demos/shell"), src: () => import("./demos/shell.tsx?raw").then((m) => m.default) },
+  { key: "effects", meta: effectsMeta, load: () => import("./demos/effects"), src: () => import("./demos/effects.tsx?raw").then((m) => m.default) },
   { key: "editor", meta: editorMeta, load: () => import("./demos/editor"), src: () => import("./demos/editor.tsx?raw").then((m) => m.default) },
   { key: "social", meta: socialMeta, load: () => import("./demos/social"), src: () => import("./demos/social.tsx?raw").then((m) => m.default) },
   { key: "calls", meta: callsMeta, load: () => import("./demos/calls"), src: () => import("./demos/calls.tsx?raw").then((m) => m.default) },
