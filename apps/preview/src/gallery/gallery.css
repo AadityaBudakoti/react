@@ -94,7 +94,7 @@ code { font: 13px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .g-glyph[data-cat="buttons"], .g-glyph[data-cat="feedback"] { background: var(--lk-green-tint); color: var(--lk-green-on-tint); }
 .g-glyph[data-cat="forms"], .g-glyph[data-cat="screens"] { background: var(--lk-orange-tint); color: var(--lk-orange-on-tint); }
 .g-glyph[data-cat="overlays"], .g-glyph[data-cat="3d"] { background: var(--lk-purple-tint); color: var(--lk-purple-on-tint); }
-.g-glyph[data-cat="media"], .g-glyph[data-cat="cards"] { background: var(--lk-pink-tint); color: var(--lk-pink-on-tint); }
+.g-glyph[data-cat="media"], .g-glyph[data-cat="cards"], .g-glyph[data-cat="effects"] { background: var(--lk-pink-tint); color: var(--lk-pink-on-tint); }
 .g-glyph[data-cat="data"], .g-glyph[data-cat="foundations"] { background: var(--lk-teal-tint); color: var(--lk-teal-on-tint); }
 
 .g-why { padding: 36px; border-radius: 30px; background: var(--g-card); box-shadow: 0 0 0 0.5px var(--g-hair); }

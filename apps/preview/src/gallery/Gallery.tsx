@@ -53,7 +53,8 @@ interface Section {
 }
 export const SECTIONS: Section[] = [
   { id: "foundations", label: "Foundations", blurb: "Colour, glass and motion: the base everything else is built on.", match: (e) => e.cat === "foundations" },
-  { id: "base", label: "Base components", blurb: "Buttons, form controls, overlays, menus, feedback and data display for any app.", match: (e) => e.area === "core" && e.cat !== "3d" && e.cat !== "foundations" },
+  { id: "base", label: "Base components", blurb: "Buttons, form controls, overlays, menus, navigation, feedback and data display for any app.", match: (e) => e.area === "core" && e.cat !== "3d" && e.cat !== "foundations" && e.cat !== "effects" },
+  { id: "effects", label: "Motion & effects", blurb: "Text animations, backgrounds, spotlight cards, marquees and scroll effects. Calm by default, still under Reduce Motion.", match: (e) => e.cat === "effects" },
   { id: "editor", label: "Editor kit", blurb: "Everything around a document editor: chrome, review, insert, layout, collaboration, files and mobile.", match: (e) => e.area === "editor" && e.cat !== "3d" },
   { id: "social", label: "Social kit", blurb: "Feeds, stories, reels, profiles and messaging.", match: (e) => e.area === "social" && e.cat !== "3d" },
   { id: "calls", label: "Calls kit", blurb: "Incoming, voice, video and group calls, plus their controls and status.", match: (e) => e.area === "calls" && e.cat !== "3d" },
@@ -562,8 +563,8 @@ function Home() {
   );
 }
 
-const KIT_ART: Record<string, keyof typeof gradientPalettes> = { foundations: "aurora", base: "sea", editor: "graphite", social: "dusk", calls: "graphite", commerce: "aurora", dating: "dusk", "3d": "sea" };
-const KIT_GLYPH: Record<string, Category> = { foundations: "foundations", base: "buttons", editor: "menus", social: "media", calls: "screens", commerce: "cards", dating: "cards", "3d": "3d" };
+const KIT_ART: Record<string, keyof typeof gradientPalettes> = { effects: "dusk", foundations: "aurora", base: "sea", editor: "graphite", social: "dusk", calls: "graphite", commerce: "aurora", dating: "dusk", "3d": "sea" };
+const KIT_GLYPH: Record<string, Category> = { effects: "effects", foundations: "foundations", base: "buttons", editor: "menus", social: "media", calls: "screens", commerce: "cards", dating: "cards", "3d": "3d" };
 function KitArt({ id }: { id: string }) {
   return (
     <span className="g-kit__art" aria-hidden="true" style={{ background: paletteToCssFallback(gradientPalettes[KIT_ART[id] ?? "aurora"]) }}>
@@ -575,6 +576,7 @@ function KitArt({ id }: { id: string }) {
 function CatGlyph({ c }: { c: Category }) {
   const paths: Record<Category, ReactNode> = {
     foundations: <><circle cx="9" cy="10" r="5" /><circle cx="15" cy="10" r="5" /><circle cx="12" cy="15" r="5" /></>,
+    effects: <><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" /><circle cx="12" cy="12" r="2.5" /></>,
     buttons: <><rect x="3" y="8" width="18" height="8" rx="4" /><path d="M9 12h6" /></>,
     forms: <><rect x="3" y="6" width="18" height="5" rx="2.5" /><rect x="3" y="14" width="9" height="5" rx="2.5" /><circle cx="17.5" cy="16.5" r="2.5" /></>,
     navigation: <><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M3 15h18M8 15v4M16 15v4" /></>,
@@ -632,7 +634,7 @@ function SectionPage({ s }: { s: Section }) {
 
 /* ================================================================== all components (index) */
 type Sort = "recommended" | "newest" | "az";
-const BATCH_ORDER = ["1–2", "2.0", "3a", "3b", "3c", "4ab", "4c", "5a", "5b", "5c", "6a", "6b", "6c"];
+const BATCH_ORDER = ["1–2", "2.0", "2.1", "2.2", "2.3", "2.4", "3a", "3b", "3c", "4ab", "4c", "5a", "5b", "5c", "6a", "6b", "6c"];
 const batchRank = (b: string) => Math.max(0, BATCH_ORDER.indexOf(b));
 
 function Index({ q }: { q: URLSearchParams }) {

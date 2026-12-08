@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 
-export type Category = "foundations" | "buttons" | "forms" | "navigation" | "menus" | "overlays" | "feedback" | "data" | "cards" | "media" | "screens" | "3d";
+export type Category = "foundations" | "effects" | "buttons" | "forms" | "navigation" | "menus" | "overlays" | "feedback" | "data" | "cards" | "media" | "screens" | "3d";
 export type Area = "core" | "editor" | "social" | "calls" | "commerce" | "dating";
 export type Framework = "react" | "r3f" | "three";
 
@@ -85,6 +85,7 @@ export const CATEGORIES: { id: Category; label: string; blurb: string }[] = [
   { id: "cards", label: "Cards & lists", blurb: "Cards, rows, feeds and browsers." },
   { id: "media", label: "Media", blurb: "Stories, video, voice and photos." },
   { id: "screens", label: "Screens", blurb: "Whole screens and multi-step flows." },
+  { id: "effects", label: "Effects", blurb: "Text animations, backgrounds, spotlight cards, marquees and scroll effects. Calm by default." },
   { id: "3d", label: "3D", blurb: "WebGL showpieces, each with a 2D fallback." },
 ];
 
