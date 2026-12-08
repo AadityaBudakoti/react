@@ -22,7 +22,7 @@ Read this first when picking the project up in a new chat or as a new contributo
 ## Code conventions
 
 - pnpm workspace, TypeScript strict with `noUncheckedIndexedAccess`; path aliases `@lib/*` in `tsconfig.json` and `apps/preview/vite.config.ts`.
-- All CSS inside `@layer lk`. Classes prefixed `lk-` (`lks-` in `@lib/social`). Tokens are `--lk-*`; tones are `--lk-{colour}-tint / -on-tint / -fill / -on-fill`.
+- All CSS inside `@layer lk`. Classes prefixed `lk-` (`lks-` in `@lib/social`, `lkc-` in `@lib/commerce`). Tokens are `--lk-*`; tones are `--lk-{colour}-tint / -on-tint / -fill / -on-fill`.
 - Build with tsup (adds a `"use client"` banner). `sideEffects` is added only at pack time by `scripts/publish-fields.mjs` (in the workspace it would make bundlers drop CSS imports).
 - Use `useIsoLayoutEffect` (from `@lib/react`) instead of `useLayoutEffect` so server rendering doesn't warn.
 - `Tooltip` works without a `TooltipProvider`. `Dialog` focuses `[data-autofocus]` if present.
@@ -39,13 +39,26 @@ Read this first when picking the project up in a new chat or as a new contributo
 | 3c | Collaboration, files, mobile editing, extras | Done |
 | 4ab | Social: navigation, posts, profiles, stories, reels/live, messaging, comments | Done, approved |
 | 4c | Call controls and call screens (incoming, voice, video, group), return-to-call bar, call history; 3D showpieces (glass tab bar, reaction burst, 3D profile card) | Done, approved |
-| **5a** | **Commerce: browse and buy (`@lib/commerce`)** | **Next** |
-| 5b | Commerce: cart and checkout | Planned |
-| 5c | Commerce: loyalty, extras, 3D showpieces | Planned |
+| **5a** | **Commerce: browse and buy (`@lib/commerce`): money/markets, prices, product cards, Add ⇄ stepper, fly-to-cart, cart button, mini cart, ETA/delivery header, search with suggestions, categories, filter bar and sheet, swatches, sizes, PIN check, coupons, trust chips, buy bar** | Done, approved |
+| **5b** | **Cart and checkout: bag rows (swipe), free-delivery progress, price details, coupon, steps, addresses + form, delivery slots, payment methods, UPI, card form, place-order bar, confirmation, tracker, order cards, returns** | Done, approved |
+| **5c** | **Loyalty and extras: coins, wallet, buy again, wishlists, save-to-list, compare table, store picker, scanner, reviews, quote card, appointments; 3D: `ProductSpin3D`, `GlassCard3D`, `CartDrop3D`** | Done, approved |
 
 At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violations (light and dark), 122 components server-render on React 18 and 19 with no warnings, consumer app (React 19 + Tailwind v4) OK in all three engines.
 
 4c: 92/92 interaction checks in Chromium, WebKit and Firefox (`calls_4c.py`), 0 axe violations light and dark across 19 open states (`a11y_4c.py`), 142 components server-render on React 19 with no warnings (from source; the packed React 18 run is still to do).
+
+5a–5c (approved): `shop_5a.py` 67/67, `shop_5b.py` 64/64, `shop_5c.py` 55/55 (54 in WebKit/Firefox) in Chromium, WebKit and Firefox; `a11y_5.py all` 0 violations light and dark across the open states of all three sub-batches and all three currencies; 184 SSR cases (all commerce components in ₹, $ and €) render with no warnings; `pnpm build` OK. 4ab/4c suites re-run after the shared changes: 111/111, 92/92, axe 0.
+
+### 5 notes
+
+- **Money is integer minor units** (`money(12.5, "EUR")` → 1250). Currency picks the market: INR → IN (en-IN, “MRP”, “Inclusive of all taxes”, PIN), EUR → EU (de-DE, “Was”, “Incl. VAT”, postcode), USD → US (en-US, “List price”, “Tax calculated at checkout”, ZIP, miles). `ShopProvider` sets it; `useShop()` gives `format`, `number`, `text`, `market`. Discounts round down so we never over-claim.
+- **The preview prices products per market** (₹3,499 / $89.99 / €79.95), not by FX conversion, because converted prices look fake.
+- **Checkout is UI only.** No payment is taken or stored. Card checks (Luhn, brand, expiry, CVV length) and UPI ID format are client-side helpers; pass the details to your payment provider’s own fields in production (PCI).
+- **Reduced Motion in-app setting is React state, not a DOM flag.** Commerce animations read `useReducedMotion()` and set `data-still`; `flyToCart(from, to, { reduced })` takes it explicitly.
+- **Forms:** errors appear on submit, are linked with `aria-describedby`, an error summary links to fields, and focus goes to the first invalid one. Form submit buttons stay enabled (a disabled button hides why).
+- **3D showpieces (5c)** follow the 4c rules: DOM is the source of truth, on-demand frames, pause off-screen, context-loss fallback. ProductSpin3D momentum is capped to a quarter turn so a fling always lands one side over. CartDrop3D skips the fall with Reduced Motion.
+- Small shared changes: tinted `Button` hover/press text now mixes toward `--lk-text` for 4.5:1 (`button.css`); `roundedRectShape` is exported from the showpieces `shared.tsx`.
+- **To decide on review:** whether `CoinBalance` should animate its number; whether to move `SegmentedControl`-style pill radios and `.lkc-field*` into `@lib/react`; real product photos vs the generated SVG art in the preview.
 
 ### 4c notes
 

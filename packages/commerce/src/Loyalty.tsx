@@ -1,0 +1,329 @@
+import { useEffect, useId, useRef, useState } from "react";
+import { BottomSheet, Button, Checkbox, cx, useReducedMotion } from "@lib/react";
+import { Pressable } from "@lib/social";
+import { useShop } from "./money";
+import type { Money } from "./money";
+import { ShopIcon } from "./icons";
+import { ProductCard } from "./Product";
+import type { Product } from "./Product";
+import "./loyalty.css";
+
+/* ================================================================== coins */
+
+export interface CoinBalanceProps {
+  count: number;
+  /** "coins", "points", "credits". */
+  unit?: string;
+  /** Worth in money (shown as "= ₹120"). */
+  worth?: Money;
+  size?: "sm" | "md";
+  onClick?: () => void;
+  className?: string;
+}
+
+/** A brass coin token with the balance beside it on a small frosted plate. */
+export function CoinBalance({ count, unit = "coins", worth, size = "md", onClick, className }: CoinBalanceProps) {
+  const shop = useShop(worth?.currency);
+  const inner = (
+    <>
+      <span className="lkc-coin__token" aria-hidden="true">
+        <ShopIcon name="coin" size={size === "sm" ? 12 : 15} strokeWidth={2.2} />
+      </span>
+      <span className="lkc-coin__n">{shop.number(count)}</span>
+      <span className="lkc-coin__unit">{unit}</span>
+      {worth && <span className="lkc-coin__worth">= {shop.format(worth)}</span>}
+    </>
+  );
+  return onClick ? (
+    <button type="button" className={cx("lkc-coin", className)} data-size={size} onClick={onClick}>
+      {inner}
+    </button>
+  ) : (
+    <span className={cx("lkc-coin", className)} data-size={size}>
+      {inner}
+    </span>
+  );
+}
+
+/* ================================================================== wallet */
+
+export interface WalletEntry {
+  id: string;
+  label: string;
+  /** "Today", "3 Dec". */
+  date: string;
+  /** Positive = money in, negative = money out. */
+  amount: Money;
+}
+
+export interface WalletCardProps {
+  /** "Store wallet", "Gift card balance". */
+  title?: string;
+  balance: Money;
+  coins?: { count: number; unit?: string; worth?: Money };
+  /** "₹50 expires on 31 Dec". */
+  expiring?: { amount: Money; date: string };
+  history?: WalletEntry[];
+  onAddMoney?: () => void;
+  onRedeem?: () => void;
+  className?: string;
+}
+
+/** Wallet: balance up front (tabular, large), coins, what expires soon, and recent activity with signed amounts. */
+export function WalletCard({ title = "Wallet", balance, coins, expiring, history = [], onAddMoney, onRedeem, className }: WalletCardProps) {
+  const shop = useShop(balance.currency);
+  const id = useId();
+  return (
+    <section className={cx("lkc-wallet", className)} aria-labelledby={id}>
+      <div className="lkc-wallet__card">
+        <p className="lkc-wallet__title" id={id}>
+          <ShopIcon name="wallet" size={16} strokeWidth={2.2} /> {title}
+        </p>
+        <p className="lkc-wallet__balance">
+          <span className="lk-sr-only">Balance </span>
+          {shop.format(balance)}
+        </p>
+        {coins && <CoinBalance count={coins.count} unit={coins.unit} worth={coins.worth} size="sm" />}
+        {expiring && (
+          <p className="lkc-wallet__exp">
+            <ShopIcon name="clock" size={13} strokeWidth={2.2} /> {shop.format(expiring.amount)} expires on {expiring.date}
+          </p>
+        )}
+        {(onAddMoney || onRedeem) && (
+          <div className="lkc-wallet__actions">
+            {onAddMoney && (
+              <Button variant="glass" size="sm" onClick={onAddMoney}>
+                Add money
+              </Button>
+            )}
+            {onRedeem && (
+              <Button variant="glass" size="sm" onClick={onRedeem}>
+                Redeem coins
+              </Button>
+            )}
+          </div>
+        )}
+      </div>
+      {history.length > 0 && (
+        <ul className="lkc-wallet__history" aria-label="Recent activity">
+          {history.map((h) => {
+            const inn = h.amount.amount >= 0;
+            return (
+              <li key={h.id} className="lkc-wallet__row">
+                <span className="lkc-wallet__icon" data-in={inn || undefined} aria-hidden="true">
+                  <ShopIcon name={inn ? "arrowUp" : "bag"} size={14} strokeWidth={2.2} style={inn ? { transform: "rotate(180deg)" } : undefined} />
+                </span>
+                <span className="lkc-wallet__label">
+                  {h.label}
+                  <span className="lkc-wallet__date">{h.date}</span>
+                </span>
+                <span className="lkc-wallet__amt" data-in={inn || undefined}>
+                  <span className="lk-sr-only">{inn ? "Added " : "Spent "}</span>
+                  {shop.format({ ...h.amount, amount: Math.abs(h.amount.amount) }, { signed: false }).replace(/^/, inn ? "+" : "−")}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+/* ================================================================== buy again */
+
+export interface BuyAgainShelfProps {
+  products: Product[];
+  quantities: Record<string, number>;
+  onQuantityChange: (q: number, p: Product, from: HTMLElement | null) => void;
+  title?: string;
+  /** "Ordered 3 times". */
+  note?: (p: Product) => string | undefined;
+  onSeeAll?: () => void;
+  className?: string;
+}
+
+/** One-tap reorder row: a scrollable shelf of compact tiles with "+ Add", scroll buttons for pointer users. */
+export function BuyAgainShelf({ products, quantities, onQuantityChange, title = "Buy again", note, onSeeAll, className }: BuyAgainShelfProps) {
+  const rail = useRef<HTMLUListElement>(null);
+  const reduced = useReducedMotion();
+  const id = useId();
+  const [edge, setEdge] = useState({ start: true, end: false });
+  const update = () => {
+    const r = rail.current;
+    if (!r) return;
+    const x = Math.abs(r.scrollLeft);
+    setEdge({ start: x < 4, end: x + r.clientWidth >= r.scrollWidth - 4 });
+  };
+  useEffect(update, [products.length]);
+  const scrollBy = (dir: 1 | -1) => {
+    const r = rail.current;
+    if (!r) return;
+    const rtl = getComputedStyle(r).direction === "rtl";
+    r.scrollBy({ left: dir * (rtl ? -1 : 1) * r.clientWidth * 0.8, behavior: reduced ? "auto" : "smooth" });
+  };
+  return (
+    <section className={cx("lkc-shelf", className)} aria-labelledby={id}>
+      <div className="lkc-shelf__head">
+        <h3 className="lkc-shelf__title" id={id}>
+          <ShopIcon name="refresh" size={18} strokeWidth={2.2} /> {title}
+        </h3>
+        <span className="lkc-shelf__nav">
+          <Pressable className="lkc-shelf__arrow" aria-label="Scroll back" disabled={edge.start} onClick={() => scrollBy(-1)}>
+            <ShopIcon name="chevronLeft" size={18} strokeWidth={2.4} />
+          </Pressable>
+          <Pressable className="lkc-shelf__arrow" aria-label="Scroll forward" disabled={edge.end} onClick={() => scrollBy(1)}>
+            <ShopIcon name="chevronRight" size={18} strokeWidth={2.4} />
+          </Pressable>
+          {onSeeAll && (
+            <button type="button" className="lkc-textbtn" onClick={onSeeAll}>
+              See all
+            </button>
+          )}
+        </span>
+      </div>
+      <ul ref={rail} className="lkc-shelf__rail" onScroll={update} aria-labelledby={id}>
+        {products.map((p) => (
+          <li key={p.id} className="lkc-shelf__item">
+            <ProductCard product={p} variant="compact" quantity={quantities[p.id] ?? 0} onQuantityChange={onQuantityChange} headingLevel={4} />
+            {note?.(p) && <span className="lkc-shelf__note">{note(p)}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/* ================================================================== wishlists */
+
+export interface WishList {
+  id: string;
+  name: string;
+  items: Product[];
+  shared?: boolean;
+}
+
+export interface WishlistCollectionsProps {
+  lists: WishList[];
+  onOpen: (l: WishList) => void;
+  onCreate: (name: string) => void;
+  onShare?: (l: WishList) => void;
+  className?: string;
+}
+
+/** Named wishlists as 2×2 photo collages, with "New list" (named in a sheet) and Share. */
+export function WishlistCollections({ lists, onOpen, onCreate, onShare, className }: WishlistCollectionsProps) {
+  const [creating, setCreating] = useState(false);
+  return (
+    <div className={cx("lkc-lists", className)}>
+      <ul className="lkc-lists__grid" aria-label="Wishlists">
+        {lists.map((l) => (
+          <li key={l.id} className="lkc-list">
+            <button type="button" className="lkc-list__open" onClick={() => onOpen(l)}>
+              <span className="lkc-list__collage" aria-hidden="true">
+                {[0, 1, 2, 3].map((i) => (l.items[i] ? <img key={i} src={l.items[i]!.image} alt="" /> : <span key={i} className="lkc-list__empty" />))}
+              </span>
+              <span className="lkc-list__name">{l.name}</span>
+              <span className="lkc-list__count">
+                {l.items.length} {l.items.length === 1 ? "item" : "items"}
+                {l.shared ? " · Shared" : ""}
+              </span>
+            </button>
+            {onShare && (
+              <Pressable className="lkc-list__share" aria-label={`Share ${l.name}`} onClick={() => onShare(l)}>
+                <ShopIcon name="share" size={16} strokeWidth={2.2} />
+              </Pressable>
+            )}
+          </li>
+        ))}
+        <li className="lkc-list">
+          <button type="button" className="lkc-list__new" onClick={() => setCreating(true)}>
+            <span className="lkc-list__plus" aria-hidden="true">
+              <ShopIcon name="plus" size={26} strokeWidth={2} />
+            </span>
+            New list
+          </button>
+        </li>
+      </ul>
+      <NewListSheet open={creating} onOpenChange={setCreating} onCreate={onCreate} existing={lists.map((l) => l.name)} />
+    </div>
+  );
+}
+
+function NewListSheet({ open, onOpenChange, onCreate, existing }: { open: boolean; onOpenChange: (o: boolean) => void; onCreate: (name: string) => void; existing: string[] }) {
+  const [name, setName] = useState("");
+  const [err, setErr] = useState("");
+  const id = useId();
+  useEffect(() => {
+    if (open) (setName(""), setErr(""));
+  }, [open]);
+  return (
+    <BottomSheet open={open} onOpenChange={onOpenChange} title="New list" detents={[0.4]} contained>
+      <form
+        className="lkc-newlist"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const n = name.trim();
+          if (!n) return setErr("Give the list a name");
+          if (existing.some((x) => x.toLowerCase() === n.toLowerCase())) return setErr("You already have a list with that name");
+          onCreate(n);
+          onOpenChange(false);
+        }}
+      >
+        <div className="lkc-field" data-error={err ? "" : undefined}>
+          <label htmlFor={id} className="lkc-field__label">
+            List name
+          </label>
+          <input id={id} className="lkc-field__input" value={name} onChange={(e) => (setName(e.target.value), setErr(""))} maxLength={40} placeholder="e.g. Diwali gifts" data-autofocus="" aria-invalid={err ? true : undefined} aria-describedby={err ? `${id}-e` : undefined} />
+          {err && (
+            <span id={`${id}-e`} className="lkc-field__error" role="alert">
+              {err}
+            </span>
+          )}
+        </div>
+        <Button type="submit" variant="filled" size="lg">
+          Create list
+        </Button>
+      </form>
+    </BottomSheet>
+  );
+}
+
+export interface SaveToListSheetProps {
+  open: boolean;
+  onOpenChange: (o: boolean) => void;
+  product: Product | null;
+  lists: WishList[];
+  /** Which lists contain the product. */
+  inLists: string[];
+  onToggle: (listId: string, on: boolean) => void;
+  onCreate: (name: string) => void;
+}
+
+/** "Save to…" after tapping the heart: tick one or more lists, or start a new one. */
+export function SaveToListSheet({ open, onOpenChange, product, lists, inLists, onToggle, onCreate }: SaveToListSheetProps) {
+  const [creating, setCreating] = useState(false);
+  return (
+    <>
+      <BottomSheet open={open && !creating} onOpenChange={onOpenChange} title="Save to list" detents={[0.5]} contained>
+        <div className="lkc-savelist">
+          {product && (
+            <p className="lkc-savelist__product">
+              <img src={product.image} alt="" /> {product.title}
+            </p>
+          )}
+          {lists.map((l) => (
+            <Checkbox key={l.id} checked={inLists.includes(l.id)} onCheckedChange={(c) => onToggle(l.id, c)} description={`${l.items.length} items`}>
+              {l.name}
+            </Checkbox>
+          ))}
+          <button type="button" className="lkc-addrs__add" onClick={() => setCreating(true)}>
+            <ShopIcon name="plus" size={18} strokeWidth={2.2} /> New list
+          </button>
+        </div>
+      </BottomSheet>
+      <NewListSheet open={creating} onOpenChange={setCreating} onCreate={onCreate} existing={lists.map((l) => l.name)} />
+    </>
+  );
+}
+

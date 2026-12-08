@@ -18,3 +18,5 @@ export { ReactionBurst3D } from "./showpieces/ReactionBurst3D";
 export type { ReactionBurst3DProps } from "./showpieces/ReactionBurst3D";
 export { ProfileCard3D } from "./showpieces/ProfileCard3D";
 export type { ProfileCard3DProps, ProfileCardPerson } from "./showpieces/ProfileCard3D";
+export { ProductSpin3D, GlassCard3D, CartDrop3D } from "./showpieces/Commerce3D";
+export type { ProductSpin3DProps, ProductSpin3DFaces, GlassCard3DProps, CartDrop3DProps } from "./showpieces/Commerce3D";

@@ -27,6 +27,7 @@ export default defineConfig({
       "@lib/react": r("../../packages/react/src/index.ts"),
       "@lib/editor": r("../../packages/editor/src/index.ts"),
       "@lib/social": r("../../packages/social/src/index.ts"),
+      "@lib/commerce": r("../../packages/commerce/src/index.ts"),
     },
     dedupe: ["react", "react-dom", "three"],
   },

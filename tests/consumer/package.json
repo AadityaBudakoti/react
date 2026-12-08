@@ -20,7 +20,8 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "three": "*",
-    "@lib/social": "file:/tmp/packs/lib-social-0.0.0.tgz"
+    "@lib/social": "file:/tmp/packs/lib-social-0.0.0.tgz",
+    "@lib/commerce": "file:/tmp/packs/lib-commerce-0.0.0.tgz"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4",
@@ -31,6 +32,7 @@
   "overrides": {
     "@lib/core": "file:/tmp/packs/lib-core-0.0.0.tgz",
     "@lib/three": "file:/tmp/packs/lib-three-0.0.0.tgz",
-    "@lib/react": "file:/tmp/packs/lib-react-0.0.0.tgz"
+    "@lib/react": "file:/tmp/packs/lib-react-0.0.0.tgz",
+    "@lib/social": "file:/tmp/packs/lib-social-0.0.0.tgz"
   }
 }

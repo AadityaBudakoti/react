@@ -36,6 +36,9 @@
       ],
       "@lib/social": [
         "packages/social/src/index.ts"
+      ],
+      "@lib/commerce": [
+        "packages/commerce/src/index.ts"
       ]
     }
   },

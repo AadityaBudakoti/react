@@ -1,0 +1,36 @@
+@layer lk {
+/* ---- ProductSpin3D */
+.lk-spin { position: relative; display: grid; grid-template-rows: 1fr auto; border-radius: 22px; overflow: hidden; background: radial-gradient(120% 90% at 50% 20%, color-mix(in srgb, var(--lk-text) 4%, var(--lk-bg, #fff)), color-mix(in srgb, var(--lk-text) 9%, var(--lk-bg, #fff))); }
+.lk-spin__stage { position: relative; min-height: 0; cursor: grab; touch-action: pan-y; outline: none; }
+.lk-spin__stage:active { cursor: grabbing; }
+.lk-spin__stage:focus-visible { box-shadow: inset 0 0 0 3px var(--lk-focus); border-radius: 22px 22px 0 0; }
+.lk-spin__canvas { position: absolute !important; inset: 0; }
+.lk-spin__flat { position: absolute; inset: 0; display: grid; place-items: center; padding: 18px; }
+.lk-spin__flat img { max-width: 70%; max-height: 100%; object-fit: contain; border-radius: 10px; box-shadow: 0 16px 34px -16px rgb(0 0 0 / 0.45); }
+.lk-spin__controls { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 12px 12px; }
+.lk-spin__side { min-width: 150px; text-align: center; color: var(--lk-text); font: 500 14px var(--lk-font); }
+.lk-spin__btn { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--lk-text) 9%, transparent); color: var(--lk-text); cursor: pointer; }
+.lk-spin__btn:focus-visible { outline: 3px solid var(--lk-focus); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .lk-spin__btn:hover { background: color-mix(in srgb, var(--lk-text) 14%, transparent); } }
+
+/* ---- GlassCard3D */
+.lk-gcard { position: relative; isolation: isolate; border-radius: 34px; overflow: hidden; background: radial-gradient(40% 50% at 18% 20%, rgb(10 132 255 / 0.55), transparent), radial-gradient(45% 55% at 85% 75%, rgb(191 90 242 / 0.5), transparent), radial-gradient(30% 35% at 60% 95%, rgb(48 209 88 / 0.4), transparent), color-mix(in srgb, var(--lk-text) 6%, var(--lk-bg, #fff)); }
+.lk-gcard__canvas, .lk-gcard__canvas * { pointer-events: none !important; }
+.lk-gcard__canvas { position: absolute !important; inset: 0; z-index: -1; }
+.lk-gcard__content { position: relative; border-radius: 26px; }
+.lk-gcard[data-mode="fallback"] .lk-gcard__content { background: color-mix(in srgb, var(--lk-bg, #fff) 72%, transparent); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.55), 0 18px 40px -18px rgb(0 0 0 / 0.35); }
+.lk-gcard[data-mode="3d"] { background: color-mix(in srgb, var(--lk-text) 6%, var(--lk-bg, #fff)); }
+.lk-gcard[data-mode="3d"] .lk-gcard__content { background: color-mix(in srgb, var(--lk-bg, #fff) 42%, transparent); }
+@media (prefers-reduced-transparency: reduce) { .lk-gcard .lk-gcard__content { background: var(--lk-bg, #fff); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+/* ---- CartDrop3D */
+.lk-cdrop { position: relative; display: grid; place-items: center; padding: 0; border: 0; border-radius: 28px; background: transparent; color: var(--lk-text); cursor: pointer; }
+.lk-cdrop:focus-visible { outline: 3px solid var(--lk-focus); outline-offset: 2px; }
+.lk-cdrop__canvas, .lk-cdrop__canvas * { pointer-events: none !important; }
+.lk-cdrop__canvas { position: absolute !important; inset: 0; }
+.lk-cdrop__flat { width: 55%; height: 55%; }
+.lk-cdrop__badge { position: absolute; top: 14%; right: 18%; min-width: 26px; height: 26px; padding: 0 7px; box-sizing: border-box; display: grid; place-items: center; border-radius: 13px; background: #ff3b30; color: #fff; font: 700 14px/1 var(--lk-font); font-variant-numeric: tabular-nums; box-shadow: 0 0 0 2px var(--lk-bg, #fff); }
+.lk-cdrop__badge[data-pop] { animation: lk-cdrop-pop 420ms cubic-bezier(0.34, 1.6, 0.5, 1); }
+@keyframes lk-cdrop-pop { 0% { transform: scale(0.6); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .lk-cdrop__badge[data-pop] { animation: none; } }
+}

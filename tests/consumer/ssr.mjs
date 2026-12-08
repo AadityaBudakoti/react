@@ -5,6 +5,7 @@ import * as L from "@lib/react";
 import * as E from "@lib/editor";
 import * as T from "@lib/react-three";
 import * as S from "@lib/social";
+import * as C from "@lib/commerce";
 
 const noop = () => {};
 const cases = {
@@ -154,6 +155,29 @@ const cases = {
   TGlassBar: h(T.GlassTabBar3D, { items: [{ id: "a", label: "A", icon: "a", badge: 3 }, { id: "b", label: "B", icon: "b" }], value: "a", onValueChange: noop }),
   TBurst: h(T.ReactionBurst3D, { trigger: 0 }),
   TCard: h(T.ProfileCard3D, { person: { name: "A B", handle: "@ab", verified: true }, stats: [{ label: "Posts", value: 1200 }], bio: "Hi", details: [{ label: "Joined", value: "2020" }] }),
+  // ---- 5a–5c: commerce (inside a ShopProvider, per market)
+  ...Object.fromEntries(["INR", "USD", "EUR"].flatMap((cur) => {
+    const m = (n) => C.money(n, cur);
+    const P = { id: "p", title: "Shoe", brand: "B", image: "x.png", price: m(10), was: m(20), rating: 4.5, ratingCount: 10, stock: 2, etaMinutes: 9 };
+    const W = (el) => h(L.ToastProvider, null, h(C.ShopProvider, { currency: cur }, el));
+    const all = {
+      Price: h(C.Price, { price: m(10), was: m(15) }),
+      Card: h(C.ProductCard, { product: P, quantity: 1, onQuantityChange: noop }),
+      CardRow: h(C.ProductCard, { product: { ...P, stock: 0 }, variant: "row", onNotify: noop }),
+      Pickers: h("div", null, h(C.SwatchPicker, { label: "Colour", options: [{ id: "a", label: "Red", color: "#f00" }], value: "a", onChange: noop }), h(C.SizePicker, { label: "Size", options: [{ id: "s", label: "S" }], value: null, onChange: noop })),
+      Buy: h("div", null, h(C.BuyBar, { price: m(10), onAdd: noop, onBuy: noop }), h(C.MiniCartBar, { count: 2, total: m(20), onOpen: noop }), h(C.CartButton, { count: 3 })),
+      Discover: h("div", null, h(C.DeliveryHeader, { etaMinutes: 10, address: "Home" }), h(C.ShopSearch, { value: "", onChange: noop, suggestions: [] }), h(C.FilterBar, { filters: [], onOpen: noop }), h(C.CouponChip, { code: "X", text: "10% off" })),
+      FilterSheet: h(C.FilterSheet, { open: false, onOpenChange: noop, sections: [], resultCount: 3, onApply: noop, onClear: noop }),
+      Cart: h("div", null, h(C.CartLineItem, { line: { id: "l", product: P, qty: 2 }, onQtyChange: noop, onRemove: noop }), h(C.FreeDeliveryProgress, { subtotal: m(10), threshold: m(50) }), h(C.OrderSummary, { lines: [{ label: "Items", amount: m(10) }], total: m(10) }), h(C.CheckoutSteps, { steps: ["Bag", "Address", "Pay"], current: 1 })),
+      Address: h("div", null, h(C.AddressForm, { onSubmit: noop }), h(C.DeliverySlotPicker, { days: [{ id: "d", label: "Today" }], slots: { d: [{ id: "s", label: "7–9" }] }, value: { day: "d", slot: null }, onChange: noop })),
+      Pay: h("div", null, h(C.PaymentMethodPicker, { methods: C.defaultPaymentMethods(cur === "INR" ? "IN" : cur === "USD" ? "US" : "EU", m(1)), value: "card", onChange: noop }), h(C.CardForm, { value: { number: "", expiry: "", cvc: "", name: "" }, onChange: noop })),
+      Orders: h("div", null, h(C.OrderTracker, { steps: [{ id: "a", label: "Placed" }, { id: "b", label: "Packed" }], current: 1, etaMinutes: 5 }), h(C.OrderCard, { id: "1", status: "out", when: "now", items: [P], total: m(10) }), h(C.OrderConfirmation, { orderId: "1", eta: "Soon" })),
+      Loyalty: h("div", null, h(C.CoinBalance, { count: 1240, worth: m(12) }), h(C.WalletCard, { balance: m(5), history: [{ id: "1", label: "x", date: "d", amount: m(-2) }] }), h(C.BuyAgainShelf, { products: [P], quantities: {}, onQuantityChange: noop }), h(C.WishlistCollections, { lists: [{ id: "w", name: "W", items: [P] }], onOpen: noop, onCreate: noop })),
+      Extras: h("div", null, h(C.CompareTable, { products: [P], attributes: [{ id: "a", label: "A", values: { p: "1" } }] }), h(C.StorePicker, { stores: [{ id: "s", name: "S", address: "a", distanceKm: 1, open: true, hours: "h" }], value: null, onChange: noop }), h(C.Scanner, { open: true, onClose: noop, onCode: noop }), h(C.RatingSummary, { average: 4.2, counts: [5, 4, 3, 2, 1] }), h(C.ReviewCard, { review: { id: "r", author: "A", rating: 4, body: "ok", date: "d" } }), h(C.QuoteCard, { title: "Q", amount: m(100) })),
+      T3D: h("div", null, h(T.ProductSpin3D, { faces: { front: "a", back: "b", left: "c", right: "d" }, label: "Box" }), h(T.GlassCard3D, null, "card"), h(T.CartDrop3D, { count: 2 })),
+    };
+    return Object.entries(all).map(([k, el]) => [`5:${cur}:${k}`, W(el)]);
+  })),
   SComments: h(S.CommentsSheet, { open: false, onOpenChange: noop, comments: [], me: { id: "m", name: "M" }, onPost: noop }),
 };
 let fail = 0;

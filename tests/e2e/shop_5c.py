@@ -1,0 +1,187 @@
+"""Batch 5c: loyalty, lists, compare, stores, scanner, reviews, quote, 3D showpieces.
+Usage: python3 shop_5c.py chromium|webkit|firefox"""
+import sys, asyncio, re
+from _env import PREVIEW, chromium_kw
+from playwright.async_api import async_playwright
+URL = PREVIEW + "?view=shop"
+results = []
+def ok(name, cond, extra=""):
+    results.append((name, bool(cond)))
+    print(("PASS " if cond else "FAIL ") + name + (f"  [{extra}]" if extra and not cond else ""))
+
+async def run(engine):
+    async with async_playwright() as p:
+        b = await getattr(p, engine).launch(**(chromium_kw() if engine == "chromium" else {}))
+        ctx = await b.new_context(viewport={"width": 1440, "height": 1000})
+        pg = await ctx.new_page()
+        errs = []
+        pg.on("console", lambda m: m.type == "error" and "WebGL" not in m.text and errs.append(m.text))
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        await pg.goto(URL); await pg.wait_for_timeout(1200)
+        center = lambda l: l.evaluate("e=>e.scrollIntoView({block:'center'})")
+        sec = pg.locator("#shp-5c").locator("xpath=ancestor::section")
+        ph = sec.locator(".sd-phone")
+        A, B, C = ph.nth(0), ph.nth(1), ph.nth(2)
+        toast = pg.locator(".lk-toast")
+
+        # ---------- rewards
+        await center(A)
+        ok("coin balance names count + worth", await A.get_by_role("button", name="1,240 coins = ₹124").count() == 1)
+        w = A.get_by_role("region", name="Wallet")
+        ok("wallet balance", "₹350" in await w.inner_text())
+        acts = await w.get_by_role("list", name="Recent activity").inner_text()
+        ok("history signs in words", "Spent" in acts and "−₹150" in acts and "Added" in acts, acts)
+        ok("expiry note", "expires on 31 Dec" in await w.inner_text())
+        shelf = A.get_by_role("region", name="Buy again")
+        await shelf.get_by_role("button", name="Add Toned Milk").click(); await pg.wait_for_timeout(300)
+        ok("buy again add → stepper", await shelf.get_by_role("button", name=re.compile("Add one more Toned Milk")).count() == 1)
+        ok("out of stock has no add", await shelf.get_by_role("button", name="Add Shimla Apples").count() == 0)
+        lists = A.get_by_role("list", name="Wishlists")
+        ok("3 lists + new", await lists.locator(":scope > li").count() == 4)
+        ok("shared marker in name", await lists.get_by_role("button", name=re.compile("Running 2 items · Shared")).count() == 1)
+        # new list sheet
+        await lists.get_by_role("button", name="New list").click(); await pg.wait_for_timeout(500)
+        dlg = pg.get_by_role("dialog")
+        create = dlg.get_by_role("button", name="Create list")
+        await create.click(); await pg.wait_for_timeout(150)
+        ok("empty name → inline error", await dlg.get_by_role("alert").count() == 1 and await dlg.get_by_role("textbox").get_attribute("aria-invalid") == "true")
+        await dlg.get_by_role("textbox").fill("running"); await create.click(); await pg.wait_for_timeout(150)
+        ok("duplicate name → error", "already have" in await dlg.get_by_role("alert").inner_text())
+        await dlg.get_by_role("textbox").fill("Gifts for Ma"); await create.click(); await pg.wait_for_timeout(600)
+        ok("list created", await lists.get_by_role("button", name=re.compile("^Gifts for Ma 0 items")).count() == 1)
+        # save to list sheet
+        heart = A.get_by_role("button", name="Save 10% Niacinamide Serum to wishlist")
+        await center(heart); await heart.click(); await pg.wait_for_timeout(600)
+        sheet = pg.get_by_role("dialog")
+        cbs = sheet.get_by_role("checkbox")
+        ok("save sheet lists all lists", await cbs.count() == 4, str(await cbs.count()))
+        await cbs.nth(0).check(); await cbs.nth(2).check(); await pg.wait_for_timeout(200)
+        ok("several lists at once", await sheet.get_by_role("checkbox", checked=True).count() == 2)
+        await pg.keyboard.press("Escape"); await pg.wait_for_timeout(600)
+        ok("heart now saved", await A.get_by_role("button", name=re.compile("Niacinamide Serum")).first.get_attribute("aria-pressed") == "true")
+        ok("list count updated", await lists.get_by_role("button", name=re.compile("^Birthday ideas 4 items")).count() == 1)
+
+        # ---------- compare + reviews
+        await center(B)
+        table = B.get_by_role("table", name="Compare products")
+        ok("table has row headers", await table.get_by_role("rowheader").count() == 6)
+        ok("best is text", await table.get_by_role("cell", name="₹8,999 Best").count() == 1)
+        sw = B.get_by_role("switch", name="Only differences")
+        await sw.click(); await pg.wait_for_timeout(300)
+        ok("only differences hides same rows", await table.get_by_role("rowheader", name="Warranty").count() == 0 and await table.get_by_role("rowheader").count() == 5)
+        await sw.click(); await pg.wait_for_timeout(200)
+        await table.get_by_role("button", name="Remove Pulse Fit Smartwatch from comparison").click(); await pg.wait_for_timeout(300)
+        ok("remove column", await table.get_by_role("columnheader").count() == 2)
+        sticky = await table.get_by_role("rowheader").first.evaluate("e=>getComputedStyle(e).position")
+        ok("first column sticky", sticky == "sticky", sticky)
+        bars = B.get_by_role("list", name="Rating breakdown")
+        await bars.get_by_role("button", name=re.compile("^3 stars")).click(); await pg.wait_for_timeout(300)
+        ok("filter by stars", await B.get_by_role("article").count() == 1 and await bars.get_by_role("button", name=re.compile("^3 stars")).get_attribute("aria-pressed") == "true")
+        await B.get_by_role("button", name="Show all").click(); await pg.wait_for_timeout(200)
+        ok("show all reviews", await B.get_by_role("article").count() == 3)
+        h = B.get_by_role("button", name="Helpful (214)")
+        await h.click(); await pg.wait_for_timeout(200)
+        ok("helpful toggles + counts", await B.get_by_role("button", name="Helpful (215)").get_attribute("aria-pressed") == "true")
+        ok("untitled review has a heading", await B.get_by_role("heading", name="1-star review").count() == 1)
+
+        # ---------- stores, appointment, scanner
+        await center(C)
+        stores = C.get_by_role("group", name="Pick up from")
+        ok("store radios", await stores.get_by_role("radio").count() == 3)
+        ok("closed store says so", await stores.get_by_role("radio", name=re.compile("Closed · Opens 10 AM · Out of stock")).count() == 1)
+        await stores.get_by_role("radio").nth(1).focus(); await pg.keyboard.press("ArrowDown"); await pg.wait_for_timeout(150)
+        ok("arrow keys move store", await stores.get_by_role("radio").nth(2).is_checked())
+        book = C.get_by_role("button", name="Book appointment")
+        ok("book disabled first", await book.is_disabled())
+        await C.get_by_role("group", name="Service").get_by_role("radio").nth(0).check(force=True)
+        ok("booked slot disabled", await C.get_by_role("radio", name="11:30 Booked").is_disabled())
+        await C.get_by_role("radio", name="14:00 Free").check(force=True); await pg.wait_for_timeout(150)
+        ok("book enabled after both", await book.is_enabled())
+        scanb = C.get_by_role("button", name="Scan a product")
+        await scanb.click(); await pg.wait_for_timeout(300)
+        sc = pg.get_by_role("dialog", name="Scan a barcode")
+        ok("scanner is a modal dialog", await sc.count() == 1 and await sc.get_attribute("aria-modal") == "true")
+        ok("focus moves into scanner", await pg.evaluate("document.activeElement.getAttribute('aria-label')") == "Close scanner")
+        await pg.wait_for_timeout(2600)
+        ok("auto 'scan' finds product", "Orange Juice" in await sc.get_by_role("status").inner_text())
+        await sc.get_by_role("button", name="Enter code manually").click(); await pg.wait_for_timeout(200)
+        await sc.get_by_label("Barcode number").fill("12ab3"); await sc.get_by_role("button", name="Look up").click(); await pg.wait_for_timeout(200)
+        ok("manual code validated", await sc.get_by_role("alert").count() == 1 and await sc.get_by_label("Barcode number").input_value() == "123")
+        await sc.get_by_label("Barcode number").fill("12345678901"); await sc.get_by_role("button", name="Look up").click(); await pg.wait_for_timeout(300)
+        ok("no match message", "No match" in await sc.get_by_role("status").inner_text())
+        for _ in range(6):
+            await pg.keyboard.press("Tab")
+        inside = await pg.evaluate("!!document.activeElement.closest('[role=dialog]')")
+        ok("focus trapped", inside)
+        await pg.keyboard.press("Escape"); await pg.wait_for_timeout(300)
+        ok("esc closes + focus returns", await sc.count() == 0 and await pg.evaluate("document.activeElement.getAttribute('aria-label')") == "Scan a product")
+
+        # ---------- 3D showpieces
+        s3 = pg.locator("#shp-5c-3d").locator("xpath=ancestor::section")
+        await center(s3.locator(".lk-spin"))
+        await pg.wait_for_timeout(1500)
+        spin = s3.get_by_role("group", name=re.compile("Sonic headphones box"))
+        side = s3.locator(".lk-spin__side")
+        await s3.get_by_role("button", name="Turn Sonic headphones box right").click(); await pg.wait_for_timeout(300)
+        ok("button turns + announces", "right side" in await side.inner_text() and await side.get_attribute("aria-live") == "polite")
+        await spin.focus(); await pg.keyboard.press("ArrowRight"); await pg.wait_for_timeout(200)
+        ok("arrow key turns", "back" in await side.inner_text(), await side.inner_text())
+        await pg.keyboard.press("ArrowLeft"); await pg.keyboard.press("ArrowLeft"); await pg.wait_for_timeout(200)
+        ok("wraps both ways", "front" in await side.inner_text())
+        mode = await s3.locator(".lk-spin").get_attribute("data-mode")
+        if mode == "3d":
+            bb = await spin.bounding_box()
+            await pg.mouse.move(bb["x"] + bb["width"] / 2, bb["y"] + bb["height"] / 2); await pg.mouse.down()
+            await pg.mouse.move(bb["x"] + bb["width"] / 2 + 140, bb["y"] + bb["height"] / 2, steps=6); await pg.mouse.up(); await pg.wait_for_timeout(900)
+            ok("drag settles on a side", re.search(r"Showing the (front|back|left side|right side)", await side.inner_text()) is not None and "front" not in await side.inner_text())
+        else:
+            ok("fallback shows a photo with alt", await s3.locator(".lk-spin__flat img").get_attribute("alt") == "Sonic headphones box, front")
+        ok("spin canvas hidden from AT", await s3.locator(".lk-spin canvas").count() in (0, 1) and (await s3.locator(".lk-spin__canvas").count() == 0 or await s3.locator(".lk-spin__canvas").get_attribute("aria-hidden") == "true"))
+        q = s3.get_by_role("region", name="Your quote")
+        ok("quote is DOM", await q.get_by_role("button", name="Sell now").count() == 1)
+        gm = await s3.locator(".lk-gcard").get_attribute("data-mode")
+        ok("glass card mode set", gm in ("3d", "fallback"), gm)
+        if engine == "chromium":
+            ev = await s3.locator(".lk-gcard__canvas").evaluate("e=>getComputedStyle(e).pointerEvents") if await s3.locator(".lk-gcard__canvas").count() else "none"
+            ok("glass canvas ignores pointer", ev == "none", ev)
+        bag = s3.get_by_role("button", name=re.compile(r"^Bag, \d+ items?$"))
+        await center(bag)
+        n0 = int(re.search(r"\d+", await bag.get_attribute("aria-label")).group())
+        await s3.get_by_role("button", name="Add Sonic").click(); await pg.wait_for_timeout(200)
+        ok("bag count in name", await bag.get_attribute("aria-label") == f"Bag, {n0 + 1} items")
+        ok("badge pops", await s3.locator(".lk-cdrop__badge[data-pop]").count() == 1)
+        await s3.get_by_role("button", name="Empty bag").click(); await pg.wait_for_timeout(200)
+        ok("empty bag hides badge", await s3.locator(".lk-cdrop__badge").count() == 0 and await bag.get_attribute("aria-label") == "Bag, 0 items")
+
+        # ---------- currency
+        await pg.get_by_role("radio", name="$ USD").click(); await pg.wait_for_timeout(500)
+        ok("US stores in miles", await C.get_by_role("radio", name=re.compile(r"Union Square 0\.8 mi")).count() == 1, await C.get_by_role("group", name="Pick up from").inner_text())
+        await pg.get_by_role("radio", name="€ EUR").click(); await pg.wait_for_timeout(500)
+        ok("EU wallet formatting", "€" in await A.get_by_role("region", name="Wallet").inner_text())
+        await pg.get_by_role("radio", name="₹ INR").click(); await pg.wait_for_timeout(300)
+
+        # ---------- reduced motion + no WebGL
+        await pg.emulate_media(reduced_motion="reduce")
+        await pg.get_by_label("WebGL").select_option("off"); await pg.wait_for_timeout(600)
+        s3 = pg.locator("#shp-5c-3d").locator("xpath=ancestor::section")
+        await center(s3.locator(".lk-spin"))
+        modes = [await s3.locator(x).get_attribute("data-mode") for x in (".lk-spin", ".lk-gcard", ".lk-cdrop")]
+        ok("all fall back without WebGL", modes == ["fallback"] * 3, str(modes))
+        cur = (await s3.locator(".lk-spin__side").inner_text()).replace("Showing the ", "")
+        ok("flat spin photo alt matches side", await s3.locator(".lk-spin__flat img").get_attribute("alt") == f"Sonic headphones box, {cur}", cur)
+        alt0 = await s3.locator(".lk-spin__flat img").get_attribute("alt")
+        await s3.get_by_role("button", name="Turn Sonic headphones box left").click(); await pg.wait_for_timeout(200)
+        ok("flat spin buttons swap photo", await s3.locator(".lk-spin__flat img").get_attribute("alt") != alt0)
+        await s3.get_by_role("button", name="Add Strider").click(); await pg.wait_for_timeout(200)
+        ok("no pop with reduced motion", await s3.locator(".lk-cdrop__badge").count() == 1 and await s3.locator(".lk-cdrop__badge[data-pop]").count() == 0)
+        await pg.get_by_label("WebGL").select_option("auto")
+
+        real = [e for e in errs if "favicon" not in e]
+        ok("no console errors", not real, "; ".join(real[:3]))
+        await b.close()
+    n = sum(1 for _, r in results if r)
+    print(f"TOTAL {n}/{len(results)} ({engine})")
+    return n == len(results)
+
+if __name__ == "__main__":
+    sys.exit(0 if asyncio.run(run(sys.argv[1] if len(sys.argv) > 1 else "chromium")) else 1)

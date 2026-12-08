@@ -1,0 +1,65 @@
+@layer lk {
+/* ================================================================ coin */
+.lkc-coin { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 10px 0 3px; border: 0; border-radius: 15px; background: var(--lk-glass-bg, var(--lkc-fill)); color: var(--lk-text); font: 600 14px var(--lk-font); font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 0.5px 0 rgb(255 255 255 / 0.5), 0 0 0 0.5px var(--lkc-line); }
+.lkc-coin[data-size="sm"] { height: 24px; font-size: 12px; padding-inline-end: 8px; }
+button.lkc-coin { cursor: pointer; }
+button.lkc-coin:focus-visible { outline: 3px solid var(--lk-focus); outline-offset: 2px; }
+.lkc-coin__token { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: #6b4300;
+  background: radial-gradient(circle at 35% 30%, #fff3c4 0%, #f5c451 38%, #c98a12 75%, #9a6400 100%); box-shadow: inset 0 -1px 2px rgb(0 0 0 / 0.25), 0 1px 3px rgb(154 100 0 / 0.4); }
+.lkc-coin[data-size="sm"] .lkc-coin__token { width: 18px; height: 18px; }
+.lkc-coin__unit { font-weight: 500; color: var(--lk-text-secondary); }
+.lkc-coin__worth { color: var(--lk-text-secondary); font-weight: 500; }
+
+/* ================================================================ wallet */
+.lkc-wallet { display: grid; gap: 12px; font-family: var(--lk-font); color: var(--lk-text); }
+.lkc-wallet p { margin: 0; }
+.lkc-wallet__card { position: relative; display: grid; gap: 8px; justify-items: start; padding: 18px; border-radius: 22px; overflow: hidden; color: #fff;
+  background: radial-gradient(120% 90% at 100% 0%, #5e5ce6 0%, transparent 55%), radial-gradient(100% 120% at 0% 100%, #0a84ff 0%, transparent 60%), #1c1c3a; box-shadow: 0 14px 30px -10px rgb(30 30 90 / 0.5); --lk-text: #fff; --lk-text-secondary: rgb(255 255 255 / 0.75); }
+.lkc-wallet__card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 30%, rgb(255 255 255 / 0.12) 45%, transparent 60%); pointer-events: none; }
+.lkc-wallet__title { display: flex; align-items: center; gap: 6px; font: 600 14px var(--lk-font); color: rgb(255 255 255 / 0.85); }
+.lkc-wallet__balance { font: 800 34px/1.1 var(--lk-font); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.lkc-wallet__exp { display: flex; align-items: center; gap: 5px; color: #ffd08a; font: 600 12px var(--lk-font); }
+.lkc-wallet__actions { display: flex; gap: 8px; margin-top: 4px; position: relative; z-index: 1; }
+.lkc-wallet__history { margin: 0; padding: 0; list-style: none; }
+.lkc-wallet__row { display: flex; align-items: center; gap: 10px; padding: 10px 2px; }
+.lkc-wallet__row + .lkc-wallet__row { border-top: 0.5px solid var(--lkc-line); }
+.lkc-wallet__icon { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--lkc-fill); color: var(--lk-text-secondary); }
+.lkc-wallet__icon[data-in] { background: var(--lkc-deal-tint); color: var(--lkc-deal); }
+.lkc-wallet__label { flex: 1; min-width: 0; display: grid; font: 15px var(--lk-font); }
+.lkc-wallet__date { color: var(--lk-text-secondary); font: 12px var(--lk-font); }
+.lkc-wallet__amt { font: 600 15px var(--lk-font); font-variant-numeric: tabular-nums; }
+.lkc-wallet__amt[data-in] { color: var(--lkc-deal); }
+
+/* ================================================================ shelf */
+.lkc-shelf { font-family: var(--lk-font); color: var(--lk-text); }
+.lkc-shelf__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 16px 10px; }
+.lkc-shelf__title { display: flex; align-items: center; gap: 6px; margin: 0; font: 700 19px var(--lk-font); }
+.lkc-shelf__nav { display: flex; align-items: center; gap: 2px; }
+.lkc-shelf__arrow.lks-press { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 50%; background: var(--lkc-fill); color: var(--lk-text); }
+.lkc-shelf__arrow.lks-press:disabled { opacity: 0.35; }
+@media (hover: none) { .lkc-shelf__arrow { display: none !important; } }
+[dir="rtl"] .lkc-shelf__arrow svg { transform: scaleX(-1); }
+.lkc-shelf__rail { display: flex; gap: 12px; margin: 0; padding: 0 16px 16px; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.lkc-shelf__rail::-webkit-scrollbar { display: none; }
+.lkc-shelf__item { flex: none; width: 112px; scroll-snap-align: start; display: grid; gap: 2px; }
+.lkc-shelf__note { color: var(--lk-text-secondary); font: 11px var(--lk-font); }
+
+/* ================================================================ wishlists */
+.lkc-lists__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; font-family: var(--lk-font); }
+.lkc-list { position: relative; }
+.lkc-list__open, .lkc-list__new { display: grid; gap: 4px; width: 100%; padding: 0; border: 0; background: none; color: var(--lk-text); font: inherit; text-align: start; cursor: pointer; }
+.lkc-list__open:focus-visible .lkc-list__collage, .lkc-list__new:focus-visible .lkc-list__plus { outline: 3px solid var(--lk-focus); outline-offset: 2px; }
+.lkc-list__open:focus-visible, .lkc-list__new:focus-visible { outline: none; }
+.lkc-list__collage { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: var(--lkc-line); }
+.lkc-list__collage img, .lkc-list__empty { width: 100%; height: 100%; object-fit: contain; background: var(--lkc-media); padding: 8%; box-sizing: border-box; }
+.lkc-list__name { font: 600 15px var(--lk-font); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lkc-list__count { color: var(--lk-text-secondary); font: 13px var(--lk-font); }
+.lkc-list__share.lks-press { position: absolute; top: 8px; inset-inline-end: 8px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 50%; background: rgb(255 255 255 / 0.9); color: #1d1d1f; box-shadow: 0 1px 4px rgb(0 0 0 / 0.12); }
+.lkc-list__plus { display: grid; place-items: center; aspect-ratio: 1; border-radius: 16px; border: 1.5px dashed var(--lkc-line); color: var(--lkc-link); }
+.lkc-list__new { color: var(--lkc-link); font: 600 15px var(--lk-font); }
+.lkc-newlist { display: grid; gap: 16px; padding: 8px 16px 24px; }
+.lkc-savelist { display: grid; gap: 12px; padding: 8px 16px 24px; font-family: var(--lk-font); color: var(--lk-text); }
+.lkc-savelist__product { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font: 600 15px var(--lk-font); }
+.lkc-savelist__product img { width: 40px; height: 40px; border-radius: 10px; object-fit: contain; background: var(--lkc-media); }
+}

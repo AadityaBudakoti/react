@@ -54,7 +54,7 @@ export function PixelPerspective({ fov = 30 }: { fov?: number }) {
   return null;
 }
 
-function roundedRectShape(w: number, h: number, r: number) {
+export function roundedRectShape(w: number, h: number, r: number) {
   const s = new Shape();
   const x = -w / 2;
   const y = -h / 2;

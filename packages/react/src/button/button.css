@@ -56,6 +56,9 @@
   --_bg-hover: color-mix(in srgb, var(--lk-tone-tint) 94%, var(--lk-tone-fill));
   --_bg-press: color-mix(in srgb, var(--lk-tone-tint) 90%, var(--lk-tone-fill));
   --_fg: var(--lk-tone-on-tint);
+  /* The hover/press background is a touch darker, so pull the label toward the
+     theme's text colour to keep 4.5:1 (darker in light mode, lighter in dark). */
+  --_fg-strong: color-mix(in srgb, var(--lk-tone-on-tint) 80%, var(--lk-text));
 }
 .lk-button[data-variant="plain"] {
   --_bg: transparent;
@@ -86,11 +89,13 @@
 /* Hover only where hover exists; avoids "stuck" hover after a tap on phones. */
 @media (hover: hover) {
   .lk-button:not(:disabled):not([aria-disabled="true"]):hover { background: var(--_bg-hover); }
+  .lk-button[data-variant="tinted"]:not(:disabled):not([aria-disabled="true"]):hover { color: var(--_fg-strong); }
   .lk-button[data-variant="glass"]:not(:disabled):not([aria-disabled="true"]):hover {
     --lk-glass-bg: color-mix(in srgb, var(--lk-glass-bg-solid) 72%, transparent);
   }
 }
 .lk-button:not(:disabled):not([aria-disabled="true"]):active { background: var(--_bg-press); }
+.lk-button[data-variant="tinted"]:not(:disabled):not([aria-disabled="true"]):active { color: var(--_fg-strong); }
 .lk-button[data-variant="glass"]:not(:disabled):not([aria-disabled="true"]):active {
   --lk-glass-bg: color-mix(in srgb, var(--lk-glass-bg-solid) 88%, transparent);
 }
