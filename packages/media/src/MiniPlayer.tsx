@@ -58,8 +58,8 @@ export function MiniPlayer({ media, track, onOpen, onNext, expanded, layoutId = 
         onClick={onOpen}
         aria-haspopup="dialog"
         aria-expanded={!!expanded}
-        aria-label={`${track.title}, ${track.artist}${paused ? "" : ", playing"}. Open player`}
       >
+        <span className="lk-sr-only">{`${track.title}, ${track.artist}${paused ? "" : ", playing"}. Open player`}</span>
         <span className="lkm-mini__art">
           {!expanded && (
             <motion.span className="lkm-mini__artin" layoutId={reduced ? undefined : layoutId} transition={{ type: "spring", stiffness: 320, damping: 34 }}>

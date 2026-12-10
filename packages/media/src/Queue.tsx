@@ -25,6 +25,8 @@ export interface QueueProps {
   onSelect?: (key: string) => void;
   /** Play a history entry again. */
   onReplay?: (key: string) => void;
+  /** Level of the "Up Next" heading. Default 3 (inside a player); use 2 on a page of its own. */
+  headingLevel?: 2 | 3 | 4;
   /** Extra class on the root element. */
   className?: string;
 }
@@ -34,7 +36,9 @@ export interface QueueProps {
  * its remove button to take it out, Clear empties the list. "Playing from" on top, History
  * below. Moves and removals are announced.
  */
-export function Queue({ items, playingFrom, history, onMove, onRemove, onClear, onSelect, onReplay, className }: QueueProps) {
+export function Queue({ items, playingFrom, history, onMove, onRemove, onClear, onSelect, onReplay, headingLevel = 3, className }: QueueProps) {
+  const H = `h${headingLevel}` as "h3";
+  const headId = useId();
   const [msg, setMsg] = useState("");
   const [showHistory, setShowHistory] = useState(false);
   const [order, setOrder] = useState<string[] | null>(null); // local order while dragging
@@ -69,14 +73,14 @@ export function Queue({ items, playingFrom, history, onMove, onRemove, onClear, 
   };
 
   return (
-    <section className={cx("lkm-q", className)} aria-label="Queue">
+    <section className={cx("lkm-q", className)} aria-labelledby={headId}>
       {playingFrom && (
         <p className="lkm-q__from">
           <span>Playing from</span> <strong>{playingFrom}</strong>
         </p>
       )}
       <div className="lkm-q__head">
-        <h3 className="lkm-q__h">Up Next</h3>
+        <H id={headId} className="lkm-q__h">Up Next</H>
         {onClear && items.length > 0 && (
           <button
             type="button"
@@ -134,7 +138,8 @@ export function Queue({ items, playingFrom, history, onMove, onRemove, onClear, 
             <ul className="lkm-q__list" aria-label="History">
               {[...history].reverse().map((e) => (
                 <li key={e.key} className="lkm-q__row" data-history="">
-                  <button type="button" className="lkm-q__main" onClick={() => onReplay?.(e.key)} aria-label={`${trackSpoken(e.track)}. Play again`}>
+                  <button type="button" className="lkm-q__main" onClick={() => onReplay?.(e.key)}>
+                    <span className="lk-sr-only">{`${trackSpoken(e.track)}. Play again`}</span>
                     <Artwork src={e.track.artwork} size={40} radius="xs" />
                     <QText t={e.track} />
                   </button>
@@ -254,7 +259,8 @@ function QueueRow({ entry, index, count, hintId, onSelect, onRemove, onKeyMove, 
       transition={reduced ? { duration: 0 } : undefined}
     >
       <div className="lkm-q__slide" onPointerDown={down} onPointerMove={moveP} onPointerUp={up} onPointerCancel={up}>
-        <button type="button" className="lkm-q__main" onClick={() => onSelect?.(entry.key)} aria-label={`${trackSpoken(t)}${entry.queued ? ", added by you" : ""}. Play now`}>
+        <button type="button" className="lkm-q__main" onClick={() => onSelect?.(entry.key)}>
+          <span className="lk-sr-only">{`${trackSpoken(t)}${entry.queued ? ", added by you" : ""}. Play now`}</span>
           <Artwork src={t.artwork} size={40} radius="xs" />
           <QText t={t} />
           <span className="lkm-q__dur" aria-hidden="true">{isKnownDuration(t.duration) ? formatTime(t.duration) : ""}</span>

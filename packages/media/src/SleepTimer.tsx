@@ -201,7 +201,8 @@ export function SleepTimer({ media, presets = [15, 30, 45, 60], endOfTrack = tru
   return (
     <>
       <Popover open={open} onOpenChange={setOpen} content={content} align="end" label="Sleep timer">
-        <button type="button" className={cx("lkm-sleepbtn", className)} data-on={active || undefined} aria-label={name}>
+        <button type="button" className={cx("lkm-sleepbtn", className)} data-on={active || undefined}>
+          <span className="lk-sr-only">{name}</span>
           <MediaIcon name="moon" size={20} />
           {mode.kind === "time" && remaining != null && <span className="lkm-sleepbtn__t" aria-hidden="true">{formatTime(remaining)}</span>}
           {mode.kind === "track" && <span className="lkm-sleepbtn__t" aria-hidden="true">End</span>}

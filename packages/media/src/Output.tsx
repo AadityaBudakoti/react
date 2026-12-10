@@ -75,6 +75,8 @@ export interface OutputPickerProps {
   media?: MediaInput;
   /** Heading. Default "Audio output". */
   title?: string;
+  /** Level of the heading. Default 3; use 2 on a page of its own. */
+  headingLevel?: 2 | 3 | 4;
   /** Extra class on the root element. */
   className?: string;
 }
@@ -84,7 +86,8 @@ export interface OutputPickerProps {
  * plain UI fed by props; devices that carry a `sinkId` are really switched with `setSinkId`
  * (feature-detected). Put it in a popover or a `BottomSheet`.
  */
-export function OutputPicker({ devices, value, onValueChange, onVolumeChange, media, title = "Audio output", className }: OutputPickerProps) {
+export function OutputPicker({ devices, value, onValueChange, onVolumeChange, media, title = "Audio output", headingLevel = 3, className }: OutputPickerProps) {
+  const H = `h${headingLevel}` as "h3";
   const c = useMediaController(media);
   const name = useId();
   const headId = useId();
@@ -104,7 +107,7 @@ export function OutputPicker({ devices, value, onValueChange, onVolumeChange, me
   };
   return (
     <div className={cx("lkm-out", className)} role="group" aria-labelledby={headId}>
-      <h3 id={headId} className="lkm-out__h">{title}</h3>
+      <H id={headId} className="lkm-out__h">{title}</H>
       <ul className="lkm-out__list">
         {devices.map((d) => {
           const on = d.id === value;
