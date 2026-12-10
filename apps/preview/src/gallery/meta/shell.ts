@@ -117,9 +117,9 @@ export const meta: Meta[] = [
     a11y: ["← → read every series at that point; Home End jump", "Hidden data table with every series, even hidden ones", "Spoken summary per series (start, end, highest), optionally shown"],
   },
   {
-    id: "donut-chart", fn: "DonutChartDemo", title: "Donut and pie chart", summary: "Total in the middle, hover or arrow keys highlight a slice, small slices grouped into “Other”, legend with shares.",
+    id: "pie-chart", fn: "DonutChartDemo", title: "Pie and grouped donut", summary: "The same DonutChart with small slices grouped into “Other”, locale formats, and a pie variant.",
     cat: "data", components: ["react/DonutChart"], stage: "wide", height: 340, isNew: true, tags: ["chart", "pie", "share", "breakdown"],
-    notes: ["Slices under 3% (or past six) become one “Other” slice; a single small slice stays itself", "Zero values are listed at 0% but not drawn; negatives are left out and noted", "All zero: an empty ring and “—”, never a divide-by-zero", "Percentages round sensibly (0.4% stays visible)"],
+    notes: ["One component: this is DonutChart (see “Donut chart”) with minShare, maxSlices, locale and variant=\"pie\"", "Slices under minShare (or past maxSlices) become one “Other” slice; a single small slice stays itself", "Zero values are listed at 0% but not drawn; negatives are left out and noted", "All zero: an empty ring and “—”, never a divide-by-zero", "Percentages round sensibly (0.4% stays visible)"],
     a11y: ["Arrow keys move between slices and read “Groceries: ₹9,400, 21%”", "Hidden data table includes what “Other” contains"],
   },
   {

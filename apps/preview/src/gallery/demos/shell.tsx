@@ -697,6 +697,8 @@ export function DonutChartDemo() {
         title="Spending by category, November"
         formatValue={inr}
         locale="en-IN"
+        minShare={0.03}
+        maxSlices={6}
         data={[
           { label: "Rent", value: 22000 },
           { label: "Groceries", value: 9400 },

@@ -3,8 +3,10 @@ import { useState } from "react";
 import {
   Reveal,
   Stagger,
+  AnimatedNumber,
   BarChart,
   BottomSheet,
+  DonutChart,
   Button,
   Checkbox,
   CommandPalette,
@@ -485,6 +487,100 @@ export function BarChartDemo() {
       <div style={row}>
         <Button size="sm" variant="tinted" onClick={() => setData((d) => d.map((x) => ({ ...x, value: x.value === null ? null : Math.round(20 + Math.random() * 80) })))}>Shuffle</Button>
         <Button size="sm" variant="plain" onClick={() => setData(base)}>Reset</Button>
+      </div>
+    </div>
+  );
+}
+
+export function GroupedBarChartDemo() {
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
+  const make = () =>
+    months.map((m, i) => ({
+      id: m,
+      label: m,
+      values: [2400 + ((i * 431) % 900), 2000 + ((i * 277) % 600), i === 3 ? null : 900 + ((i * 191) % 700)],
+    }));
+  const [data, setData] = useState(make);
+  const [next, setNext] = useState(0);
+  const extra = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return (
+    <div style={{ ...col, width: "100%" }}>
+      <BarChart
+        title="Requests by client"
+        series={[
+          { label: "Web", tone: "indigo" },
+          { label: "Mobile", tone: "teal" },
+          { label: "API", tone: "orange" },
+        ]}
+        data={data}
+        unit="requests"
+        formatValue={(v) => `${v.toLocaleString()} req`}
+        height={280}
+      />
+      <div style={row}>
+        <Button
+          size="sm"
+          variant="tinted"
+          disabled={next >= extra.length}
+          onClick={() => {
+            const m = extra[next]!;
+            setNext((n) => n + 1);
+            setData((d) => [...d.slice(1), { id: m, label: m, values: [2000 + Math.round(Math.random() * 1400), 1500 + Math.round(Math.random() * 1000), 600 + Math.round(Math.random() * 900)] }]);
+          }}
+        >
+          Add next month
+        </Button>
+        <Button size="sm" variant="plain" onClick={() => { setData(make()); setNext(0); }}>Reset</Button>
+      </div>
+    </div>
+  );
+}
+
+export function DonutChartDemo() {
+  const base = [
+    { id: "compute", label: "Compute", value: 5240, tone: "indigo" as const },
+    { id: "storage", label: "Storage", value: 3120, tone: "teal" as const },
+    { id: "network", label: "Network", value: 1980, tone: "yellow" as const },
+    { id: "support", label: "Support", value: 1950, tone: "pink" as const },
+  ];
+  const [data, setData] = useState(base);
+  const money = (v: number) => new Intl.NumberFormat(undefined, { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(v);
+  return (
+    <div style={{ ...col, width: "100%", justifyItems: "start" }}>
+      <DonutChart title="Monthly spend by category" centerLabel="Total spend" data={data} formatValue={money} />
+      <div style={row}>
+        <Button size="sm" variant="tinted" onClick={() => setData((d) => d.map((x) => ({ ...x, value: Math.round(500 + Math.random() * 5000) })))}>Shuffle</Button>
+        <Button size="sm" variant="tinted" onClick={() => setData((d) => d.map((x, i) => ({ ...x, value: i === 0 ? 9000 : i === 1 ? 40 : x.value })))}>Tiny share</Button>
+        <Button size="sm" variant="tinted" onClick={() => setData((d) => d.map((x, i) => ({ ...x, value: i === 0 ? 4000 : 0 })))}>One part</Button>
+        <Button size="sm" variant="tinted" onClick={() => setData((d) => d.map((x) => ({ ...x, value: 0 })))}>Empty</Button>
+        <Button size="sm" variant="plain" onClick={() => setData(base)}>Reset</Button>
+      </div>
+    </div>
+  );
+}
+
+function demoBytes(b: number) {
+  const units = ["B", "KB", "MB", "GB", "TB"];
+  let v = Math.max(0, b);
+  let i = 0;
+  while (v >= 1024 && i < units.length - 1) { v /= 1024; i++; }
+  return `${i === 0 ? Math.round(v) : v.toFixed(v >= 100 ? 0 : v >= 10 ? 1 : 2)} ${units[i]}`;
+}
+
+export function AnimatedNumberDemo() {
+  const [bytes, setBytes] = useState(812 * 1024 ** 2);
+  const [count, setCount] = useState(1284);
+  return (
+    <div style={col}>
+      <p style={{ margin: 0, fontSize: 40, fontWeight: 750, letterSpacing: "-0.03em" }}>
+        <AnimatedNumber value={bytes} format={demoBytes} animateOnMount />
+      </p>
+      <p style={{ margin: 0, fontSize: 17, color: "var(--lk-text-secondary)" }}>
+        <AnimatedNumber value={count} /> files
+      </p>
+      <div style={row}>
+        <Button size="sm" variant="tinted" onClick={() => { setBytes((b) => b + 1.7 * 1024 ** 3); setCount((c) => c + 8421); }}>Add 1.7 GB</Button>
+        <Button size="sm" variant="tinted" onClick={() => { setBytes(0); setCount(0); }}>Clear</Button>
       </div>
     </div>
   );

@@ -7,7 +7,7 @@ AXE = axe_source()
 # Radix menus are modal: while open they aria-hide the page (so axe would report the hidden page). Those
 # states audit the open menu itself; everything else audits the whole document.
 RUN = "async(ctx)=>{const r=await axe.run(ctx?{include:[[ctx]]}:document,{resultTypes:['violations']});return r.violations.map(v=>({id:v.id,n:v.nodes.map(n=>n.target.join(' ').slice(-90)+' | '+(n.any[0]?.message||n.all[0]?.message||n.none[0]?.message||'').slice(0,140))}))}"
-IDS = ["dashboard", "app-shell", "sidebar-nav", "header-nav", "breadcrumbs", "pagination", "load-more", "data-table", "accordion", "faq", "alert", "banner", "empty-state", "skeleton", "spinner", "progress", "steps", "tree-view", "line-chart", "donut-chart", "card", "badge", "separator", "page-header", "side-sheet"]
+IDS = ["dashboard", "app-shell", "sidebar-nav", "header-nav", "breadcrumbs", "pagination", "load-more", "data-table", "accordion", "faq", "alert", "banner", "empty-state", "skeleton", "spinner", "progress", "steps", "tree-view", "line-chart", "pie-chart", "card", "badge", "separator", "page-header", "side-sheet"]
 
 async def main():
     total = 0
@@ -86,7 +86,7 @@ async def main():
             await go("line-chart")
             await pg.get_by_role("group", name=re.compile("Use left")).focus(); await pg.keyboard.press("ArrowRight"); await audit("line chart: tooltip")
             await pg.get_by_role("button", name="Costs").click(); await audit("line chart: series hidden")
-            await go("donut-chart")
+            await go("pie-chart")
             await pg.get_by_role("group", name=re.compile("^Spending")).focus(); await pg.keyboard.press("ArrowRight"); await audit("donut: slice highlighted")
 
             await go("alert")

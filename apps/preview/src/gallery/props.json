@@ -998,11 +998,18 @@
     "description": "Required: names the chart for screen readers and captions the data table."
    },
    {
+    "name": "series",
+    "type": "BarSeries[]",
+    "required": false,
+    "default": null,
+    "description": "Grouped bars: each datum shows one bar per series, side by side, each in its own tone.\nAdds a legend and a callout that lists every series."
+   },
+   {
     "name": "tone",
     "type": "\"blue\" | \"green\" | \"red\" | \"orange\" | \"yellow\" | \"pink\" | \"purple\" | \"teal\" | \"indigo\" | \"gray\"",
     "required": false,
     "default": "\"blue\"",
-    "description": null
+    "description": "Single-series tone (and the default for series without one)."
    },
    {
     "name": "height",
@@ -1045,6 +1052,174 @@
     "required": false,
     "default": null,
     "description": null
+   },
+   {
+    "name": "legend",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Show the series legend under grouped charts. Default true."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "style",
+    "type": "CSSProperties",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "react/DonutChart": {
+  "name": "DonutChart",
+  "pkg": "@lib/react",
+  "props": [
+   {
+    "name": "data",
+    "type": "DonutDatum[]",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "title",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "Required: names the chart for screen readers and captions the data table."
+   },
+   {
+    "name": "centerLabel",
+    "type": "ReactNode",
+    "required": false,
+    "default": "\"Total\"",
+    "description": "Centre caption when nothing is selected. Default \"Total\"."
+   },
+   {
+    "name": "centerValue",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": "Centre value when nothing is selected. Default: the formatted total."
+   },
+   {
+    "name": "formatValue",
+    "type": "((v: number) => string)",
+    "required": false,
+    "default": "(v) => v.toLocaleString()",
+    "description": "Full value text (centre, callouts, screen readers)."
+   },
+   {
+    "name": "unit",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Unit spoken after values, e.g. \"GB\"."
+   },
+   {
+    "name": "size",
+    "type": "number",
+    "required": false,
+    "default": "220",
+    "description": "Outer diameter in px. Default 220."
+   },
+   {
+    "name": "thickness",
+    "type": "number",
+    "required": false,
+    "default": "18",
+    "description": "Ring thickness in px. Default 18."
+   },
+   {
+    "name": "gap",
+    "type": "number",
+    "required": false,
+    "default": "6",
+    "description": "Visible gap between segments in px. Default 6."
+   },
+   {
+    "name": "legend",
+    "type": "false | \"right\" | \"bottom\"",
+    "required": false,
+    "default": "\"right\"",
+    "description": "Legend placement. Default \"right\" (falls under the ring on narrow containers)."
+   },
+   {
+    "name": "defaultSelected",
+    "type": "number | null",
+    "required": false,
+    "default": "null",
+    "description": "Index selected from outside."
+   },
+   {
+    "name": "onSelect",
+    "type": "((index: number | null) => void)",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "style",
+    "type": "CSSProperties",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "react/AnimatedNumber": {
+  "name": "AnimatedNumber",
+  "pkg": "@lib/react",
+  "props": [
+   {
+    "name": "value",
+    "type": "number",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "format",
+    "type": "((v: number) => string)",
+    "required": false,
+    "default": "defaultFormat",
+    "description": "Turns the in-between number into text. Called every frame, so keep it cheap."
+   },
+   {
+    "name": "animateOnMount",
+    "type": "boolean",
+    "required": false,
+    "default": "false",
+    "description": "Count up from `from` when first shown. Default false: the first value just appears."
+   },
+   {
+    "name": "from",
+    "type": "number",
+    "required": false,
+    "default": "0",
+    "description": "Start of the first count when `animateOnMount`. Default 0."
+   },
+   {
+    "name": "stiffness",
+    "type": "number",
+    "required": false,
+    "default": "140",
+    "description": "Spring stiffness; lower is slower. Default 140."
    },
    {
     "name": "className",
@@ -1111,7 +1286,7 @@
    },
    {
     "name": "side",
-    "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+    "type": "\"right\" | \"bottom\" | \"top\" | \"left\"",
     "required": false,
     "default": "\"bottom\"",
     "description": null
@@ -1230,7 +1405,7 @@
    },
    {
     "name": "side",
-    "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+    "type": "\"right\" | \"bottom\" | \"top\" | \"left\"",
     "required": false,
     "default": "\"bottom\"",
     "description": null
@@ -1300,7 +1475,7 @@
    },
    {
     "name": "side",
-    "type": "\"top\" | \"bottom\"",
+    "type": "\"bottom\" | \"top\"",
     "required": false,
     "default": "\"top\"",
     "description": null
@@ -1356,7 +1531,7 @@
    },
    {
     "name": "side",
-    "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+    "type": "\"right\" | \"bottom\" | \"top\" | \"left\"",
     "required": false,
     "default": "\"bottom\"",
     "description": null
@@ -5533,7 +5708,7 @@
    },
    {
     "name": "side",
-    "type": "\"top\" | \"bottom\"",
+    "type": "\"bottom\" | \"top\"",
     "required": true,
     "default": null,
     "description": "Which edge. Put the \"top\" one first inside the scroll container and the \"bottom\" one last."

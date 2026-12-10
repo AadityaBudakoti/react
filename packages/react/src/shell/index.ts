@@ -29,8 +29,6 @@ export { TreeView } from "./tree/TreeView";
 export type { TreeViewProps, TreeNode } from "./tree/TreeView";
 export { LineChart } from "./charts/LineChart";
 export type { LineChartProps, LineSeries } from "./charts/LineChart";
-export { DonutChart } from "./charts/DonutChart";
-export type { DonutChartProps, DonutDatum } from "./charts/DonutChart";
 export { Card } from "./card/Card";
 export type { CardProps } from "./card/Card";
 export { Badge } from "./badge/Badge";
