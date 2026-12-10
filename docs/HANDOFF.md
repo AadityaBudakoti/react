@@ -21,6 +21,40 @@ Read this first when picking the project up in a new chat or as a new contributo
 - **Performance (mid-range Android):** animate `transform` and `opacity` only, `content-visibility` for feed items, lazy images with fixed aspect ratios, blur has a solid fallback.
 - **Accessibility:** Reduce Motion and Reduce Transparency respected; every gesture has a button or keyboard alternative; compact counts on screen ("12.8K") but read in full by screen readers ("12,844 likes"); text colours meet 4.5:1 (use `--lks-blue-text`, `--lks-red-text` etc. for text, the bright system colours only for fills).
 
+## Conventions (from 2.3)
+
+Every new component (2.1, 2.2, 2.4 and later) follows these. Old components were brought in line in 2.3; where a name changed, the old one still works as a `@deprecated` alias (editors strike it through), so nothing that uses the kit breaks.
+
+**Props**
+
+- **Value-like controls** (pickers, fields, sliders, chips, segmented, steppers): `value` / `defaultValue` (if uncontrolled is supported) / `onValueChange(next)`. Never `onChange` with a value: `onChange` is the DOM event name.
+- **Domain state that isn't "the value"** is named for what it is, with the callback matching the prop: `state` → `onStateChange` (FollowButton), `photos` → `onPhotosChange`, `widths` → `onWidthsChange`, `crop` → `onCropChange`, `liked` → `onLikeChange`. One prop, one `on<Prop>Change`.
+- **Overlays** (dialogs, sheets, popovers, menus, viewers, full-screen celebrations): `open` / `defaultOpen` / `onOpenChange(open)`. They call `onOpenChange(false)` on close button, Escape and backdrop. No `onClose`.
+- **Binary controls**: `checked` / `defaultChecked` / `onCheckedChange` (Switch, Checkbox). **Toggle buttons**: `pressed` / `defaultPressed` / `onPressedChange` (Radix's name for the same thing).
+- **Single-action buttons** take `onClick`. `onPress` is only the gesture primitive (`Pressable`).
+- **Other callbacks** are present-tense `on` + verb or `on` + noun + verb: `onSelect`, `onSegmentView`, `onLockedPress`, `onUnavailablePress`. No past tense (`onSeen`, `onLocked`, `onClosed`).
+- `disabled` (never `isDisabled`); `className` on every component that renders DOM (on the root; on the panel for menus/dialogs/sheets); `style` only where the root is meant to be positioned.
+- **Size**: `size: "sm" | "md" | "lg"` for controls (a subset is fine). A **number** `size` means a diameter in px and is only for round or square things (avatars, icons, round call buttons, badges). Text-box width in characters is `width` (NumberField), not `size`.
+- **Colour**: `tone` picks one of the named tones (`blue`, `green`, … — the `--lk-{tone}-*` tokens). `accent` / `color` take any CSS colour (brand colours, presence colours). Surface treatments are `variant` (`"glass" | "plain"`, `"labels" | "compact"`), never `tone`.
+- **Names for assistive tech**: components that render their own markup take `label` (visible label, or the accessible name when there is no visible text, e.g. icon-only buttons). Thin wrappers around one DOM container (Toolbar, ToolbarToggleGroup, SegmentedControl, FeedTabs, ToggleRow) take the native `aria-label`. A component never needs both, except NumberField (`label` visible, `aria-label` when hidden).
+- Locale-sensitive components take `locale`; time-sensitive ones take `now` (ms) so tests and previews are stable; sheets that can live inside a phone frame take `contained`.
+- **Types**: export `XxxProps` for every component (`interface`, not an inline type literal) and give every prop a one-line JSDoc: the gallery's props tables print it. Deprecated props get `Old name for \`x\`; still works.` plus `@deprecated Use \`x\`.`
+
+**Visual tokens** (all in `@lib/core/styles.css`; use them, don't hard-code)
+
+- Radii: `--lk-radius-2xs` 4 · `xs` 7 · `sm` 10 · `md` 14 · `card` 18 · `lg` 22 · `xl` 30 · `pill`. Anything whose height is twice its radius is a pill: use `--lk-radius-pill`. Hairline marks (1–2 px) and `50%` circles stay as they are.
+- Focus: `outline: var(--lk-focus-width) solid var(--lk-focus); outline-offset: var(--lk-focus-offset)` (3 px / 2 px), or `.lk-focusable`. On dark media (call screens, chat bubbles) the colour may be `#fff` or `currentColor`, the width stays the token.
+- Disabled: `opacity: var(--lk-disabled-opacity)` (0.4). Disabled text in menus/tabs/segments uses `--lk-text-tertiary`.
+- Text: `--lk-text`, `--lk-text-secondary` (4.5:1) for any readable text including placeholders, hints and empty states; `--lk-text-tertiary` only for disabled text and decoration.
+- Glass bars and sheets: `.lk-glass`, or `backdrop-filter: blur(var(--lk-glass-blur)) saturate(1.8)` (write the `-webkit-` line first). Smaller blurs (6–16 px) are for chips over photos and video.
+- Touch targets: `--lk-touch-target` (44 px) minimum for anything tappable on touch.
+
+**Shared helpers** (use these rather than writing new ones)
+
+- `@lib/core`: `haptic`, `setHapticBridge`, `formatCount`, `fullCount`, `formatDuration`, `initialsOf`, `readableInk`, `prefersReducedMotion()` (OS setting or `data-lk-motion="reduce"` on `<html>`; for imperative code), `matchMediaSafe`, `subscribeMedia`.
+- `@lib/react`: `useReducedMotion`, `useMedia`, `useControllableState`, `useIsoLayoutEffect` (never `useLayoutEffect` directly), `useNow` (SSR-safe clock, `null` before mount), `inertAttr`, `cx`.
+- `@lib/social`, `@lib/commerce` and `@lib/dating` still export these under their old names (re-exports), so existing imports work.
+
 ## Code conventions
 
 - pnpm workspace, TypeScript strict with `noUncheckedIndexedAccess`; path aliases `@lib/*` in `tsconfig.json` and `apps/preview/vite.config.ts`.
@@ -50,7 +84,7 @@ Read this first when picking the project up in a new chat or as a new contributo
 | **2.0** | **Gallery v2** (Untitled-style grouped sidebar, overview pages, code-split `pnpm gallery`, view transitions and morphs) and the **motion layer** in `@lib/react`: `Reveal`, `Stagger`, `useViewTransition`, `useScrollSpy` | Done, approved |
 | 2.1 | Form basics: field/label/hint/error, text input, textarea, input with add-ons, select, combobox, multi-select, radio group, checkbox group, date and range pickers, time picker, OTP, phone, file upload, error summary, example form | **Next** |
 | 2.2 | App shell and data: header and sidebar navigation, breadcrumbs, pagination, data table, accordion, alerts, empty states, skeletons, progress, tree view, more charts | Planned |
-| 2.3 | Consistency audit: one naming scheme for props, merge duplicate avatars/badges/icons/sheets, spacing and type review | Planned |
+| **2.3** | **Consistency audit: one prop naming scheme (old names kept as deprecated aliases), shared helpers moved down to `@lib/core`/`@lib/react`, radius/focus/disabled/glass tokens, bug fixes, JSDoc on every prop, `XxxProps` for every component** | Done, awaiting review |
 | 2.4 | Motion and effects (calm by default): text animations, backgrounds, spotlight cards, floating dock, marquee, scroll reveals | Planned |
 | 7a | Media (`@lib/media`, `lkm-`): mini player, now playing, queue, lyrics, output picker, sleep timer, video controls (real playback via a supplied media element) | After 2.4 |
 | 7b | Media: hero rotator, rows, top 10, continue watching, title page, episodes, my list, remind me, rent/buy, profiles, pill tabs, mood tiles, downloads | Planned |
@@ -123,6 +157,59 @@ At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violat
 - **Gotcha:** class names must be unique across the package: `.lks-voice` is the voice-note bubble, so the voice-call screen is `.lks-acall`.
 - **Gotcha:** canvases that overhang their box (card tilt room, burst spread) must be `pointer-events: none` all the way down, or they swallow clicks on nearby buttons.
 - Small changes to 4ab pieces: `ActionSheetAction.checked` (tick + `aria-current`), inactive `FeedTabs` text raised to 64% for 4.5:1, new icons (bluetooth, cameraFlip, keypad, callIn/Out/Missed, collapse, info, speaker, hand, flip).
+
+### 2.3 audit log
+
+Inventory: 284 exported components, 2,029 props. Before: 1,375 props had no description, 112 components had no `className` (93 that render DOM), 28 value controls used `onChange`, 7 overlays used `onClose`, 27 components had inline prop types with no exported `XxxProps`, radii used 50 different values, focus rings came in 2 px and 3 px.
+
+**Prop renames** (45 across 41 components; the old name keeps working):
+
+| Component | Package | Old | New |
+| --- | --- | --- | --- |
+| RangeSlider | react (re-exported by commerce) | `onChange` | `onValueChange` |
+| NumberField | react | `size` (characters) | `width` |
+| ReactionButton, SearchField, MessageComposer, AudioRouteSheet, AudioRouteButton | social | `onChange` | `onValueChange` |
+| AudioRouteButton, CallControlButton | social | `tone` ("glass" / "plain") | `variant` |
+| LikeButton, CallControlButton, CallActionButton | social | `onPress` | `onClick` |
+| FollowButton | social | `onChange` | `onStateChange` |
+| StoryViewer | social | `onClose` / `onSeen` | `onOpenChange` / `onSegmentView` |
+| SwatchPicker, SizePicker, ShopSearch, AddressList, DeliverySlotPicker, PaymentMethodPicker, UpiField, CardForm, StorePicker, AppointmentPicker | commerce | `onChange` | `onValueChange` |
+| FilterSheet | commerce | `values` / `onChange` | `value` / `onValueChange` |
+| AddButton | commerce | `quantity` / `onQuantityChange` | `value` / `onValueChange` |
+| CartLineItem | commerce | `onQtyChange` | `onQuantityChange` |
+| Scanner | commerce | `onClose` | `onOpenChange` |
+| InterestChips, DiscoveryFilters, ModeSwitch, PromptEditor, MoodPicker, PlanCards | dating | `onChange` | `onValueChange` |
+| ActionRow, DiscoveryFilters | dating | `onLocked` | `onLockedPress` |
+| PhotoGrid | dating | `onChange` | `onPhotosChange` |
+| MatchCelebration | dating | `onClose` | `onOpenChange` |
+| SlashMenu, FindReplaceBar | editor | `onClose` | `onOpenChange` |
+| ColumnResizer | editor | `onChange` | `onWidthsChange` |
+| CropOverlay | editor | `onChange` | `onCropChange` |
+
+Additions: `className` on every DOM component (83 that lacked it), `DropdownMenu` `defaultOpen` and `className` (panel), `ContextMenu` `className`. Kept on purpose: `ProductCard`/`BuyAgainShelf` `quantity` + `onQuantityChange` (one field of a composite, not the card's value), `WishlistButton`/`PostCard` `saved` + `onSavedChange`/`onSaveChange` (domain state), `HeaderFooterBar` `onClose` (an action that leaves header editing, not an overlay), `VoiceCallScreen` `onClose` (the Close button after a call ends), `CallControlButton` `active` (call controls that are toggles say `aria-pressed` either way).
+
+**Duplicates**
+
+- Merged (old exports re-export the shared one): haptics and `formatCount`/`fullCount`/`formatDuration` (social → core); `useNow` (commerce → react; dating's own `useNow` now wraps it); `inertAttr` (dating → react); initials (social, editor, 3D profile card → `initialsOf` in core; social's "first two words" became "first and last word" like the editor's, so "Mary Ann Lee" is ML everywhere); `readableInk` (social → core); the 3D profile card's compact counts now use `formatCount` (it rounded 999,950 up to "1M"; social truncates to "999K"); raw `matchMedia(reduced-motion)` calls in social and commerce → `prefersReducedMotion()`.
+- Already merged before 2.3: `VerifiedBadge` (dating re-exports social), `RangeSlider` (commerce re-exports react), icon sets (`ShopIcon` and `DatingIcon` extend social's `Icon` on the same 24 px grid and 1.8 stroke), sheets (commerce and dating sheets are all `BottomSheet` or social's `ActionSheet`).
+- Not merged, and why:
+  - **Avatars** (social `Avatar`, editor `Avatar`/`AvatarStack`, dating `MemberAvatars`/`ExpiryAvatar`): different data (`SocialPerson` with story rings and presence vs editor `Person` with a cursor-colour ring vs plain photo URLs) and deliberately different looks (solid colour vs tinted ring). They now share the initials and ink helpers. Note that `@lib/social` and `@lib/editor` both export a component called `Avatar`; import one per file or alias it.
+  - **Count badges** (social `CountBadge`, commerce `CartButton` badge, glass tab bar badge, chat list badge): the cart badge springs and glows on add, the 3D tab bar badge is drawn over WebGL. Same 99+ cap and red fill; merging would change motion.
+  - **Steppers** (react `NumberField`, commerce `AddButton`): a desktop number box with units vs a touch Add ⇄ − n + control; different jobs.
+  - **Star ratings** (commerce `RatingStars` display, dating `RatingFeedback` input radios): read-only vs input.
+  - **`ActionSheet`** stays in `@lib/social` for now: moving it to `@lib/react` means renaming its `lks-` classes, which the 4ab/4c/6 tests and apps key on. Do it with the media batch if a second non-social package needs it.
+  - **Time formatting**: social `shortTime` ("5m", feed style) and dating `timeAgo` ("5 min ago", list style) are different outputs on purpose.
+
+**Visual fixes**: radii snapped to the scale (pills became `--lk-radius-pill` so they stay pills); 2 px focus rings (commerce links and steps, editor colour cells and keyboard bar, social rich-text links, call notices) are now 3 px; commerce field focus used a 55–60% mix of the focus colour, now the token; disabled opacity was 0.35/0.38/0.4/0.45/0.5, now 0.4; bar blur was 20/22/24 px with 1.6 or 1.8 saturation, now `--lk-glass-blur` with 1.8; editor equation hint, footnote empty state and three placeholders used `--lk-text-tertiary` (~2.9:1), now secondary (4.5:1); the reaction-scrub label was 8 px, now 10 px; duplicated dark-theme lines removed from `@lib/core`.
+
+**Bugs fixed**
+
+- SSR: `Commerce3D`, `Dating3D` and `GlassTabBar3D` used `useLayoutEffect` directly (React 18 server-render warning).
+- Focus: after renaming with Enter or Esc, `DocumentTitle` dropped focus to `<body>`; it now returns to the title.
+- Broken images: social `Avatar` showed a broken-image icon when the photo failed; it falls back to initials (like the editor's).
+- Reduced motion: smooth scrolls in chat, carousel and snap feed ignored `data-lk-motion="reduce"` (they only read the OS setting).
+- RTL: presence dots, story "+", activity kind badges, toolbar menu chevrons, the "Main" photo label, the map area label and the deck's progress bars were pinned left/right; now logical.
+- Contrast: see the visual fixes (placeholders and hints).
 
 ## Later
 
