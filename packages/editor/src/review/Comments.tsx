@@ -1,7 +1,7 @@
-import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
-import { Button, DropdownMenu, cx, useReducedMotion } from "@lib/react";
+import { Button, DropdownMenu, cx, useReducedMotion, useIsoLayoutEffect } from "@lib/react";
 import type { MenuEntry } from "@lib/react";
 import { Avatar } from "../title-bar/TitleBar";
 import type { Person } from "../title-bar/TitleBar";
@@ -9,7 +9,6 @@ import { fullTime, relativeTime } from "./time";
 import { layoutCards } from "./layout";
 import "./review.css";
 
-const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /** People who can be @mentioned in comments. */
 const MentionContext = createContext<Person[]>([]);

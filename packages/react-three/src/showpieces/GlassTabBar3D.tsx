@@ -1,8 +1,8 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Color, type Group, type Mesh, type MeshPhysicalMaterial } from "three";
 import { springs, stepSpring, cappedDpr, type SpringState } from "@lib/core";
-import { cx, useReducedMotion, useWebGL } from "@lib/react";
+import { cx, useIsoLayoutEffect, useReducedMotion, useWebGL } from "@lib/react";
 import { GradientPlane } from "../GradientPlane";
 import { useLatest, useVisible } from "../utils";
 import { PixelPerspective, StudioEnvironment, glassCapsuleGeometry, isLowPower, useReducedTransparency } from "./shared";
@@ -85,7 +85,7 @@ export function GlassTabBar3D({ items, value, onValueChange, onReselect, backdro
   }, [use3d]);
 
   // Measure the DOM bar and tabs so the glass lines up with them (also on RTL, resize, font load).
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     const el = wrap.current;
     const n = nav.current;
     if (!el || !n) return;

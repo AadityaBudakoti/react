@@ -24,7 +24,7 @@
 .lks-avatar[data-uploading] .lks-avatar__ring { background: conic-gradient(from 0deg, transparent 0 25%, #8e8e93 60%, transparent 100%); animation: lks-spin 1.1s linear infinite; }
 @keyframes lks-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .lks-avatar[data-uploading] .lks-avatar__ring { animation-duration: 4s; } }
-.lks-avatar__dot { position: absolute; right: 0; bottom: 0; border-radius: 50%; background: #30d158; box-shadow: 0 0 0 2px var(--lks-bg, var(--lk-surface)); }
+.lks-avatar__dot { position: absolute; inset-inline-end: 0; bottom: 0; border-radius: 50%; background: #30d158; box-shadow: 0 0 0 2px var(--lks-bg, var(--lk-surface)); }
 .lks-avatar__live { position: absolute; left: 50%; bottom: -4%; transform: translateX(-50%); padding: 1px 5px; border-radius: var(--lk-radius-2xs); background: #ff2d55; color: #fff; font: 800 0.75em/1.3 var(--lk-font); letter-spacing: 0.04em; box-shadow: 0 0 0 2px var(--lks-bg, var(--lk-surface)); }
 
 /* ---------- badges ---------- */

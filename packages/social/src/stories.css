@@ -9,7 +9,7 @@
 .lks-tray__name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lks-tray__name[data-seen] { color: var(--lk-text-secondary); }
 .lks-tray__av { position: relative; display: grid; }
-.lks-tray__plus { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #0a84ff; color: #fff; box-shadow: 0 0 0 3px var(--lks-bg, var(--lk-bg)); }
+.lks-tray__plus { position: absolute; inset-inline-end: 0; bottom: 0; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #0a84ff; color: #fff; box-shadow: 0 0 0 3px var(--lks-bg, var(--lk-bg)); }
 
 /* ---------- viewer ---------- */
 .lks-sv { position: fixed; inset: 0; z-index: var(--lk-z-modal, 60); outline: none; color: #fff; font: 400 14px var(--lk-font); touch-action: none; }

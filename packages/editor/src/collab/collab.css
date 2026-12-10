@@ -29,7 +29,7 @@
 .lk-presence__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
 .lk-presence__row { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: var(--lk-radius-xs); }
 .lk-presence__av { position: relative; flex: none; }
-.lk-presence__dot { position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border-radius: 50%; background: var(--lk-gray-fill); box-shadow: 0 0 0 2px var(--lk-glass-bg-solid, var(--lk-surface)); }
+.lk-presence__dot { position: absolute; inset-inline-end: -1px; bottom: -1px; width: 10px; height: 10px; border-radius: 50%; background: var(--lk-gray-fill); box-shadow: 0 0 0 2px var(--lk-glass-bg-solid, var(--lk-surface)); }
 .lk-presence__row[data-status="editing"] .lk-presence__dot { background: var(--lk-green); }
 .lk-presence__row[data-status="viewing"] .lk-presence__dot { background: var(--lk-blue); }
 .lk-presence__who { display: grid; flex: 1; min-width: 0; line-height: 1.25; }
@@ -128,7 +128,7 @@
 .lk-activity__row { display: flex; align-items: flex-start; gap: 10px; width: 100%; padding: 8px; border: 0; border-radius: var(--lk-radius-sm); background: transparent; color: inherit; font: inherit; text-align: start; }
 @media (hover: hover) { .lk-activity__row:hover { background: var(--lk-fill); } }
 .lk-activity__av { position: relative; flex: none; }
-.lk-activity__kind { position: absolute; right: -4px; bottom: -4px; display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: var(--lk-gray-fill); color: #fff; box-shadow: 0 0 0 2px var(--lk-surface); }
+.lk-activity__kind { position: absolute; inset-inline-end: -4px; bottom: -4px; display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: var(--lk-gray-fill); color: #fff; box-shadow: 0 0 0 2px var(--lk-surface); }
 .lk-activity__kind svg { width: 11px; height: 11px; }
 .lk-activity__kind[data-kind="mention"] { background: var(--lk-blue-fill); }
 .lk-activity__kind[data-kind="resolve"] { background: var(--lk-green-fill); }

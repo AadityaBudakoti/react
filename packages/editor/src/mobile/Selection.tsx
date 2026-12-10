@@ -1,10 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-
-const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { cx, useReducedMotion } from "@lib/react";
+import { cx, useReducedMotion, useIsoLayoutEffect } from "@lib/react";
 import type { Rect } from "../floating/FloatingToolbar";
 import "./mobile.css";
+
+const useIso = useIsoLayoutEffect;
 
 export interface SelectionHandlesProps {
   /** Rect of the first and last character of the selection, in the overlay's space. */

@@ -40,7 +40,7 @@
 .lkd-dcard__media { position: absolute; inset: 0; }
 .lkd-dcard__media img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
 .lkd-dcard__media::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.35) 35%, rgb(0 0 0 / 0.82)); pointer-events: none; }
-.lkd-dcard__bars { position: absolute; z-index: 2; top: 8px; left: 10px; right: 10px; display: flex; gap: 4px; }
+.lkd-dcard__bars { position: absolute; z-index: 2; top: 8px; inset-inline: 10px; display: flex; gap: 4px; }
 .lkd-dcard__bars span { flex: 1; height: 3px; border-radius: 2px; background: rgb(255 255 255 / 0.38); box-shadow: 0 0 2px rgb(0 0 0 / 0.25); }
 .lkd-dcard__bars span[data-on] { background: #fff; }
 .lkd-dcard__tap { position: absolute; z-index: 1; top: 0; bottom: 38%; width: 50%; padding: 0; border: 0; background: none; cursor: pointer; }

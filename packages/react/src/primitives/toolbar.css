@@ -40,7 +40,7 @@
   border-radius: var(--lk-radius-xs);
 }
 .lk-toolbar__icon > svg:first-child { width: 20px; height: 20px; }
-.lk-toolbar__chev { position: absolute; right: -3px; bottom: 1px; width: 7px; height: 7px; opacity: 0.6; }
+.lk-toolbar__chev { position: absolute; inset-inline-end: -3px; bottom: 1px; width: 7px; height: 7px; opacity: 0.6; }
 .lk-toolbar__caption { font-size: 11px; color: var(--lk-text-secondary); white-space: nowrap; }
 .lk-toolbar[data-variant="compact"] .lk-toolbar__caption { display: none; }
 .lk-toolbar[data-variant="compact"] .lk-toolbar__btn { min-width: 0; padding: 3px; }
