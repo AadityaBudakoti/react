@@ -94,7 +94,7 @@
 .lk-control[data-size="sm"] .lk-control__end { margin-inline-end: -4px; }
 
 /* Small round buttons inside the box (clear, show password, calendar). */
-.lk-iconbtn {
+.lk-ctlbtn {
   display: grid;
   place-items: center;
   flex: none;
@@ -108,19 +108,19 @@
   cursor: default;
   -webkit-tap-highlight-color: transparent;
 }
-.lk-iconbtn > svg { width: 18px; height: 18px; }
-.lk-iconbtn[data-kind="clear"] > svg { width: 17px; height: 17px; color: color-mix(in srgb, var(--lk-text-secondary) 70%, transparent); }
-@media (hover: hover) { .lk-iconbtn:not(:disabled):hover { background: var(--lk-fill); color: var(--lk-text); } }
-.lk-iconbtn:active:not(:disabled) { background: var(--lk-fill-hover); }
-.lk-iconbtn:focus-visible { outline: 2px solid var(--lk-accent); outline-offset: 0; }
-.lk-iconbtn:disabled { opacity: 0.4; }
-.lk-control[data-size="sm"] .lk-iconbtn { width: 24px; height: 24px; }
-.lk-control[data-size="sm"] .lk-iconbtn > svg { width: 15px; height: 15px; }
+.lk-ctlbtn > svg { width: 18px; height: 18px; }
+.lk-ctlbtn[data-kind="clear"] > svg { width: 17px; height: 17px; color: color-mix(in srgb, var(--lk-text-secondary) 70%, transparent); }
+@media (hover: hover) { .lk-ctlbtn:not(:disabled):hover { background: var(--lk-fill); color: var(--lk-text); } }
+.lk-ctlbtn:active:not(:disabled) { background: var(--lk-fill-hover); }
+.lk-ctlbtn:focus-visible { outline: 2px solid var(--lk-accent); outline-offset: 0; }
+.lk-ctlbtn:disabled { opacity: 0.4; }
+.lk-control[data-size="sm"] .lk-ctlbtn { width: 24px; height: 24px; }
+.lk-control[data-size="sm"] .lk-ctlbtn > svg { width: 15px; height: 15px; }
 
 /* iOS-style spinner. */
-.lk-spin { width: 16px; height: 16px; flex: none; color: var(--lk-text-secondary); animation: lk-spin 0.9s steps(8) infinite; }
-@keyframes lk-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .lk-spin { animation-duration: 2.4s; } }
+.lk-spinner { width: 16px; height: 16px; flex: none; color: var(--lk-text-secondary); animation: lk-spinner 0.9s steps(8) infinite; }
+@keyframes lk-spinner { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .lk-spinner { animation-duration: 2.4s; } }
 
 /* Matched text in suggestions. */
 .lk-hl { background: none; color: inherit; font-weight: 650; }
@@ -130,7 +130,7 @@
   .lk-control { --lk-ctl-fs: 16px; }
   .lk-control:not([data-size="lg"]) { --lk-ctl-h: 44px; }
   .lk-control[data-size="lg"] { --lk-ctl-fs: 17px; }
-  .lk-iconbtn, .lk-control[data-size="sm"] .lk-iconbtn { width: 36px; height: 36px; }
+  .lk-ctlbtn, .lk-control[data-size="sm"] .lk-ctlbtn { width: 36px; height: 36px; }
 }
 
 @media (forced-colors: active) {

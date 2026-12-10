@@ -13,10 +13,10 @@ const isComposing = (e: KeyboardEvent) => e.nativeEvent.isComposing || e.keyCode
 
 function Chip({ label, onRemove, disabled, removeLabel }: { label: ReactNode; onRemove: () => void; disabled?: boolean; removeLabel: string }) {
   return (
-    <span className="lk-chip" role="listitem">
-      <span className="lk-chip__label">{label}</span>
+    <span className="lk-fchip" role="listitem">
+      <span className="lk-fchip__label">{label}</span>
       {!disabled && (
-        <button type="button" className="lk-chip__x" aria-label={removeLabel} onClick={onRemove} onPointerDown={(e) => e.preventDefault()}>
+        <button type="button" className="lk-fchip__x" aria-label={removeLabel} onClick={onRemove} onPointerDown={(e) => e.preventDefault()}>
           {Icons.x}
         </button>
       )}
@@ -202,10 +202,10 @@ export function MultiSelect<V extends string = string>({
       onPointerDown={(e) => {
         if (ctl.disabled) return;
         const t = e.target as HTMLElement;
-        if (t.closest(".lk-chip__x")) return;
+        if (t.closest(".lk-fchip__x")) return;
         if (t !== input.current) e.preventDefault();
         input.current?.focus();
-        if (!t.closest(".lk-chip")) setOpen(!open || t === input.current ? true : false);
+        if (!t.closest(".lk-fchip")) setOpen(!open || t === input.current ? true : false);
       }}
     >
       {value.length > 0 && (
@@ -249,7 +249,7 @@ export function MultiSelect<V extends string = string>({
             {value.length}/{max}
           </span>
         )}
-        <span className="lk-select__chev lk-multi__chev" aria-hidden="true">{Icons.chevronDown}</span>
+        <span className="lk-sel__chev lk-multi__chev" aria-hidden="true">{Icons.chevronDown}</span>
       </span>
     </div>
   );
@@ -402,7 +402,7 @@ export function TagInput({
         data-disabled={ctl.disabled || undefined}
         onPointerDown={(e) => {
           const t = e.target as HTMLElement;
-          if (t.closest(".lk-chip__x") || t === input.current) return;
+          if (t.closest(".lk-fchip__x") || t === input.current) return;
           e.preventDefault();
           input.current?.focus();
         }}

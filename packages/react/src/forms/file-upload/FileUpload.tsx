@@ -370,11 +370,11 @@ export function FileUpload({
                 </span>
                 {it.status === "uploading" && <Spinner />}
                 {it.status === "error" && (
-                  <button type="button" className="lk-iconbtn" aria-label={`Retry ${it.file.name}`} onClick={() => run(it)}>
+                  <button type="button" className="lk-ctlbtn" aria-label={`Retry ${it.file.name}`} onClick={() => run(it)}>
                     {Icons.retry}
                   </button>
                 )}
-                <button type="button" className="lk-iconbtn" data-remove="" aria-label={`${it.status === "uploading" ? "Cancel and remove" : "Remove"} ${it.file.name}`} disabled={ctl.disabled} onClick={() => remove(it)}>
+                <button type="button" className="lk-ctlbtn" data-remove="" aria-label={`${it.status === "uploading" ? "Cancel and remove" : "Remove"} ${it.file.name}`} disabled={ctl.disabled} onClick={() => remove(it)}>
                   {Icons.x}
                 </button>
               </li>

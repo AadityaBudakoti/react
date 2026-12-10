@@ -105,8 +105,10 @@
 .lk-radios[data-variant="cards"] .lk-radio:not([data-disabled]):active { transform: scale(0.985); }
 .lk-radios[data-variant="cards"] .lk-radio__mark { transform: none !important; }
 .lk-radios[data-variant="cards"] .lk-radio__aside { font-size: 15px; }
-.lk-radios[data-variant="cards"] .lk-radio:has(.lk-radio__aside) { padding-inline-end: 14px; }
-.lk-radios[data-variant="cards"] .lk-radio:has(.lk-radio__aside) .lk-radio__aside { margin-top: 26px; }
+.lk-radios[data-variant="cards"] .lk-radio { display: grid; grid-template-columns: 1fr; row-gap: 6px; align-content: start; }
+.lk-radios[data-variant="cards"] .lk-radio:has(.lk-radio__icon) { grid-template-columns: auto 1fr; }
+.lk-radios[data-variant="cards"] .lk-radio__icon { grid-row: span 2; }
+.lk-radios[data-variant="cards"] .lk-radio__aside { grid-column: -2; margin-inline-start: 0; }
 .lk-radios[data-still] .lk-radio { transition: none; transform: none !important; }
 @media (prefers-reduced-motion: reduce) { .lk-radios[data-variant="cards"] .lk-radio { transform: none !important; } }
 

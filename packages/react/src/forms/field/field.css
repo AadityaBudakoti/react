@@ -2,6 +2,7 @@
 .lk-field {
   display: grid;
   gap: 6px;
+  align-content: start;
   min-width: 0;
   font-family: var(--lk-font);
   color: var(--lk-text);
