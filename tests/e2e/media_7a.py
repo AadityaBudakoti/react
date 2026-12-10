@@ -359,7 +359,7 @@ async def run(engine):
         await pg.mouse.move(300, 200); await pg.mouse.move(320, 210)
         ok("auto-hide: controls visible after a pointer move", await vc.get_attribute("data-hidden") is None)
         await pg.wait_for_timeout(3600)
-        ok("auto-hide: hidden after 3 s of playback", await vc.get_attribute("data-hidden") == "true")
+        ok("auto-hide: hidden after 3 s of playback", await vc.get_attribute("data-hidden") == "true", await ev(f"[{VIDEO}.paused, document.activeElement.className, document.activeElement.getAttribute('aria-label'), !!document.fullscreenElement]"))
         await pg.mouse.move(340, 240); await pg.wait_for_timeout(200)
         ok("auto-hide: pointer move brings them back", await vc.get_attribute("data-hidden") is None)
         await pg.wait_for_timeout(3600)

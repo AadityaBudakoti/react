@@ -351,7 +351,12 @@ export function usePlayer<T extends Track>(opts: UsePlayerOptions<T>): Player<T>
   useEffect(() => {
     const el = controller.el;
     if (!el) return;
+    // A natural end fires "pause" then "ended" in the same task. Seeking to the end while paused
+    // fires only "ended" (WebKit): then stay put instead of starting the next song.
+    let pausedAt = 0;
+    const onPause = () => (pausedAt = performance.now());
     const onEnded = () => {
+      if (performance.now() - pausedAt > 100) return;
       const p = pl.current;
       if (p.state.repeat === "one") {
         el.currentTime = 0;
@@ -360,8 +365,12 @@ export function usePlayer<T extends Track>(opts: UsePlayerOptions<T>): Player<T>
       }
       if (p.next(true)) wantPlay.current = true;
     };
+    el.addEventListener("pause", onPause);
     el.addEventListener("ended", onEnded);
-    return () => el.removeEventListener("ended", onEnded);
+    return () => {
+      el.removeEventListener("ended", onEnded);
+      el.removeEventListener("pause", onPause);
+    };
   }, [controller, attached]);
 
   const next = useCallback(() => {
