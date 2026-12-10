@@ -82,11 +82,11 @@ Every new component (2.1, 2.2, 2.4 and later) follows these. Old components were
 | **6b** | **Dating: likes-you grid (locked/unlocked), match celebration, expiry avatars, matches list (sort, unmatch), icebreaker/note sheet, daily picks, crossed paths timeline + map, nearby grid with taps and favourites** | Done, approved |
 | **6c** | **Dating: photo grid (drag + menu reorder), prompt editor, completeness ring, report flow, share my date, safety toolkit, selfie verification, mood, rating feedback, boost timer, plan cards; 3D: deck depth (CSS 3D), `ActionDiscs3D`, `MatchBurst3D`** | Done, approved |
 | **2.0** | **Gallery v2** (Untitled-style grouped sidebar, overview pages, code-split `pnpm gallery`, view transitions and morphs) and the **motion layer** in `@lib/react`: `Reveal`, `Stagger`, `useViewTransition`, `useScrollSpy` | Done, approved |
-| 2.1 | Form basics: field/label/hint/error, text input, textarea, input with add-ons, select, combobox, multi-select, radio group, checkbox group, date and range pickers, time picker, OTP, phone, file upload, error summary, example form | **Next** |
-| 2.2 | App shell and data: header and sidebar navigation, breadcrumbs, pagination, data table, accordion, alerts, empty states, skeletons, progress, tree view, more charts | Planned |
+| **2.1** | **Form basics: field/label/hint/error, text input, textarea, input with add-ons, select, combobox, multi-select, radio group, checkbox group, date and range pickers, time picker, OTP, phone, file upload, error summary, example form** | Done, awaiting review |
+| **2.2** | **App shell and data: header and sidebar navigation, breadcrumbs, pagination, data table, accordion, alerts, empty states, skeletons, progress, tree view, more charts** | Done, awaiting review |
 | **2.3** | **Consistency audit: one prop naming scheme (old names kept as deprecated aliases), shared helpers moved down to `@lib/core`/`@lib/react`, radius/focus/disabled/glass tokens, bug fixes, JSDoc on every prop, `XxxProps` for every component** | Done, awaiting review |
-| 2.4 | Motion and effects (calm by default): text animations, backgrounds, spotlight cards, floating dock, marquee, scroll reveals | Planned |
-| 7a | Media (`@lib/media`, `lkm-`): mini player, now playing, queue, lyrics, output picker, sleep timer, video controls (real playback via a supplied media element) | After 2.4 |
+| **2.4** | **Motion and effects (calm by default): text animations, backgrounds, spotlight cards, floating dock, marquee, scroll reveals** | Done, awaiting review |
+| 7a | Media (`@lib/media`, `lkm-`): mini player, now playing, queue, lyrics, output picker, sleep timer, video controls (real playback via a supplied media element) | **Next** |
 | 7b | Media: hero rotator, rows, top 10, continue watching, title page, episodes, my list, remind me, rent/buy, profiles, pill tabs, mood tiles, downloads | Planned |
 | 7c | Stores and games: app listing, Get progress, editorial card, charts, library grid/list, collections, download monitor, sign-in approval, devices, 2FA; 3D: cover flow, record disc, game shelf | Planned |
 

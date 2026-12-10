@@ -121,6 +121,10 @@ async def run(engine):
         await sel.click(); await pg.wait_for_timeout(250)
         await pg.get_by_role("option", name=re.compile("Lakshadweep")).click(force=True); await pg.wait_for_timeout(100)
         ok("select: disabled option can't be picked", "GA" in await out())
+        box = await pg.get_by_role("option", name=re.compile("^Goa")).bounding_box()
+        await pg.mouse.move(box["x"] + 20, box["y"] + box["height"] / 2 - 4)
+        await pg.mouse.move(box["x"] + 30, box["y"] + box["height"] / 2, steps=3); await pg.wait_for_timeout(100)
+        ok("select: real pointer movement still highlights", "Goa" in await active_text(), await active_text())
         await pg.keyboard.press("Escape"); await pg.wait_for_timeout(200)
 
         # ---------------- Combobox
@@ -420,7 +424,12 @@ async def run(engine):
         await pg.get_by_role("checkbox", name=re.compile("I agree")).check(force=True)
         await pg.wait_for_timeout(100)
         ok("form: fee follows the chosen clinic", "400" in await pg.get_by_role("button", name=re.compile("^Book for")).inner_text())
-        await pg.get_by_role("button", name=re.compile("^Book for")).click(); await pg.wait_for_timeout(400)
+        book = pg.get_by_role("button", name=re.compile("^Book for"))
+        y0 = (await book.bounding_box())["y"]
+        await pg.evaluate("document.activeElement && document.activeElement.blur()"); await pg.wait_for_timeout(150)
+        y1 = (await book.bounding_box())["y"]
+        ok("form: all fixed → summary says so in place, nothing below moves", await pg.locator(".lk-errsum[data-resolved][role=status]").count() == 1 and abs(y1 - y0) < 1, f"{y0} → {y1}")
+        await book.click(); await pg.wait_for_timeout(400)
         sub = pg.locator("[data-submitted]")
         val = lambda k: sub.locator(f"dd[data-key='{k}']").all_inner_texts()
         ok("form: submits", await sub.count() == 1, await pg.locator(".lk-errsum").inner_text() if await pg.locator(".lk-errsum").count() else "")

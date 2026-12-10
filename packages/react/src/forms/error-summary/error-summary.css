@@ -24,5 +24,8 @@
 .lk-errsum__list a { color: inherit; text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
 .lk-errsum__list a:hover { text-decoration-thickness: 2px; }
 .lk-errsum__list a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 3px; }
+.lk-errsum[data-resolved] { align-content: center; background: var(--lk-green-tint); color: var(--lk-green-on-tint); box-shadow: inset 4px 0 0 var(--lk-green-fill); animation: none; }
+[dir="rtl"] .lk-errsum[data-resolved] { box-shadow: inset -4px 0 0 var(--lk-green-fill); }
+.lk-errsum[data-resolved] .lk-errsum__title { font-weight: 600; }
 @media (forced-colors: active) { .lk-errsum { border: 2px solid Mark; } }
 }
