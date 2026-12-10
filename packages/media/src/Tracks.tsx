@@ -116,8 +116,8 @@ export function TrackRow({ track, number, showArtwork, showArtist = true, curren
         onClick={onClick}
         disabled={disabled}
         aria-current={current ? "true" : undefined}
-        aria-label={[trackSpoken(track), state, disabled ? "unavailable" : ""].filter(Boolean).join(", ")}
       >
+        <span className="lk-sr-only">{[trackSpoken(track), state, disabled ? "unavailable" : ""].filter(Boolean).join(", ")}</span>
         {art ? (
           <span className="lkm-row__art">
             <Artwork src={track.artwork} size={44} radius="xs" />

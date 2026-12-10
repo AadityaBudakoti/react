@@ -142,7 +142,7 @@ function MusicApp({ tracks, singles, thumb }: { tracks: Track[]; singles: Track[
             label={`${ALBUM.title} tracks`}
           />
           <p className="pvm-foot">{tracks.length} songs, {Math.round(tracks.reduce((a, t) => a + (t.duration ?? 0), 0) / 60)} minutes · Generated audio, invented names</p>
-          <h3 className="pvm-h3">More to queue</h3>
+          <h2 className="pvm-h3">More to queue</h2>
           <TrackList tracks={singles} numbered={false} currentId={p.track?.id} playing={!paused} onPlay={(i) => p.playTracks(singles, { index: i, from: "Singles", shuffle: false })} onPlayNext={(t) => p.playlist.playNext(t)} onAddToQueue={(t) => p.playlist.addToQueue(t)} label="Singles" />
         </div>
         <MiniPlayer media={p.controller} track={p.track} onOpen={() => setOpen(true)} onNext={lastIndex ? undefined : p.next} expanded={open} contained bottomOffset={TAB_H} output={thumb ? undefined : outputButton} />
@@ -387,7 +387,7 @@ function QueueInner({ tracks, singles }: { tracks: Track[]; singles: Track[] }) 
         </div>
       </section>
       <section className="pvm-card">
-        <Queue items={p.playlist.upNext} playingFrom={st.from} history={st.history} onMove={(k, to) => p.playlist.move(k, st.index + 1 + to)} onRemove={p.playlist.remove} onClear={p.playlist.clear} onSelect={p.playKey} onReplay={p.replay} />
+        <Queue headingLevel={2} items={p.playlist.upNext} playingFrom={st.from} history={st.history} onMove={(k, to) => p.playlist.move(k, st.index + 1 + to)} onRemove={p.playlist.remove} onClear={p.playlist.clear} onSelect={p.playKey} onReplay={p.replay} />
       </section>
     </div>
   );
@@ -432,13 +432,13 @@ export function OutputPickerDemo() {
     <div className="pvm-col" style={{ width: "min(400px, 100%)" }}>
       <audio ref={audio} />
       <div className="pvm-row">
-        <Popover open={open} onOpenChange={setOpen} align="start" label="Audio output" content={<div style={{ width: 320, padding: 12 }}><OutputPicker media={c} devices={out.devices} value={out.value} onValueChange={out.onValueChange} onVolumeChange={out.onVolumeChange} /></div>}>
+        <Popover open={open} onOpenChange={setOpen} align="start" label="Audio output" content={<div style={{ width: 320, padding: 12 }}><OutputPicker headingLevel={2} media={c} devices={out.devices} value={out.value} onValueChange={out.onValueChange} onVolumeChange={out.onVolumeChange} /></div>}>
           <OutputButton current={out.current?.name} active={out.value !== "this"} />
         </Popover>
         <p style={muted}>Playing on <strong>{out.current?.name}</strong></p>
       </div>
       <section className="pvm-card">
-        <OutputPicker media={c} devices={out.devices} value={out.value} onValueChange={out.onValueChange} onVolumeChange={out.onVolumeChange} title="Inline" />
+        <OutputPicker media={c} devices={out.devices} value={out.value} onValueChange={out.onValueChange} onVolumeChange={out.onVolumeChange} title="Inline" headingLevel={2} />
       </section>
     </div>
   );
