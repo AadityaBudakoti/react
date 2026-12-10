@@ -133,11 +133,13 @@ export interface ShopContextValue {
 const ShopContext = createContext<ShopContextValue | null>(null);
 
 export interface ShopProviderProps {
+  /** Currency for every price inside; also picks the market (INR → India, EUR → EU, USD → US). Default "INR". */
   currency?: Currency;
   /** Override the locale (e.g. "fr-FR" or "en-IE" for euros, "hi-IN" for rupees). */
   locale?: string;
   /** Override the market (rarely: e.g. USD prices for an EU audience). */
   market?: Market;
+  /** The shop UI. */
   children: ReactNode;
 }
 

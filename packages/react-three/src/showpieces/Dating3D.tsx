@@ -126,9 +126,11 @@ export interface Disc {
 }
 
 export interface ActionDiscs3DProps {
+  /** One disc per action button: kind and colour. */
   discs: Disc[];
   /** The real buttons (e.g. an ActionRow). Discs sit under the elements whose `data-kind` matches. */
   children: ReactNode;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -275,11 +277,15 @@ function DiscMesh({ disc, x, y, r, state, reduced, onReady }: { disc: Disc; x: n
 export interface MatchBurst3DProps {
   /** Your photo and theirs. */
   a: string;
+  /** Second person's photo URL. */
   b: string;
   /** Change to replay. */
   trigger?: number;
+  /** Canvas size in px. */
   size?: number;
+  /** Any CSS colour for the hearts. */
   heartColor?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 

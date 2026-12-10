@@ -19,8 +19,11 @@ export interface ModelViewerProps {
   autoRotate?: boolean;
   /** Set true only if your model uses Draco compression (fetches a decoder). */
   draco?: boolean;
+  /** Viewer height in px. */
   height?: number;
+  /** Extra class on the root element. */
   className?: string;
+  /** Inline styles for the root element. */
   style?: CSSProperties;
 }
 

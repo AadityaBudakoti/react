@@ -6,30 +6,46 @@ import type { FindOptions } from "./find";
 import "./review.css";
 
 export interface FindReplaceBarProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
   /** Called with `false` when the user dismisses it (close button, Escape, backdrop). */
   onOpenChange?: (open: boolean) => void;
-  /** @deprecated Use `onOpenChange`. */
+  /**
+   * Old name for `onOpenChange`; still works.
+   * @deprecated Use `onOpenChange`.
+   */
   onClose?: () => void;
+  /** Search text (controlled). */
   query: string;
+  /** Called with the new search text. */
   onQueryChange: (q: string) => void;
+  /** Replacement text (controlled). */
   replacement?: string;
+  /** Called with the new replacement text. */
   onReplacementChange?: (r: string) => void;
+  /** Match case, whole words, regular expression. */
   options: FindOptions;
+  /** Called with the new options. */
   onOptionsChange: (o: FindOptions) => void;
   /** Total matches; null while searching a large document. */
   count: number | null;
   /** 0-based index of the current match, or -1 for none. */
   current: number;
+  /** Go to the next match (Enter). */
   onNext: () => void;
+  /** Go to the previous match (Shift+Enter). */
   onPrevious: () => void;
+  /** Replace the current match. */
   onReplace?: () => void;
+  /** Replace every match. */
   onReplaceAll?: () => void;
   /** Show the replace row (Find and Replace mode). */
   showReplace?: boolean;
+  /** Shows the replace toggle and is called with its new state. */
   onShowReplaceChange?: (v: boolean) => void;
   /** Pattern error from findMatches(), shown under the field. */
   error?: string | null;
+  /** Extra class on the root element. */
   className?: string;
 }
 

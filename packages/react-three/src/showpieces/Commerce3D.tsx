@@ -34,9 +34,11 @@ export interface ProductSpin3DProps {
   proportions?: [number, number, number];
   /** Product name, for labels. */
   label: string;
+  /** Viewer height in px. */
   height?: number;
   /** Background colour of the stage. */
   background?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -198,9 +200,11 @@ function SpinBox({ faces, proportions, target, reduced, onReady }: { faces: Prod
 /* ================================================================== glass card */
 
 export interface GlassCard3DProps {
+  /** Card content (real DOM over the 3D glass). */
   children: ReactNode;
   /** Padding around the card where the glass edge and backdrop show (px). */
   inset?: number;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -341,13 +345,17 @@ function roundedSlab(w: number, h: number, r: number, depth: number, bevel: numb
 /* ================================================================== cart drop */
 
 export interface CartDrop3DProps {
+  /** Items in the cart (badge). */
   count: number;
   /** Change `id` to drop `image` into the bag. */
   drop?: { id: number; image: string } | null;
+  /** Called when the cart is pressed. */
   onClick?: () => void;
+  /** Accessible name before the count. Default "Cart". */
   label?: string;
   /** Canvas size (px). */
   size?: number;
+  /** Extra class on the root element. */
   className?: string;
 }
 

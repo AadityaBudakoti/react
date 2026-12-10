@@ -10,6 +10,7 @@ import "./base.css";
 /* ================================================================== Price */
 
 export interface PriceProps {
+  /** The selling price. */
   price: Money;
   /** Compare-at price (MRP / list price / was). Shown struck through when higher. */
   was?: Money | null;
@@ -19,9 +20,11 @@ export interface PriceProps {
   showTaxNote?: boolean;
   /** Per-unit suffix: "/kg", "/100 ml". */
   unit?: string;
+  /** Text size. Default "md". */
   size?: "sm" | "md" | "lg";
   /** "inline" puts everything on one line; "stacked" puts was/discount under the price. */
   layout?: "inline" | "stacked";
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -75,9 +78,11 @@ export interface RatingStarsProps {
   value: number;
   /** Number of ratings. */
   count?: number;
+  /** Star size in px. Default 14. */
   size?: number;
   /** Show the number ("4.3") next to the stars. Default true: the number carries the meaning, the stars echo it. */
   showValue?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -115,9 +120,13 @@ export function RatingStars({ value, count, size = 14, showValue = true, classNa
 export type BadgeTone = "deal" | "new" | "bestseller" | "sponsored" | "neutral" | "urgent" | "express";
 
 export interface ProductBadgeProps {
+  /** Colour: "neutral", "deal", "new", "bestseller", "eco"… */
   tone?: BadgeTone;
+  /** Optional icon before the text. */
   icon?: ShopIconName;
+  /** Badge text. */
   children: ReactNode;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -140,7 +149,9 @@ export interface StockNoteProps {
   lowAt?: number;
   /** Shown for 0 stock: a "Notify me" button. */
   onNotify?: () => void;
+  /** Shows "We'll let you know" instead of Notify me. */
   notified?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -172,11 +183,15 @@ export function StockNote({ stock, lowAt = 5, onNotify, notified, className }: S
 export interface CountdownProps {
   /** End time (ms). */
   endsAt: number;
+  /** Text before the time. Default "Ends in". */
   label?: string;
+  /** Text once it ends. Default "Sale ended". */
   endedText?: string;
+  /** Called once when it reaches zero. */
   onEnd?: () => void;
   /** "chip" (tinted pill) or "plain" (text only). */
   variant?: "chip" | "plain";
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -261,6 +276,7 @@ export interface TrustChipsProps {
   items?: TrustItem[];
   /** "row" scrolls horizontally; "grid" wraps (product pages). */
   layout?: "row" | "grid";
+  /** Extra class on the root element. */
   className?: string;
 }
 

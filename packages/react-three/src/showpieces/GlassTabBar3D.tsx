@@ -19,9 +19,13 @@ export interface GlassTab {
 }
 
 export interface GlassTabBar3DProps {
+  /** Tabs: id, label, icon, optional badge. */
   items: GlassTab[];
+  /** Id of the selected tab. */
   value: string;
+  /** Called with the new value. */
   onValueChange: (id: string) => void;
+  /** Called when the selected tab is pressed again (scroll to top). */
   onReselect?: (id: string) => void;
   /** R3F content rendered behind the glass (z < 0). Default: a drifting gradient with floating shapes. */
   backdrop?: ReactNode;
@@ -31,6 +35,7 @@ export interface GlassTabBar3DProps {
   labels?: boolean;
   /** Accessible name of the navigation landmark. */
   label?: string;
+  /** Extra class on the root element. */
   className?: string;
   /** Called with "3d" | "fallback" when the rendering mode settles. */
   onModeChange?: (mode: "3d" | "fallback") => void;

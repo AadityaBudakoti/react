@@ -14,11 +14,15 @@ import "./discover.css";
 export type EtaState = "normal" | "busy" | "closed";
 
 export interface EtaBadgeProps {
+  /** Delivery promise in minutes ("9 min"). */
   minutes?: number;
+  /** "normal", "busy" (slower, amber) or "closed". */
   state?: EtaState;
   /** When closed: "Opens 6 AM". */
   closedText?: string;
+  /** Badge size. Default "md". */
   size?: "sm" | "md";
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -51,12 +55,15 @@ export interface DeliveryHeaderProps {
   addressLabel: string;
   /** One-line address. */
   address: string;
+  /** Called when the address line is pressed. */
   onChangeAddress?: () => void;
+  /** Props for the ETA badge in the header. */
   eta?: EtaBadgeProps;
   /** Big promise line ("Delivery in 9 minutes"). Defaults from eta. */
   title?: string;
   /** Right side (profile, cart). */
   end?: ReactNode;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -95,25 +102,36 @@ export interface SearchSuggestion {
 }
 
 export interface ShopSearchProps {
+  /** Query text (controlled). */
   value: string;
   /** Called with the new query on every keystroke. */
   onValueChange?: (v: string) => void;
-  /** @deprecated Use `onValueChange`. */
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
   onChange?: (v: string) => void;
+  /** Called with the query on Enter or the search key. */
   onSubmit: (v: string) => void;
   /** Rotating examples: ["bread", "curd", "eggs"] → Search “bread”. */
   hints?: string[];
   /** Static placeholder when there are no hints. */
   placeholder?: string;
+  /** Suggestions under the field (recent, trending, products); arrow keys move through them. */
   suggestions?: SearchSuggestion[];
+  /** Called when a suggestion is chosen. */
   onSelectSuggestion?: (s: SearchSuggestion) => void;
+  /** Shows a microphone button and is called by it. */
   onVoice?: () => void;
+  /** Shows a camera (search by image) button and is called by it. */
   onImage?: () => void;
+  /** Shows a barcode button and is called by it. */
   onScan?: () => void;
   /** Accessible name of the field. */
   label?: string;
   /** "glass" over imagery, "fill" on plain surfaces. */
   variant?: "fill" | "glass";
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -300,11 +318,15 @@ export interface Category {
 }
 
 export interface CategoryGridProps {
+  /** Categories: id, name, tint and artwork. */
   items: Category[];
+  /** Called with the category pressed. */
   onSelect: (c: Category) => void;
   /** Tiles per row on phones. */
   columns?: number;
+  /** Accessible name of the grid. Default "Categories". */
   label?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -370,11 +392,17 @@ export interface QuickChip {
 export interface FilterBarProps {
   /** Number of applied filters, shown on the Filters chip. */
   applied: number;
+  /** Called by the Filters button (open the FilterSheet). */
   onOpenFilters: () => void;
+  /** Current sort shown on the Sort button ("Relevance"). */
   sortLabel?: string;
+  /** Shows a Sort button and is called by it. */
   onOpenSort?: () => void;
+  /** Quick toggle chips ("Under ₹500", "4★ & above"), with their on state. */
   chips?: QuickChip[];
+  /** Called with the id of the chip toggled. */
   onToggleChip?: (id: string) => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -420,16 +448,25 @@ export interface FilterSheetProps {
   value?: FilterValues;
   /** Called with the updated values on every change. */
   onValueChange?: (v: FilterValues) => void;
-  /** @deprecated Use `value`. */
+  /**
+   * Old name for `value`; still works.
+   * @deprecated Use `value`.
+   */
   values?: FilterValues;
-  /** @deprecated Use `onValueChange`. */
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
   onChange?: (v: FilterValues) => void;
   /** Live result count for the Apply button. */
   resultCount?: number;
+  /** Called by the Show results button (the sheet also closes). */
   onApply?: () => void;
   /** Section to open on (e.g. the sort section from a Sort chip). */
   initialSection?: string;
+  /** Render inside the nearest `[data-lks-bounds]` frame (a phone mock-up, a panel) instead of over the whole viewport. */
   contained?: boolean;
+  /** Sheet title. Default "Filters". */
   title?: string;
   /** Extra class on the root element. */
   className?: string;
@@ -591,19 +628,25 @@ export function FilterSheet({ open, onOpenChange, sections, value, onValueChange
 export type CouponState = "available" | "applied" | "ineligible" | "expired";
 
 export interface CouponChipProps {
+  /** Coupon code, shown on the ticket. */
   code: string;
   /** "Flat ₹100 off". */
   title: string;
   /** "On orders above ₹999". */
   detail?: string;
+  /** "available", "applied", "ineligible" or "expired". */
   state?: CouponState;
   /** For ineligible: "Add ₹220 more to use this". */
   reason?: string;
   /** Saving shown when applied. */
   saving?: Money;
+  /** Called by Apply. */
   onApply?: () => void;
+  /** Called by Remove on an applied coupon. */
   onRemove?: () => void;
+  /** Expiry time (ms); shows "Ends in 2 h" in its last day. */
   expiresAt?: number;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -664,9 +707,13 @@ export interface DeliveryCheckResult {
 export interface DeliveryEstimateProps {
   /** Checked code (controlled). */
   code?: string;
+  /** Called with the PIN / ZIP / postcode to check. */
   onCheck: (code: string) => void;
+  /** Result of the last check (date, COD, returns), or null. */
   result?: DeliveryCheckResult | null;
+  /** Shows progress while checking. */
   checking?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 

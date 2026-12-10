@@ -20,8 +20,11 @@ export interface AutocorrectSettingsValue {
 }
 
 export interface AutocorrectSettingsProps {
+  /** Autocorrect options and replacements. */
   value: AutocorrectSettingsValue;
+  /** Called with the new value. */
   onValueChange: (v: AutocorrectSettingsValue) => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -87,11 +90,17 @@ export function AutocorrectSettings({ value, onValueChange, className }: Autocor
 }
 
 export interface AutocorrectUndoProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (open: boolean) => void;
+  /** Viewport rectangle of the corrected word. */
   rect: Rect | null;
+  /** What was typed. */
   from: string;
+  /** What it became. */
   to: string;
+  /** Called by Undo (put the typed text back). */
   onUndo: () => void;
   /** Stop correcting this word (adds an exception). */
   onStop?: () => void;

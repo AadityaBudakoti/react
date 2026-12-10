@@ -65,15 +65,21 @@ export interface CommentThread {
 }
 
 export interface CommentsSidebarProps {
+  /** Comment threads, each anchored at a y position. */
   threads: CommentThread[];
+  /** You (for new comments and edit rights). */
   currentUser: Person;
+  /** Id of the focused thread (it moves to its anchor), or null. */
   activeId: string | null;
+  /** Called with the thread focused or clicked, or null. */
   onActiveChange: (id: string | null) => void;
   /** Add a comment (a reply, or the first comment of a new thread). */
   onSubmit: (threadId: string, body: string) => void;
   /** Close an empty new thread without posting. */
   onCancelNew?: (threadId: string) => void;
+  /** Shows Resolve and is called with the thread and its new state. */
   onResolve?: (threadId: string, resolved: boolean) => void;
+  /** Called with the edited comment's new body. */
   onEdit?: (threadId: string, commentId: string, body: string) => void;
   /** Deleting comments[0] deletes the thread. */
   onDelete?: (threadId: string, commentId: string) => void;
@@ -81,9 +87,11 @@ export interface CommentsSidebarProps {
   showResolved?: boolean;
   /** Fixed "now" for SSR-stable relative times. */
   now?: number;
+  /** Smallest gap between cards in px when they push each other down. */
   gap?: number;
   /** People who can be @mentioned. Typing "@" in a reply opens a picker. */
   mentionables?: Person[];
+  /** Extra class on the root element. */
   className?: string;
 }
 

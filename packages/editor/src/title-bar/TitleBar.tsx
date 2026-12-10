@@ -103,11 +103,20 @@ const SAVE_TEXT: Record<SaveState, string> = {
   error: "Couldn’t save",
 };
 
+export interface SaveStatusProps {
+  /** "saved", "saving", "edited", "offline" or "error". */
+  state: SaveState;
+  /** Called when the user presses Try again; show the button only when you pass it. */
+  onRetry?: () => void;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
 /**
  * Quiet status next to the title. Polite announcements only for problems and recovery,
  * so screen reader users aren't interrupted on every keystroke's autosave.
  */
-export function SaveStatus({ state, onRetry, className }: { state: SaveState; onRetry?: () => void ; className?: string }) {
+export function SaveStatus({ state, onRetry, className }: SaveStatusProps) {
   const reduced = useReducedMotion();
   const loud = state === "offline" || state === "error";
   return (
@@ -147,7 +156,16 @@ export interface Person {
 
 const initials = initialsOf;
 
-export function Avatar({ person, size, className }: { person: Person; size: number ; className?: string }) {
+export interface AvatarProps {
+  /** Who: name (initials), image and presence colour. */
+  person: Person;
+  /** Diameter in px. */
+  size: number;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
+export function Avatar({ person, size, className }: AvatarProps) {
   const [broken, setBroken] = useState(false);
   return (
     <span className={cx("lk-avatar", className)} style={{ width: size, height: size, ["--lk-avatar-ring" as string]: person.color ?? "transparent" }}>
@@ -213,12 +231,15 @@ export function AvatarStack({ people, max = 3, size = 28, decorative, className 
 // ---------------------------------------------------------------- TitleBar
 
 export interface TitleBarProps {
+  /** Centre title, usually a DocumentTitle. */
   title: ReactNode;
+  /** Under the title, usually a SaveStatus. */
   status?: ReactNode;
   /** Left side: e.g. sidebar toggle, back button. */
   leading?: ReactNode;
   /** Right side: collaborators, Share button. */
   trailing?: ReactNode;
+  /** Extra class on the root element. */
   className?: string;
 }
 

@@ -7,6 +7,7 @@ import type { HapticKind } from "./haptics";
 import "./social.css";
 
 export interface PressableProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onDrag" | "onDragStart" | "onDragEnd" | "onAnimationStart"> {
+  /** Button content. */
   children: ReactNode;
   /** Pull toward the pointer on hover (mouse/trackpad only). */
   magnetic?: boolean;

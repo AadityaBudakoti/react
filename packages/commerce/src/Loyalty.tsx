@@ -11,13 +11,17 @@ import "./loyalty.css";
 /* ================================================================== coins */
 
 export interface CoinBalanceProps {
+  /** Coin balance; digits roll when it changes. */
   count: number;
   /** "coins", "points", "credits". */
   unit?: string;
   /** Worth in money (shown as "= ₹120"). */
   worth?: Money;
+  /** Chip size. Default "md". */
   size?: "sm" | "md";
+  /** Makes the chip a button and is called by it. */
   onClick?: () => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -115,13 +119,19 @@ export interface WalletEntry {
 export interface WalletCardProps {
   /** "Store wallet", "Gift card balance". */
   title?: string;
+  /** Wallet balance. */
   balance: Money;
+  /** Coins to show alongside: count, unit and what they are worth. */
   coins?: { count: number; unit?: string; worth?: Money };
   /** "₹50 expires on 31 Dec". */
   expiring?: { amount: Money; date: string };
+  /** Recent transactions. */
   history?: WalletEntry[];
+  /** Shows Add money and is called by it. */
   onAddMoney?: () => void;
+  /** Shows Redeem and is called by it. */
   onRedeem?: () => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -189,13 +199,19 @@ export function WalletCard({ title = "Wallet", balance, coins, expiring, history
 /* ================================================================== buy again */
 
 export interface BuyAgainShelfProps {
+  /** Products bought before. */
   products: Product[];
+  /** Quantity in the cart per product id. */
   quantities: Record<string, number>;
+  /** Called with the new quantity, the product and the image (for fly-to-cart). */
   onQuantityChange: (q: number, p: Product, from: HTMLElement | null) => void;
+  /** Heading. Default "Buy again". */
   title?: string;
   /** "Ordered 3 times". */
   note?: (p: Product) => string | undefined;
+  /** Shows See all and is called by it. */
   onSeeAll?: () => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -260,10 +276,15 @@ export interface WishList {
 }
 
 export interface WishlistCollectionsProps {
+  /** The wishlists (collage covers from their items). */
   lists: WishList[];
+  /** Called when a list is opened. */
   onOpen: (l: WishList) => void;
+  /** Called with the name of a new list. */
   onCreate: (name: string) => void;
+  /** Shows Share on each list and is called by it. */
   onShare?: (l: WishList) => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -346,13 +367,19 @@ function NewListSheet({ open, onOpenChange, onCreate, existing }: { open: boolea
 }
 
 export interface SaveToListSheetProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (o: boolean) => void;
+  /** The product being saved. */
   product: Product | null;
+  /** Your lists, each a checkbox. */
   lists: WishList[];
   /** Which lists contain the product. */
   inLists: string[];
+  /** Called when the product is added to (true) or removed from (false) a list. */
   onToggle: (listId: string, on: boolean) => void;
+  /** Called with the name of a new list. */
   onCreate: (name: string) => void;
   /** Extra class on the root element. */
   className?: string;

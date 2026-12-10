@@ -14,14 +14,21 @@ export interface BarDatum3D {
 }
 
 export interface BarChart3DProps {
+  /** Bars: label and value. */
   data: BarDatum3D[];
   /** Required: names the chart for screen readers and captions the data table. */
   title: string;
+  /** Bar colour. Default "blue". */
   tone?: Tone;
+  /** Formats values for labels and screen readers. */
   formatValue?: (v: number) => string;
+  /** Unit read after each value ("visits"). */
   unit?: string;
+  /** Canvas height in px. */
   height?: number;
+  /** Extra class on the root element. */
   className?: string;
+  /** Inline styles for the root element. */
   style?: CSSProperties;
 }
 

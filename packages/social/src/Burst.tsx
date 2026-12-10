@@ -10,11 +10,15 @@ export interface BurstProps {
   trigger: number;
   /** Where (px, relative to the positioned parent). Default: centre. */
   x?: number;
+  /** Origin y in px, relative to the positioned parent. */
   y?: number;
   /** "heart" = the big heart for double-tap; "particles" = small trail around a button. */
   kind?: "heart" | "particles";
+  /** Particle icon for kind "icons". Default "heart". */
   icon?: IconName;
+  /** Any CSS colour for the particles. Default system pink. */
   color?: string;
+  /** Number of particles. Default 7. */
   count?: number;
   /** Extra class on the root element. */
   className?: string;

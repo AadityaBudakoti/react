@@ -20,11 +20,15 @@ export interface ResponsiveItem {
 }
 
 export interface ResponsiveToolbarProps {
+  /** Toolbar items with priorities; low ones move into More when space runs out. */
   items: ResponsiveItem[];
+  /** Accessible name, for when there is no visible label. */
   "aria-label": string;
   /** Always-visible content after the More button. */
   trailing?: ReactNode;
+  /** "labels" or "compact". Default "labels". */
   variant?: "labels" | "compact";
+  /** Extra class on the root element. */
   className?: string;
 }
 

@@ -17,6 +17,7 @@ export interface ProfileCardPerson {
 }
 
 export interface ProfileCard3DProps {
+  /** Who: name, handle, photo, bio, stats. */
   person: ProfileCardPerson;
   /** Up to three, e.g. Posts / Followers / Following. */
   stats?: Array<{ label: string; value: number }>;
@@ -26,14 +27,21 @@ export interface ProfileCard3DProps {
   details?: Array<{ label: string; value: string }>;
   /** Draw the profile code pattern on the back (decorative, derived from the handle). */
   code?: boolean;
+  /** Foil palette. Default "aurora". */
   palette?: GradientPaletteName;
+  /** Whether the back is showing (controlled). */
   flipped?: boolean;
+  /** Initial side when uncontrolled. */
   defaultFlipped?: boolean;
+  /** Called with the new flipped state. */
   onFlippedChange?: (flipped: boolean) => void;
   /** Card width (px). Height follows a 5:7 ratio. */
   width?: number;
+  /** Extra class on the root element. */
   className?: string;
+  /** Inline styles for the root element. */
   style?: CSSProperties;
+  /** BCP 47 locale for numbers, dates and plurals (defaults to the browser's). */
   locale?: string;
 }
 

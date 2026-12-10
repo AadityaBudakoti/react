@@ -51,6 +51,12 @@ export type { BottomSheetProps } from "./sheet/BottomSheet";
 export { Reveal, Stagger } from "./motion/Reveal";
 export type { RevealProps, StaggerProps } from "./motion/Reveal";
 export { useViewTransition, useScrollSpy } from "./motion/transitions";
+// Props types added in 2.3 so every component has an exported XxxProps.
+export type { WebGLGateProps } from "./WebGLGate";
+export type { KbdProps } from "./primitives/shortcut";
+export type { AnchoredPopoverProps } from "./primitives/Popover";
+export type { TooltipProps, TooltipProviderProps } from "./primitives/Tooltip";
+export type { ToolbarGroupProps } from "./primitives/Toolbar";
 // Batch 2.1 (forms), 2.2 (app shell and data), 2.4 (motion and effects)
 export * from "./forms";
 export * from "./shell";

@@ -13,8 +13,11 @@ import { useReducedMotion } from "@lib/react";
 import { useDisposable } from "./useDisposable";
 
 export type GradientPlaneProps = Omit<ThreeElements["mesh"], "args" | "children"> & {
+  /** Named palette or five colours. Default "aurora". */
   palette?: GradientPaletteName | GradientColors;
+  /** Animation speed multiplier. Default 1. */
   speed?: number;
+  /** Film grain amount, 0–1. */
   grain?: number;
   /** Plane size in world units [width, height]. */
   size?: [number, number];

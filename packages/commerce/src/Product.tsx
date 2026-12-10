@@ -46,13 +46,17 @@ export interface Product {
 /* ================================================================== wishlist */
 
 export interface WishlistButtonProps {
+  /** Whether the item is in your wishlist. */
   saved: boolean;
+  /** Called with the new saved state. */
   onSavedChange: (saved: boolean) => void;
   /** Product name for the accessible label ("Save Linen shirt"). */
   name: string;
+  /** Button size in px. Default 36. */
   size?: number;
   /** "float" sits on an image (white disc); "plain" is just the heart. */
   variant?: "float" | "plain";
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -96,9 +100,15 @@ export interface AddButtonProps {
   value?: number;
   /** Called with the new quantity (0 removes it). */
   onValueChange?: (q: number) => void;
-  /** @deprecated Use `value`. */
+  /**
+   * Old name for `value`; still works.
+   * @deprecated Use `value`.
+   */
   quantity?: number;
-  /** @deprecated Use `onValueChange`. */
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
   onQuantityChange?: (q: number) => void;
   /** Product name for labels. */
   name: string;
@@ -106,10 +116,13 @@ export interface AddButtonProps {
   max?: number;
   /** Text on the button at 0. */
   label?: string;
+  /** "sm" in compact cards, "md" elsewhere. Default "md". */
   size?: "sm" | "md";
   /** "outline" (quick-commerce green outline) or "filled". */
   variant?: "outline" | "filled";
+  /** Disables the control: not focusable or clickable, shown dimmed. */
   disabled?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -212,22 +225,31 @@ export const AddButton = forwardRef<HTMLButtonElement, AddButtonProps>(function 
 /* ================================================================== product card */
 
 export interface ProductCardProps {
+  /** The product: title, images, prices, rating, stock. */
   product: Product;
   /** "grid" (catalogue), "compact" (quick-commerce tile), "row" (list / search results). */
   variant?: "grid" | "compact" | "row";
   /** Opens the product. Makes the whole card clickable; the title is the real link/button. */
   onOpen?: (p: Product) => void;
+  /** Link for the title (the card's one link); otherwise `onOpen` is used. */
   href?: string;
   /** Enables the "+ Add" stepper. */
   quantity?: number;
+  /** Shows the Add ⇄ stepper; called with the quantity, the product and the image (for fly-to-cart). */
   onQuantityChange?: (q: number, p: Product, from: HTMLElement | null) => void;
+  /** Whether it is in your wishlist (heart filled). */
   saved?: boolean;
+  /** Shows the heart; called with the new saved state. */
   onSavedChange?: (saved: boolean, p: Product) => void;
+  /** Out of stock: shows Notify me and is called by it. */
   onNotify?: (p: Product) => void;
+  /** Out of stock and already asked: shows "We'll let you know". */
   notified?: boolean;
   /** Show the rating row. Default true when there is one. */
   showRating?: boolean;
+  /** Heading level for the title, to fit the page outline. Default 3. */
   headingLevel?: 2 | 3 | 4;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -317,13 +339,20 @@ export interface SwatchOption {
 }
 
 export interface SwatchPickerProps {
+  /** Colours: id, name, CSS colour or image, and stock. */
   options: SwatchOption[];
+  /** Id of the chosen swatch, or null. */
   value: string | null;
   /** Called with the id of the swatch the user picks. */
   onValueChange?: (id: string) => void;
-  /** @deprecated Use `onValueChange`. */
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
   onChange?: (id: string) => void;
+  /** Group name and visible heading. Default "Colour". */
   label?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -363,16 +392,24 @@ export interface SizeOption {
 }
 
 export interface SizePickerProps {
+  /** Sizes: id, label, stock left. */
   options: SizeOption[];
+  /** Id of the chosen size, or null. */
   value: string | null;
   /** Called with the id of the size the user picks. */
   onValueChange?: (id: string) => void;
-  /** @deprecated Use `onValueChange`. */
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
   onChange?: (id: string) => void;
+  /** Group name and visible heading. Default "Size". */
   label?: string;
+  /** Shows a Size guide link and is called by it. */
   onSizeGuide?: () => void;
   /** Error to show (e.g. "Select a size" after Add without one). */
   error?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -421,12 +458,17 @@ export function SizePicker({ options, value, onValueChange, onChange: onChangeDe
 /* ================================================================== cart button + flight */
 
 export interface CartButtonProps {
+  /** Items in the cart (badge, capped at 99+). */
   count: number;
+  /** Called when pressed. */
   onClick?: () => void;
   /** "bag" (fashion) or "cart" (grocery / general). */
   icon?: "bag" | "cart";
+  /** Accessible name before the count. Default "Bag" or "Cart". */
   label?: string;
+  /** Button size in px. Default 44. */
   size?: number;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -512,14 +554,19 @@ export function flyToCart(from: Element | null | undefined, to: Element | null |
 /* ================================================================== mini cart bar */
 
 export interface MiniCartBarProps {
+  /** Items in the cart; the bar hides at 0. */
   count: number;
+  /** Cart total. */
   total: Money;
+  /** Called by the bar's button. */
   onView: () => void;
   /** Delivery promise ("Delivery in 9 min"). */
   eta?: string;
   /** Last few product images. */
   thumbs?: string[];
+  /** Button text. Default "View cart". */
   label?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -569,19 +616,29 @@ export function MiniCartBar({ count, total, onView, eta, thumbs = [], label = "V
 /* ================================================================== buy bar */
 
 export interface BuyBarProps {
+  /** Price shown on the left. */
   price: Money;
+  /** Earlier price (struck through), or null. */
   was?: Money | null;
+  /** Called by Add to bag. */
   onAdd: () => void;
+  /** Shows Buy now and is called by it. */
   onBuy?: () => void;
   /** Shows "Added" with a link to the bag. */
   added?: boolean;
+  /** After adding, the button becomes Go to bag and calls this. */
   onGoToBag?: () => void;
+  /** Shows progress on the Add button. */
   adding?: boolean;
+  /** Add button text. Default "Add to bag". */
   addLabel?: string;
+  /** Buy button text. Default "Buy now". */
   buyLabel?: string;
+  /** Disables the control: not focusable or clickable, shown dimmed. */
   disabled?: boolean;
   /** Extra line above the buttons ("Get it by Thu"). */
   note?: ReactNode;
+  /** Extra class on the root element. */
   className?: string;
 }
 

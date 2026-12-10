@@ -57,12 +57,15 @@ const same = (a: string | null, b: string | null) => (a ?? "").toLowerCase() ===
 // ---------------------------------------------------------------- panel
 
 export interface ColorPanelProps {
+  /** Chosen colour (CSS), or null for none. */
   value: string | null;
+  /** Called with the new value. */
   onValueChange: (hex: string | null) => void;
   /** Offer "No Colour" (highlights, fills). */
   allowNone?: boolean;
   /** Show the opacity slider. */
   alpha?: boolean;
+  /** Recently used colours, shown first. */
   recent?: string[];
   /** Extra class on the root element. */
   className?: string;
@@ -250,6 +253,7 @@ export function ColorPanel({ value, onValueChange, allowNone, alpha, recent = []
 // ---------------------------------------------------------------- well (trigger)
 
 export interface ColorWellProps extends ColorPanelProps {
+  /** Accessible name of the well ("Text colour"). */
   label: string;
   /** Show the swatch as a text-colour "A" with a bar (toolbar style) instead of a circle. */
   kind?: "circle" | "text" | "highlight";

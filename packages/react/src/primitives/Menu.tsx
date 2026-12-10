@@ -186,8 +186,11 @@ export function ContextMenu({ children, items, onOpenChange, disabled, className
 }
 
 export interface MenuBarProps {
+  /** Top-level menus with their entries. */
   menus: Array<{ label: string; items: MenuEntry[] }>;
+  /** Extra class on the root element. */
   className?: string;
+  /** Accessible name, for when there is no visible label. */
   "aria-label"?: string;
 }
 

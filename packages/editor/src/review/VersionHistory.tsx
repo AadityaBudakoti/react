@@ -16,17 +16,27 @@ export interface Version {
 }
 
 export interface VersionHistoryProps {
+  /** Saved versions, newest first. */
   versions: Version[];
+  /** Id of the version being previewed, or null. */
   selectedId: string | null;
+  /** Called with the version picked. */
   onSelect: (id: string) => void;
+  /** Called by Restore with the version's id. */
   onRestore: (id: string) => void;
+  /** Shows Name this version and is called with the new name. */
   onRename?: (id: string, name: string) => void;
   /** Highlight changes between the selected version and the one before it. */
   showChanges?: boolean;
+  /** Shows the Show changes switch and is called with its state. */
   onShowChangesChange?: (v: boolean) => void;
+  /** Only list named versions. */
   onlyNamed?: boolean;
+  /** Shows the Only named switch and is called with its state. */
   onOnlyNamedChange?: (v: boolean) => void;
+  /** Current time in ms, so previews and tests render the same every time (defaults to `Date.now()`). */
   now?: number;
+  /** Extra class on the root element. */
   className?: string;
 }
 

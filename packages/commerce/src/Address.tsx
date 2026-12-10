@@ -40,17 +40,26 @@ const LABEL_ICON: Record<AddressLabel, ShopIconName> = { Home: "home", Work: "br
 /* ================================================================== list */
 
 export interface AddressListProps {
+  /** Saved addresses. */
   addresses: Address[];
+  /** Id of the chosen address, or null. */
   value: string | null;
   /** Called with the id of the address the user picks. */
   onValueChange?: (id: string) => void;
-  /** @deprecated Use `onValueChange`. */
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
   onChange?: (id: string) => void;
+  /** Shows Edit on each address and is called by it. */
   onEdit?: (a: Address) => void;
+  /** Shows Add new address and is called by it. */
   onAdd?: () => void;
   /** Address ids that can't be delivered to, with reasons. */
   undeliverable?: Record<string, string>;
+  /** Group name. Default "Delivery address". */
   legend?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -158,14 +167,19 @@ function fieldsFor(market: Market): FieldDef[] {
 }
 
 export interface AddressFormProps {
+  /** Values to start with (editing an address). */
   initial?: Partial<Address>;
+  /** Called with the complete address once it passes validation. */
   onSubmit: (a: Address) => void;
+  /** Called when the user cancels. */
   onCancel?: () => void;
   /** Look up city/region from a postal code (IN PIN → city + state). */
   onPostalLookup?: (postal: string) => Promise<{ city?: string; region?: string } | null>;
   /** "Use my current location". */
   onLocate?: () => void;
+  /** Submit button text. Default "Save address". */
   submitLabel?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -387,15 +401,24 @@ export interface DeliverySlot {
 }
 
 export interface DeliverySlotPickerProps {
+  /** Days to offer. */
   days: DeliveryDay[];
+  /** Time slots per day id; booked ones are struck through. */
   slots: Record<string, DeliverySlot[]>;
+  /** Chosen `{ day, slot }` (controlled). */
   value: { day: string; slot: string | null };
   /** Called with the new `{ day, slot }` when the user picks a day or a slot. */
   onValueChange?: (v: { day: string; slot: string | null }) => void;
-  /** @deprecated Use `onValueChange`. */
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
   onChange?: (v: { day: string; slot: string | null }) => void;
+  /** Name of the day group. Default "Delivery day". */
   dayLegend?: string;
+  /** Name of the time group. Default "Time". */
   timeLegend?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 

@@ -33,18 +33,22 @@ export function useKeyboardInset(threshold = 120): number {
 }
 
 export interface KeyboardToolbarProps {
+  /** Buttons for the bar above the on-screen keyboard. */
   children: ReactNode;
   /**
    * Show only while the keyboard is open (default), or always. Pass `inset` to
    * position it yourself (e.g. in a simulator or a native wrapper).
    */
   mode?: "keyboard" | "always";
+  /** Bottom offset in px (the keyboard height, from visualViewport). */
   inset?: number;
   /** Rendered at the trailing edge, outside the scroll area (e.g. "Done"). */
   trailing?: ReactNode;
   /** Position relative to the nearest positioned ancestor instead of the viewport. */
   contained?: boolean;
+  /** Extra class on the root element. */
   className?: string;
+  /** Accessible name, for when there is no visible label. */
   "aria-label"?: string;
 }
 
@@ -84,7 +88,22 @@ export function KeyboardToolbar({ children, mode = "keyboard", inset, trailing, 
   );
 }
 
-export function KeyboardToolbarButton({ label, icon, pressed, onClick, disabled, className }: { label: string; icon: ReactNode; pressed?: boolean; onClick?: () => void; disabled?: boolean ; className?: string }) {
+export interface KeyboardToolbarButtonProps {
+  /** Accessible name. */
+  label: string;
+  /** Icon. */
+  icon: ReactNode;
+  /** Toggle state (aria-pressed); leave undefined for a plain button. */
+  pressed?: boolean;
+  /** Called when pressed. */
+  onClick?: () => void;
+  /** Disables the control: not focusable or clickable, shown dimmed. */
+  disabled?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
+export function KeyboardToolbarButton({ label, icon, pressed, onClick, disabled, className }: KeyboardToolbarButtonProps) {
   return (
     <button type="button" className={cx("lk-kbbar__btn", className)} aria-label={label} aria-pressed={pressed} disabled={disabled} onClick={onClick}>
       {icon}

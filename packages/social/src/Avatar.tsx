@@ -15,13 +15,17 @@ export interface SocialPerson {
 export type RingState = "none" | "new" | "closeFriends" | "seen" | "live";
 
 export interface AvatarProps {
+  /** Who: name (initials), image and presence colour. */
   person: SocialPerson;
+  /** Diameter in px. */
   size?: number;
+  /** Story ring: "none", "new", "closeFriends", "seen" or "live". */
   ring?: RingState;
   /** Presence dot. */
   online?: boolean;
   /** Spinning ring while a story uploads. */
   uploading?: boolean;
+  /** Extra class on the root element. */
   className?: string;
   /** Decorative when it sits next to the visible name. Default true. */
   decorative?: boolean;
@@ -63,8 +67,19 @@ export function Avatar({ person, size = 40, ring = "none", online, uploading, cl
   );
 }
 
+export interface VerifiedBadgeProps {
+  /** Size in px. Default 16. */
+  size?: number;
+  /** Accessible name. Default "Verified". */
+  label?: string;
+  /** Colour: "blue" (default), "gold" or "gray". */
+  tone?: "blue" | "gold" | "gray";
+  /** Extra class on the root element. */
+  className?: string;
+}
+
 /** Our own verification mark (a rounded rosette), not any platform's badge. */
-export function VerifiedBadge({ size = 16, label = "Verified", tone = "blue", className }: { size?: number; label?: string; tone?: "blue" | "gold" | "gray" ; className?: string }) {
+export function VerifiedBadge({ size = 16, label = "Verified", tone = "blue", className }: VerifiedBadgeProps) {
   return (
     <svg className={cx("lks-verified", className)} data-tone={tone} viewBox="0 0 20 20" width={size} height={size} role="img" aria-label={label}>
       <path
@@ -76,7 +91,14 @@ export function VerifiedBadge({ size = 16, label = "Verified", tone = "blue", cl
   );
 }
 
-export function LiveBadge({ viewers, className }: { viewers?: number; className?: string }) {
+export interface LiveBadgeProps {
+  /** Viewer count, shown compact after LIVE. */
+  viewers?: number;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
+export function LiveBadge({ viewers, className }: LiveBadgeProps) {
   return (
     <span className={cx("lks-live", className)}>
       <span className="lks-live__dot" aria-hidden="true" />
@@ -86,8 +108,21 @@ export function LiveBadge({ viewers, className }: { viewers?: number; className?
   );
 }
 
+export interface CountBadgeProps {
+  /** Number to show; 0 or undefined hides the badge. */
+  count?: number;
+  /** Show a plain dot instead of a number. */
+  dot?: boolean;
+  /** Cap before "99+". Default 99. */
+  max?: number;
+  /** Spoken text ("3 unread"); makes it a live status. Without it the badge is visual only. */
+  label?: string;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
 /** Red count badge or dot. Pops when the number changes. 99+ cap. */
-export function CountBadge({ count, dot, max = 99, label, className }: { count?: number; dot?: boolean; max?: number; label?: string ; className?: string }) {
+export function CountBadge({ count, dot, max = 99, label, className }: CountBadgeProps) {
   if (!dot && !count) return null;
   return (
     <span className={cx("lks-badge", className)} data-dot={dot || undefined} key={dot ? "dot" : count} aria-label={label} role={label ? "status" : undefined}>

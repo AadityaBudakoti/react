@@ -13,19 +13,31 @@ export interface DocumentStats {
 }
 
 export interface StatusBarProps {
+  /** Current page, from 1. */
   page?: number;
+  /** Number of pages. */
   pageCount?: number;
+  /** Word, character and selection counts. */
   stats: DocumentStats;
+  /** Zoom in percent. */
   zoom: number;
+  /** Called with the new zoom. */
   onZoomChange: (z: number) => void;
+  /** Zoom steps for − / + and the menu. */
   zoomPresets?: number[];
+  /** Adds Fit width to the zoom menu and is called by it. */
   onFitWidth?: () => void;
+  /** Current view value. */
   view?: string;
+  /** Views to switch between (Print, Web, Focus…). */
   views?: Array<{ value: string; label: string }>;
+  /** Shows the view switch and is called with the view picked. */
   onViewChange?: (v: string) => void;
   /** Free slot, e.g. language or spell-check status. */
   children?: ReactNode;
+  /** BCP 47 locale for numbers, dates and plurals (defaults to the browser's). */
   locale?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 

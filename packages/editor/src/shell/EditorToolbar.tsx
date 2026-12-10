@@ -7,14 +7,19 @@ export type EditorCommand =
   | "insert.comment" | "collaborate" | "panel.format" | "panel.document" | "format.painter" | "edit.undo" | "edit.redo";
 
 export interface EditorToolbarProps {
+  /** Called with the command id of the button pressed ("bold", "undo"…). */
   onCommand: (cmd: string) => void;
   /** Which right-side panel is open. */
   panel?: "format" | "document" | null;
+  /** Format painter is armed (button shown pressed). */
   formatPainter?: boolean;
+  /** Undo is available. Default true. */
   canUndo?: boolean;
+  /** Redo is available. Default true. */
   canRedo?: boolean;
   /** Menus for the buttons that open one (Insert, Shape, Media, View, Zoom). */
   menus?: Partial<Record<"view" | "zoom" | "insert" | "shape" | "media" | "chart", MenuEntry[]>>;
+  /** "labels" (icon over text) or "compact" (icons only). Default "labels". */
   variant?: "labels" | "compact";
   /** Extra class on the root element. */
   className?: string;

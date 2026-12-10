@@ -11,7 +11,9 @@ const DIR_LABEL: Record<Dir, string> = {
 };
 
 export interface ImageFrameProps {
+  /** Image width in px. */
   width: number;
+  /** Image height in px. */
   height: number;
   /** Live size while dragging. */
   onResize: (size: { width: number; height: number }) => void;
@@ -19,12 +21,15 @@ export interface ImageFrameProps {
   onResizeEnd?: (size: { width: number; height: number }) => void;
   /** Corners keep the aspect ratio (Shift inverts). Default true. */
   lockAspect?: boolean;
+  /** Smallest size a handle can make it, in px. */
   minSize?: number;
   /** Usually the text column width. */
   maxWidth?: number;
+  /** Shows the frame and resize handles. */
   selected: boolean;
   /** The <img> (or any media) — it should fill the frame. */
   children: ReactNode;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -130,7 +135,9 @@ const WRAP: Record<WrapMode, { label: string; d: string }> = {
 };
 
 export interface WrapPickerProps {
+  /** Current text wrap (inline, square, top and bottom…). */
   value: WrapMode;
+  /** Called with the new value. */
   onValueChange: (v: WrapMode) => void;
   /** Extra class on the root element. */
   className?: string;
@@ -156,11 +163,15 @@ export function WrapPicker({ value, onValueChange, className }: WrapPickerProps)
 }
 
 export interface AltTextDialogProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (open: boolean) => void;
   /** Current description ("" = none). */
   value: string;
+  /** Starts with Decorative ticked (no alt text). */
   decorative?: boolean;
+  /** Called with the alt text and the decorative flag. */
   onSave: (v: { alt: string; decorative: boolean }) => void;
   /** Image preview src. */
   src?: string;
@@ -244,18 +255,26 @@ export interface CropRect {
 }
 
 export interface CropOverlayProps {
+  /** Crop rectangle in image px (controlled). */
   crop: CropRect;
   /** Called with the new crop rectangle while it is dragged or nudged. */
   onCropChange?: (c: CropRect) => void;
-  /** @deprecated Use `onCropChange`. */
+  /**
+   * Old name for `onCropChange`; still works.
+   * @deprecated Use `onCropChange`.
+   */
   onChange?: (c: CropRect) => void;
+  /** Called by Done (Enter). */
   onDone: () => void;
+  /** Called when the user cancels. */
   onCancel: () => void;
   /** Lock to a ratio (width / height of the *image pixels*), e.g. 1 for square. */
   aspect?: number | null;
   /** Rendered image size in px (for minimum size and aspect maths). */
   imageWidth: number;
+  /** Rendered image height in px. */
   imageHeight: number;
+  /** Extra class on the root element. */
   className?: string;
 }
 

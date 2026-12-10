@@ -8,8 +8,11 @@ export interface ShortcutGroup {
 }
 
 export interface ShortcutSheetProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (open: boolean) => void;
+  /** Shortcut groups with their keys and descriptions. */
   groups: ShortcutGroup[];
   /** Extra class on the root element. */
   className?: string;

@@ -23,16 +23,22 @@ import { prefersReducedMotion } from "@lib/core";
 /* ------------------------------------------------------------------ */
 
 export interface LikeButtonProps {
+  /** Whether the post is liked (filled red heart). */
   liked: boolean;
   /** Called when the button is pressed; flip `liked` in response. */
   onClick?: () => void;
-  /** @deprecated Use `onClick`. */
+  /**
+   * Old name for `onClick`; still works.
+   * @deprecated Use `onClick`.
+   */
   onPress?: () => void;
   /** Bump to play the "failed" shake. */
   failed?: number;
+  /** Icon size in px. Default 26. */
   size?: number;
   /** Bump to play the particle trail without a press (e.g. after a double-tap). */
   celebrate?: number;
+  /** Accessible name. Default "Like" (state is read from aria-pressed). */
   label?: string;
   /** Extra class on the root element. */
   className?: string;
@@ -94,11 +100,15 @@ export interface MediaItem {
 }
 
 export interface MediaCarouselProps {
+  /** Photos or videos, swiped or stepped with the arrow keys. */
   items: MediaItem[];
   /** Double tap / double click with the position, in px, relative to the carousel. */
   onDoubleTap?: (x: number, y: number) => void;
+  /** Content laid over the media (e.g. the double-tap heart). */
   overlay?: ReactNode;
+  /** Accessible name of the carousel. Default "Post media". */
   label?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -196,8 +206,19 @@ export function MediaCarousel({ items, onDoubleTap, overlay, label = "Media", cl
   );
 }
 
+export interface PageDotsProps {
+  /** Number of pages. */
+  count: number;
+  /** Current page, from 0. */
+  index: number;
+  /** Extra class on the root element. */
+  className?: string;
+  /** Most dots before the outer ones shrink (iOS style). Default 5. */
+  max?: number;
+}
+
 /** iOS page dots. Long sets shrink the edge dots instead of overflowing. */
-export function PageDots({ count, index, className, max = 7 }: { count: number; index: number; className?: string; max?: number }) {
+export function PageDots({ count, index, className, max = 7 }: PageDotsProps) {
   const start = Math.max(0, Math.min(index - Math.floor(max / 2), count - max));
   const shown = Array.from({ length: Math.min(count, max) }, (_, k) => start + k);
   return (
@@ -243,16 +264,25 @@ export interface PostData {
 }
 
 export interface PostCardProps extends RichTextHandlers {
+  /** The post: author, media, caption, counts and your like/save state. */
   post: PostData;
+  /** Current time in ms, so previews and tests render the same every time (defaults to `Date.now()`). */
   now?: number;
+  /** BCP 47 locale for numbers, dates and plurals (defaults to the browser's). */
   locale?: string;
   /** Return a promise to get rollback-with-shake on failure. */
   onLikeChange?: (liked: boolean) => void | Promise<unknown>;
+  /** Called with the new saved state; return a promise to roll back on failure. */
   onSaveChange?: (saved: boolean) => void | Promise<unknown>;
+  /** Called by the comment button and the "View all comments" link. */
   onComment?: () => void;
+  /** Called by the share button. */
   onShare?: () => void;
+  /** Called by the ⋯ button. */
   onMore?: () => void;
+  /** Called when the author's name or avatar is pressed. */
   onAuthor?: () => void;
+  /** Called when the like count is pressed (show who liked it). */
   onLikes?: () => void;
   /** Element that saved posts fly to (the profile tab, a Saved button). */
   saveTarget?: () => Element | null;
@@ -397,10 +427,15 @@ export function PostCard({ post, now, locale, onLikeChange, onSaveChange, onComm
 export type Vote = "up" | "down" | null;
 
 export interface VoteControlProps {
+  /** Net score shown between the arrows (compact, read in full). */
   score: number;
+  /** Your vote: "up", "down" or null. */
   vote: Vote;
+  /** Called with the new vote (pressing the current one clears it). */
   onVote: (v: Vote) => void;
+  /** Arrows side by side or stacked. Default "horizontal". */
   orientation?: "horizontal" | "vertical";
+  /** BCP 47 locale for numbers, dates and plurals (defaults to the browser's). */
   locale?: string;
   /** Extra class on the root element. */
   className?: string;
@@ -457,15 +492,22 @@ export const defaultReactions: Reaction[] = [
 ];
 
 export interface ReactionButtonProps {
+  /** Chosen reaction id, or null for none. */
   value: string | null;
   /** Called with the chosen reaction id, or null when the reaction is removed. */
   onValueChange?: (id: string | null) => void;
-  /** @deprecated Use `onValueChange`. */
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
   onChange?: (id: string | null) => void;
+  /** Reactions offered in the picker. Default `defaultReactions`. */
   reactions?: Reaction[];
   /** Content of the button when nothing is chosen. */
   idleIcon?: IconName;
+  /** Accessible name and text when nothing is chosen. Default "React". */
   idleLabel?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 

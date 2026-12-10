@@ -12,7 +12,10 @@ export interface RangeSliderProps {
   value: [number, number];
   /** Called with the new `[low, high]` range while either thumb moves. */
   onValueChange?: (v: [number, number]) => void;
-  /** @deprecated Use `onValueChange`. */
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
   onChange?: (v: [number, number]) => void;
   /** Text for a value ("₹500"). */
   format?: (n: number) => string;

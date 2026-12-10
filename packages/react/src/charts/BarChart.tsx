@@ -12,10 +12,13 @@ export interface BarDatum {
 }
 
 export interface BarChartProps {
+  /** Bars: label and value. */
   data: BarDatum[];
   /** Required: names the chart for screen readers and captions the data table. */
   title: string;
+  /** Bar colour. Default "blue". */
   tone?: Tone;
+  /** Chart height in px. Default 200. */
   height?: number;
   /** Full value text (callout, screen readers). */
   formatValue?: (v: number) => string;
@@ -25,8 +28,11 @@ export interface BarChartProps {
   unit?: string;
   /** Index to highlight from outside (e.g. "this month"). */
   defaultSelected?: number | null;
+  /** Called with the selected bar index (click or arrow keys), or null. */
   onSelect?: (index: number | null) => void;
+  /** Extra class on the root element. */
   className?: string;
+  /** Inline styles for the root element. */
   style?: CSSProperties;
 }
 
