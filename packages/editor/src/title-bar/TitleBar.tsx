@@ -35,7 +35,9 @@ export function DocumentTitle({ value, onRename, placeholder = "Untitled", maxLe
   useEffect(() => {
     if (!editing && refocus.current) {
       refocus.current = false;
-      button.current?.focus();
+      // After the key event is done, or the same Enter would press the button and reopen editing.
+      const t = setTimeout(() => button.current?.focus(), 0);
+      return () => clearTimeout(t);
     }
   }, [editing]);
 
@@ -70,10 +72,12 @@ export function DocumentTitle({ value, onRename, placeholder = "Untitled", maxLe
       onKeyDown={(e) => {
         if (e.nativeEvent.isComposing) return;
         if (e.key === "Enter") {
+          e.preventDefault();
           refocus.current = true;
           e.currentTarget.blur();
         }
         if (e.key === "Escape") {
+          e.preventDefault();
           cancelled.current = true;
           refocus.current = true;
           e.currentTarget.blur();
