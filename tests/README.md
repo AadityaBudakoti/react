@@ -16,6 +16,7 @@ Each takes the engine as an argument (`chromium`, `webkit` or `firefox`) and pri
 
 | Script | Covers |
 | --- | --- |
+| `treemap_202.py` | Batch 2.0.2: Treemap layout (fills, no overlap, squarified), nesting, keyboard (arrows, Home/End, Enter, Backspace, Alt+↑, Escape), focus after zoom, breadcrumb, double-click, Open, smaller-items tile, legend, data changes, depth, empty, RTL, reduced motion |
 | `forms_21.py` | Batch 2.1: field, inputs, select, combobox, multi-select, radio and checkbox groups, calendar, date, range and time pickers, OTP, phone, file upload, password strength, search, error summary, booking form (keyboard, submitted values, async, paste, IME, validation, RTL) |
 | `shell_22.py` | Batch 2.2: sidebar and app shell, header nav, breadcrumbs, pagination, data table (sort, select, columns, resize, cards), accordion, alerts, tree view, line and donut charts, steps, side sheet, dashboard |
 | `effects_24.py` | Batch 2.4: text effects, backgrounds, spotlight and bento cards, expandable card (focus, Esc), marquee (pause, RTL), floating dock (keys), animated list, scroll effects, press; reduced motion and off-screen pausing |
@@ -31,7 +32,7 @@ Each takes the engine as an argument (`chromium`, `webkit` or `firefox`) and pri
 | `editor_3a.py` | Batch 3a editor kit |
 | `components_2.py` | Batches 1–2 components |
 | `segmented_control.py` | Segmented control layout in all views and widths (runs all three engines) |
-| `a11y_21.py`, `a11y_22.py`, `a11y_24.py`, `a11y_6.py`, `a11y_5.py [a\|b\|c\|all]`, `a11y_4c.py`, `a11y_4ab.py`, `a11y_3c.py`, `a11y_3b.py` | axe audits in light and dark across many open states; expect `TOTAL 0` |
+| `a11y_202.py`, `a11y_21.py`, `a11y_22.py`, `a11y_24.py`, `a11y_6.py`, `a11y_5.py [a\|b\|c\|all]`, `a11y_4c.py`, `a11y_4ab.py`, `a11y_3c.py`, `a11y_3b.py` | axe audits in light and dark across many open states; expect `TOTAL 0` |
 | `consumer_app.py` | The packed packages inside a real app (see below) |
 
 Run them one at a time; running engines in parallel on a small machine makes timing-based checks flaky.
@@ -54,6 +55,6 @@ for p in core three react react-three editor social commerce dating; do (cd pack
 
 Then make a Vite app using `consumer/package.json` and `consumer/main.jsx` (as `src/main.jsx`), `npm install` (delete `package-lock.json` and run `npm cache clean --force` after re-packing, or npm reuses the old tarballs), and:
 
-- `node ssr_21.mjs`, `node ssr_22.mjs`, `node ssr_24.mjs` → render batches 2.1, 2.2 and 2.4 from source (see each file's header); expect no warnings;
+- `node ssr_202.mjs`, `node ssr_21.mjs`, `node ssr_22.mjs`, `node ssr_24.mjs` → render batches 2.0.2, 2.1, 2.2 and 2.4 from source (see each file's header); expect no warnings;
 - `node ssr.mjs` → expect `all server-rendered` and nothing on stderr (repeat with React 18 installed);
 - `npm run build && npx vite preview --port 4173`, then `python3 e2e/consumer_app.py`.

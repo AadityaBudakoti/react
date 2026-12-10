@@ -1,5 +1,5 @@
 /** Gallery demos: @lib/react (batches 1–2) and the foundations from @lib/core. */
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   Reveal,
   Stagger,
@@ -7,6 +7,7 @@ import {
   BarChart,
   BottomSheet,
   DonutChart,
+  Treemap,
   Button,
   Checkbox,
   CommandPalette,
@@ -565,6 +566,99 @@ function demoBytes(b: number) {
   let i = 0;
   while (v >= 1024 && i < units.length - 1) { v /= 1024; i++; }
   return `${i === 0 ? Math.round(v) : v.toFixed(v >= 100 ? 0 : v >= 10 ? 1 : 2)} ${units[i]}`;
+}
+
+/* ---- Treemap: a made-up disk ---- */
+type TmNode = { id?: string; label: string; value?: number; category?: string; children?: TmNode[] };
+const TM_CATS = [
+  { id: "video", label: "Videos", tone: "purple" as const },
+  { id: "image", label: "Pictures", tone: "pink" as const },
+  { id: "audio", label: "Music", tone: "red" as const },
+  { id: "code", label: "Code and build output", tone: "blue" as const },
+  { id: "app", label: "Apps and games", tone: "green" as const },
+  { id: "archive", label: "Archives and installers", tone: "orange" as const },
+  { id: "doc", label: "Documents", tone: "teal" as const },
+  { id: "system", label: "System", tone: "indigo" as const },
+];
+function tmRand(seed: number) {
+  let x = seed;
+  return () => ((x = (x * 1664525 + 1013904223) % 4294967296) / 4294967296);
+}
+function tmFiles(rnd: () => number, n: number, cat: string, ext: string, base: number, prefix: string): TmNode[] {
+  return Array.from({ length: n }, (_, i) => ({ label: `${prefix}-${String(i + 1).padStart(2, "0")}.${ext}`, value: Math.round(base * (0.15 + rnd() ** 2 * 3)), category: cat }));
+}
+function tmDisk(grow: number): TmNode {
+  const r = tmRand(7);
+  const MB = 1024 ** 2;
+  const GB = 1024 ** 3;
+  const project = (name: string, code: number, build: number, kind: string): TmNode => ({
+    label: name,
+    children: [
+      { label: kind, children: tmFiles(r, 30, "code", "bin", build / 30, "chunk") },
+      { label: "src", children: tmFiles(r, 24, "code", "ts", code / 24, "module") },
+      { label: "assets", children: tmFiles(r, 8, "image", "png", code / 6, "sprite") },
+    ],
+  });
+  return {
+    label: "Local Disk (C:)",
+    children: [
+      {
+        label: "Users",
+        children: [
+          {
+            label: "you",
+            children: [
+              { label: "Videos", children: [{ label: "Holiday 2026", children: tmFiles(r, 14, "video", "mp4", 1.1 * GB, "clip") }, ...tmFiles(r, 9, "video", "mkv", 2.2 * GB * grow, "recording")] },
+              { label: "Pictures", children: [{ label: "Camera Roll", children: tmFiles(r, 60, "image", "jpg", 6 * MB, "IMG") }, { label: "Screenshots", children: tmFiles(r, 40, "image", "png", 1.4 * MB, "Screenshot") }] },
+              { label: "Music", children: tmFiles(r, 36, "audio", "flac", 38 * MB, "track") },
+              { label: "Projects", children: [project("game-prototype", 220 * MB, 6.8 * GB, "target"), project("weather-dashboard", 90 * MB, 1.3 * GB, "node_modules"), project("ml-notebooks", 140 * MB, 3.6 * GB, ".venv"), project("notes-web", 40 * MB, 640 * MB, "node_modules")] },
+              { label: "Downloads", children: [...tmFiles(r, 12, "archive", "zip", 420 * MB, "archive"), ...tmFiles(r, 10, "archive", "exe", 160 * MB, "setup"), ...tmFiles(r, 20, "doc", "pdf", 9 * MB, "report")] },
+              { label: "Documents", children: tmFiles(r, 50, "doc", "docx", 3 * MB, "notes") },
+              { label: "AppData", children: [{ label: "Local", children: [{ label: "Temp", children: tmFiles(r, 40, "system", "tmp", 24 * MB, "~tmp") }, { label: "Browser cache", children: tmFiles(r, 30, "system", "dat", 45 * MB, "cache") }] }, { label: "Roaming", children: tmFiles(r, 20, "app", "dat", 30 * MB, "profile") }] },
+            ],
+          },
+        ],
+      },
+      { label: "Windows", children: [{ label: "System32", children: tmFiles(r, 40, "system", "dll", 160 * MB, "lib") }, { label: "WinSxS", children: tmFiles(r, 30, "system", "cab", 260 * MB, "pkg") }, { label: "pagefile.sys", value: 12 * GB, category: "system" }] },
+      { label: "Program Files", children: [{ label: "Office", children: tmFiles(r, 20, "app", "dll", 110 * MB, "office") }, { label: "Photo Editor", children: tmFiles(r, 14, "app", "dll", 120 * MB, "editor") }, { label: "Browser", children: tmFiles(r, 12, "app", "dll", 40 * MB, "browser") }] },
+      { label: "Games", children: [{ label: "Space Racer", children: tmFiles(r, 18, "app", "pak", 1.4 * GB, "data") }, { label: "Puzzle Garden", children: tmFiles(r, 10, "app", "pak", 380 * MB, "level") }] },
+      { label: "hiberfil.sys", value: 6.4 * GB, category: "system" },
+    ],
+  };
+}
+
+export function TreemapDemo() {
+  const { toast } = useToast();
+  const [grow, setGrow] = useState(1);
+  const [empty, setEmpty] = useState(false);
+  const [depth, setDepth] = useState<"1" | "2">("2");
+  const [path, setPath] = useState<string[]>([]);
+  const data = useMemo(() => (empty ? { label: "Empty drive", children: [] } : tmDisk(grow)), [grow, empty]);
+  return (
+    <div style={{ ...col, width: "100%" }}>
+      <Treemap
+        title="Space used on Local Disk (C:)"
+        data={data}
+        categories={TM_CATS}
+        formatValue={demoBytes}
+        depth={depth === "2" ? 2 : 1}
+        height={340}
+        path={path}
+        onPathChange={setPath}
+        renderDetail={(node) => (
+          <Button size="sm" variant="tinted" onClick={() => toast({ title: `Would show “${node.label}” in File Explorer` })}>
+            Show in folder
+          </Button>
+        )}
+      />
+      <div style={row}>
+        <SegmentedControl size="sm" aria-label="Levels shown" value={depth} onValueChange={(v) => setDepth(v as "1" | "2")} options={[{ value: "1", label: "1 level" }, { value: "2", label: "2 levels" }]} />
+        <Button size="sm" variant="tinted" onClick={() => setPath(["Users", "you", "Projects"])}>Jump to Projects</Button>
+        <Button size="sm" variant="tinted" onClick={() => setGrow((g) => (g === 1 ? 3.5 : 1))}>{grow === 1 ? "Recordings grow" : "Recordings shrink"}</Button>
+        <Button size="sm" variant="tinted" onClick={() => setEmpty((e) => !e)}>{empty ? "Fill" : "Empty"}</Button>
+      </div>
+    </div>
+  );
 }
 
 export function AnimatedNumberDemo() {
