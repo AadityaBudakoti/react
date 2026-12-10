@@ -361,10 +361,14 @@ export function VideoControls({ media, title, renderPreview, rates = [0.5, 0.75,
       onPointerMove={(e) => {
         if (e.pointerType === "mouse") {
           kbd.current = false;
+          overBar.current = !!(e.target as Element).closest?.(".lkm-vc__bar");
           poke();
         }
       }}
-      onPointerLeave={(e) => e.pointerType === "mouse" && canHide() && !s.paused && setShown(false)}
+      onPointerLeave={(e) => {
+        overBar.current = false;
+        if (e.pointerType === "mouse" && canHide() && !s.paused) setShown(false);
+      }}
       onFocus={() => setShown(true)}
     >
       <div className="lkm-vc__surface" onPointerUp={onSurfaceUp} onDoubleClick={() => !tapRef.current && support.fs && toggleFs()} aria-hidden="true" />
@@ -408,11 +412,7 @@ export function VideoControls({ media, title, renderPreview, rates = [0.5, 0.75,
         </div>
       )}
 
-      <div
-        className="lkm-vc__bar"
-        onPointerEnter={(e) => e.pointerType === "mouse" && (overBar.current = true)}
-        onPointerLeave={() => (overBar.current = false)}
-      >
+      <div className="lkm-vc__bar">
         <Scrubber media={c} showTimes={false} renderPreview={renderPreview} onScrubChange={setScrubbing} label="Video position" size="sm" />
         <div className="lkm-vc__row">
           <PlayButton media={c} size="sm" />
