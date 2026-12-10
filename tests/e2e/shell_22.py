@@ -220,12 +220,14 @@ async def run(engine):
         await cost.click(); await pg.wait_for_timeout(150)
         ok("line chart: legend toggle hides series", await cost.get_attribute("aria-pressed") == "false" and await pg.locator(".lk-lchart__series").count() == 2)
         ok("line chart: hidden data table", await pg.locator(".lk-lchart table.lk-sr-only tbody tr").count() == 12)
-        await go("donut-chart", 1200)
+        await go("pie-chart", 1200)
         dplot = pg.get_by_role("group", name=re.compile("^Spending by category"))
         await dplot.focus(); await pg.keyboard.press("ArrowRight"); await pg.wait_for_timeout(120)
         dl = await pg.locator(".lk-donut [aria-live]").first.inner_text()
         ok("donut: arrow reads a slice", dl.startswith("Rent:") and "50%" in dl, dl)
         ok("donut: small slices grouped into Other", await pg.get_by_text("Other (2)").count() >= 1)
+        ok("pie: draws a full disc, no centre text", await pg.locator(".lk-donut--pie .lk-donut__seg").count() == 4 and await pg.locator(".lk-donut--pie .lk-donut__center").count() == 0)
+        ok("donut: negative value noted for screen readers", await pg.get_by_text(re.compile("Not shown .*Refund adjustment")).count() == 1)
 
         # ================= side sheet + focus return
         await go("side-sheet")

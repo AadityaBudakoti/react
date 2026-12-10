@@ -82,6 +82,7 @@ Every new component (2.1, 2.2, 2.4 and later) follows these. Old components were
 | **6b** | **Dating: likes-you grid (locked/unlocked), match celebration, expiry avatars, matches list (sort, unmatch), icebreaker/note sheet, daily picks, crossed paths timeline + map, nearby grid with taps and favourites** | Done, approved |
 | **6c** | **Dating: photo grid (drag + menu reorder), prompt editor, completeness ring, report flow, share my date, safety toolkit, selfie verification, mood, rating feedback, boost timer, plan cards; 3D: deck depth (CSS 3D), `ActionDiscs3D`, `MatchBurst3D`** | Done, approved |
 | **2.0** | **Gallery v2** (Untitled-style grouped sidebar, overview pages, code-split `pnpm gallery`, view transitions and morphs) and the **motion layer** in `@lib/react`: `Reveal`, `Stagger`, `useViewTransition`, `useScrollSpy` | Done, approved |
+| **2.0.1** | **Charts for CacheFlow:** grouped `BarChart` (`series`, lit column, list callout, legend, stable `id`s so new bars grow in and others slide), `DonutChart` (separated round-capped segments, minimum slot for tiny shares, hover/keys swap the centre to name, value and share; 2.2's donut was folded into it as options: `variant="pie"`, `minShare`/`maxSlices`/`otherLabel`, `locale`, `value`/`onValueChange` by id), `AnimatedNumber` | Done, approved |
 | **2.1** | **Form basics: field/label/hint/error, text input, textarea, input with add-ons, select, combobox, multi-select, radio group, checkbox group, date and range pickers, time picker, OTP, phone, file upload, error summary, example form** | Done, awaiting review |
 | **2.2** | **App shell and data: header and sidebar navigation, breadcrumbs, pagination, data table, accordion, alerts, empty states, skeletons, progress, tree view, more charts** | Done, awaiting review |
 | **2.3** | **Consistency audit: one prop naming scheme (old names kept as deprecated aliases), shared helpers moved down to `@lib/core`/`@lib/react`, radius/focus/disabled/glass tokens, bug fixes, JSDoc on every prop, `XxxProps` for every component** | Done, awaiting review |
@@ -99,6 +100,13 @@ At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violat
 6a (approved): `dating_6a.py` 61/61 in Chromium and WebKit, 60/60 in Firefox (the quick-flick check is skipped there: headless Firefox spaces synthetic moves ~150 ms apart); `a11y_6.py` 0 violations light and dark across 12 states; 193 SSR cases render; `pnpm build` OK; 4ab, 4c, 5b, 5c and batch 1–2 suites re-run green in Chromium, 5a in all three engines.
 
 6b–6c (approved): `dating_6bc.py` 85/85 in Chromium and WebKit, 84/84 in Firefox (the long-press check is skipped there, same synthetic-timing reason as the flick); `dating_6a.py` still 61/61; `a11y_6.py` 0 violations light and dark across 32 states (it skips the preview's fake phone status bar, which is demo chrome); 216 SSR cases render; `pnpm build` OK; 4c and 5c re-run after moving `useTextures` into `shared.tsx`.
+
+### 2.0.1 notes
+
+- Checks: grouped bars, donut and animated number 27/27 in Chromium, WebKit and Firefox; axe 0 light and dark (focused states included); `components_2.py` 72/72 after the `BarChart` change; all three render on the server with no warnings.
+- `BarChart` without `series` is unchanged (same callout, keys, table). Bars now animate `x` too, so data with `id`s slides instead of jumping.
+- `DonutChart` gives every non-zero part a minimum arc (gap + a little) so a tiny share shows as its own dot; shares, the centre and the table use the real values. Dimmed legend rows dim only the swatch (dimmed text failed 4.5:1).
+- Consumers importing components one by one (not through `index.ts`) must import `@lib/core/styles.css` first, or `.lk-glass { position: relative }` lands after component rules (seen with the tab-scroll arrow).
 
 ### 6b–6c notes
 
