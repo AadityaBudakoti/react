@@ -1,8 +1,8 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from "react";
 import { Canvas, invalidate as invalidateAll, useFrame, useThree } from "@react-three/fiber";
 import { CircleGeometry, Color, CylinderGeometry, ExtrudeGeometry, InstancedMesh, MeshBasicMaterial, Object3D, Shape, type Group, type Mesh } from "three";
 import { cappedDpr, stepSpring, type SpringState } from "@lib/core";
-import { cx, useReducedMotion, useWebGL } from "@lib/react";
+import { cx, useIsoLayoutEffect, useReducedMotion, useWebGL } from "@lib/react";
 import { useVisible } from "../utils";
 import { PixelPerspective, StudioEnvironment, isLowPower, useTextures } from "./shared";
 import "./dating3d.css";
@@ -156,7 +156,7 @@ export function ActionDiscs3D({ discs, children, className }: ActionDiscs3DProps
   const [ready, setReady] = useState(false);
   const state = useRef<Record<string, { hover: boolean; down: boolean; pulse: number }>>({});
   const use3d = webgl && !lost;
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     const el = wrap.current;
     if (!el) return;
     const m = () => {

@@ -1,9 +1,9 @@
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { Canvas, invalidate as invalidateAll, useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows, RoundedBox } from "@react-three/drei";
 import { BoxGeometry, Color, DoubleSide, ExtrudeGeometry, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, SRGBColorSpace, TextureLoader, type Group, type Mesh, type Texture } from "three";
 import { cappedDpr, stepSpring, type SpringState } from "@lib/core";
-import { cx, useReducedMotion, useWebGL } from "@lib/react";
+import { cx, useIsoLayoutEffect, useReducedMotion, useWebGL } from "@lib/react";
 import { useLatest, useVisible } from "../utils";
 import { PixelPerspective, StudioEnvironment, isLowPower, roundedRectShape, useReducedTransparency, useTextures } from "./shared";
 import "./showpieces.css";
@@ -226,7 +226,7 @@ export function GlassCard3D({ children, inset = 28, className }: GlassCard3DProp
   const [box, setBox] = useState<{ w: number; h: number } | null>(null);
   const pointer = useRef({ x: 0, y: 0 });
   const use3d = webgl && !reducedT && !lost;
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     const el = card.current;
     if (!el) return;
     const m = () => setBox({ w: el.offsetWidth, h: el.offsetHeight });

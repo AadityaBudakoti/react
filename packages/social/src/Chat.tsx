@@ -1,8 +1,8 @@
-import { Fragment, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, animate, motion, useMotionValue, useTransform } from "motion/react";
-import { BottomSheet, cx, useReducedMotion } from "@lib/react";
+import { BottomSheet, cx, useReducedMotion, useIsoLayoutEffect } from "@lib/react";
 import { Icon } from "./icons";
 import type { IconName } from "./icons";
 import { Avatar } from "./Avatar";
@@ -15,7 +15,7 @@ import { capturePointer, haptic } from "./haptics";
 import "./chat.css";
 import { prefersReducedMotion } from "@lib/core";
 
-const useIsoLayout = typeof window === "undefined" ? useEffect : useLayoutEffect;
+const useIsoLayout = useIsoLayoutEffect;
 
 /* ------------------------------------------------------------------ */
 /* Types                                                                */

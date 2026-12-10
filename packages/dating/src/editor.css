@@ -9,7 +9,7 @@
 .lkd-photos__photo img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
 .lkd-photos__photo:focus-visible { outline: var(--lk-focus-width) solid var(--lk-focus); outline-offset: var(--lk-focus-offset); }
 .lkd-photos__badges { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
-.lkd-photos__main { position: absolute; left: 6px; bottom: 6px; padding: 2px 8px; border-radius: var(--lk-radius-xs); background: rgb(0 0 0 / 0.6); color: #fff; font: 700 11px var(--lk-font); }
+.lkd-photos__main { position: absolute; inset-inline-start: 6px; bottom: 6px; padding: 2px 8px; border-radius: var(--lk-radius-xs); background: rgb(0 0 0 / 0.6); color: #fff; font: 700 11px var(--lk-font); }
 .lkd-photos__num { position: absolute; top: 6px; inset-inline-end: 6px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgb(255 255 255 / 0.9); color: #1d1d1f; font: 700 12px var(--lk-font); }
 .lkd-photos__add { position: absolute; inset: 0; display: grid; place-items: center; border-radius: var(--lk-radius-md); background: var(--lkd-fill); box-shadow: inset 0 0 0 1.5px var(--lkd-line); color: var(--lk-text-secondary); }
 .lkd-photos__add[data-next] { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--lkd-like) 50%, transparent); color: var(--lkd-like); cursor: pointer; }

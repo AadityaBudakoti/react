@@ -1,10 +1,10 @@
-import { useLayoutEffect, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { DropdownMenu, Toolbar, ToolbarButton, cx } from "@lib/react";
+import { DropdownMenu, Toolbar, ToolbarButton, cx, useIsoLayoutEffect } from "@lib/react";
 import type { MenuEntry } from "@lib/react";
 import "./mobile.css";
 
-const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
+const useIso = useIsoLayoutEffect;
 
 export interface ResponsiveItem {
   id: string;
