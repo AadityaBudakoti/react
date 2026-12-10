@@ -206,6 +206,17 @@
 @keyframes lkm-eq { 0% { transform: scaleY(0.2); } 100% { transform: scaleY(1); } }
 @media (prefers-reduced-motion: reduce) { .lkm-eq > span { animation: none !important; } }
 
+/* ---------- text that truncates: the title's own direction decides where the ellipsis goes
+   (an English title in a right-to-left app still ends in "…" on its right), alignment follows the app. */
+.lkm-row__t, .lkm-row__artist, .lkm-q__t, .lkm-q__artist, .lkm-mini__artist, .lkm-np__fromv, .lkm-out__name {
+  unicode-bidi: plaintext;
+  text-align: left;
+}
+[dir="rtl"] :is(.lkm-row__t, .lkm-row__artist, .lkm-q__t, .lkm-q__artist, .lkm-mini__artist, .lkm-np__fromv, .lkm-out__name) { text-align: right; }
+.lkm-np__fromv { text-align: center !important; }
+/* Times are always left-to-right ("−2:22", "0:04 / 0:20"). */
+.lkm-scrub__times > span, .lkm-scrub__tiptime, .lkm-vc__time, .lkm-row__dur, .lkm-q__dur, .lkm-sleepbtn__t { direction: ltr; unicode-bidi: isolate; }
+
 /* ---------- scrolling text */
 .lkm-scrolltext {
   display: block;
@@ -510,7 +521,8 @@
 }
 @media (hover: hover) { .lkm-q__main:hover { background: var(--lkm-hover, var(--lk-fill)); } }
 .lkm-q__text { display: grid; gap: 2px; flex: 1; min-width: 0; }
-.lkm-q__title { display: flex; align-items: center; font: 500 15px/1.25 var(--lk-font); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.lkm-q__title { display: flex; align-items: center; min-width: 0; font: 500 15px/1.25 var(--lk-font); }
+.lkm-q__t { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .lkm-q__artist { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--lkm-dim, var(--lk-text-secondary)); font: 400 13px/1.25 var(--lk-font); }
 .lkm-q__dur { color: var(--lkm-dim, var(--lk-text-secondary)); font: 400 13px/1 var(--lk-font); font-variant-numeric: tabular-nums; }
 .lkm-q__grip { cursor: grab; color: var(--lkm-dim, var(--lk-text-secondary)); }

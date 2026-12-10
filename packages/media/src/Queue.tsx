@@ -162,7 +162,7 @@ export function Queue({ items, playingFrom, history, onMove, onRemove, onClear, 
 function QText({ t }: { t: Track }) {
   return (
     <span className="lkm-q__text" aria-hidden="true">
-      <span className="lkm-q__title">{t.title}{t.explicit && <span className="lkm-e">E</span>}</span>
+      <span className="lkm-q__title"><span className="lkm-q__t">{t.title}</span>{t.explicit && <span className="lkm-e">E</span>}</span>
       <span className="lkm-q__artist">{t.artist}</span>
     </span>
   );
