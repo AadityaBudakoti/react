@@ -108,7 +108,7 @@ async def run(engine):
         ok("select: End goes to the last option", "Bihar" in await active_text())
         await pg.keyboard.press("Home"); await pg.keyboard.press("PageDown"); await pg.wait_for_timeout(50)
         ok("select: Page Down moves 10", "Tamil Nadu" in await active_text(), await active_text())
-        await pg.keyboard.press("ArrowDown"); await pg.keyboard.press("ArrowDown"); await pg.keyboard.press("ArrowDown"); await pg.wait_for_timeout(50)
+        await pg.keyboard.press("ArrowDown"); await pg.keyboard.press("ArrowDown"); await pg.keyboard.press("ArrowDown"); await pg.wait_for_timeout(150)
         ok("select: disabled option skipped", "West Bengal" in await active_text(), await active_text())
         await pg.keyboard.press("Enter"); await pg.wait_for_timeout(200)
         ok("select: Enter picks and closes", "WB" in await out() and await sel.get_attribute("aria-expanded") == "false")
