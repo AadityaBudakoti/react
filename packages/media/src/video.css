@@ -52,8 +52,8 @@
 .lkm-vc__time { padding-inline: 8px; font: 500 13px/1 var(--lk-font); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .lkm-vc__vol { width: 150px; color: #fff; }
 .lkm-vc__vol .lk-slider { --_fill: #fff; --_rest: rgb(255 255 255 / 0.3); }
-@container (max-width: 520px) { .lkm-vc__vol .lk-slider { display: none; } .lkm-vc__vol { width: auto; } }
-@media (pointer: coarse) { .lkm-vc__vol .lk-slider { display: none; } .lkm-vc__vol { width: auto; } }
+@container (max-width: 520px) { .lkm-vc__vol .lk-slider, .lkm-vc__vol .lkm-vol__icon { display: none; } .lkm-vc__vol { width: auto; } }
+@media (pointer: coarse) { .lkm-vc__vol .lk-slider, .lkm-vc__vol .lkm-vol__icon { display: none; } .lkm-vc__vol { width: auto; } }
 .lkm-vc__txt span { font: 700 13px/1 var(--lk-font); }
 .lkm-vc__menuwrap { position: relative; }
 .lkm-vc__menu {

@@ -100,7 +100,6 @@ function MusicApp({ tracks, singles, thumb }: { tracks: Track[]; singles: Track[
   const queue = (
     <Queue
       items={p.playlist.upNext}
-      playingFrom={st.from}
       history={st.history}
       onMove={(key, to) => p.playlist.move(key, st.index + 1 + to)}
       onRemove={p.playlist.remove}

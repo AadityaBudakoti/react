@@ -172,6 +172,7 @@ export function SleepTimer({ media, presets = [15, 30, 45, 60], endOfTrack = tru
       {custom && (
         <form
           className="lkm-sleep__custom"
+          noValidate
           onSubmit={(e) => {
             e.preventDefault();
             const n = Number(mins);

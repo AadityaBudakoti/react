@@ -214,17 +214,22 @@ function QueueRow({ entry, index, count, hintId, onSelect, onRemove, onKeyMove, 
     s.dx = dx;
     rowRef.current?.style.setProperty("--lkm-dx", `${dx}px`);
     rowRef.current?.setAttribute("data-swiping", "");
+    rowRef.current?.setAttribute("data-dragging", "");
   };
   const up = (e: PointerEvent<HTMLDivElement>) => {
     const s = swipe.current;
     swipe.current = null;
     if (!s || !s.on) return;
     const w = rowRef.current?.offsetWidth ?? 300;
-    rowRef.current?.removeAttribute("data-swiping");
+    const row = rowRef.current;
+    row?.removeAttribute("data-dragging");
     if (Math.abs(s.dx) > w * 0.4) {
-      rowRef.current?.style.setProperty("--lkm-dx", `${Math.sign(s.dx) * w}px`);
+      row?.style.setProperty("--lkm-dx", `${Math.sign(s.dx) * w}px`);
       setTimeout(() => onRemove?.(entry.key), reduced ? 0 : 160);
-    } else rowRef.current?.style.setProperty("--lkm-dx", "0px");
+    } else {
+      row?.style.setProperty("--lkm-dx", "0px");
+      setTimeout(() => row?.removeAttribute("data-swiping"), 240);
+    }
     // A swipe is not a tap.
     const stop = (ev: Event) => {
       ev.stopPropagation();
