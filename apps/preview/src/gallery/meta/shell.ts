@@ -1,4 +1,155 @@
 /** Gallery metadata for demos/shell.tsx (batch 2.2). */
 import type { FileDefaults, Meta } from "../types";
 export const defaults: FileDefaults = { area: "core", pkg: "@lib/react", batch: "2.2", fw: ["react"] };
-export const meta: Meta[] = [];
+export const meta: Meta[] = [
+  {
+    id: "dashboard", fn: "DashboardDemo", title: "Dashboard example", summary: "AppShell, SidebarNav, HeaderNav, PageHeader, stat cards, a line chart and a 1,000-row table with pagination, working together.",
+    cat: "data", components: ["react/AppShell", "react/SidebarNav", "react/HeaderNav", "react/PageHeader", "react/StatCard", "react/LineChart", "react/DataTable"], stage: "wide", height: 940, isNew: true, featured: true, tags: ["admin", "analytics", "layout", "template"],
+    notes: ["Switch the preview to 390 wide: the sidebar becomes a drawer behind a button in the header, the table becomes cards", "The banner, header and sidebar stay put while the main area scrolls", "June's revenue is missing on purpose: the line breaks instead of dropping to zero", "Refunds show as negative amounts in red, with a minus sign (not colour alone)"],
+    a11y: ["Skip link is the first Tab stop", "Landmarks: banner region, header, navigation, main", "Every chart and table keeps its data available to screen readers"],
+  },
+  {
+    id: "app-shell", fn: "AppShellDemo", title: "App shell", summary: "Header, sidebar, main and aside with sticky regions, a skip link and a drawer on narrow screens.",
+    cat: "navigation", components: ["react/AppShell"], stage: "wide", height: 600, isNew: true, tags: ["layout", "frame", "skip link"],
+    notes: ["Switches layout on its own width, not the window's, so it works inside panels and previews", "fill mode scrolls the main area inside a fixed-height window; default mode scrolls the page with sticky header and sidebar", "The sidebar sticks right under the header, whatever the header's height", "The aside stacks under the main content when narrow", "Skip link moves focus without touching the URL (safe with hash routers)"],
+    a11y: ["Skip link is the first focusable element", "main is focusable (tabindex -1) so the skip link lands there", "aside is a labelled complementary landmark"],
+  },
+  {
+    id: "sidebar-nav", fn: "SidebarNavDemo", title: "Sidebar navigation", summary: "macOS-style sidebar: sections, icons, badges, nested groups, a gliding selection, icon rail with tooltips and a sticky footer.",
+    cat: "navigation", components: ["react/SidebarNav"], stage: "wide", height: 560, isNew: true, featured: true, tags: ["side nav", "rail", "drawer", "menu"],
+    notes: ["The highlight glides between items (shared layout animation); it jumps without moving under Reduce Motion", "An active item inside a closed group highlights the group instead", "Collapsed rail: labels become tooltips, badges become dots, groups open a flyout", "Very long labels are truncated with an ellipsis and shown in full in the rail tooltip", "Counts over 999 show as 999+ but are read in full", "Header and footer slots get { collapsed } so they can adapt", "Below 768px (or inside a compact AppShell) it becomes a drawer from the start edge"],
+    a11y: ["nav landmark; sections are lists labelled by their headings", "aria-current=page on the active item", "Groups are disclosure buttons with aria-expanded", "Badges are read as part of the item: “Inbox, 12 unread”", "Disabled items are skipped"],
+  },
+  {
+    id: "header-nav", fn: "HeaderNavDemo", title: "Header navigation", summary: "Top bar with logo, links, mega-menu panels, actions, a mobile drawer and a glass background once content scrolls under it.",
+    cat: "navigation", components: ["react/HeaderNav"], stage: "wide", height: 520, isNew: true, tags: ["navbar", "top bar", "mega menu", "disclosure"],
+    notes: ["Menus are disclosure navigation (buttons + lists of links), not role=menu, so links behave like links", "Once one panel is open, hovering another top item switches to it (like a menu bar)", "Clicking outside or tabbing away closes the panel", "Transparent at the top, frosted glass after scrolling; solid with Reduce Transparency", "Narrower than 768px: links move into a side drawer with collapsible groups"],
+    a11y: ["Esc closes the panel and returns focus to its button", "← → Home End move along the top level; ↓ enters an open panel", "aria-current=page on the current link"],
+  },
+  {
+    id: "breadcrumbs", fn: "BreadcrumbsDemo", title: "Breadcrumbs", summary: "Path to the current page; middle items fold into a “…” menu when the path is long.",
+    cat: "navigation", components: ["react/Breadcrumbs"], isNew: true, tags: ["path", "trail", "hierarchy"],
+    notes: ["Folds middle items into a menu of real links past maxItems (default 4)", "Long labels truncate with the full text in a tooltip", "Chevrons flip in right-to-left layouts; custom separators don't", "Icon-only first item keeps its label for screen readers"],
+    a11y: ["nav labelled “Breadcrumb” with an ordered list", "aria-current=page on the last item", "Separators are hidden from screen readers", "The “…” button says how many pages it hides"],
+  },
+  {
+    id: "pagination", fn: "PaginationDemo", title: "Pagination", summary: "Numbered pages with ellipses, first/last/previous/next, page size and a locale-formatted “Showing 21–40 of 1,28,400”.",
+    cat: "navigation", components: ["react/Pagination"], stage: "wide", height: 300, isNew: true, tags: ["pager", "pages", "table"],
+    notes: ["Number format follows the locale (1,28,400 / 128.400 / Arabic digits)", "The window of page numbers keeps the same width near the ends, so buttons don't jump", "Changing the page size keeps the first visible row on screen", "A shrinking total (after filtering) clamps the page instead of showing an empty one", "Automatically compact (“Page 2 of 65”) when narrower than 560px", "Zero items: “No items”, no broken controls"],
+    a11y: ["nav landmark; aria-current=page on the current page", "Buttons at the ends are aria-disabled, not disabled, so focus never drops to the page", "Page changes are announced politely"],
+  },
+  {
+    id: "load-more", fn: "LoadMoreDemo", title: "Load more", summary: "“Show 20 more” button with the remaining count and a loading state, for feeds and long lists.",
+    cat: "navigation", components: ["react/LoadMore"], isNew: true, tags: ["infinite", "show more", "feed"],
+    notes: ["Last batch says how many are left (“Show 12 more”)", "All loaded: the button turns into “You’ve seen all 132 comments”", "Presses are ignored while loading"],
+    a11y: ["aria-busy while loading", "Announces how many were added and the new total"],
+  },
+  {
+    id: "data-table", fn: "DataTableDemo", title: "Data table", summary: "Real <table> with sorting, selection, sticky header and column, column menu, density, resizing, skeletons, empty state, row menus and pagination.",
+    cat: "data", components: ["react/DataTable"], stage: "wide", height: 640, isNew: true, featured: true, tags: ["grid", "datagrid", "list", "sort", "select"],
+    notes: ["1,000 rows: paginated (25 a page) rather than virtualised, so every row on screen is a real row for screen readers, find-in-page and print; sorting is one memoised pass", "Without pagination, rows render in chunks so the first paint stays fast", "Sorting cycles ascending → descending → original; missing values always sort last; ties keep their order", "Select-all selects the page, then offers “Select all 1,000”", "Amounts and dates use Intl (₹, en-IN grouping); negatives are red and keep their minus sign", "The last visible column can't be hidden", "Resizing by drag or keyboard; double-click a handle to reset", "Narrower than 640px: rows become cards with a “Sort by” select", "Loading keeps the layout with skeleton rows; no results gets a clear-search action"],
+    a11y: ["aria-sort on sortable headers; sort changes are announced", "Header checkbox shows mixed when some rows are selected", "Row click is also a button in the first cell, so it works from the keyboard", "Row menus are named “Actions for ORD-10001, Maya Patel”", "aria-rowcount/aria-rowindex tell screen readers where a page sits in the whole set", "Resize handles are focusable separators (← → resize, Shift for bigger steps)"],
+  },
+  {
+    id: "accordion", fn: "AccordionDemo", title: "Accordion and collapsible", summary: "Single or multiple open sections with smooth height, icons and descriptions; plus a one-off collapsible.",
+    cat: "cards", components: ["react/Accordion", "react/AccordionItem", "react/Collapsible"], stage: "wide", height: 520, isNew: true, tags: ["disclosure", "expand", "collapse", "details"],
+    notes: ["Height animates without measuring (grid rows 0fr → 1fr): any content, no jump, correct on the server", "Reduce Motion: opens instantly", "Closed panels are hidden from Tab and screen readers", "Non-collapsible single mode marks the open trigger aria-disabled"],
+    a11y: ["<h3><button aria-expanded> pattern, panels are labelled regions", "↑ ↓ Home End move between triggers", "Heading level is configurable to fit the page outline"],
+  },
+  {
+    id: "faq", fn: "FaqDemo", title: "FAQ", summary: "The accordion's FAQ variant: larger questions with a plus that turns into a minus.",
+    cat: "cards", components: ["react/Accordion", "react/AccordionItem"], stage: "wide", height: 420, isNew: true, tags: ["questions", "help", "support"],
+    notes: ["Answers keep a readable line length (68 characters)", "Several answers can be open at once if you choose type=multiple"],
+    a11y: ["Each question is a heading, so screen-reader users can jump between them"],
+  },
+  {
+    id: "alert", fn: "AlertDemo", title: "Alert", summary: "Inline messages in info, success, warning and error with title, body, actions and dismiss.",
+    cat: "feedback", components: ["react/Alert"], stage: "wide", height: 560, isNew: true, tags: ["callout", "notice", "message", "inline"],
+    notes: ["Tinted, outline and filled styles; small size for dense UIs", "Dismissing collapses smoothly (instantly with Reduce Motion)", "Long words wrap instead of overflowing"],
+    a11y: ["The tone is spoken (“Warning: …”), never colour alone", "Live regions only for alerts added after load (announce): errors and warnings interrupt, others wait", "Dismissing moves focus to the next control, not to the page"],
+  },
+  {
+    id: "banner", fn: "BannerDemo", title: "Banner", summary: "Page-level banner that sticks to the top: maintenance notices, offline, shared workspaces.",
+    cat: "feedback", components: ["react/Banner"], stage: "wide", height: 340, isNew: true, tags: ["announcement", "top bar", "notice"],
+    notes: ["Sticky by default; wraps onto two lines on narrow screens", "Actions and dismiss stay reachable on phones"],
+    a11y: ["A labelled region (“Warning”), so it can be found from the landmarks list", "announce makes its text a live region for banners shown later (going offline)"],
+  },
+  {
+    id: "empty-state", fn: "EmptyStateDemo", title: "Empty state", summary: "Icon or artwork, title, explanation and next steps, with ready presets for no results, no data, error, offline and no permission.",
+    cat: "feedback", components: ["react/EmptyState"], stage: "wide", height: 560, isNew: true, tags: ["zero state", "no results", "blank slate", "error"],
+    notes: ["Presets are starting points: every text and the icon can be overridden", "No results quotes the search (“No results for “mango””)", "Small, medium and large sizes for cards, panels and whole pages"],
+    a11y: ["Illustrations are decorative", "announce for results that come back empty after a search"],
+  },
+  {
+    id: "skeleton", fn: "SkeletonDemo", title: "Skeleton", summary: "Text lines, circles, blocks and card placeholders with a shimmer that stops under Reduce Motion.",
+    cat: "feedback", components: ["react/Skeleton", "react/SkeletonText", "react/SkeletonCircle", "react/SkeletonCard", "react/SkeletonGroup"], stage: "wide", height: 360, isNew: true, tags: ["placeholder", "loading", "shimmer"],
+    notes: ["Shimmer runs in the reading direction (flips in RTL)", "Reduce Motion: flat grey, no shimmer", "Last text line is shorter so a block reads as a paragraph"],
+    a11y: ["Shapes are hidden from screen readers", "SkeletonGroup sets aria-busy and says “Loading…” once, then swaps in the content"],
+  },
+  {
+    id: "spinner", fn: "SpinnerDemo", title: "Spinner", summary: "iOS-style activity indicator in three sizes, with an optional visible label.",
+    cat: "feedback", components: ["react/Spinner"], isNew: true, tags: ["activity indicator", "loader", "loading"],
+    notes: ["Only opacity changes (nothing moves), so it keeps spinning with Reduce Motion instead of looking frozen", "Follows the text colour; works in dark mode and high contrast"],
+    a11y: ["role=status with a label; decorative mode when something else already says it's busy"],
+  },
+  {
+    id: "progress", fn: "ProgressDemo", title: "Progress", summary: "Linear (determinate, indeterminate, buffer), ring with a value in the middle, and segmented step progress.",
+    cat: "feedback", components: ["react/ProgressBar", "react/ProgressRing", "react/SegmentedProgress"], stage: "wide", height: 420, isNew: true, tags: ["progress bar", "ring", "loading", "upload"],
+    notes: ["Values are clamped; max 0 shows as complete instead of dividing by zero", "Indeterminate slides; with Reduce Motion it gently pulses instead", "Bars fill from the start edge in RTL", "Ring hides its centre text when it's too small to read"],
+    a11y: ["role=progressbar with a required label and readable value text (“42%”, “8.2k”, “Step 3 of 4: Address”)", "Indeterminate has no value and is aria-busy"],
+  },
+  {
+    id: "steps", fn: "StepsDemo", title: "Steps", summary: "Generic horizontal and vertical steps with complete, current, upcoming and error states; completed steps are clickable.",
+    cat: "navigation", components: ["react/Steps"], stage: "wide", height: 440, isNew: true, tags: ["stepper", "wizard", "progress", "timeline"],
+    notes: ["Commerce has CheckoutSteps for the checkout; this is the general one", "Narrow horizontal steps keep only the current step's name", "An error status on any step overrides its position-based state", "Optional steps say so"],
+    a11y: ["Ordered list in a labelled nav; aria-current=step", "Each step's state is spoken (“Completed: Account”)", "Only steps you can go back to are buttons"],
+  },
+  {
+    id: "tree-view", fn: "TreeViewDemo", title: "Tree view", summary: "WAI-ARIA tree with arrow keys, type-ahead, multi-select, lazy-loaded folders and tri-state checkboxes.",
+    cat: "data", components: ["react/TreeView"], stage: "wide", height: 460, isNew: true, tags: ["file tree", "outline", "hierarchy", "folders"],
+    notes: ["Lazy folders show a spinner; a failed load shows Retry; an empty folder says so", "Checking a parent checks everything under it; partly checked parents show a dash", "Children loaded under a checked parent come in checked", "Selection turns grey when the tree loses focus, like Finder", "Long names truncate; disabled nodes are focusable but inert", "Editor's OutlinePane is a document outline; this is the general tree"],
+    a11y: ["↑ ↓ move, → opens or enters, ← closes or goes to the parent, Home End, * opens siblings, type to jump", "Multiple: Space toggles, Shift+arrows extends, Ctrl/⌘+A selects all", "aria-level, aria-setsize and aria-posinset on every item; aria-busy while loading", "Arrow keys mirror in right-to-left layouts"],
+  },
+  {
+    id: "line-chart", fn: "LineChartDemo", title: "Line chart", summary: "Multiple series with a crosshair tooltip, point-by-point keyboard reading, gaps for missing data, legend toggles and an area variant.",
+    cat: "data", components: ["react/LineChart"], stage: "wide", height: 440, isNew: true, tags: ["chart", "graph", "trend", "area chart", "time series"],
+    notes: ["Missing points break the line instead of dropping to zero", "Negative values go below a visible zero line", "Smooth curves never overshoot the data (monotone)", "Each series has its own point shape, so they can be told apart without colour", "Tooltip flips to the other side near the edge", "Lines draw in once; with Reduce Motion they just appear"],
+    a11y: ["← → read every series at that point; Home End jump", "Hidden data table with every series, even hidden ones", "Spoken summary per series (start, end, highest), optionally shown"],
+  },
+  {
+    id: "donut-chart", fn: "DonutChartDemo", title: "Donut and pie chart", summary: "Total in the middle, hover or arrow keys highlight a slice, small slices grouped into “Other”, legend with shares.",
+    cat: "data", components: ["react/DonutChart"], stage: "wide", height: 340, isNew: true, tags: ["chart", "pie", "share", "breakdown"],
+    notes: ["Slices under 3% (or past six) become one “Other” slice; a single small slice stays itself", "Zero values are listed at 0% but not drawn; negatives are left out and noted", "All zero: an empty ring and “—”, never a divide-by-zero", "Percentages round sensibly (0.4% stays visible)"],
+    a11y: ["Arrow keys move between slices and read “Groceries: ₹9,400, 21%”", "Hidden data table includes what “Other” contains"],
+  },
+  {
+    id: "card", fn: "CardDemo", title: "Card", summary: "Generic container with header, media, body and footer; the interactive variant is one big link or button.",
+    cat: "cards", components: ["react/Card"], stage: "wide", height: 420, isNew: true, tags: ["panel", "tile", "container"],
+    notes: ["Interactive cards use a stretched link, so header actions and the footer stay separately clickable", "Plain, outlined, sunken and glass variants; glass goes solid with Reduce Transparency", "Long titles wrap"],
+    a11y: ["The title is the card's name and its only link or button", "Card sections are labelled by their titles"],
+  },
+  {
+    id: "badge", fn: "BadgeDemo", title: "Badge", summary: "Small status labels in every tone: tinted, filled and outline, with an optional dot.",
+    cat: "data", components: ["react/Badge"], isNew: true, tags: ["tag", "status", "pill", "label", "chip"],
+    notes: ["Never wraps; long text truncates", "Dot-only badges need an aria-label", "Social has CountBadge for unread counts on icons; this is the general status badge"],
+    a11y: ["Text and tint pairs meet 4.5:1 in light and dark", "The status is in the text, not only the colour"],
+  },
+  {
+    id: "separator", fn: "SeparatorDemo", title: "Separator", summary: "Hairline dividers, horizontal or vertical, with an optional label in the middle.",
+    cat: "cards", components: ["react/Separator"], isNew: true, tags: ["divider", "hr", "rule"],
+    notes: ["Half-pixel hairline on Retina screens, one pixel elsewhere", "inset starts the line after an icon, like iOS lists"],
+    a11y: ["Decorative by default; decorative=false makes it a real separator"],
+  },
+  {
+    id: "page-header", fn: "PageHeaderDemo", title: "Page header", summary: "Title block with breadcrumbs, description, status, actions and a tabs row; plus a section header.",
+    cat: "navigation", components: ["react/PageHeader", "react/SectionHeader"], stage: "wide", height: 320, isNew: true, tags: ["title", "heading", "toolbar"],
+    notes: ["Actions wrap under the title on narrow screens", "Long titles wrap instead of pushing actions off screen"],
+    a11y: ["The title is the page's h1 (configurable)"],
+  },
+  {
+    id: "side-sheet", fn: "SideSheetDemo", title: "Side sheet", summary: "Drawer from the left or right edge with header, footer and sizes; start and end follow the text direction.",
+    cat: "overlays", components: ["react/SideSheet"], isNew: true, tags: ["drawer", "panel", "flyout"],
+    notes: ["start/end swap sides in right-to-left layouts", "Leaves a 48px strip on phones so it reads as a sheet", "Page scroll is locked while it's open", "Selecting text and releasing outside doesn't close it"],
+    a11y: ["Native modal <dialog>: page inert, focus trapped, Esc closes", "Focus returns to the button that opened it", "data-autofocus picks the first focused control"],
+  },
+];
