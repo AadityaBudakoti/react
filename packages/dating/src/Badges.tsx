@@ -7,8 +7,11 @@ import "./base.css";
 /* ================================================================== match % */
 
 export interface MatchPercentProps {
+  /** Match score, 0–100. */
   value: number;
+  /** Size. Default "md". */
   size?: "sm" | "md" | "lg";
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -38,7 +41,16 @@ export function MatchPercent({ value, size = "md", className }: MatchPercentProp
 
 /* ================================================================== active */
 
-export function ActiveBadge({ active, isNew, className }: { active?: "now" | "today" | "week"; isNew?: boolean; className?: string }) {
+export interface ActiveBadgeProps {
+  /** When they were last active: "now", "today" or "week". */
+  active?: "now" | "today" | "week";
+  /** Shows a New badge (joined recently). */
+  isNew?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
+export function ActiveBadge({ active, isNew, className }: ActiveBadgeProps) {
   if (!active && !isNew) return null;
   return (
     <span className={cx("lkd-active", className)}>
@@ -85,10 +97,13 @@ const FACT_LABEL: Record<LifestyleKind, string> = {
 };
 
 export interface LifestyleFactsProps {
+  /** Facts with icons (height, drinking, kids…); heights and distances follow `units`. */
   facts: LifestyleFact[];
+  /** Distance and height units: "km" (metric) or "mi" (imperial). */
   units?: DistanceUnit;
   /** "row" scrolls sideways (a strip under the first photo); "wrap" flows onto lines. */
   layout?: "row" | "wrap";
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -127,9 +142,16 @@ export interface InterestOption {
 }
 
 export interface InterestChipsProps {
+  /** Chips to show: id, label, optional icon and lock. */
   options: InterestOption[];
   /** Picked ids. Omit `onChange` for a read-only list. */
   value?: string[];
+  /** Called with the new value. */
+  onValueChange?: (ids: string[]) => void;
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
   onChange?: (ids: string[]) => void;
   /** Most that can be picked. */
   max?: number;
@@ -139,6 +161,7 @@ export interface InterestChipsProps {
   label: string;
   /** Show the visible label and counter. */
   showLabel?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -147,7 +170,8 @@ export interface InterestChipsProps {
  * tinted (shared/highlighted). Picking uses real checkboxes; at the limit the rest
  * become unavailable and say why. Read-only mode is a plain list.
  */
-export function InterestChips({ options, value = [], onChange, max, highlight = [], label, showLabel = true, className }: InterestChipsProps) {
+export function InterestChips({ options, value = [], onValueChange, onChange: onChangeDeprecated, max, highlight = [], label, showLabel = true, className }: InterestChipsProps) {
+  const onChange = onValueChange ?? onChangeDeprecated;
   const id = useId();
   const [hit, setHit] = useState(0);
   const full = max != null && value.length >= max;
@@ -215,8 +239,11 @@ export function InterestChips({ options, value = [], onChange, max, highlight = 
 /* ================================================================== paired header */
 
 export interface MemberAvatarsProps {
+  /** Photo URLs; the first three are shown. */
   photos: string[];
+  /** Diameter in px. Default 32. */
   size?: number;
+  /** Extra class on the root element. */
   className?: string;
 }
 

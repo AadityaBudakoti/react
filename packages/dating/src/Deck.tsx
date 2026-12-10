@@ -17,7 +17,9 @@ export interface SwipeDeckHandle {
 export interface SwipeDeckProps<T extends { id: string }> {
   /** Cards still to decide on, top first. Remove an item in `onDecision`. */
   items: T[];
+  /** Draws one card; `top` is true for the card you can swipe. */
   renderCard: (item: T, state: { top: boolean }) => ReactNode;
+  /** Called with the item and the decision ("like", "pass", "super"); remove it from `items` here. */
   onDecision: (item: T, d: Decision) => void;
   /** Spoken name for announcements ("Maya, 27"). */
   getLabel: (item: T) => string;
@@ -27,10 +29,13 @@ export interface SwipeDeckProps<T extends { id: string }> {
   returning?: { id: string; from: Decision; n: number } | null;
   /** Shown when there are no cards. */
   empty?: ReactNode;
+  /** Accessible name of the deck. Default "Profiles". */
   label?: string;
+  /** Handle with `swipe(decision)` so an ActionRow can drive the deck. */
   deckRef?: Ref<SwipeDeckHandle>;
   /** Real 3D tilt: the card turns on its vertical axis as you drag and a light sheen slides across it (CSS 3D; off with Reduced Motion). */
   depth?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -275,7 +280,9 @@ function Stamps({ allowSuper }: { allowSuper: boolean }) {
 /* ================================================================== deck card */
 
 export interface DeckCardProps {
+  /** The profile on the card. */
   profile: DatingProfile;
+  /** Distance and height units: "km" (metric) or "mi" (imperial). */
   units?: DistanceUnit;
   /** Opens the full profile. */
   onOpen?: () => void;
@@ -283,6 +290,7 @@ export interface DeckCardProps {
   tagline?: ReactNode;
   /** Only the top card's controls are reachable. */
   interactive?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 

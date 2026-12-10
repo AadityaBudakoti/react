@@ -23,7 +23,7 @@
   justify-items: center;
   gap: 1px;
   padding: 5px 10px 6px;
-  border-radius: 10px;
+  border-radius: var(--lk-radius-sm);
   background: var(--lk-surface);
   box-shadow: 0 0 0 0.5px var(--lk-glass-stroke-outer), 0 4px 14px rgba(0, 0, 0, 0.12);
   white-space: nowrap;

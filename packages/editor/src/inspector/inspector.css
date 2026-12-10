@@ -21,7 +21,7 @@
   gap: 4px;
   padding: 2px 6px;
   border: 0;
-  border-radius: 5px;
+  border-radius: var(--lk-radius-2xs);
   background: transparent;
   color: var(--lk-text);
   font: inherit;

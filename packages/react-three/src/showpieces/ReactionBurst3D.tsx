@@ -14,11 +14,13 @@ export interface ReactionBurst3DProps {
   emoji?: string;
   /** Origin (px, relative to the positioned parent). Default: centre. */
   x?: number;
+  /** Origin y in px within the canvas. */
   y?: number;
   /** Particles per burst. Defaults to 28 (16 on phones / low-power devices). */
   count?: number;
   /** Max distance particles travel (px). */
   spread?: number;
+  /** Extra class on the root element. */
   className?: string;
 }
 

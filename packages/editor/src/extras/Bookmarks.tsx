@@ -21,18 +21,26 @@ export function checkBookmarkName(name: string, existing: string[]): string | nu
 }
 
 export interface BookmarksDialogProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (open: boolean) => void;
+  /** Bookmarks in the document. */
   bookmarks: Bookmark[];
   /** Suggested name from the selection. */
   suggestedName?: string;
+  /** Called with the new bookmark's name. */
   onAdd: (name: string) => void;
+  /** Called with the id of the bookmark to go to. */
   onGoTo: (id: string) => void;
+  /** Called with the id of the bookmark deleted. */
   onDelete: (id: string) => void;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** Add a bookmark at the selection, or jump to / delete existing ones. */
-export function BookmarksDialog({ open, onOpenChange, bookmarks, suggestedName = "", onAdd, onGoTo, onDelete }: BookmarksDialogProps) {
+export function BookmarksDialog({ open, onOpenChange, bookmarks, suggestedName = "", onAdd, onGoTo, onDelete, className }: BookmarksDialogProps) {
   const [name, setName] = useState("");
   const [sel, setSel] = useState<string | null>(null);
   const [sort, setSort] = useState<"name" | "location">("location");
@@ -47,7 +55,7 @@ export function BookmarksDialog({ open, onOpenChange, bookmarks, suggestedName =
   const list = useMemo(() => (sort === "name" ? [...bookmarks].sort((a, b) => a.name.localeCompare(b.name)) : bookmarks), [bookmarks, sort]);
   const chosen = bookmarks.find((b) => b.id === sel);
   return (
-    <Dialog
+    <Dialog className={className}
       open={open}
       onOpenChange={onOpenChange}
       title="Bookmarks"
@@ -112,16 +120,22 @@ export interface RefTarget {
 export type RefFormat = "text" | "number" | "page" | "aboveBelow";
 
 export interface CrossReferenceDialogProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (open: boolean) => void;
+  /** Headings, figures, tables and bookmarks to refer to. */
   targets: RefTarget[];
+  /** Called with the target, format and whether to link it. */
   onInsert: (v: { targetId: string; format: RefFormat; hyperlink: boolean }) => void;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 const KIND_LABEL: Record<RefTargetKind, string> = { heading: "Headings", bookmark: "Bookmarks", footnote: "Footnotes", figure: "Figures", table: "Tables" };
 
 /** Insert a reference that stays up to date: “see page 4”, “Table 2”, “above”. */
-export function CrossReferenceDialog({ open, onOpenChange, targets, onInsert }: CrossReferenceDialogProps) {
+export function CrossReferenceDialog({ open, onOpenChange, targets, onInsert, className }: CrossReferenceDialogProps) {
   const kinds = (Object.keys(KIND_LABEL) as RefTargetKind[]).filter((k) => targets.some((t) => t.kind === k));
   const [kind, setKind] = useState<RefTargetKind>(kinds[0] ?? "heading");
   const [sel, setSel] = useState<string | null>(null);
@@ -135,7 +149,7 @@ export function CrossReferenceDialog({ open, onOpenChange, targets, onInsert }: 
   const t = list.find((x) => x.id === sel);
   const preview = !t ? "" : format === "page" ? `page ${t.page ?? "?"}` : format === "number" ? (t.number ?? "—") : format === "aboveBelow" ? "above" : t.label;
   return (
-    <Dialog
+    <Dialog className={className}
       open={open}
       onOpenChange={onOpenChange}
       title="Cross-Reference"

@@ -1,8 +1,8 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Color, type Group, type Mesh, type MeshPhysicalMaterial } from "three";
 import { springs, stepSpring, cappedDpr, type SpringState } from "@lib/core";
-import { cx, useReducedMotion, useWebGL } from "@lib/react";
+import { cx, useIsoLayoutEffect, useReducedMotion, useWebGL } from "@lib/react";
 import { GradientPlane } from "../GradientPlane";
 import { useLatest, useVisible } from "../utils";
 import { PixelPerspective, StudioEnvironment, glassCapsuleGeometry, isLowPower, useReducedTransparency } from "./shared";
@@ -19,9 +19,13 @@ export interface GlassTab {
 }
 
 export interface GlassTabBar3DProps {
+  /** Tabs: id, label, icon, optional badge. */
   items: GlassTab[];
+  /** Id of the selected tab. */
   value: string;
+  /** Called with the new value. */
   onValueChange: (id: string) => void;
+  /** Called when the selected tab is pressed again (scroll to top). */
   onReselect?: (id: string) => void;
   /** R3F content rendered behind the glass (z < 0). Default: a drifting gradient with floating shapes. */
   backdrop?: ReactNode;
@@ -31,6 +35,7 @@ export interface GlassTabBar3DProps {
   labels?: boolean;
   /** Accessible name of the navigation landmark. */
   label?: string;
+  /** Extra class on the root element. */
   className?: string;
   /** Called with "3d" | "fallback" when the rendering mode settles. */
   onModeChange?: (mode: "3d" | "fallback") => void;
@@ -80,7 +85,7 @@ export function GlassTabBar3D({ items, value, onValueChange, onReselect, backdro
   }, [use3d]);
 
   // Measure the DOM bar and tabs so the glass lines up with them (also on RTL, resize, font load).
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     const el = wrap.current;
     const n = nav.current;
     if (!el || !n) return;

@@ -1,19 +1,25 @@
-import { DropdownMenu, NumberField } from "@lib/react";
+import { DropdownMenu, NumberField, cx } from "@lib/react";
 import { Icons } from "../icons";
 
 export interface FontSizeFieldProps {
   /** Points. null = the selection has several sizes. */
   value: number | null;
+  /** Called with the new value. */
   onValueChange: (pt: number) => void;
+  /** Sizes in the menu, in points. */
   presets?: number[];
+  /** Smallest size in points. Default 1. */
   min?: number;
+  /** Largest size in points. Default 1638. */
   max?: number;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** Point size: type any value (0.5 steps) or pick a common size. */
-export function FontSizeField({ value, onValueChange, presets = [8, 9, 10, 11, 12, 14, 16, 18, 24, 36, 48, 64, 72, 96], min = 1, max = 1638 }: FontSizeFieldProps) {
+export function FontSizeField({ value, onValueChange, presets = [8, 9, 10, 11, 12, 14, 16, 18, 24, 36, 48, 64, 72, 96], min = 1, max = 1638, className }: FontSizeFieldProps) {
   return (
-    <span className="lk-fontsize">
+    <span className={cx("lk-fontsize", className)}>
       <NumberField
         aria-label="Font size"
         value={value ?? Number.NaN}
@@ -22,7 +28,7 @@ export function FontSizeField({ value, onValueChange, presets = [8, 9, 10, 11, 1
         max={max}
         step={0.5}
         unit="pt"
-        size={3}
+        width={3}
       />
       <DropdownMenu
         align="end"

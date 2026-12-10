@@ -24,15 +24,25 @@ export function readingTime(words: number, wpm = 230): string {
 }
 
 export interface DocumentInfoProps {
+  /** Document name. */
   title: string;
+  /** Who created it. */
   author?: string;
+  /** Created time (ms). */
   created?: number;
+  /** Last modified time (ms). */
   modified?: number;
+  /** Document language (BCP 47). */
   language?: string;
+  /** Words, characters, pages, reading time. */
   stats: DocStats;
+  /** Tags on the document. */
   tags?: string[];
+  /** Makes tags editable; called with the new list. */
   onTagsChange?: (tags: string[]) => void;
+  /** BCP 47 locale for numbers, dates and plurals (defaults to the browser's). */
   locale?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -101,17 +111,24 @@ export function DocumentInfo({ title, author, created, modified, language, stats
 }
 
 export interface WordCountDialogProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (open: boolean) => void;
+  /** Words, characters (with and without spaces), paragraphs, pages. */
   stats: DocStats;
   /** Show the count in the status bar while typing. */
   showInStatusBar?: boolean;
+  /** Shows the Show in status bar switch and is called with its state. */
   onShowInStatusBarChange?: (v: boolean) => void;
+  /** BCP 47 locale for numbers, dates and plurals (defaults to the browser's). */
   locale?: string;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** Word count, split into selection and whole document when there's a selection. */
-export function WordCountDialog({ open, onOpenChange, stats, showInStatusBar, onShowInStatusBarChange, locale }: WordCountDialogProps) {
+export function WordCountDialog({ open, onOpenChange, stats, showInStatusBar, onShowInStatusBarChange, locale, className }: WordCountDialogProps) {
   const n = (v: number) => v.toLocaleString(locale);
   const sel = stats.selection;
   const rows: Array<[string, number, number | undefined]> = [
@@ -122,7 +139,7 @@ export function WordCountDialog({ open, onOpenChange, stats, showInStatusBar, on
     ["Pages", stats.pages, undefined],
   ];
   return (
-    <Dialog open={open} onOpenChange={onOpenChange} title="Word Count" width={400} footer={<Button magnetic={false} onClick={() => onOpenChange(false)}>Done</Button>}>
+    <Dialog className={className} open={open} onOpenChange={onOpenChange} title="Word Count" width={400} footer={<Button magnetic={false} onClick={() => onOpenChange(false)}>Done</Button>}>
       <table className="lk-wc">
         <thead>
           <tr>
@@ -152,9 +169,13 @@ export function WordCountDialog({ open, onOpenChange, stats, showInStatusBar, on
 export interface RecoveryBannerProps {
   /** When the recovered copy was saved. */
   savedAt: number;
+  /** Called by Restore. */
   onRestore: () => void;
+  /** Shows Compare and is called by it. */
   onCompare?: () => void;
+  /** Called by Discard. */
   onDiscard: () => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -197,22 +218,29 @@ export function RecoveryBanner({ savedAt, onRestore, onCompare, onDiscard, class
 }
 
 export interface UnsavedChangesDialogProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (open: boolean) => void;
+  /** Name in the question. */
   documentName: string;
+  /** Called by Save. */
   onSave: () => void;
+  /** Called by Don't Save. */
   onDontSave: () => void;
   /** Saving in progress (keeps the dialog open). */
   saving?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
  * Close with unsaved changes, in Apple's order: Don't Save on the left, Cancel and
  * Save on the right; Save is the default (Enter) and Esc cancels.
  */
-export function UnsavedChangesDialog({ open, onOpenChange, documentName, onSave, onDontSave, saving }: UnsavedChangesDialogProps) {
+export function UnsavedChangesDialog({ open, onOpenChange, documentName, onSave, onDontSave, saving, className }: UnsavedChangesDialogProps) {
   return (
-    <Dialog
+    <Dialog className={className}
       open={open}
       onOpenChange={(o) => !saving && onOpenChange(o)}
       title={`Save changes to “${documentName}” before closing?`}

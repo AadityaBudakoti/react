@@ -33,12 +33,20 @@ const DEF: Record<ActionKind, { icon: DatingIconName; label: string; size: "sm" 
 };
 
 export interface ActionRowProps {
+  /** Buttons in order (pass, rewind, super like, like, boost…) with counts and locks. */
   actions: DatingAction[];
   /** Toolbar name. */
   label?: string;
+  /** Called with the new value. */
+  onLockedPress?: (kind: ActionKind) => void;
+  /**
+   * Old name for `onLockedPress`; still works.
+   * @deprecated Use `onLockedPress`.
+   */
   onLocked?: (kind: ActionKind) => void;
   /** "float": discs over a photo (frosted); "plain": on the page. */
   variant?: "float" | "plain";
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -47,7 +55,8 @@ export interface ActionRowProps {
  * subset, any order). Like is largest. Each press gives a small physical reaction
  * (star bounce, heart pulse, undo swing). One Tab stop; arrow keys move along the row.
  */
-export function ActionRow({ actions, label = "Profile actions", onLocked, variant = "plain", className }: ActionRowProps) {
+export function ActionRow({ actions, label = "Profile actions", onLockedPress, onLocked: onLockedDeprecated, variant = "plain", className }: ActionRowProps) {
+  const onLocked = onLockedPress ?? onLockedDeprecated;
   const reduced = useReducedMotion();
   const [fx, setFx] = useState<{ kind: ActionKind; n: number } | null>(null);
   const [focus, setFocus] = useState(() => Math.max(0, actions.findIndex((a) => a.kind === "like")));

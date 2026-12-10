@@ -1,28 +1,45 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Tooltip, useReducedMotion, cx } from "@lib/react";
+import { initialsOf } from "@lib/core";
 import { Icons } from "../icons";
 import "./title-bar.css";
 
 // ---------------------------------------------------------------- DocumentTitle
 
 export interface DocumentTitleProps {
+  /** The document's current name. */
   value: string;
+  /** Called with the trimmed new name when a rename is confirmed (Enter or blur); never with an empty name. */
   onRename: (next: string) => void;
   /** Shown while the name is empty. */
   placeholder?: string;
+  /** Longest name allowed, in characters. Default 120. */
   maxLength?: number;
+  /** Extra class on the title (button or input). */
+  className?: string;
 }
 
 /**
  * Click (or Enter) to rename. Enter/blur saves, Esc cancels, empty or
  * whitespace-only names are rejected rather than saved.
  */
-export function DocumentTitle({ value, onRename, placeholder = "Untitled", maxLength = 120 }: DocumentTitleProps) {
+export function DocumentTitle({ value, onRename, placeholder = "Untitled", maxLength = 120, className }: DocumentTitleProps) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(value);
   const input = useRef<HTMLInputElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
   const cancelled = useRef(false);
+  // Keyboard users who finish a rename with Enter/Esc get focus back on the title (not lost to <body>).
+  const refocus = useRef(false);
+  useEffect(() => {
+    if (!editing && refocus.current) {
+      refocus.current = false;
+      // After the key event is done, or the same Enter would press the button and reopen editing.
+      const t = setTimeout(() => button.current?.focus(), 0);
+      return () => clearTimeout(t);
+    }
+  }, [editing]);
 
   useEffect(() => {
     if (!editing) setDraft(value);
@@ -46,7 +63,7 @@ export function DocumentTitle({ value, onRename, placeholder = "Untitled", maxLe
   return editing ? (
     <input
       ref={input}
-      className="lk-doctitle lk-doctitle--editing"
+      className={cx("lk-doctitle lk-doctitle--editing", className)}
       value={draft}
       maxLength={maxLength}
       aria-label="Document name"
@@ -54,9 +71,15 @@ export function DocumentTitle({ value, onRename, placeholder = "Untitled", maxLe
       onBlur={finish}
       onKeyDown={(e) => {
         if (e.nativeEvent.isComposing) return;
-        if (e.key === "Enter") e.currentTarget.blur();
+        if (e.key === "Enter") {
+          e.preventDefault();
+          refocus.current = true;
+          e.currentTarget.blur();
+        }
         if (e.key === "Escape") {
+          e.preventDefault();
           cancelled.current = true;
+          refocus.current = true;
           e.currentTarget.blur();
         }
       }}
@@ -65,7 +88,7 @@ export function DocumentTitle({ value, onRename, placeholder = "Untitled", maxLe
     />
   ) : (
     <Tooltip label="Rename">
-      <button type="button" className="lk-doctitle lk-focusable" onClick={() => setEditing(true)} aria-label={`Document name: ${value || placeholder}. Rename`}>
+      <button ref={button} type="button" className={cx("lk-doctitle lk-focusable", className)} onClick={() => setEditing(true)} aria-label={`Document name: ${value || placeholder}. Rename`}>
         {value || <span className="lk-doctitle__placeholder">{placeholder}</span>}
       </button>
     </Tooltip>
@@ -84,15 +107,24 @@ const SAVE_TEXT: Record<SaveState, string> = {
   error: "Couldn’t save",
 };
 
+export interface SaveStatusProps {
+  /** "saved", "saving", "edited", "offline" or "error". */
+  state: SaveState;
+  /** Called when the user presses Try again; show the button only when you pass it. */
+  onRetry?: () => void;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
 /**
  * Quiet status next to the title. Polite announcements only for problems and recovery,
  * so screen reader users aren't interrupted on every keystroke's autosave.
  */
-export function SaveStatus({ state, onRetry }: { state: SaveState; onRetry?: () => void }) {
+export function SaveStatus({ state, onRetry, className }: SaveStatusProps) {
   const reduced = useReducedMotion();
   const loud = state === "offline" || state === "error";
   return (
-    <span className="lk-savestatus" data-state={state}>
+    <span className={cx("lk-savestatus", className)} data-state={state}>
       {state === "offline" && <Icons.cloudOff className="lk-savestatus__icon" />}
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
@@ -126,19 +158,21 @@ export interface Person {
   color?: string;
 }
 
-function initials(name: string) {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (!parts.length) return "?";
-  // Array.from: keeps emoji and non-Latin letters whole.
-  const first = Array.from(parts[0]!)[0] ?? "";
-  const last = parts.length > 1 ? Array.from(parts[parts.length - 1]!)[0] ?? "" : "";
-  return (first + last).toUpperCase();
+const initials = initialsOf;
+
+export interface AvatarProps {
+  /** Who: name (initials), image and presence colour. */
+  person: Person;
+  /** Diameter in px. */
+  size: number;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
-export function Avatar({ person, size }: { person: Person; size: number }) {
+export function Avatar({ person, size, className }: AvatarProps) {
   const [broken, setBroken] = useState(false);
   return (
-    <span className="lk-avatar" style={{ width: size, height: size, ["--lk-avatar-ring" as string]: person.color ?? "transparent" }}>
+    <span className={cx("lk-avatar", className)} style={{ width: size, height: size, ["--lk-avatar-ring" as string]: person.color ?? "transparent" }}>
       {person.image && !broken ? (
         <img src={person.image} alt="" onError={() => setBroken(true)} draggable={false} />
       ) : (
@@ -150,14 +184,28 @@ export function Avatar({ person, size }: { person: Person; size: number }) {
   );
 }
 
-export function AvatarStack({ people, max = 3, size = 28, decorative }: { people: Person[]; max?: number; size?: number; /** Inside another control (a button): no focus, tooltip or name of its own. */ decorative?: boolean }) {
+export interface AvatarStackProps {
+  /** People to show, in order; the first `max` get a face, the rest a "+n". */
+  people: Person[];
+  /** Most faces before "+n". Default 3. */
+  max?: number;
+  /** Diameter of each face in px. Default 28. */
+  size?: number;
+  /** Inside another control (a button): no focus, tooltip or name of its own. */
+  decorative?: boolean;
+  /** Extra class on the stack. */
+  className?: string;
+}
+
+/** Overlapping faces of the people in a document, with a tooltip and one spoken summary. */
+export function AvatarStack({ people, max = 3, size = 28, decorative, className }: AvatarStackProps) {
   if (!people.length) return null;
   const shown = people.slice(0, max);
   const extra = people.length - shown.length;
   const label = `${people.length} ${people.length === 1 ? "person" : "people"} editing: ${people.map((p) => p.name).join(", ")}`;
   if (decorative)
     return (
-      <span className="lk-avatars" aria-hidden="true">
+      <span className={cx("lk-avatars", className)} aria-hidden="true">
         {shown.map((p) => (
           <Avatar key={p.id} person={p} size={size} />
         ))}
@@ -170,7 +218,7 @@ export function AvatarStack({ people, max = 3, size = 28, decorative }: { people
     );
   return (
     <Tooltip label={people.map((p) => p.name).join(", ")}>
-      <span className="lk-avatars" role="img" aria-label={label} tabIndex={0}>
+      <span className={cx("lk-avatars", className)} role="img" aria-label={label} tabIndex={0}>
         {shown.map((p) => (
           <Avatar key={p.id} person={p} size={size} />
         ))}
@@ -187,12 +235,15 @@ export function AvatarStack({ people, max = 3, size = 28, decorative }: { people
 // ---------------------------------------------------------------- TitleBar
 
 export interface TitleBarProps {
+  /** Centre title, usually a DocumentTitle. */
   title: ReactNode;
+  /** Under the title, usually a SaveStatus. */
   status?: ReactNode;
   /** Left side: e.g. sidebar toggle, back button. */
   leading?: ReactNode;
   /** Right side: collaborators, Share button. */
   trailing?: ReactNode;
+  /** Extra class on the root element. */
   className?: string;
 }
 

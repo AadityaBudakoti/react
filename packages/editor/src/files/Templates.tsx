@@ -16,7 +16,9 @@ export interface Template {
 }
 
 export interface TemplateGalleryProps {
+  /** Templates: id, name, category, preview. */
   templates: Template[];
+  /** Called with the id of the template chosen. */
   onUse: (id: string) => void;
   /** Ids used recently, most recent first. */
   recent?: string[];
@@ -24,6 +26,7 @@ export interface TemplateGalleryProps {
   onBlank?: () => void;
   /** Page aspect ratio, width / height. */
   aspect?: number;
+  /** Extra class on the root element. */
   className?: string;
 }
 

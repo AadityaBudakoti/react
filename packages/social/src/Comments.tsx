@@ -91,23 +91,36 @@ function CommentRow({ c, now, locale, onReply, onLike, depth = 0, creator }: { c
 }
 
 export interface CommentsSheetProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (o: boolean) => void;
+  /** Comments with their replies. */
   comments: CommentData[];
+  /** You (avatar next to the input). */
   me: SocialPerson;
+  /** The post's author (their replies get a Creator tag). */
   creator?: SocialPerson;
+  /** Total count for the title (may exceed the loaded comments). */
   total?: number;
+  /** Called with the new comment and, for a reply, the comment replied to. */
   onPost: (text: string, replyTo?: CommentData) => void;
+  /** Called when a comment's heart changes. */
   onLike?: (c: CommentData, v: boolean) => void;
+  /** Current time in ms, so previews and tests render the same every time (defaults to `Date.now()`). */
   now?: number;
+  /** BCP 47 locale for numbers, dates and plurals (defaults to the browser's). */
   locale?: string;
+  /** Render inside the nearest `[data-lks-bounds]` frame (a phone mock-up, a panel) instead of over the whole viewport. */
   contained?: boolean;
   /** Quick-insert reactions above the field. */
   quick?: string[];
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** Comments in a bottom sheet: threads that expand, comment likes, pinned/creator-liked markers, reply-to chip. */
-export function CommentsSheet({ open, onOpenChange, comments, me, creator, total, onPost, onLike, now, locale, contained, quick = ["❤️", "\u{1F64C}", "\u{1F525}", "\u{1F44F}", "\u{1F622}", "\u{1F60D}", "\u{1F62E}", "\u{1F602}"] }: CommentsSheetProps) {
+export function CommentsSheet({ open, onOpenChange, comments, me, creator, total, onPost, onLike, now, locale, contained, quick = ["❤️", "\u{1F64C}", "\u{1F525}", "\u{1F44F}", "\u{1F622}", "\u{1F60D}", "\u{1F62E}", "\u{1F602}"], className }: CommentsSheetProps) {
   const [text, setText] = useState("");
   const [replyTo, setReplyTo] = useState<CommentData | null>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -123,7 +136,7 @@ export function CommentsSheet({ open, onOpenChange, comments, me, creator, total
     input.current?.focus();
   };
   return (
-    <BottomSheet open={open} onOpenChange={onOpenChange} title={total != null ? `Comments (${formatCount(total, locale)})` : "Comments"} detents={[0.62, 0.94]} contained={contained}>
+    <BottomSheet className={className} open={open} onOpenChange={onOpenChange} title={total != null ? `Comments (${formatCount(total, locale)})` : "Comments"} detents={[0.62, 0.94]} contained={contained}>
       <div className="lks-cmtsheet">
         {comments.length ? (
           <ul className="lks-cmts">

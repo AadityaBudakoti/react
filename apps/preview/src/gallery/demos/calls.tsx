@@ -61,17 +61,17 @@ export function CallControlsDemo() {
   return (
     <div style={{ ...col, gap: 22 }}>
       <CallControlsTray layout="row" label="Call controls">
-        <CallControlButton icon="mic" activeIcon="micOff" label="Mute" active={muted} onPress={() => setMuted(!muted)} />
-        <CallControlButton icon="video" activeIcon="videoOff" label="Camera off" active={camOff} onPress={() => setCamOff(!camOff)} />
-        <AudioRouteButton value={route} onChange={setRoute} available={["phone", "speaker"]} contained={false} />
-        <AudioRouteButton value={route2} onChange={setRoute2} available={["phone", "speaker", "headphones", "bluetooth"]} names={{ bluetooth: "Car audio" }} contained={false} />
+        <CallControlButton icon="mic" activeIcon="micOff" label="Mute" active={muted} onClick={() => setMuted(!muted)} />
+        <CallControlButton icon="video" activeIcon="videoOff" label="Camera off" active={camOff} onClick={() => setCamOff(!camOff)} />
+        <AudioRouteButton value={route} onValueChange={setRoute} available={["phone", "speaker"]} contained={false} />
+        <AudioRouteButton value={route2} onValueChange={setRoute2} available={["phone", "speaker", "headphones", "bluetooth"]} names={{ bluetooth: "Car audio" }} contained={false} />
         <CallControlButton icon="video" label="Camera" unavailable="Camera access is off. Turn it on in Settings." />
       </CallControlsTray>
       <div style={{ ...row, justifyContent: "center", gap: 22 }}>
-        <CallActionButton kind="decline" onPress={() => undefined} />
-        <CallActionButton kind="accept" onPress={() => undefined} />
-        <CallActionButton kind="acceptVideo" onPress={() => undefined} />
-        <CallActionButton kind="end" onPress={() => undefined} />
+        <CallActionButton kind="decline" onClick={() => undefined} />
+        <CallActionButton kind="accept" onClick={() => undefined} />
+        <CallActionButton kind="acceptVideo" onClick={() => undefined} />
+        <CallActionButton kind="end" onClick={() => undefined} />
       </div>
     </div>
   );

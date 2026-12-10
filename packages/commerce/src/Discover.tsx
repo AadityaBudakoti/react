@@ -1,13 +1,12 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { BottomSheet, Button, Checkbox, RangeSlider, Switch, cx, useReducedMotion } from "@lib/react";
+import { BottomSheet, Button, Checkbox, RangeSlider, Switch, cx, useNow, useReducedMotion } from "@lib/react";
 import { Pressable } from "@lib/social";
 import { useShop, money } from "./money";
 import type { Money } from "./money";
 import { ShopIcon } from "./icons";
 import type { ShopIconName } from "./icons";
-import { useNow } from "./Price";
 import "./discover.css";
 
 /* ================================================================== ETA */
@@ -15,11 +14,15 @@ import "./discover.css";
 export type EtaState = "normal" | "busy" | "closed";
 
 export interface EtaBadgeProps {
+  /** Delivery promise in minutes ("9 min"). */
   minutes?: number;
+  /** "normal", "busy" (slower, amber) or "closed". */
   state?: EtaState;
   /** When closed: "Opens 6 AM". */
   closedText?: string;
+  /** Badge size. Default "md". */
   size?: "sm" | "md";
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -52,12 +55,15 @@ export interface DeliveryHeaderProps {
   addressLabel: string;
   /** One-line address. */
   address: string;
+  /** Called when the address line is pressed. */
   onChangeAddress?: () => void;
+  /** Props for the ETA badge in the header. */
   eta?: EtaBadgeProps;
   /** Big promise line ("Delivery in 9 minutes"). Defaults from eta. */
   title?: string;
   /** Right side (profile, cart). */
   end?: ReactNode;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -96,22 +102,36 @@ export interface SearchSuggestion {
 }
 
 export interface ShopSearchProps {
+  /** Query text (controlled). */
   value: string;
-  onChange: (v: string) => void;
+  /** Called with the new query on every keystroke. */
+  onValueChange?: (v: string) => void;
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
+  onChange?: (v: string) => void;
+  /** Called with the query on Enter or the search key. */
   onSubmit: (v: string) => void;
   /** Rotating examples: ["bread", "curd", "eggs"] → Search “bread”. */
   hints?: string[];
   /** Static placeholder when there are no hints. */
   placeholder?: string;
+  /** Suggestions under the field (recent, trending, products); arrow keys move through them. */
   suggestions?: SearchSuggestion[];
+  /** Called when a suggestion is chosen. */
   onSelectSuggestion?: (s: SearchSuggestion) => void;
+  /** Shows a microphone button and is called by it. */
   onVoice?: () => void;
+  /** Shows a camera (search by image) button and is called by it. */
   onImage?: () => void;
+  /** Shows a barcode button and is called by it. */
   onScan?: () => void;
   /** Accessible name of the field. */
   label?: string;
   /** "glass" over imagery, "fill" on plain surfaces. */
   variant?: "fill" | "glass";
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -120,7 +140,8 @@ export interface ShopSearchProps {
  * buttons, and a suggestions list (a real combobox: ↑↓ to move, Enter to pick, Esc
  * to close). The hint stops rotating while you type or when motion is reduced.
  */
-export function ShopSearch({ value, onChange, onSubmit, hints, placeholder = "Search products", suggestions = [], onSelectSuggestion, onVoice, onImage, onScan, label = "Search products", variant = "fill", className }: ShopSearchProps) {
+export function ShopSearch({ value, onValueChange, onChange: onChangeDeprecated, onSubmit, hints, placeholder = "Search products", suggestions = [], onSelectSuggestion, onVoice, onImage, onScan, label = "Search products", variant = "fill", className }: ShopSearchProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const reduced = useReducedMotion();
   const input = useRef<HTMLInputElement>(null);
   const listId = useId();
@@ -297,11 +318,15 @@ export interface Category {
 }
 
 export interface CategoryGridProps {
+  /** Categories: id, name, tint and artwork. */
   items: Category[];
+  /** Called with the category pressed. */
   onSelect: (c: Category) => void;
   /** Tiles per row on phones. */
   columns?: number;
+  /** Accessible name of the grid. Default "Categories". */
   label?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -367,11 +392,17 @@ export interface QuickChip {
 export interface FilterBarProps {
   /** Number of applied filters, shown on the Filters chip. */
   applied: number;
+  /** Called by the Filters button (open the FilterSheet). */
   onOpenFilters: () => void;
+  /** Current sort shown on the Sort button ("Relevance"). */
   sortLabel?: string;
+  /** Shows a Sort button and is called by it. */
   onOpenSort?: () => void;
+  /** Quick toggle chips ("Under ₹500", "4★ & above"), with their on state. */
   chips?: QuickChip[];
+  /** Called with the id of the chip toggled. */
   onToggleChip?: (id: string) => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -407,18 +438,38 @@ export function FilterBar({ applied, onOpenFilters, sortLabel, onOpenSort, chips
 }
 
 export interface FilterSheetProps {
+  /** Whether the sheet is shown (controlled). */
   open: boolean;
+  /** Called with `false` when the sheet is dismissed. */
   onOpenChange: (o: boolean) => void;
+  /** The filter sections, shown as tabs down the side. */
   sections: FilterSection[];
-  values: FilterValues;
-  onChange: (v: FilterValues) => void;
+  /** Current filter values, keyed by section id (controlled). */
+  value?: FilterValues;
+  /** Called with the updated values on every change. */
+  onValueChange?: (v: FilterValues) => void;
+  /**
+   * Old name for `value`; still works.
+   * @deprecated Use `value`.
+   */
+  values?: FilterValues;
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
+  onChange?: (v: FilterValues) => void;
   /** Live result count for the Apply button. */
   resultCount?: number;
+  /** Called by the Show results button (the sheet also closes). */
   onApply?: () => void;
   /** Section to open on (e.g. the sort section from a Sort chip). */
   initialSection?: string;
+  /** Render inside the nearest `[data-lks-bounds]` frame (a phone mock-up, a panel) instead of over the whole viewport. */
   contained?: boolean;
+  /** Sheet title. Default "Filters". */
   title?: string;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
@@ -426,7 +477,11 @@ export interface FilterSheetProps {
  * right), like the big Indian shopping apps, with "Clear all" and a live
  * "Show 128 results". Changes apply as you go; the button just closes.
  */
-export function FilterSheet({ open, onOpenChange, sections, values, onChange, resultCount, onApply, initialSection, contained, title = "Filters" }: FilterSheetProps) {
+const EMPTY_FILTERS: FilterValues = {};
+
+export function FilterSheet({ open, onOpenChange, sections, value, onValueChange, values: valuesDeprecated, onChange: onChangeDeprecated, resultCount, onApply, initialSection, contained, title = "Filters", className }: FilterSheetProps) {
+  const values = value ?? valuesDeprecated ?? EMPTY_FILTERS;
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const shop = useShop();
   const [sec, setSec] = useState(initialSection ?? sections[0]?.id);
   const [q, setQ] = useState("");
@@ -440,7 +495,7 @@ export function FilterSheet({ open, onOpenChange, sections, values, onChange, re
   const fmt = (n: number) => shop.format(money(n, shop.currency));
   const total = countFilters(sections, values);
   return (
-    <BottomSheet open={open} onOpenChange={onOpenChange} title={title} detents={[0.86]} contained={contained}>
+    <BottomSheet className={className} open={open} onOpenChange={onOpenChange} title={title} detents={[0.86]} contained={contained}>
       <div className="lkc-fsheet">
         <div className="lkc-fsheet__panes">
           <div role="tablist" aria-orientation="vertical" aria-label="Filter sections" className="lkc-fsheet__tabs"
@@ -490,7 +545,7 @@ export function FilterSheet({ open, onOpenChange, sections, values, onChange, re
               </fieldset>
             )}
             {current?.kind === "range" && (
-              <RangeSlider label={current.label} min={current.min} max={current.max} step={current.step} value={(values[current.id] as [number, number]) ?? [current.min, current.max]} onChange={(v) => set(current.id, v)} format={fmt} accent="var(--lkc-accent)" />
+              <RangeSlider label={current.label} min={current.min} max={current.max} step={current.step} value={(values[current.id] as [number, number]) ?? [current.min, current.max]} onValueChange={(v) => set(current.id, v)} format={fmt} accent="var(--lkc-accent)" />
             )}
             {current?.kind === "multi" && (
               <div className="lkc-fsheet__set">
@@ -573,19 +628,25 @@ export function FilterSheet({ open, onOpenChange, sections, values, onChange, re
 export type CouponState = "available" | "applied" | "ineligible" | "expired";
 
 export interface CouponChipProps {
+  /** Coupon code, shown on the ticket. */
   code: string;
   /** "Flat ₹100 off". */
   title: string;
   /** "On orders above ₹999". */
   detail?: string;
+  /** "available", "applied", "ineligible" or "expired". */
   state?: CouponState;
   /** For ineligible: "Add ₹220 more to use this". */
   reason?: string;
   /** Saving shown when applied. */
   saving?: Money;
+  /** Called by Apply. */
   onApply?: () => void;
+  /** Called by Remove on an applied coupon. */
   onRemove?: () => void;
+  /** Expiry time (ms); shows "Ends in 2 h" in its last day. */
   expiresAt?: number;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -646,9 +707,13 @@ export interface DeliveryCheckResult {
 export interface DeliveryEstimateProps {
   /** Checked code (controlled). */
   code?: string;
+  /** Called with the PIN / ZIP / postcode to check. */
   onCheck: (code: string) => void;
+  /** Result of the last check (date, COD, returns), or null. */
   result?: DeliveryCheckResult | null;
+  /** Shows progress while checking. */
   checking?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 

@@ -13,12 +13,18 @@ export interface ToggleSpec {
 }
 
 export interface ToggleRowProps {
+  /** Accessible name, for when there is no visible label. */
   "aria-label": string;
+  /** Toggles: key, label, icon, state (on, off or mixed), shortcut. */
   items: ToggleSpec[];
   /** Per key: on, off, or "mixed" (part of the selection has it). */
   value: Record<string, Tri>;
+  /** Called with the toggle's key and its new state. */
   onToggle: (key: string, next: boolean) => void;
+  /** Disables the control: not focusable or clickable, shown dimmed. */
   disabled?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
@@ -26,9 +32,9 @@ export interface ToggleRowProps {
  * (half the selection is bold): announced as partially pressed, shown with a dash bar,
  * and clicking it turns the style ON for everything, like Pages and Word.
  */
-export function ToggleRow({ items, value, onToggle, disabled, ...rest }: ToggleRowProps) {
+export function ToggleRow({ items, value, onToggle, disabled, className, ...rest }: ToggleRowProps) {
   return (
-    <div className="lk-togglerow" role="group" aria-label={rest["aria-label"]}>
+    <div className={cx("lk-togglerow", className)} role="group" aria-label={rest["aria-label"]}>
       {items.map((it) => {
         const v = value[it.key] ?? false;
         return (
@@ -59,12 +65,17 @@ const TEXT_STYLES: ToggleSpec[] = [
 ];
 
 export interface TextStyleButtonsProps {
+  /** State of bold, italic, underline and strike (true, false or "mixed"). */
   value: Partial<Record<"bold" | "italic" | "underline" | "strike", Tri>>;
+  /** Called with the style and its new state. */
   onToggle: (key: "bold" | "italic" | "underline" | "strike", next: boolean) => void;
+  /** Disables the control: not focusable or clickable, shown dimmed. */
   disabled?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** B / I / U / S. */
-export function TextStyleButtons({ value, onToggle, disabled }: TextStyleButtonsProps) {
-  return <ToggleRow aria-label="Text style" items={TEXT_STYLES} value={value} onToggle={(k, n) => onToggle(k as never, n)} disabled={disabled} />;
+export function TextStyleButtons({ value, onToggle, disabled, className }: TextStyleButtonsProps) {
+  return <ToggleRow className={className} aria-label="Text style" items={TEXT_STYLES} value={value} onToggle={(k, n) => onToggle(k as never, n)} disabled={disabled} />;
 }

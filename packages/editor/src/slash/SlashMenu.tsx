@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { AnchoredPopover } from "@lib/react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { AnchoredPopover, cx } from "@lib/react";
 import type { Rect } from "../floating/FloatingToolbar";
 import "./slash.css";
 
@@ -13,21 +13,33 @@ export interface SlashItem {
 }
 
 export interface SlashMenuProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
   /** Caret rectangle to anchor under. */
   rect: Rect | null;
   /** Text typed after the "/" (the editor owns the text; this menu only reads it). */
   query: string;
+  /** Commands to filter: title, description, icon, keywords. */
   items: SlashItem[];
+  /** Called with the chosen command (Enter or click). */
   onSelect: (item: SlashItem) => void;
-  onClose: () => void;
+  /** Called with `false` when the user dismisses it (close button, Escape, backdrop). */
+  onOpenChange?: (open: boolean) => void;
+  /**
+   * Old name for `onOpenChange`; still works.
+   * @deprecated Use `onOpenChange`.
+   */
+  onClose?: () => void;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
  * Insert menu opened by typing "/". Focus stays in the document: the menu listens for
  * ↑ ↓ Enter Tab Esc while open and stops them reaching the editor.
  */
-export function SlashMenu({ open, rect, query, items, onSelect, onClose }: SlashMenuProps) {
+export function SlashMenu({ open, rect, query, items, onSelect, onOpenChange, onClose: onCloseDeprecated, className }: SlashMenuProps) {
+  const onClose = useCallback(() => (onOpenChange ? onOpenChange(false) : onCloseDeprecated?.()), [onOpenChange, onCloseDeprecated]);
   const [active, setActive] = useState(0);
   const list = useRef<HTMLDivElement>(null);
   const results = useMemo(() => {
@@ -85,7 +97,7 @@ export function SlashMenu({ open, rect, query, items, onSelect, onClose }: Slash
 
   const current = results[active];
   return (
-    <AnchoredPopover rect={rect} open={open} side="bottom" align="start" label="Insert" className="lk-slash">
+    <AnchoredPopover rect={rect} open={open} side="bottom" align="start" label="Insert" className={cx("lk-slash", className)}>
       <div ref={list} className="lk-slash__list" role="listbox" aria-label="Insert">
         {results.length === 0 && <p className="lk-slash__empty">No results</p>}
         {results.map((it, i) => {

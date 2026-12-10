@@ -1,8 +1,8 @@
-import { Fragment, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, animate, motion, useMotionValue, useTransform } from "motion/react";
-import { BottomSheet, cx, useReducedMotion } from "@lib/react";
+import { BottomSheet, cx, useReducedMotion, useIsoLayoutEffect } from "@lib/react";
 import { Icon } from "./icons";
 import type { IconName } from "./icons";
 import { Avatar } from "./Avatar";
@@ -13,8 +13,9 @@ import type { Reaction } from "./Post";
 import { formatDuration, shortTime } from "./format";
 import { capturePointer, haptic } from "./haptics";
 import "./chat.css";
+import { prefersReducedMotion } from "@lib/core";
 
-const useIsoLayout = typeof window === "undefined" ? useEffect : useLayoutEffect;
+const useIsoLayout = useIsoLayoutEffect;
 
 /* ------------------------------------------------------------------ */
 /* Types                                                                */
@@ -42,10 +43,17 @@ export interface ChatMessage {
 /* Ticks / status                                                       */
 /* ------------------------------------------------------------------ */
 
-export function DeliveryTicks({ status }: { status: DeliveryStatus }) {
+export interface DeliveryTicksProps {
+  /** "sending", "sent", "delivered", "read" or "failed". */
+  status: DeliveryStatus;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
+export function DeliveryTicks({ status, className }: DeliveryTicksProps) {
   const label = { sending: "Sending", sent: "Sent", delivered: "Delivered", read: "Read", failed: "Not delivered" }[status];
   return (
-    <span className="lks-ticks" data-status={status} role="img" aria-label={label}>
+    <span className={cx("lks-ticks", className)} data-status={status} role="img" aria-label={label}>
       {status === "sending" ? <Icon name="clock" size={13} strokeWidth={2.2} /> : status === "failed" ? <Icon name="alert" filled size={14} /> : <Icon name={status === "sent" ? "check" : "checks"} size={15} strokeWidth={2.4} />}
     </span>
   );
@@ -55,12 +63,19 @@ export function DeliveryTicks({ status }: { status: DeliveryStatus }) {
 /* Typing                                                               */
 /* ------------------------------------------------------------------ */
 
+export interface TypingIndicatorProps {
+  /** Who is typing (avatars and the spoken "Robin is typing"). */
+  people: SocialPerson[];
+  /** Extra class on the root element. */
+  className?: string;
+}
+
 /** Three bouncing dots in a bubble. Announces "Theo is typing" politely. */
-export function TypingIndicator({ people }: { people: SocialPerson[] }) {
+export function TypingIndicator({ people, className }: TypingIndicatorProps) {
   if (!people.length) return null;
   const who = people.length === 1 ? `${people[0]!.name} is typing` : people.length === 2 ? `${people[0]!.name} and ${people[1]!.name} are typing` : "Several people are typing";
   return (
-    <motion.div className="lks-typing" initial={{ opacity: 0, scale: 0.6, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.6 }} transition={{ type: "spring", stiffness: 500, damping: 30 }}>
+    <motion.div className={cx("lks-typing", className)} initial={{ opacity: 0, scale: 0.6, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.6 }} transition={{ type: "spring", stiffness: 500, damping: 30 }}>
       <span className="lks-typing__bubble" aria-hidden="true">
         <i />
         <i />
@@ -75,7 +90,18 @@ export function TypingIndicator({ people }: { people: SocialPerson[] }) {
 /* Voice bubble                                                         */
 /* ------------------------------------------------------------------ */
 
-export function VoiceBubble({ duration, waveform, mine }: { duration: number; waveform: number[]; mine?: boolean }) {
+export interface VoiceBubbleProps {
+  /** Length in seconds. */
+  duration: number;
+  /** Bar heights, 0–1. */
+  waveform: number[];
+  /** Your message: right-aligned, accent colour. */
+  mine?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
+export function VoiceBubble({ duration, waveform, mine, className }: VoiceBubbleProps) {
   const [playing, setPlaying] = useState(false);
   const [pos, setPos] = useState(0);
   const [rate, setRate] = useState(1);
@@ -100,7 +126,7 @@ export function VoiceBubble({ duration, waveform, mine }: { duration: number; wa
   }, [playing, rate, duration]);
   const frac = pos / duration;
   return (
-    <span className="lks-voice" data-mine={mine || undefined}>
+    <span className={cx("lks-voice", className)} data-mine={mine || undefined}>
       <Pressable className="lks-voice__play" aria-label={playing ? "Pause voice message" : "Play voice message"} onClick={() => setPlaying(!playing)} magnetic={false} pressScale={0.85}>
         <Icon name={playing ? "pause" : "play"} filled size={20} />
       </Pressable>
@@ -145,21 +171,35 @@ export function VoiceBubble({ duration, waveform, mine }: { duration: number; wa
 /* ------------------------------------------------------------------ */
 
 export interface MessageThreadProps {
+  /** Messages, oldest first; consecutive ones from the same person are grouped. */
   messages: ChatMessage[];
+  /** Your person id; your messages sit on the right. */
   meId: string;
+  /** Everyone in the chat, by id. */
   people: Record<string, SocialPerson>;
+  /** Current time in ms, so previews and tests render the same every time (defaults to `Date.now()`). */
   now?: number;
+  /** BCP 47 locale for numbers, dates and plurals (defaults to the browser's). */
   locale?: string;
   /** Show sender names and avatars (group chats). */
   group?: boolean;
+  /** People typing now (shows dots at the end). */
   typing?: SocialPerson[];
+  /** Quick reactions offered on a message. Default `defaultReactions`. */
   reactions?: Reaction[];
+  /** Called by Reply (menu or swipe). */
   onReply?: (m: ChatMessage) => void;
+  /** Called with the chosen reaction glyph, or null to remove yours. */
   onReact?: (m: ChatMessage, glyph: string | null) => void;
+  /** Called when the user presses Try again; show the button only when you pass it. */
   onRetry?: (m: ChatMessage) => void;
+  /** Shows Delete for your messages and is called by it. */
   onDelete?: (m: ChatMessage) => void;
+  /** Called by Copy (the text is also copied for you). */
   onCopy?: (m: ChatMessage) => void;
+  /** Shows Edit for your messages and is called by it. */
   onEdit?: (m: ChatMessage) => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -194,7 +234,7 @@ export function MessageThread({ messages, meId, people, now, locale, group, typi
   const jump = (id: string) => {
     const el = root.current?.querySelector<HTMLElement>(`[data-mid="${CSS.escape(id)}"]`);
     if (!el) return;
-    el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    el.scrollIntoView({ block: "center", behavior: prefersReducedMotion() ? "auto" : "smooth" });
     setFlash(id);
     window.setTimeout(() => setFlash(null), 1200);
     el.querySelector<HTMLElement>(".lks-bubble")?.focus({ preventScroll: true });
@@ -590,22 +630,39 @@ function MessageMenu({ message, rect, container, mine, reactions, meId, actions,
 /* ------------------------------------------------------------------ */
 
 export interface MessageComposerProps {
+  /** Draft text (controlled). */
   value: string;
-  onChange: (v: string) => void;
+  /** Called with the new draft text on every keystroke. */
+  onValueChange?: (v: string) => void;
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
+  onChange?: (v: string) => void;
+  /** Called with the trimmed text (Enter on desktop, the send button anywhere). */
   onSend: (text: string) => void;
+  /** Enables hold-to-record; called with the duration (s) and a waveform (0–1 values). */
   onSendVoice?: (duration: number, waveform: number[]) => void;
+  /** Shows the + button and is called by it. */
   onAttach?: () => void;
+  /** Shows the camera button and is called by it. */
   onCamera?: () => void;
+  /** The message being replied to (shows a banner), or null. */
   replyTo?: { name: string; text: string } | null;
+  /** Called by the banner's close button. */
   onCancelReply?: () => void;
   /** Editing an existing message: shows a banner and a check instead of send. */
   editing?: boolean;
+  /** Called by the editing banner's close button. */
   onCancelEdit?: () => void;
+  /** Placeholder text. Default "Message". */
   placeholder?: string;
   /** Live input level 0..1 while recording (wire to an AnalyserNode). Simulated if omitted. */
   getLevel?: () => number;
   /** Shortest voice note that sends, in seconds. */
   minVoice?: number;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 const CANCEL_AT = 110;
@@ -617,7 +674,8 @@ const LOCK_AT = 70;
  * to cancel, slide up to lock hands-free. Tap the mic (or press Enter on it) to
  * record locked. Enter sends with a keyboard; on touch screens Enter is a new line.
  */
-export function MessageComposer({ value, onChange, onSend, onSendVoice, onAttach, onCamera, replyTo, onCancelReply, editing, onCancelEdit, placeholder = "Message", getLevel, minVoice = 0.8 }: MessageComposerProps) {
+export function MessageComposer({ value, onValueChange, onChange: onChangeDeprecated, onSend, onSendVoice, onAttach, onCamera, replyTo, onCancelReply, editing, onCancelEdit, placeholder = "Message", getLevel, minVoice = 0.8, className }: MessageComposerProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const reduced = useReducedMotion();
   const ta = useRef<HTMLTextAreaElement>(null);
   const [rec, setRec] = useState<null | { start: number; locked: boolean; dx: number; dy: number; levels: number[] }>(null);
@@ -697,7 +755,7 @@ export function MessageComposer({ value, onChange, onSend, onSendVoice, onAttach
   };
 
   return (
-    <div className="lks-composer" data-recording={rec ? true : undefined}>
+    <div className={cx("lks-composer", className)} data-recording={rec ? true : undefined}>
       <AnimatePresence initial={false}>
         {(replyTo || editing) && (
           <motion.div key="ctx" className="lks-composer__ctx" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 500, damping: 40 }}>
@@ -889,10 +947,25 @@ export const defaultAttachmentOptions: AttachmentOption[] = [
   { id: "poll", label: "Poll", icon: "poll", color: "#ff375f" },
 ];
 
-export function AttachmentSheet({ open, onOpenChange, onPick, options = defaultAttachmentOptions, contained }: { open: boolean; onOpenChange: (o: boolean) => void; onPick: (id: string) => void; options?: AttachmentOption[]; contained?: boolean }) {
+export interface AttachmentSheetProps {
+  /** Whether it is shown (controlled). */
+  open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
+  onOpenChange: (o: boolean) => void;
+  /** Called with the chosen option's id. */
+  onPick: (id: string) => void;
+  /** What can be attached. Default `defaultAttachmentOptions`. */
+  options?: AttachmentOption[];
+  /** Render inside the nearest `[data-lks-bounds]` frame (a phone mock-up, a panel) instead of over the whole viewport. */
+  contained?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
+export function AttachmentSheet({ open, onOpenChange, onPick, options = defaultAttachmentOptions, contained, className }: AttachmentSheetProps) {
   const reduced = useReducedMotion();
   return (
-    <BottomSheet open={open} onOpenChange={onOpenChange} title="Attach" hideTitle detents={[0.36]} contained={contained}>
+    <BottomSheet className={className} open={open} onOpenChange={onOpenChange} title="Attach" hideTitle detents={[0.36]} contained={contained}>
       <ul className="lks-attach">
         {options.map((o, i) => (
           <motion.li key={o.id} initial={reduced ? false : { opacity: 0, y: 16, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: "spring", stiffness: 500, damping: 30, delay: reduced ? 0 : 0.03 * i }}>
@@ -921,9 +994,30 @@ export function AttachmentSheet({ open, onOpenChange, onPick, options = defaultA
 /* Chat header                                                          */
 /* ------------------------------------------------------------------ */
 
-export function ChatHeader({ person, subtitle, onBack, onCall, onVideo, online, backLabel = "Back", unread }: { person: SocialPerson; subtitle?: string; onBack?: () => void; onCall?: () => void; onVideo?: () => void; online?: boolean; backLabel?: string; unread?: number }) {
+export interface ChatHeaderProps {
+  /** Who you are talking to. */
+  person: SocialPerson;
+  /** Line under the name ("Active now", "typing…"). */
+  subtitle?: string;
+  /** Shows a back button and is called by it. */
+  onBack?: () => void;
+  /** Shows a voice call button and is called by it. */
+  onCall?: () => void;
+  /** Shows a video call button and is called by it. */
+  onVideo?: () => void;
+  /** Shows the presence dot. */
+  online?: boolean;
+  /** Text beside the back chevron. Default "Chats". */
+  backLabel?: string;
+  /** Unread count on the back button (other chats). */
+  unread?: number;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
+export function ChatHeader({ person, subtitle, onBack, onCall, onVideo, online, backLabel = "Back", unread, className }: ChatHeaderProps) {
   return (
-    <header className="lks-chathead">
+    <header className={cx("lks-chathead", className)}>
       {onBack && (
         <Pressable className="lks-chathead__back" aria-label={unread ? `${backLabel}, ${unread} unread` : backLabel} onClick={onBack} magnetic={false}>
           <Icon name="chevronLeft" size={26} strokeWidth={2.4} />
@@ -983,11 +1077,18 @@ export interface ChatSummary {
 export type ChatAction = "pin" | "read" | "mute" | "archive" | "delete";
 
 export interface ChatListProps {
+  /** Conversations, newest first. */
   chats: ChatSummary[];
+  /** Called when a conversation is opened. */
   onOpen: (c: ChatSummary) => void;
+  /** Called with a swipe or menu action (pin, mute, read, delete…). */
   onAction: (c: ChatSummary, a: ChatAction) => void;
+  /** Current time in ms, so previews and tests render the same every time (defaults to `Date.now()`). */
   now?: number;
+  /** BCP 47 locale for numbers, dates and plurals (defaults to the browser's). */
   locale?: string;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 const TRAIL_W = 74 * 3;
@@ -999,11 +1100,11 @@ const LEAD_W = 74 * 2;
  * one row stays open. Right-click or the menu key opens the actions for keyboard
  * and mouse users.
  */
-export function ChatList({ chats, onOpen, onAction, now, locale }: ChatListProps) {
+export function ChatList({ chats, onOpen, onAction, now, locale, className }: ChatListProps) {
   const [openId, setOpenId] = useState<string | null>(null);
   const sorted = useMemo(() => [...chats].sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || b.time - a.time), [chats]);
   return (
-    <ul className="lks-chats" aria-label="Conversations">
+    <ul className={cx("lks-chats", className)} aria-label="Conversations">
       <AnimatePresence initial={false}>
         {sorted.map((c) => (
           <ChatRow key={c.id} c={c} open={openId === c.id} setOpen={(o) => setOpenId(o ? c.id : null)} anyOpen={openId !== null} onOpen={onOpen} onAction={(a) => { setOpenId(null); onAction(c, a); }} now={now ?? Date.now()} locale={locale} />

@@ -19,14 +19,19 @@ export interface A11yIssue {
 }
 
 export interface A11yCheckerProps {
+  /** Problems found: kind, message, where. */
   issues: A11yIssue[];
   /** Scroll to and select the problem in the document. */
   onGoTo: (id: string) => void;
+  /** Shows Fix on fixable issues and is called by it. */
   onFix?: (id: string) => void;
+  /** Shows Ignore and is called by it. */
   onIgnore?: (id: string) => void;
   /** Re-run the check. */
   onRecheck?: () => void;
+  /** Shows progress while checking. */
   checking?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 

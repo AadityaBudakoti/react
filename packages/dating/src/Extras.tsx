@@ -25,16 +25,26 @@ export const DEFAULT_MOODS: Mood[] = [
 ];
 
 export interface MoodPickerProps {
+  /** Moods to offer. Default `DEFAULT_MOODS`. */
   moods?: Mood[];
+  /** Id of the chosen mood, or null. */
   value: string | null;
-  onChange: (id: string | null) => void;
+  /** Called with the chosen mood id, or null when cleared. */
+  onValueChange?: (id: string | null) => void;
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
+  onChange?: (id: string | null) => void;
   /** "Shows for 24 hours". */
   note?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
 /** A status for how you feel right now, shown on your profile nearby. Radios as tiles, plus Clear. */
-export function MoodPicker({ moods = DEFAULT_MOODS, value, onChange, note = "Shows on your profile for 24 hours.", className }: MoodPickerProps) {
+export function MoodPicker({ moods = DEFAULT_MOODS, value, onValueChange, onChange: onChangeDeprecated, note = "Shows on your profile for 24 hours.", className }: MoodPickerProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const id = useId();
   return (
     <fieldset className={cx("lkd-mood", className)}>
@@ -62,7 +72,14 @@ export function MoodPicker({ moods = DEFAULT_MOODS, value, onChange, note = "Sho
   );
 }
 
-export function MoodBadge({ mood, className }: { mood: Mood; className?: string }) {
+export interface MoodBadgeProps {
+  /** The mood to show. */
+  mood: Mood;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
+export function MoodBadge({ mood, className }: MoodBadgeProps) {
   return (
     <span className={cx("lkd-moodbadge", className)}>
       <span aria-hidden="true">{mood.glyph}</span>
@@ -82,8 +99,11 @@ export interface RatingCategory {
 export interface RatingFeedbackProps {
   /** Who it's about ("Arjun's profile"). */
   subject: string;
+  /** What to rate (each 1–5 stars). */
   categories?: RatingCategory[];
+  /** Called with the ratings per category and the note. */
   onSubmit: (v: { ratings: Record<string, number>; note: string }) => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -190,10 +210,13 @@ export interface BoostTimerProps {
   endsAt: number | null;
   /** Length of a boost (ms), default 30 min. */
   duration?: number;
+  /** Called by Boost when no boost is running. */
   onStart: () => void;
   /** Boosts left; 0 turns the button into an upsell. */
   remaining?: number;
+  /** Out of boosts: shows Get more and is called by it. */
   onUpgrade?: () => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -287,13 +310,24 @@ export interface Plan {
 }
 
 export interface PlanCardsProps {
+  /** Plans with price, period and perks. */
   plans: Plan[];
+  /** Id of the chosen plan. */
   value: string;
-  onChange: (id: string) => void;
+  /** Called with the id of the plan the user picks. */
+  onValueChange?: (id: string) => void;
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
+  onChange?: (id: string) => void;
+  /** Called with the chosen plan. */
   onContinue: (plan: Plan) => void;
+  /** BCP 47 locale for numbers, dates and plurals (defaults to the browser's). */
   locale?: string;
   /** Small print under the button (renewal, cancel anytime). */
   terms?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -302,7 +336,8 @@ export interface PlanCardsProps {
  * text, not colour), a “Most popular” badge. The button repeats exactly what you'll
  * pay, and the renewal terms sit right under it.
  */
-export function PlanCards({ plans, value, onChange, onContinue, locale, terms = "Renews automatically. Cancel anytime in Settings.", className }: PlanCardsProps) {
+export function PlanCards({ plans, value, onValueChange, onChange: onChangeDeprecated, onContinue, locale, terms = "Renews automatically. Cancel anytime in Settings.", className }: PlanCardsProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const id = useId();
   const cur = plans.find((p) => p.id === value) ?? plans[0]!;
   const fmt = (p: Plan) => new Intl.NumberFormat(locale, { style: "currency", currency: p.currency, maximumFractionDigits: p.price % 1 ? 2 : 0 }).format(p.price);

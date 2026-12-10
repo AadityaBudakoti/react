@@ -29,7 +29,7 @@
 }
 .lk-model__engage > span {
   padding: 8px 16px;
-  border-radius: 999px;
+  border-radius: var(--lk-radius-pill);
   font-size: 14px;
   font-weight: 500;
   color: var(--lk-text);
@@ -37,7 +37,7 @@
 .lk-model__progress {
   width: 160px;
   height: 6px;
-  border-radius: 999px;
+  border-radius: var(--lk-radius-pill);
   overflow: hidden;
 }
 .lk-model__progress > span {
@@ -62,7 +62,7 @@
 .lk-model__placeholder {
   width: 96px;
   height: 96px;
-  border-radius: 24px;
+  border-radius: var(--lk-radius-lg);
   background: var(--lk-fill);
 }
 .lk-model__loading { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }

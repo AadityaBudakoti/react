@@ -16,11 +16,13 @@ export interface RemoteCursor {
 }
 
 export interface CollabCursorsProps {
+  /** Other people's cursors and selections, with names and colours. */
   cursors: RemoteCursor[];
   /** Hide name labels after this long without activity (ms). Default 4000. */
   idleAfter?: number;
   /** Fixed "now" for tests/SSR. */
   now?: number;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -86,19 +88,23 @@ export function CollabCursors({ cursors, idleAfter = 4000, now, className }: Col
 }
 
 export interface CursorEdgeMarkersProps {
+  /** Cursors to point at when they are off screen. */
   cursors: RemoteCursor[];
   /** Visible part of the content, in the same space as the carets (scrollTop, clientHeight). */
   viewport: { top: number; height: number };
+  /** Called with the person's id when a marker is pressed. */
   onJump: (personId: string) => void;
   /** Which edge. Put the "top" one first inside the scroll container and the "bottom" one last. */
   side: "top" | "bottom";
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
  * “Priya ↑ / Marcus ↓” pills for collaborators outside the visible area. Render it
  * as a direct child of the scroll container (it uses sticky positioning).
  */
-export function CursorEdgeMarkers({ cursors, viewport, onJump, side }: CursorEdgeMarkersProps) {
+export function CursorEdgeMarkers({ cursors, viewport, onJump, side, className }: CursorEdgeMarkersProps) {
   const reduced = useReducedMotion();
   const above = cursors.filter((c) => c.caret && c.caret.y + c.caret.height < viewport.top + 4);
   const below = cursors.filter((c) => c.caret && c.caret.y > viewport.top + viewport.height - 20);
@@ -118,7 +124,7 @@ export function CursorEdgeMarkers({ cursors, viewport, onJump, side }: CursorEdg
     </motion.button>
   );
   return (
-    <div className="lk-cursor-edge" data-side={side}>
+    <div className={cx("lk-cursor-edge", className)} data-side={side}>
       <AnimatePresence>{side === "top" ? above.map((c) => pill(c, "up")) : below.map((c) => pill(c, "down"))}</AnimatePresence>
     </div>
   );

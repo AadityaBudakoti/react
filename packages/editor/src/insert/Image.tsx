@@ -11,7 +11,9 @@ const DIR_LABEL: Record<Dir, string> = {
 };
 
 export interface ImageFrameProps {
+  /** Image width in px. */
   width: number;
+  /** Image height in px. */
   height: number;
   /** Live size while dragging. */
   onResize: (size: { width: number; height: number }) => void;
@@ -19,12 +21,15 @@ export interface ImageFrameProps {
   onResizeEnd?: (size: { width: number; height: number }) => void;
   /** Corners keep the aspect ratio (Shift inverts). Default true. */
   lockAspect?: boolean;
+  /** Smallest size a handle can make it, in px. */
   minSize?: number;
   /** Usually the text column width. */
   maxWidth?: number;
+  /** Shows the frame and resize handles. */
   selected: boolean;
   /** The <img> (or any media) — it should fill the frame. */
   children: ReactNode;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -130,18 +135,22 @@ const WRAP: Record<WrapMode, { label: string; d: string }> = {
 };
 
 export interface WrapPickerProps {
+  /** Current text wrap (inline, square, top and bottom…). */
   value: WrapMode;
+  /** Called with the new value. */
   onValueChange: (v: WrapMode) => void;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** Text-wrap menu for images and shapes. */
-export function WrapPicker({ value, onValueChange }: WrapPickerProps) {
+export function WrapPicker({ value, onValueChange, className }: WrapPickerProps) {
   const items: MenuEntry[] = [
     { type: "label", label: "Text Wrap" },
     { type: "radio", value, onValueChange: (v) => onValueChange(v as WrapMode), options: (Object.keys(WRAP) as WrapMode[]).map((k) => ({ value: k, label: WRAP[k].label })) },
   ];
   return (
-    <DropdownMenu items={items}>
+    <DropdownMenu className={className} items={items}>
       <button type="button" className="lk-popup lk-focusable lk-wrap" aria-label={`Text wrap: ${WRAP[value].label}`}>
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" aria-hidden="true">
           <path d={WRAP[value].d} />
@@ -154,20 +163,26 @@ export function WrapPicker({ value, onValueChange }: WrapPickerProps) {
 }
 
 export interface AltTextDialogProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (open: boolean) => void;
   /** Current description ("" = none). */
   value: string;
+  /** Starts with Decorative ticked (no alt text). */
   decorative?: boolean;
+  /** Called with the alt text and the decorative flag. */
   onSave: (v: { alt: string; decorative: boolean }) => void;
   /** Image preview src. */
   src?: string;
   /** Soft limit; screen readers read long alt text without pauses. Default 150. */
   recommendedMax?: number;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** Edit an image's description for screen readers, or mark it decorative. */
-export function AltTextDialog({ open, onOpenChange, value, decorative = false, onSave, src, recommendedMax = 150 }: AltTextDialogProps) {
+export function AltTextDialog({ open, onOpenChange, value, decorative = false, onSave, src, recommendedMax = 150, className }: AltTextDialogProps) {
   const [text, setText] = useState(value);
   const [deco, setDeco] = useState(decorative);
   const countId = useId();
@@ -181,7 +196,7 @@ export function AltTextDialog({ open, onOpenChange, value, decorative = false, o
   const over = len > recommendedMax;
   const looksLikeFile = /\.(png|jpe?g|gif|webp|heic|svg)$/i.test(text.trim()) || /^(img|image|photo|dsc)[_-]?\d+/i.test(text.trim());
   return (
-    <Dialog
+    <Dialog className={className}
       open={open}
       onOpenChange={onOpenChange}
       title="Image Description"
@@ -240,15 +255,26 @@ export interface CropRect {
 }
 
 export interface CropOverlayProps {
+  /** Crop rectangle in image px (controlled). */
   crop: CropRect;
-  onChange: (c: CropRect) => void;
+  /** Called with the new crop rectangle while it is dragged or nudged. */
+  onCropChange?: (c: CropRect) => void;
+  /**
+   * Old name for `onCropChange`; still works.
+   * @deprecated Use `onCropChange`.
+   */
+  onChange?: (c: CropRect) => void;
+  /** Called by Done (Enter). */
   onDone: () => void;
+  /** Called when the user cancels. */
   onCancel: () => void;
   /** Lock to a ratio (width / height of the *image pixels*), e.g. 1 for square. */
   aspect?: number | null;
   /** Rendered image size in px (for minimum size and aspect maths). */
   imageWidth: number;
+  /** Rendered image height in px. */
   imageHeight: number;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -256,7 +282,8 @@ export interface CropOverlayProps {
  * Crop mode over an image: drag the box to move it, the corners to resize; arrows
  * move it (Shift = faster, Alt+arrows resize). Enter applies, Esc cancels.
  */
-export function CropOverlay({ crop, onChange, onDone, onCancel, aspect = null, imageWidth, imageHeight, className }: CropOverlayProps) {
+export function CropOverlay({ crop, onCropChange, onChange: onChangeDeprecated, onDone, onCancel, aspect = null, imageWidth, imageHeight, className }: CropOverlayProps) {
+  const onChange = onCropChange ?? onChangeDeprecated ?? (() => {});
   const boxRef = useRef<HTMLDivElement>(null);
   const latest = useRef(crop);
   latest.current = crop;

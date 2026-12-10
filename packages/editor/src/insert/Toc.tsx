@@ -11,17 +11,25 @@ export interface TocEntry {
 }
 
 export interface TocBlockProps {
+  /** Headings: id, text, level, page. */
   entries: TocEntry[];
+  /** Called with the heading id when an entry is clicked. */
   onJump: (id: string) => void;
+  /** Shows Update and is called by it. */
   onUpdate: () => void;
   /** Headings changed since the last update. */
   stale?: boolean;
+  /** Shows progress on Update. */
   updating?: boolean;
   /** Deepest level shown. Default 3. */
   depth?: number;
+  /** Show page numbers. Default true. */
   showPageNumbers?: boolean;
+  /** Heading. Default "Contents". */
   title?: string;
+  /** Shows the block's selection outline. */
   selected?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 

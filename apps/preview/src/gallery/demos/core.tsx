@@ -196,7 +196,7 @@ export function RangeSliderDemo() {
   const [range, setRange] = useState<[number, number]>([1200, 4800]);
   return (
     <div style={{ width: "min(420px, 100%)" }}>
-      <RangeSlider label="Price" min={0} max={10000} step={100} value={range} onChange={setRange} format={(n) => `₹${n.toLocaleString("en-IN")}`} />
+      <RangeSlider label="Price" min={0} max={10000} step={100} value={range} onValueChange={setRange} format={(n) => `₹${n.toLocaleString("en-IN")}`} />
     </div>
   );
 }
@@ -206,9 +206,9 @@ export function NumberFieldDemo() {
   const [copies, setCopies] = useState(1);
   return (
     <div style={row}>
-      <NumberField label="Top" value={margins.top} onValueChange={(v) => setMargins((m) => ({ ...m, top: v }))} unit="cm" step={0.1} min={0} max={10} size={3} />
-      <NumberField label="Left" value={margins.left} onValueChange={(v) => setMargins((m) => ({ ...m, left: v }))} unit="cm" step={0.1} min={0} max={10} size={3} />
-      <NumberField label="Copies" value={copies} onValueChange={setCopies} min={1} max={99} size={2} />
+      <NumberField label="Top" value={margins.top} onValueChange={(v) => setMargins((m) => ({ ...m, top: v }))} unit="cm" step={0.1} min={0} max={10} width={3} />
+      <NumberField label="Left" value={margins.left} onValueChange={(v) => setMargins((m) => ({ ...m, left: v }))} unit="cm" step={0.1} min={0} max={10} width={3} />
+      <NumberField label="Copies" value={copies} onValueChange={setCopies} min={1} max={99} width={2} />
     </div>
   );
 }

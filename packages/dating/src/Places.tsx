@@ -27,9 +27,13 @@ export interface Crossing {
 }
 
 export interface CrossingActions {
+  /** Shows Charm and is called by it. */
   onCharm?: (c: Crossing) => void;
+  /** Shows Pass and is called by it. */
   onPass?: (c: Crossing) => void;
+  /** Shows Save and is called with the new saved state. */
   onSave?: (c: Crossing, on: boolean) => void;
+  /** Called when a crossing's person is opened. */
   onOpen?: (c: Crossing) => void;
 }
 
@@ -57,7 +61,9 @@ function CrossingButtons({ c, onCharm, onPass, onSave }: { c: Crossing } & Cross
 }
 
 export interface CrossingsTimelineProps extends CrossingActions {
+  /** Times and places you crossed paths, newest first. */
   crossings: Crossing[];
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -97,9 +103,11 @@ export function CrossingsTimeline({ crossings, onCharm, onPass, onSave, onOpen, 
 }
 
 export interface CrossingsMapProps extends CrossingActions {
+  /** Crossings to pin on the map (approximate areas, never exact spots). */
   crossings: Crossing[];
   /** Map label ("Dehradun"). */
   area: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -200,15 +208,21 @@ export interface NearbyPerson {
 }
 
 export interface NearbyGridProps {
+  /** People nearby with distance and last-active. */
   people: NearbyPerson[];
+  /** Distance and height units: "km" (metric) or "mi" (imperial). */
   units?: DistanceUnit;
+  /** Called when a person is opened. */
   onOpen?: (p: NearbyPerson) => void;
+  /** Shows a star and is called with the new favourite state. */
   onFavourite?: (p: NearbyPerson, on: boolean) => void;
   /** Send a lightweight tap (opens a small picker). */
   onTap?: (p: NearbyPerson, kind: TapKind) => void;
   /** Tap kinds to offer, in order. */
   tapKinds?: TapKind[];
+  /** Render inside the nearest `[data-lks-bounds]` frame (a phone mock-up, a panel) instead of over the whole viewport. */
   contained?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 

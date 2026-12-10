@@ -40,19 +40,32 @@ const LABEL_ICON: Record<AddressLabel, ShopIconName> = { Home: "home", Work: "br
 /* ================================================================== list */
 
 export interface AddressListProps {
+  /** Saved addresses. */
   addresses: Address[];
+  /** Id of the chosen address, or null. */
   value: string | null;
-  onChange: (id: string) => void;
+  /** Called with the id of the address the user picks. */
+  onValueChange?: (id: string) => void;
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
+  onChange?: (id: string) => void;
+  /** Shows Edit on each address and is called by it. */
   onEdit?: (a: Address) => void;
+  /** Shows Add new address and is called by it. */
   onAdd?: () => void;
   /** Address ids that can't be delivered to, with reasons. */
   undeliverable?: Record<string, string>;
+  /** Group name. Default "Delivery address". */
   legend?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
 /** Saved addresses as radio cards (arrow keys move between them), with Edit and "Add a new address". */
-export function AddressList({ addresses, value, onChange, onEdit, onAdd, undeliverable = {}, legend = "Delivery address", className }: AddressListProps) {
+export function AddressList({ addresses, value, onValueChange, onChange: onChangeDeprecated, onEdit, onAdd, undeliverable = {}, legend = "Delivery address", className }: AddressListProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const shop = useShop();
   const name = useId();
   return (
@@ -154,14 +167,19 @@ function fieldsFor(market: Market): FieldDef[] {
 }
 
 export interface AddressFormProps {
+  /** Values to start with (editing an address). */
   initial?: Partial<Address>;
+  /** Called with the complete address once it passes validation. */
   onSubmit: (a: Address) => void;
+  /** Called when the user cancels. */
   onCancel?: () => void;
   /** Look up city/region from a postal code (IN PIN → city + state). */
   onPostalLookup?: (postal: string) => Promise<{ city?: string; region?: string } | null>;
   /** "Use my current location". */
   onLocate?: () => void;
+  /** Submit button text. Default "Save address". */
   submitLabel?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -383,17 +401,30 @@ export interface DeliverySlot {
 }
 
 export interface DeliverySlotPickerProps {
+  /** Days to offer. */
   days: DeliveryDay[];
+  /** Time slots per day id; booked ones are struck through. */
   slots: Record<string, DeliverySlot[]>;
+  /** Chosen `{ day, slot }` (controlled). */
   value: { day: string; slot: string | null };
-  onChange: (v: { day: string; slot: string | null }) => void;
+  /** Called with the new `{ day, slot }` when the user picks a day or a slot. */
+  onValueChange?: (v: { day: string; slot: string | null }) => void;
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
+  onChange?: (v: { day: string; slot: string | null }) => void;
+  /** Name of the day group. Default "Delivery day". */
   dayLegend?: string;
+  /** Name of the time group. Default "Time". */
   timeLegend?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
 /** Day chips then time slots, both as native radio groups. Booked slots are disabled and say so; fees are shown. */
-export function DeliverySlotPicker({ days, slots, value, onChange, dayLegend = "Delivery day", timeLegend = "Time", className }: DeliverySlotPickerProps) {
+export function DeliverySlotPicker({ days, slots, value, onValueChange, onChange: onChangeDeprecated, dayLegend = "Delivery day", timeLegend = "Time", className }: DeliverySlotPickerProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const shop = useShop();
   const id = useId();
   const list = slots[value.day] ?? [];

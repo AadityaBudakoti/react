@@ -10,10 +10,13 @@ export interface TableSize {
 }
 
 export interface TableGridPickerProps {
+  /** Called with the rows × columns chosen. */
   onPick: (size: TableSize) => void;
   /** Largest grid offered. Default 10 × 10. */
   maxRows?: number;
+  /** Widest table offered. Default 10. */
   maxCols?: number;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -101,16 +104,25 @@ export type TableCommand =
 export type BorderPreset = "all" | "outer" | "inner" | "horizontal" | "none";
 
 export interface TableToolbarProps {
+  /** Called with the table command (insert row above, merge…). */
   onCommand: (cmd: TableCommand) => void;
   /** Merge needs a multi-cell selection; split needs a merged cell. */
   canMerge?: boolean;
+  /** Split cells is available. */
   canSplit?: boolean;
+  /** The first row is a header row. */
   headerRow?: boolean;
+  /** The first column is a header column. */
   headerCol?: boolean;
+  /** Current border preset. */
   border: BorderPreset;
+  /** Called with the new border preset. */
   onBorderChange: (b: BorderPreset) => void;
+  /** Cell shading colour, or null. */
   shading: string | null;
+  /** Called with the new shading colour, or null. */
   onShadingChange: (c: string | null) => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -198,12 +210,20 @@ export function TableToolbar({
 export interface ColumnResizerProps {
   /** Column widths in px. */
   widths: number[];
-  onChange: (widths: number[]) => void;
+  /** Called with the new widths while a divider is dragged or moved with the keyboard. */
+  onWidthsChange?: (widths: number[]) => void;
+  /**
+   * Old name for `onWidthsChange`; still works.
+   * @deprecated Use `onWidthsChange`.
+   */
+  onChange?: (widths: number[]) => void;
   /** Called once when a drag (or a keyboard nudge run) finishes — commit to history here. */
   onCommit?: (widths: number[]) => void;
+  /** Narrowest column in px. Default 32. */
   minWidth?: number;
   /** Height of the table (handles span it). */
   height: number;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -212,7 +232,8 @@ export interface ColumnResizerProps {
  * neighbours (the table keeps its width). Arrow keys nudge 4px, Shift = 20px.
  * Double-click a handle to make its two columns equal.
  */
-export function ColumnResizer({ widths, onChange, onCommit, minWidth = 32, height, className }: ColumnResizerProps) {
+export function ColumnResizer({ widths, onWidthsChange, onChange: onChangeDeprecated, onCommit, minWidth = 32, height, className }: ColumnResizerProps) {
+  const onChange = onWidthsChange ?? onChangeDeprecated ?? (() => {});
   const latest = useRef(widths);
   latest.current = widths;
   const [dragging, setDragging] = useState<number | null>(null);

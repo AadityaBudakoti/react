@@ -137,8 +137,8 @@ export function AddButtonDemo() {
   return (
     <div style={{ ...col, justifyItems: "start" }}>
       <div style={row}>
-        <AddButton quantity={q} onQuantityChange={setQ} name="Toned Milk" max={3} />
-        <AddButton quantity={q} onQuantityChange={setQ} name="Toned Milk (filled)" max={3} variant="filled" />
+        <AddButton value={q} onValueChange={setQ} name="Toned Milk" max={3} />
+        <AddButton value={q} onValueChange={setQ} name="Toned Milk (filled)" max={3} variant="filled" />
       </div>
       <div style={row}>
         <WishlistButton saved={saved} onSavedChange={setSaved} name="Cloudrun shoes" />
@@ -213,7 +213,7 @@ export function PickersDemo() {
     <div style={{ ...col, width: "min(380px, 100%)" }}>
       <SwatchPicker
         value={colour}
-        onChange={setColour}
+        onValueChange={setColour}
         options={[
           { id: "white", name: "Cloud White", color: "linear-gradient(135deg,#f8fafc,#cbd5e1)" },
           { id: "blue", name: "Lagoon", color: "linear-gradient(135deg,#38bdf8,#0369a1)" },
@@ -223,7 +223,7 @@ export function PickersDemo() {
       />
       <SizePicker
         value={size}
-        onChange={setSize}
+        onValueChange={setSize}
         onSizeGuide={() => undefined}
         error={size ? undefined : "Select a size"}
         options={[{ id: "6", label: "UK 6" }, { id: "7", label: "UK 7", left: 2 }, { id: "8", label: "UK 8" }, { id: "9", label: "UK 9", soldOut: true }, { id: "10", label: "UK 10" }]}
@@ -239,7 +239,7 @@ export function ShopSearchDemo() {
     <div style={{ ...col, width: "min(400px, 100%)", alignSelf: "start", marginTop: 20 }}>
       <ShopSearch
         value={q}
-        onChange={setQ}
+        onValueChange={setQ}
         onSubmit={setDone}
         hints={["milk", "bread", "curd", "eggs"]}
         suggestions={q ? [{ id: "1", label: `${q} (fresh)`, kind: "product" }, { id: "2", label: `${q} 1 L`, kind: "product" }] : [{ id: "r1", label: "running shoes", kind: "recent" }, { id: "t1", label: "wireless earbuds", kind: "trending" }]}
@@ -292,7 +292,7 @@ export function FiltersDemo({ thumb }: DemoProps) {
           onToggleChip={(id) => setValues((v) => (id === "r4" ? { ...v, rating: v.rating === 4 ? 0 : 4 } : { ...v, instock: !v.instock }))}
         />
       </div>
-      <FilterSheet open={open} onOpenChange={setOpen} sections={sections} values={values} onChange={setValues} resultCount={42} contained />
+      <FilterSheet open={open} onOpenChange={setOpen} sections={sections} value={values} onValueChange={setValues} resultCount={42} contained />
     </div>
   );
 }
@@ -364,7 +364,7 @@ export function CartDemo() {
       </div>
       <ul style={{ listStyle: "none", margin: 0, padding: 0 }} aria-label="Items in your bag">
         {lines.map((l) => (
-          <CartLineItem key={l.id} line={l} onQtyChange={(q) => setLines((s) => s.map((x) => (x.id === l.id ? { ...x, qty: q } : x)))} onRemove={() => setLines((s) => s.filter((x) => x.id !== l.id))} onSaveForLater={() => setLines((s) => s.filter((x) => x.id !== l.id))} />
+          <CartLineItem key={l.id} line={l} onQuantityChange={(q) => setLines((s) => s.map((x) => (x.id === l.id ? { ...x, qty: q } : x)))} onRemove={() => setLines((s) => s.filter((x) => x.id !== l.id))} onSaveForLater={() => setLines((s) => s.filter((x) => x.id !== l.id))} />
         ))}
       </ul>
       <div style={pad}>
@@ -395,7 +395,7 @@ export function AddressDemo() {
       <div style={pad}>
         <AddressList
           value={addr}
-          onChange={setAddr}
+          onValueChange={setAddr}
           undeliverable={{ o: "Not deliverable to this PIN yet" }}
           onEdit={() => undefined}
           onAdd={() => undefined}
@@ -430,7 +430,7 @@ export function DeliverySlotsDemo() {
           thu: [{ id: "a", label: "7–9 AM", full: true }],
         }}
         value={slot}
-        onChange={setSlot}
+        onValueChange={setSlot}
       />
     </div>
   );
@@ -448,12 +448,12 @@ export function PaymentDemo() {
         <PaymentMethodPicker
           methods={defaultPaymentMethods("IN", inr(25))}
           value={method}
-          onChange={setMethod}
+          onValueChange={setMethod}
           renderDetails={(m) =>
             m.kind === "upi" ? (
-              <UpiField value={upi} onChange={(v) => { setUpi(v); setName(""); }} verifying={verifying} verifiedName={name} apps={["PhonePe", "Google Pay", "Paytm", "BHIM"]} onApp={(a) => setName(`via ${a}`)} onVerify={() => { setVerifying(true); setTimeout(() => { setVerifying(false); setName("Aaditya B."); }, 700); }} />
+              <UpiField value={upi} onValueChange={(v) => { setUpi(v); setName(""); }} verifying={verifying} verifiedName={name} apps={["PhonePe", "Google Pay", "Paytm", "BHIM"]} onApp={(a) => setName(`via ${a}`)} onVerify={() => { setVerifying(true); setTimeout(() => { setVerifying(false); setName("Aaditya B."); }, 700); }} />
             ) : m.kind === "card" ? (
-              <CardForm value={card} onChange={setCard} />
+              <CardForm value={card} onValueChange={setCard} />
             ) : null
           }
         />
@@ -466,7 +466,7 @@ export function CardFormDemo() {
   const [card, setCard] = useState<CardDetails>({ number: "4242424242424241", expiry: "13/2", cvc: "1", name: "", save: true });
   return (
     <div style={{ width: "min(420px, 100%)" }}>
-      <CardForm value={card} onChange={setCard} showErrors />
+      <CardForm value={card} onValueChange={setCard} showErrors />
     </div>
   );
 }
@@ -639,7 +639,7 @@ export function StoresDemo() {
         <StorePicker
           legend="Pick up from"
           value={store}
-          onChange={setStore}
+          onValueChange={setStore}
           stores={[
             { id: "a", name: "Rajpur Road", address: "88 Rajpur Road, Dehradun", distanceKm: 1.2, open: true, hours: "Open until 10 PM", stock: "in" },
             { id: "b", name: "Pacific Mall", address: "Jakhan, Dehradun", distanceKm: 4.8, open: true, hours: "Open until 9:30 PM", stock: "low" },
@@ -651,7 +651,7 @@ export function StoresDemo() {
           days={[{ id: "d1", label: "Tomorrow", date: "10 Dec" }, { id: "d2", label: "Thu", date: "11 Dec" }]}
           slots={{ d1: [{ id: "10", label: "10:00" }, { id: "11", label: "11:30", full: true }, { id: "14", label: "14:00" }], d2: [{ id: "10", label: "10:00" }] }}
           value={appt}
-          onChange={setAppt}
+          onValueChange={setAppt}
         />
         <Button size="lg" disabled={!appt.service || !appt.slot}>Book appointment</Button>
       </div>
@@ -672,7 +672,7 @@ export function ScannerDemo() {
     <div style={{ ...col, justifyItems: "center" }}>
       <ScanButton size={52} onClick={() => { setFound(null); setOpen(true); }} />
       <p style={muted}>Opens the scanner; it “finds” a code after a moment. Or type one in.</p>
-      <Scanner open={open} onClose={() => setOpen(false)} onCode={setFound} result={found ? <span><strong>Orange Juice, No Added Sugar</strong><br />₹120 · in stock at this store</span> : undefined} />
+      <Scanner open={open} onOpenChange={setOpen} onCode={setFound} result={found ? <span><strong>Orange Juice, No Added Sugar</strong><br />₹120 · in stock at this store</span> : undefined} />
     </div>
   );
 }

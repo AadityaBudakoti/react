@@ -84,7 +84,7 @@ function LikesPhone() {
           them={match.profile}
           suggestions={OPENERS}
           visual={<MatchBurst3D a={ME.photo} b={match.profile.photos[0]!.src} trigger={n} size={260} />}
-          onClose={() => {
+          onOpenChange={() => {
             setLikes((s) => s.filter((x) => x.id !== match.id));
             setMatch(null);
           }}
@@ -230,7 +230,7 @@ function EditPhone() {
         <PhotoGrid
           contained
           photos={photos}
-          onChange={setPhotos}
+          onPhotosChange={setPhotos}
           onAdd={(f) => {
             const src = URL.createObjectURL(f);
             setPhotos((s) => [...s, { id: `u${Date.now()}`, src, alt: f.name }]);
@@ -241,9 +241,9 @@ function EditPhone() {
           Add a sample photo
         </button>
         <h3 className="dt-h3">Prompts</h3>
-        <PromptEditor contained value={prompts} onChange={setPrompts} questions={["My simple pleasures", "We'll get along if", "A fact about me that surprises people", "The way to win me over is", "I'm looking for", "My most irrational fear"]} />
+        <PromptEditor contained value={prompts} onValueChange={setPrompts} questions={["My simple pleasures", "We'll get along if", "A fact about me that surprises people", "The way to win me over is", "I'm looking for", "My most irrational fear"]} />
         <h3 className="dt-h3">Status</h3>
-        <MoodPicker value={mood} onChange={setMood} />
+        <MoodPicker value={mood} onValueChange={setMood} />
         {mood && (
           <p className="dt-note">
             Shown as <MoodBadge mood={DEFAULT_MOODS.find((m) => m.id === mood)!} />
@@ -337,7 +337,7 @@ function Pieces6c() {
         >
           <ActionRow
             label="Depth demo actions"
-            onLocked={() => toast({ title: "Boost is part of Plus" })}
+            onLockedPress={() => toast({ title: "Boost is part of Plus" })}
             actions={kinds.map((k) => (k.d ? { kind: k.id, onPress: () => deck.current?.swipe(k.d!), disabled: !items.length } : { kind: k.id, onPress: () => {}, locked: true }))}
           />
         </ActionDiscs3D>
@@ -360,7 +360,7 @@ function Pieces6c() {
         <p>Radio cards; the button repeats exactly what you'll pay, with renewal terms under it.</p>
         <PlanCards
           value={plan}
-          onChange={setPlan}
+          onValueChange={setPlan}
           locale="en-IN"
           onContinue={(p) => toast({ title: `Checkout for ${p.name} (demo)` })}
           plans={[

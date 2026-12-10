@@ -19,6 +19,7 @@ export interface GradientHeroProps extends HTMLAttributes<HTMLElement> {
   scrim?: boolean;
   /** Reported for analytics/debugging: "running" | "paused" | "static" | "lost" | "fallback". */
   onStatusChange?: (status: GradientStatus | "fallback") => void;
+  /** Content laid over the gradient. */
   children?: ReactNode;
 }
 

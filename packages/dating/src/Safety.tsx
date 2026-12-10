@@ -30,15 +30,22 @@ export interface ReportSubmission {
 }
 
 export interface ReportFlowProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (o: boolean) => void;
   /** Whose profile ("Arjun"). */
   name: string;
+  /** Reasons to choose from. Default `DEFAULT_REPORT_REASONS`. */
   reasons?: ReportReason[];
+  /** Called with the reason, details and whether to block. */
   onSubmit: (r: ReportSubmission) => void;
   /** Shown on the last step, e.g. a link to local help lines. */
   help?: ReactNode;
+  /** Render inside the nearest `[data-lks-bounds]` frame (a phone mock-up, a panel) instead of over the whole viewport. */
   contained?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
@@ -46,7 +53,7 @@ export interface ReportFlowProps {
  * already on, then a calm confirmation that says what happens next and that they
  * won't be told. Each step moves focus to its heading.
  */
-export function ReportFlow({ open, onOpenChange, name, reasons = DEFAULT_REPORT_REASONS, onSubmit, help, contained }: ReportFlowProps) {
+export function ReportFlow({ open, onOpenChange, name, reasons = DEFAULT_REPORT_REASONS, onSubmit, help, contained , className }: ReportFlowProps) {
   const [step, setStep] = useState(0);
   const [reason, setReason] = useState<string | null>(null);
   const [details, setDetails] = useState("");
@@ -71,7 +78,7 @@ export function ReportFlow({ open, onOpenChange, name, reasons = DEFAULT_REPORT_
   const r = reasons.find((x) => x.id === reason);
   return (
     <InFrame contained={contained}>
-      <BottomSheet open={open} onOpenChange={onOpenChange} title={`Report ${name}`} hideTitle detents={[0.9]} contained={contained}>
+      <BottomSheet className={className} open={open} onOpenChange={onOpenChange} title={`Report ${name}`} hideTitle detents={[0.9]} contained={contained}>
         <div className="lkd-report">
           <p className="lkd-report__step" aria-hidden="true">
             Step {Math.min(step + 1, 3)} of 3
@@ -178,17 +185,22 @@ export interface DatePlan {
 }
 
 export interface ShareDateSheetProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (o: boolean) => void;
   /** Prefill "with". */
   withName?: string;
   /** Sends the summary to your contact. Defaults to the system share sheet, then copying. */
   onShare?: (text: string, plan: DatePlan) => void | Promise<void>;
+  /** Render inside the nearest `[data-lks-bounds]` frame (a phone mock-up, a panel) instead of over the whole viewport. */
   contained?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** Tell a friend who you're meeting, where and when, in one message. Fields are labelled, required ones say so, and the summary is shown before sending. */
-export function ShareDateSheet({ open, onOpenChange, withName = "", onShare, contained }: ShareDateSheetProps) {
+export function ShareDateSheet({ open, onOpenChange, withName = "", onShare, contained , className }: ShareDateSheetProps) {
   const [plan, setPlan] = useState<DatePlan>({ with: withName, where: "", when: "", contact: "" });
   const [errs, setErrs] = useState<Partial<Record<keyof DatePlan, string>>>({});
   const [said, setSaid] = useState("");
@@ -233,7 +245,7 @@ export function ShareDateSheet({ open, onOpenChange, withName = "", onShare, con
   );
   return (
     <InFrame contained={contained}>
-      <BottomSheet open={open} onOpenChange={onOpenChange} title="Share my date" detents={[0.92]} contained={contained}>
+      <BottomSheet className={className} open={open} onOpenChange={onOpenChange} title="Share my date" detents={[0.92]} contained={contained}>
         <form
           className="lkd-share"
           noValidate
@@ -286,13 +298,19 @@ export function ShareDateSheet({ open, onOpenChange, withName = "", onShare, con
 export interface SafetyToolkitProps {
   /** Whose chat this is for. */
   name: string;
+  /** Shows Share my date and is called by it. */
   onShareDate?: () => void;
+  /** Shows Report and is called by it. */
   onReport?: () => void;
+  /** Shows Block and is called by it. */
   onBlock?: () => void;
+  /** Shows Unmatch and is called by it. */
   onUnmatch?: () => void;
+  /** Shows Safety tips and is called by it. */
   onTips?: () => void;
   /** Local emergency number ("112", "911"). */
   emergency?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -336,17 +354,21 @@ export function SafetyToolkit({ name, onShareDate, onReport, onBlock, onUnmatch,
 export type VerifyStatus = "idle" | "camera" | "checking" | "verified" | "failed";
 
 export interface SelfieVerificationProps {
+  /** Step: "intro", "capturing", "checking", "verified" or "failed". */
   status: VerifyStatus;
   /** Start → ask for the camera (status becomes "camera"). */
   onStart: () => void;
   /** The pose photo was taken. Resolve to true/false, or just update `status`. */
   onCapture: () => void;
+  /** Called when the user presses Try again; show the button only when you pass it. */
   onRetry: () => void;
+  /** Called by Done once verified. */
   onDone?: () => void;
   /** Live camera. Without one a placeholder face shows (previews). */
   stream?: MediaStream | null;
   /** The pose to copy ("Hold up two fingers"). */
   pose?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 

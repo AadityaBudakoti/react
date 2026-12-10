@@ -9,7 +9,7 @@
   height: 28px;
   padding: 0 8px 0 10px;
   border: 0;
-  border-radius: 7px;
+  border-radius: var(--lk-radius-xs);
   background: var(--lk-surface);
   box-shadow: inset 0 0 0 1px var(--lk-field-border);
   color: var(--lk-text);
@@ -17,7 +17,7 @@
   font-size: 13px;
   cursor: default;
 }
-.lk-popup:focus-visible { outline: 3px solid var(--lk-focus); outline-offset: 1px; }
+.lk-popup:focus-visible { outline: var(--lk-focus-width) solid var(--lk-focus); outline-offset: 1px; }
 .lk-popup[data-state="open"] { box-shadow: inset 0 0 0 1px var(--lk-tone); }
 .lk-popup__value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: start; }
 .lk-popup__mixed { color: var(--lk-text-secondary); font-family: var(--lk-font); }
@@ -35,7 +35,7 @@
   margin: 8px 8px 4px;
   padding: 0 8px;
   height: 30px;
-  border-radius: 8px;
+  border-radius: var(--lk-radius-xs);
   background: var(--lk-fill);
   color: var(--lk-text-secondary);
 }
@@ -59,7 +59,7 @@
   gap: 6px;
   min-height: 32px;
   padding: 0 10px 0 4px;
-  border-radius: 6px;
+  border-radius: var(--lk-radius-xs);
   cursor: default;
   scroll-margin: 6px;
 }
@@ -79,7 +79,7 @@
   height: 28px;
   padding: 0;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--lk-radius-xs);
   background: transparent;
   color: var(--lk-text-secondary);
   cursor: default;

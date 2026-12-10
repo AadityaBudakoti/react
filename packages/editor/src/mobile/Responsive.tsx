@@ -1,10 +1,10 @@
-import { useLayoutEffect, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { DropdownMenu, Toolbar, ToolbarButton, cx } from "@lib/react";
+import { DropdownMenu, Toolbar, ToolbarButton, cx, useIsoLayoutEffect } from "@lib/react";
 import type { MenuEntry } from "@lib/react";
 import "./mobile.css";
 
-const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
+const useIso = useIsoLayoutEffect;
 
 export interface ResponsiveItem {
   id: string;
@@ -20,11 +20,15 @@ export interface ResponsiveItem {
 }
 
 export interface ResponsiveToolbarProps {
+  /** Toolbar items with priorities; low ones move into More when space runs out. */
   items: ResponsiveItem[];
+  /** Accessible name, for when there is no visible label. */
   "aria-label": string;
   /** Always-visible content after the More button. */
   trailing?: ReactNode;
+  /** "labels" or "compact". Default "labels". */
   variant?: "labels" | "compact";
+  /** Extra class on the root element. */
   className?: string;
 }
 

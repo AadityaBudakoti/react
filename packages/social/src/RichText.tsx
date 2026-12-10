@@ -4,7 +4,9 @@ import { useIsoLayoutEffect } from "@lib/react";
 import { cx } from "@lib/react";
 
 export interface RichTextHandlers {
+  /** Called with a #tag from the caption. */
   onTag?: (tag: string) => void;
+  /** Called with an @handle from the caption. */
   onMention?: (handle: string) => void;
 }
 
@@ -30,9 +32,13 @@ export function renderRich(text: string, h: RichTextHandlers = {}): ReactNode[] 
 export interface ExpandableTextProps extends RichTextHandlers {
   /** Bold lead-in (the author's handle in a caption). */
   lead?: ReactNode;
+  /** The text; #tags and @mentions become buttons. */
   text: string;
+  /** Lines before "more". Default 2. */
   lines?: number;
+  /** Text of the expand button. Default "more". */
   moreLabel?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
