@@ -1,8 +1,8 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from "react";
 import { Canvas, invalidate as invalidateAll, useFrame, useThree } from "@react-three/fiber";
 import { CircleGeometry, Color, CylinderGeometry, ExtrudeGeometry, InstancedMesh, MeshBasicMaterial, Object3D, Shape, type Group, type Mesh } from "three";
 import { cappedDpr, stepSpring, type SpringState } from "@lib/core";
-import { cx, useReducedMotion, useWebGL } from "@lib/react";
+import { cx, useIsoLayoutEffect, useReducedMotion, useWebGL } from "@lib/react";
 import { useVisible } from "../utils";
 import { PixelPerspective, StudioEnvironment, isLowPower, useTextures } from "./shared";
 import "./dating3d.css";
@@ -126,9 +126,11 @@ export interface Disc {
 }
 
 export interface ActionDiscs3DProps {
+  /** One disc per action button: kind and colour. */
   discs: Disc[];
   /** The real buttons (e.g. an ActionRow). Discs sit under the elements whose `data-kind` matches. */
   children: ReactNode;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -154,7 +156,7 @@ export function ActionDiscs3D({ discs, children, className }: ActionDiscs3DProps
   const [ready, setReady] = useState(false);
   const state = useRef<Record<string, { hover: boolean; down: boolean; pulse: number }>>({});
   const use3d = webgl && !lost;
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     const el = wrap.current;
     if (!el) return;
     const m = () => {
@@ -275,11 +277,15 @@ function DiscMesh({ disc, x, y, r, state, reduced, onReady }: { disc: Disc; x: n
 export interface MatchBurst3DProps {
   /** Your photo and theirs. */
   a: string;
+  /** Second person's photo URL. */
   b: string;
   /** Change to replay. */
   trigger?: number;
+  /** Canvas size in px. */
   size?: number;
+  /** Any CSS colour for the hearts. */
   heartColor?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 

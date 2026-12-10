@@ -83,3 +83,11 @@ export type {
   CallLogEntry,
   CallHistoryListProps,
 } from "./Call";
+// Props types added in 2.3 so every component has an exported XxxProps.
+export type { VerifiedBadgeProps, LiveBadgeProps, CountBadgeProps } from "./Avatar";
+export type { PageDotsProps } from "./Post";
+export type { PillButtonProps, MediaGridProps } from "./Profile";
+export type { RollingCountProps } from "./Numbers";
+export type { SnapFeedProps } from "./Video";
+export type { ChatHeaderProps, TypingIndicatorProps, VoiceBubbleProps, DeliveryTicksProps, AttachmentSheetProps } from "./Chat";
+export type { ConnectionQualityProps, CallBackdropProps } from "./Call";

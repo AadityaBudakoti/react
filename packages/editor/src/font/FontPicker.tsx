@@ -7,11 +7,15 @@ import "./font.css";
 export interface FontPickerProps {
   /** Current font. null = the selection contains several fonts. */
   value: string | null;
+  /** Called with the new value. */
   onValueChange: (family: string) => void;
+  /** Font families to list; missing ones are marked. */
   fonts?: string[];
   /** Most recently used first; shown at the top. */
   recent?: string[];
+  /** Accessible name, for when there is no visible label. */
   "aria-label"?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 

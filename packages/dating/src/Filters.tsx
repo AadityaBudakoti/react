@@ -35,21 +35,40 @@ export const DEFAULT_FILTERS: DiscoveryFilterValues = {
 };
 
 export interface DiscoveryFiltersProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (o: boolean) => void;
+  /** Current filters (controlled). */
   value: DiscoveryFilterValues;
-  onChange: (v: DiscoveryFilterValues) => void;
+  /** Called with the updated filters on every change. */
+  onValueChange?: (v: DiscoveryFilterValues) => void;
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
+  onChange?: (v: DiscoveryFilterValues) => void;
+  /** Distance and height units: "km" (metric) or "mi" (imperial). */
   units?: DistanceUnit;
   /** “Looking for” options. */
   intentOptions?: InterestOption[];
   /** Filters that need a plan: shown with a lock; tapping calls `onLocked`. */
   locked?: FilterKey[];
+  /** Called with the new value. */
+  onLockedPress?: (k: FilterKey) => void;
+  /**
+   * Old name for `onLockedPress`; still works.
+   * @deprecated Use `onLockedPress`.
+   */
   onLocked?: (k: FilterKey) => void;
   /** Plan name on locked rows ("Plus"). */
   planName?: string;
   /** Live count for the button ("Show 42 people"). */
   resultCount?: number;
+  /** Render inside the nearest `[data-lks-bounds]` frame (a phone mock-up, a panel) instead of over the whole viewport. */
   contained?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
@@ -58,7 +77,9 @@ export interface DiscoveryFiltersProps {
  * Filters behind a plan stay visible with a lock and open your upsell instead of
  * pretending to work. Changes apply as you go; the button shows the live count.
  */
-export function DiscoveryFilters({ open, onOpenChange, value: v, onChange, units = "km", intentOptions = [], locked = [], onLocked, planName = "Plus", resultCount, contained }: DiscoveryFiltersProps) {
+export function DiscoveryFilters({ open, onOpenChange, value: v, onValueChange, onChange: onChangeDeprecated, units = "km", intentOptions = [], locked = [], onLockedPress, onLocked: onLockedDeprecated, planName = "Plus", resultCount, contained, className }: DiscoveryFiltersProps) {
+  const onLocked = onLockedPress ?? onLockedDeprecated;
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const set = <K extends FilterKey>(k: K, x: DiscoveryFilterValues[K]) => onChange({ ...v, [k]: x });
   const mi = units === "mi";
   const maxD = mi ? 100 : 160;
@@ -66,11 +87,11 @@ export function DiscoveryFilters({ open, onOpenChange, value: v, onChange, units
   const isLocked = (k: FilterKey) => locked.includes(k);
   const dirty = JSON.stringify(v) !== JSON.stringify(DEFAULT_FILTERS);
   return (
-    <BottomSheet open={open} onOpenChange={onOpenChange} title="Dating preferences" detents={[0.92]} contained={contained}>
+    <BottomSheet className={className} open={open} onOpenChange={onOpenChange} title="Dating preferences" detents={[0.92]} contained={contained}>
       <div className="lkd-filt">
         <Group title="Basics">
           <Row label="Age range" value={`${v.ages[0]}–${v.ages[1] >= 80 ? "80+" : v.ages[1]}`}>
-            <RangeSlider label="Age" min={18} max={80} value={v.ages} onChange={(x) => set("ages", x)} accent="var(--lkd-like)" />
+            <RangeSlider label="Age" min={18} max={80} value={v.ages} onValueChange={(x) => set("ages", x)} accent="var(--lkd-like)" />
           </Row>
           <Row label="Maximum distance" value={`${shown >= maxD ? `${maxD}+` : shown} ${units}`}>
             <Slider
@@ -87,7 +108,7 @@ export function DiscoveryFilters({ open, onOpenChange, value: v, onChange, units
         {intentOptions.length > 0 && (
           <Group title="Looking for">
             <div className="lkd-filt__chips">
-              <InterestChips label="Looking for" showLabel={false} options={intentOptions} value={v.intents} onChange={(x) => set("intents", x)} />
+              <InterestChips label="Looking for" showLabel={false} options={intentOptions} value={v.intents} onValueChange={(x) => set("intents", x)} />
             </div>
           </Group>
         )}
@@ -96,7 +117,7 @@ export function DiscoveryFilters({ open, onOpenChange, value: v, onChange, units
             <LockedRow label="Height" icon="ruler" plan={planName} onPress={() => onLocked?.("heightCm")} />
           ) : (
             <Row label="Height" value={`${formatHeight(v.heightCm[0], units)}–${v.heightCm[1] >= 210 ? `${formatHeight(210, units)}+` : formatHeight(v.heightCm[1], units)}`}>
-              <RangeSlider label="Height" min={140} max={210} value={v.heightCm} onChange={(x) => set("heightCm", x)} format={(x) => spokenHeight(x, units)} accent="var(--lkd-like)" />
+              <RangeSlider label="Height" min={140} max={210} value={v.heightCm} onValueChange={(x) => set("heightCm", x)} format={(x) => spokenHeight(x, units)} accent="var(--lkd-like)" />
             </Row>
           )}
           {isLocked("activeToday") ? <LockedRow label="Active today" icon="clock" plan={planName} onPress={() => onLocked?.("activeToday")} /> : <ToggleRow label="Active today" checked={v.activeToday} onChange={(x) => set("activeToday", x)} />}
@@ -201,9 +222,18 @@ export const DEFAULT_MODES: DatingMode[] = [
 ];
 
 export interface ModeSwitchProps {
+  /** Modes to offer. Default `DEFAULT_MODES`. */
   modes?: DatingMode[];
+  /** Id of the current mode. */
   value: string;
-  onChange: (id: string) => void;
+  /** Called with the id of the mode the user picks. */
+  onValueChange?: (id: string) => void;
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
+  onChange?: (id: string) => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -211,7 +241,8 @@ export interface ModeSwitchProps {
  * Switch between dating, friends and networking (or your own modes). A segmented
  * control; the chosen mode's accent is exposed as `--lkd-mode` for the screen below.
  */
-export function ModeSwitch({ modes = DEFAULT_MODES, value, onChange, className }: ModeSwitchProps) {
+export function ModeSwitch({ modes = DEFAULT_MODES, value, onValueChange, onChange: onChangeDeprecated, className }: ModeSwitchProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const cur = modes.find((m) => m.id === value);
   return (
     <div className={cx("lkd-mode", className)} style={cur?.accent ? { ["--lkd-mode" as string]: cur.accent } : undefined}>

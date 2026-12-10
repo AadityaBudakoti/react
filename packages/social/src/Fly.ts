@@ -1,3 +1,5 @@
+import { prefersReducedMotion } from "@lib/core";
+
 /**
  * "Save to tab" flight: a copy of an icon arcs from one element to another,
  * followed by a fading trail, then the target gives a small bounce.
@@ -6,7 +8,7 @@
  */
 export function flyTo(from: Element | null, to: Element | null, opts: { trail?: number; duration?: number; color?: string } = {}) {
   if (typeof window === "undefined" || !from || !to) return;
-  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.lkMotion === "reduce";
+  const reduced = prefersReducedMotion();
   const bounce = () =>
     (to as HTMLElement).animate?.([{ transform: "scale(1)" }, { transform: "scale(1.22)" }, { transform: "scale(0.94)" }, { transform: "scale(1)" }], {
       duration: 420,

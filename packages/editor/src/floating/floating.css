@@ -1,5 +1,5 @@
 @layer lk {
-.lk-popover.lk-floating { border-radius: 12px; }
+.lk-popover.lk-floating { border-radius: var(--lk-radius-md); }
 .lk-floating__bar { display: flex; align-items: center; gap: 4px; padding: 4px; }
 .lk-floating__bar .lk-togglerow { background: transparent; padding: 0; }
 .lk-floating__sep { width: 1px; height: 20px; margin: 0 2px; background: var(--lk-fill-hover); }

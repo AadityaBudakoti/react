@@ -65,13 +65,19 @@ const TEMPLATES: Template[] = [
 export interface EquationEditorProps {
   /** LaTeX source. */
   value: string;
+  /** Called with the new value. */
   onValueChange: (v: string) => void;
+  /** Display (own line) instead of inline. */
   display?: boolean;
+  /** Called with the new display state. */
   onDisplayChange?: (v: boolean) => void;
+  /** Called with the TeX and display flag. */
   onInsert: (v: { tex: string; display: boolean }) => void;
+  /** Called when the user cancels. */
   onCancel: () => void;
   /** "Insert" for new, "Update" when editing an existing equation. */
   submitLabel?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 

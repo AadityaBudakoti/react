@@ -1,9 +1,9 @@
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { Canvas, invalidate as invalidateAll, useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows, RoundedBox } from "@react-three/drei";
 import { BoxGeometry, Color, DoubleSide, ExtrudeGeometry, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, SRGBColorSpace, TextureLoader, type Group, type Mesh, type Texture } from "three";
 import { cappedDpr, stepSpring, type SpringState } from "@lib/core";
-import { cx, useReducedMotion, useWebGL } from "@lib/react";
+import { cx, useIsoLayoutEffect, useReducedMotion, useWebGL } from "@lib/react";
 import { useLatest, useVisible } from "../utils";
 import { PixelPerspective, StudioEnvironment, isLowPower, roundedRectShape, useReducedTransparency, useTextures } from "./shared";
 import "./showpieces.css";
@@ -34,9 +34,11 @@ export interface ProductSpin3DProps {
   proportions?: [number, number, number];
   /** Product name, for labels. */
   label: string;
+  /** Viewer height in px. */
   height?: number;
   /** Background colour of the stage. */
   background?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -198,9 +200,11 @@ function SpinBox({ faces, proportions, target, reduced, onReady }: { faces: Prod
 /* ================================================================== glass card */
 
 export interface GlassCard3DProps {
+  /** Card content (real DOM over the 3D glass). */
   children: ReactNode;
   /** Padding around the card where the glass edge and backdrop show (px). */
   inset?: number;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -222,7 +226,7 @@ export function GlassCard3D({ children, inset = 28, className }: GlassCard3DProp
   const [box, setBox] = useState<{ w: number; h: number } | null>(null);
   const pointer = useRef({ x: 0, y: 0 });
   const use3d = webgl && !reducedT && !lost;
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     const el = card.current;
     if (!el) return;
     const m = () => setBox({ w: el.offsetWidth, h: el.offsetHeight });
@@ -341,13 +345,17 @@ function roundedSlab(w: number, h: number, r: number, depth: number, bevel: numb
 /* ================================================================== cart drop */
 
 export interface CartDrop3DProps {
+  /** Items in the cart (badge). */
   count: number;
   /** Change `id` to drop `image` into the bag. */
   drop?: { id: number; image: string } | null;
+  /** Called when the cart is pressed. */
   onClick?: () => void;
+  /** Accessible name before the count. Default "Cart". */
   label?: string;
   /** Canvas size (px). */
   size?: number;
+  /** Extra class on the root element. */
   className?: string;
 }
 

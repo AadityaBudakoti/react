@@ -16,31 +16,44 @@ import { flyTo } from "./Fly";
 import { fullCount, shortTime, formatCount } from "./format";
 import { haptic } from "./haptics";
 import "./post.css";
+import { prefersReducedMotion } from "@lib/core";
 
 /* ------------------------------------------------------------------ */
 /* Like                                                                 */
 /* ------------------------------------------------------------------ */
 
 export interface LikeButtonProps {
+  /** Whether the post is liked (filled red heart). */
   liked: boolean;
-  onPress: () => void;
+  /** Called when the button is pressed; flip `liked` in response. */
+  onClick?: () => void;
+  /**
+   * Old name for `onClick`; still works.
+   * @deprecated Use `onClick`.
+   */
+  onPress?: () => void;
   /** Bump to play the "failed" shake. */
   failed?: number;
+  /** Icon size in px. Default 26. */
   size?: number;
   /** Bump to play the particle trail without a press (e.g. after a double-tap). */
   celebrate?: number;
+  /** Accessible name. Default "Like" (state is read from aria-pressed). */
   label?: string;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** Heart that pops and throws a ring of particles when liked; shakes if the like failed. */
-export function LikeButton({ liked, onPress, failed = 0, size = 26, celebrate = 0, label = "Like" }: LikeButtonProps) {
+export function LikeButton({ liked, onClick, onPress: onPressDeprecated, failed = 0, size = 26, celebrate = 0, label = "Like", className }: LikeButtonProps) {
+  const onPress = onClick ?? onPressDeprecated ?? (() => {});
   const reduced = useReducedMotion();
   const [burst, setBurst] = useState(0);
   useEffect(() => {
     if (celebrate) setBurst(celebrate);
   }, [celebrate]);
   return (
-    <span className="lks-like">
+    <span className={cx("lks-like", className)}>
       <motion.span key={failed} animate={failed && !reduced ? { x: [0, -6, 6, -4, 4, 0] } : undefined} transition={{ duration: 0.4 }} style={{ display: "inline-grid" }}>
         <Pressable
           aria-label={label}
@@ -87,11 +100,15 @@ export interface MediaItem {
 }
 
 export interface MediaCarouselProps {
+  /** Photos or videos, swiped or stepped with the arrow keys. */
   items: MediaItem[];
   /** Double tap / double click with the position, in px, relative to the carousel. */
   onDoubleTap?: (x: number, y: number) => void;
+  /** Content laid over the media (e.g. the double-tap heart). */
   overlay?: ReactNode;
+  /** Accessible name of the carousel. Default "Post media". */
   label?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -123,7 +140,7 @@ export function MediaCarousel({ items, onDoubleTap, overlay, label = "Media", cl
     const rtl = getComputedStyle(el).direction === "rtl";
     const n = Math.min(items.length - 1, Math.max(0, i));
     programmatic.current = performance.now();
-    el.scrollTo({ left: (rtl ? -1 : 1) * n * el.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    el.scrollTo({ left: (rtl ? -1 : 1) * n * el.clientWidth, behavior: prefersReducedMotion() ? "auto" : "smooth" });
     setIndex(n);
   };
   const tap = (e: RPointerEvent<HTMLDivElement>) => {
@@ -189,8 +206,19 @@ export function MediaCarousel({ items, onDoubleTap, overlay, label = "Media", cl
   );
 }
 
+export interface PageDotsProps {
+  /** Number of pages. */
+  count: number;
+  /** Current page, from 0. */
+  index: number;
+  /** Extra class on the root element. */
+  className?: string;
+  /** Most dots before the outer ones shrink (iOS style). Default 5. */
+  max?: number;
+}
+
 /** iOS page dots. Long sets shrink the edge dots instead of overflowing. */
-export function PageDots({ count, index, className, max = 7 }: { count: number; index: number; className?: string; max?: number }) {
+export function PageDots({ count, index, className, max = 7 }: PageDotsProps) {
   const start = Math.max(0, Math.min(index - Math.floor(max / 2), count - max));
   const shown = Array.from({ length: Math.min(count, max) }, (_, k) => start + k);
   return (
@@ -236,21 +264,32 @@ export interface PostData {
 }
 
 export interface PostCardProps extends RichTextHandlers {
+  /** The post: author, media, caption, counts and your like/save state. */
   post: PostData;
+  /** Current time in ms, so previews and tests render the same every time (defaults to `Date.now()`). */
   now?: number;
+  /** BCP 47 locale for numbers, dates and plurals (defaults to the browser's). */
   locale?: string;
   /** Return a promise to get rollback-with-shake on failure. */
   onLikeChange?: (liked: boolean) => void | Promise<unknown>;
+  /** Called with the new saved state; return a promise to roll back on failure. */
   onSaveChange?: (saved: boolean) => void | Promise<unknown>;
+  /** Called by the comment button and the "View all comments" link. */
   onComment?: () => void;
+  /** Called by the share button. */
   onShare?: () => void;
+  /** Called by the ⋯ button. */
   onMore?: () => void;
+  /** Called when the author's name or avatar is pressed. */
   onAuthor?: () => void;
+  /** Called when the like count is pressed (show who liked it). */
   onLikes?: () => void;
   /** Element that saved posts fly to (the profile tab, a Saved button). */
   saveTarget?: () => Element | null;
   /** Feed position for aria-posinset in a feed. */
   position?: { index: number; total: number };
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
@@ -258,7 +297,7 @@ export interface PostCardProps extends RichTextHandlers {
  * like (big heart where you tapped), action row, "Liked by", caption with more,
  * comment preview and time. Likes and saves are optimistic.
  */
-export function PostCard({ post, now, locale, onLikeChange, onSaveChange, onComment, onShare, onMore, onAuthor, onLikes, saveTarget, position, ...rich }: PostCardProps) {
+export function PostCard({ post, now, locale, onLikeChange, onSaveChange, onComment, onShare, onMore, onAuthor, onLikes, saveTarget, position, className, ...rich }: PostCardProps) {
   const headId = useId();
   const like = useOptimisticToggle(post.liked, post.likes, onLikeChange);
   const save = useOptimisticToggle(post.saved, 0, onSaveChange);
@@ -280,7 +319,7 @@ export function PostCard({ post, now, locale, onLikeChange, onSaveChange, onComm
   const a = post.author;
   const others = post.likedBy?.length ? like.count - 1 : 0;
   return (
-    <article className="lks-post" aria-labelledby={headId} aria-posinset={position ? position.index + 1 : undefined} aria-setsize={position?.total}>
+    <article className={cx("lks-post", className)} aria-labelledby={headId} aria-posinset={position ? position.index + 1 : undefined} aria-setsize={position?.total}>
       <header className="lks-post__head">
         <button type="button" className="lks-post__who" onClick={onAuthor} aria-label={`${a.name}${a.verified ? ", verified" : ""}, view profile`}>
           <Avatar person={a} size={34} ring={post.ring ?? "none"} />
@@ -310,7 +349,7 @@ export function PostCard({ post, now, locale, onLikeChange, onSaveChange, onComm
       ) : null}
 
       <div className="lks-post__actions">
-        <LikeButton liked={like.on} onPress={() => like.toggle()} failed={like.failed} celebrate={celebrate} />
+        <LikeButton liked={like.on} onClick={() => like.toggle()} failed={like.failed} celebrate={celebrate} />
         {onComment && (
           <Pressable aria-label={`Comment, ${fullCount(post.comments, "comment", "comments", locale)}`} onClick={onComment}>
             <Icon name="comment" size={25} />
@@ -388,15 +427,22 @@ export function PostCard({ post, now, locale, onLikeChange, onSaveChange, onComm
 export type Vote = "up" | "down" | null;
 
 export interface VoteControlProps {
+  /** Net score shown between the arrows (compact, read in full). */
   score: number;
+  /** Your vote: "up", "down" or null. */
   vote: Vote;
+  /** Called with the new vote (pressing the current one clears it). */
   onVote: (v: Vote) => void;
+  /** Arrows side by side or stacked. Default "horizontal". */
   orientation?: "horizontal" | "vertical";
+  /** BCP 47 locale for numbers, dates and plurals (defaults to the browser's). */
   locale?: string;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** Up/down vote pill (forums). Tapping your current vote clears it. */
-export function VoteControl({ score, vote, onVote, orientation = "horizontal", locale }: VoteControlProps) {
+export function VoteControl({ score, vote, onVote, orientation = "horizontal", locale, className }: VoteControlProps) {
   const reduced = useReducedMotion();
   const shown = score;
   const btn = (dir: "up" | "down") => {
@@ -417,7 +463,7 @@ export function VoteControl({ score, vote, onVote, orientation = "horizontal", l
     );
   };
   return (
-    <div className="lks-vote" data-orientation={orientation} data-vote={vote ?? undefined} role="group" aria-label="Votes">
+    <div className={cx("lks-vote", className)} data-orientation={orientation} data-vote={vote ?? undefined} role="group" aria-label="Votes">
       {btn("up")}
       <RollingCount className="lks-vote__n" value={shown} locale={locale} label={fullCount(shown, "point", "points", locale)} />
       {btn("down")}
@@ -446,12 +492,22 @@ export const defaultReactions: Reaction[] = [
 ];
 
 export interface ReactionButtonProps {
+  /** Chosen reaction id, or null for none. */
   value: string | null;
-  onChange: (id: string | null) => void;
+  /** Called with the chosen reaction id, or null when the reaction is removed. */
+  onValueChange?: (id: string | null) => void;
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
+  onChange?: (id: string | null) => void;
+  /** Reactions offered in the picker. Default `defaultReactions`. */
   reactions?: Reaction[];
   /** Content of the button when nothing is chosen. */
   idleIcon?: IconName;
+  /** Accessible name and text when nothing is chosen. Default "React". */
   idleLabel?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -463,7 +519,8 @@ const SLOT = 46;
  * a springy trail and the hovered glyph grows — then lift to choose. Sliding far
  * off the bar cancels. Keyboard: arrows, Enter, Esc.
  */
-export function ReactionButton({ value, onChange, reactions = defaultReactions, idleIcon = "heart", idleLabel = "React", className }: ReactionButtonProps) {
+export function ReactionButton({ value, onValueChange, onChange: onChangeDeprecated, reactions = defaultReactions, idleIcon = "heart", idleLabel = "React", className }: ReactionButtonProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const reduced = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [hi, setHi] = useState(-1);

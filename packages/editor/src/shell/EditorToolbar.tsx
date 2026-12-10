@@ -7,27 +7,34 @@ export type EditorCommand =
   | "insert.comment" | "collaborate" | "panel.format" | "panel.document" | "format.painter" | "edit.undo" | "edit.redo";
 
 export interface EditorToolbarProps {
+  /** Called with the command id of the button pressed ("bold", "undo"…). */
   onCommand: (cmd: string) => void;
   /** Which right-side panel is open. */
   panel?: "format" | "document" | null;
+  /** Format painter is armed (button shown pressed). */
   formatPainter?: boolean;
+  /** Undo is available. Default true. */
   canUndo?: boolean;
+  /** Redo is available. Default true. */
   canRedo?: boolean;
   /** Menus for the buttons that open one (Insert, Shape, Media, View, Zoom). */
   menus?: Partial<Record<"view" | "zoom" | "insert" | "shape" | "media" | "chart", MenuEntry[]>>;
+  /** "labels" (icon over text) or "compact" (icons only). Default "labels". */
   variant?: "labels" | "compact";
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
  * The Pages toolbar: view and zoom on the left, insert tools in the middle,
  * collaboration and the Format / Document panel toggles on the right.
  */
-export function EditorToolbar({ onCommand, panel = "format", formatPainter, canUndo = true, canRedo = true, menus = {}, variant = "labels" }: EditorToolbarProps) {
+export function EditorToolbar({ onCommand, panel = "format", formatPainter, canUndo = true, canRedo = true, menus = {}, variant = "labels", className }: EditorToolbarProps) {
   const withMenu = (key: keyof NonNullable<EditorToolbarProps["menus"]>, btn: ReactElement) =>
     menus[key] ? <DropdownMenu items={menus[key]!}>{btn}</DropdownMenu> : btn;
 
   return (
-    <Toolbar aria-label="Document toolbar" variant={variant}>
+    <Toolbar className={className} aria-label="Document toolbar" variant={variant}>
       <ToolbarGroup label="View">
         {withMenu("view", <ToolbarButton icon={<Icons.view />} label="View" hasMenu={!!menus.view} onClick={() => !menus.view && onCommand("view.menu")} />)}
         {withMenu("zoom", <ToolbarButton icon={<Icons.zoom />} label="Zoom" hasMenu={!!menus.zoom} onClick={() => !menus.zoom && onCommand("zoom.menu")} />)}

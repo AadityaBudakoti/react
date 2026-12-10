@@ -5,13 +5,13 @@
   margin-bottom: 14px;
   padding: 0 10px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--lk-radius-xs);
   background: var(--lk-fill);
   color: var(--lk-text);
   font: inherit;
   font-size: 14px;
 }
-.lk-shortcuts__search:focus { outline: 3px solid var(--lk-focus); outline-offset: 0; }
+.lk-shortcuts__search:focus { outline: var(--lk-focus-width) solid var(--lk-focus); outline-offset: 0; }
 .lk-shortcuts__cols { columns: 2 240px; column-gap: 28px; }
 .lk-shortcuts__cols section { break-inside: avoid; margin-bottom: 18px; }
 .lk-shortcuts__cols h3 { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--lk-text-secondary); text-transform: uppercase; letter-spacing: 0.04em; }

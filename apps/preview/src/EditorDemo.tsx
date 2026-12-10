@@ -455,9 +455,9 @@ export function EditorDemo() {
                   </InspectorSection>
                   <InspectorSection title="Indents">
                     <div className="ed-row">
-                      <NumberField label="First" value={0} onValueChange={() => {}} unit="cm" step={0.1} min={0} max={10} size={3} />
-                      <NumberField label="Left" value={0} onValueChange={() => {}} unit="cm" step={0.1} min={0} max={10} size={3} />
-                      <NumberField label="Right" value={0} onValueChange={() => {}} unit="cm" step={0.1} min={0} max={10} size={3} />
+                      <NumberField label="First" value={0} onValueChange={() => {}} unit="cm" step={0.1} min={0} max={10} width={3} />
+                      <NumberField label="Left" value={0} onValueChange={() => {}} unit="cm" step={0.1} min={0} max={10} width={3} />
+                      <NumberField label="Right" value={0} onValueChange={() => {}} unit="cm" step={0.1} min={0} max={10} width={3} />
                     </div>
                   </InspectorSection>
                 </>
@@ -506,7 +506,7 @@ export function EditorDemo() {
               <InspectorSection title="Document Margins">
                 <div className="ed-grid2">
                   {(["top", "bottom", "left", "right"] as const).map((k) => (
-                    <NumberField key={k} label={k[0]!.toUpperCase() + k.slice(1)} value={margins[k]} onValueChange={(v) => setMargins((m) => ({ ...m, [k]: v }))} unit="cm" min={0} max={10} step={0.1} size={3} />
+                    <NumberField key={k} label={k[0]!.toUpperCase() + k.slice(1)} value={margins[k]} onValueChange={(v) => setMargins((m) => ({ ...m, [k]: v }))} unit="cm" min={0} max={10} step={0.1} width={3} />
                   ))}
                 </div>
               </InspectorSection>
@@ -536,7 +536,7 @@ export function EditorDemo() {
         <button type="button" className="lk-iconbtn" aria-label="Add link" onClick={() => command("insert.link")}><Icons.link /></button>
         <button type="button" className="lk-iconbtn" aria-label="Add comment" onClick={() => command("insert.comment")}><Icons.comment /></button>
       </FloatingToolbar>
-      <SlashMenu open={!!slash} rect={slash?.rect ?? null} query={slash?.query ?? ""} items={SLASH_ITEMS} onSelect={applySlash} onClose={() => setSlash(null)} />
+      <SlashMenu open={!!slash} rect={slash?.rect ?? null} query={slash?.query ?? ""} items={SLASH_ITEMS} onSelect={applySlash} onOpenChange={() => setSlash(null)} />
       <ShortcutSheet open={shortcuts} onOpenChange={setShortcuts} groups={defaultShortcutGroups} />
     </TooltipProvider>
   );

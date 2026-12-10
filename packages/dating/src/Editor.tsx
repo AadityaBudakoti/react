@@ -9,15 +9,24 @@ import "./editor.css";
 /* ================================================================== photo grid */
 
 export interface PhotoGridProps {
+  /** Your photos in order (the first is the main one). */
   photos: DatingPhoto[];
-  onChange: (photos: DatingPhoto[]) => void;
+  /** Called with the updated photo list after an add, remove or reorder. */
+  onPhotosChange?: (photos: DatingPhoto[]) => void;
+  /**
+   * Old name for `onPhotosChange`; still works.
+   * @deprecated Use `onPhotosChange`.
+   */
+  onChange?: (photos: DatingPhoto[]) => void;
   /** A file was picked for an empty slot. */
   onAdd?: (file: File) => void;
   /** Total slots (default 6). */
   slots?: number;
   /** Fewest photos allowed; Remove is unavailable (and says why) at this count. */
   min?: number;
+  /** Render inside the nearest `[data-lks-bounds]` frame (a phone mock-up, a panel) instead of over the whole viewport. */
   contained?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -34,7 +43,8 @@ const move = <T,>(a: T[], from: number, to: number) => {
  * which works with any input. Empty slots open the file picker. Each move is
  * announced (“Moved to position 2 of 4”).
  */
-export function PhotoGrid({ photos, onChange, onAdd, slots = 6, min = 2, contained, className }: PhotoGridProps) {
+export function PhotoGrid({ photos, onPhotosChange, onChange: onChangeDeprecated, onAdd, slots = 6, min = 2, contained, className }: PhotoGridProps) {
+  const onChange = onPhotosChange ?? onChangeDeprecated ?? (() => {});
   const [menu, setMenu] = useState<number | null>(null);
   const dragged = useRef(false);
   const [said, setSaid] = useState("");
@@ -195,11 +205,22 @@ export function PhotoGrid({ photos, onChange, onAdd, slots = 6, min = 2, contain
 export interface PromptEditorProps {
   /** Questions to choose from. */
   questions: string[];
+  /** Your prompts and answers (controlled). */
   value: DatingPrompt[];
-  onChange: (v: DatingPrompt[]) => void;
+  /** Called with the updated list of prompts. */
+  onValueChange?: (v: DatingPrompt[]) => void;
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
+  onChange?: (v: DatingPrompt[]) => void;
+  /** Most prompts. Default 3. */
   max?: number;
+  /** Longest answer in characters. Default 150. */
   maxAnswer?: number;
+  /** Render inside the nearest `[data-lks-bounds]` frame (a phone mock-up, a panel) instead of over the whole viewport. */
   contained?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -208,7 +229,8 @@ export interface PromptEditorProps {
  * Edit and Remove; “Add a prompt” opens a sheet: choose a question, then write the
  * answer with a counter. Questions already used aren't offered again.
  */
-export function PromptEditor({ questions, value, onChange, max = 3, maxAnswer = 150, contained, className }: PromptEditorProps) {
+export function PromptEditor({ questions, value, onValueChange, onChange: onChangeDeprecated, max = 3, maxAnswer = 150, contained, className }: PromptEditorProps) {
+  const onChange = onValueChange ?? onChangeDeprecated ?? (() => {});
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<DatingPrompt | null>(null);
   const [q, setQ] = useState<string | null>(null);
@@ -342,10 +364,13 @@ export function PromptEditor({ questions, value, onChange, max = 3, maxAnswer = 
 /* ================================================================== completeness */
 
 export interface CompletenessRingProps {
+  /** Profile completeness, 0–100. */
   value: number;
   /** The single most useful next step ("Add a voice intro"). */
   next?: string;
+  /** Shows the next suggestion's button and is called by it. */
   onNext?: () => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 

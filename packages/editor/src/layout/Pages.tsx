@@ -17,10 +17,13 @@ const BREAK_LABEL: Record<BreakKind, string> = {
 };
 
 export interface BreakMarkerProps {
+  /** Page, section or column break. */
   kind: BreakKind;
+  /** Shows the selection outline. */
   selected?: boolean;
   /** Only visible when invisibles are shown (Pages' "Show Invisibles"). */
   showInvisibles?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -44,18 +47,27 @@ export function BreakMarker({ kind, selected, showInvisibles = true, className }
 /* ---------------- Header / footer ---------------- */
 
 export interface HeaderFooterBarProps {
+  /** Editing the header or the footer. */
   region: "header" | "footer";
+  /** Section number, from 1. */
   section?: number;
   /** "First Page", "Even Page", "Odd Page" — which variant is being edited. */
   variant?: string;
+  /** Different first page. */
   differentFirst: boolean;
+  /** Called with the new Different first page state. */
   onDifferentFirstChange: (v: boolean) => void;
+  /** Different odd and even pages. */
   differentOddEven: boolean;
+  /** Called with the new Different odd and even state. */
   onDifferentOddEvenChange: (v: boolean) => void;
   /** Same as previous section. Hidden for section 1. */
   linkToPrevious?: boolean;
+  /** Shows Link to previous (sections after the first) and is called with its state. */
   onLinkToPreviousChange?: (v: boolean) => void;
+  /** Called by Close (Esc): leave header/footer editing. */
   onClose: () => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -109,17 +121,21 @@ export function HeaderFooterBar({
 /* ---------------- Page thumbnails ---------------- */
 
 export interface PageThumbnailsProps {
+  /** Number of pages. */
   count: number;
   /** 0-based current page. */
   current: number;
+  /** Called with the page index clicked. */
   onSelect: (index: number) => void;
   /** Render a page's miniature (an image, or a scaled-down DOM). Default: a blank page. */
   renderPage?: (index: number) => ReactNode;
   /** width / height. Default A4 portrait. */
   aspect?: number;
+  /** Thumbnail width in px. */
   width?: number;
   /** Labels per page (section restarts, roman numerals). Default 1…n. */
   labels?: string[];
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -219,10 +235,13 @@ export interface OutlineItem {
 }
 
 export interface OutlinePaneProps {
+  /** Headings: id, text, level. */
   items: OutlineItem[];
   /** The heading the caret / viewport is in. */
   currentId: string | null;
+  /** Called with the heading id chosen. */
   onJump: (id: string) => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 

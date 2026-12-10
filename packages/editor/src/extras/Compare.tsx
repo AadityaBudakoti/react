@@ -7,11 +7,15 @@ import "./extras.css";
 export interface VersionCompareProps {
   /** Paragraph texts of the older version. */
   before: string[];
+  /** Lines of the newer version. */
   after: string[];
+  /** Heading of the older side. */
   beforeLabel?: string;
+  /** Heading of the newer side. */
   afterLabel?: string;
   /** Collapse runs of unchanged paragraphs longer than this. */
   context?: number;
+  /** Extra class on the root element. */
   className?: string;
 }
 

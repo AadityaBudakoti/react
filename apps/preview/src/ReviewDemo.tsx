@@ -905,7 +905,7 @@ export function ReviewDemo() {
             <div className="rv-find-slot">
               <FindReplaceBar
                 open={findOpen && interactive}
-                onClose={() => {
+                onOpenChange={() => {
                   setFindOpen(false);
                   canvasRef.current?.focus();
                 }}
@@ -1376,7 +1376,7 @@ export function ReviewDemo() {
                   crop={crop.rect}
                   imageWidth={fullW}
                   imageHeight={fullH}
-                  onChange={(rect) => setCrop({ id: b.id, rect })}
+                  onCropChange={(rect) => setCrop({ id: b.id, rect })}
                   onCancel={() => setCrop(null)}
                   onDone={() => {
                     const r = crop.rect;
@@ -1713,7 +1713,7 @@ function TableView({
           </tbody>
         </table>
         {sel && !mini && (
-          <ColumnResizer widths={widths} height={h} onChange={setWidths} onCommit={(w) => set(() => ({ widths: w }))} />
+          <ColumnResizer widths={widths} height={h} onWidthsChange={setWidths} onCommit={(w) => set(() => ({ widths: w }))} />
         )}
       </div>
     </div>

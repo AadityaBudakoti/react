@@ -1,19 +1,23 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-
-const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
+import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { cx, useReducedMotion } from "@lib/react";
+import { cx, useReducedMotion, useIsoLayoutEffect } from "@lib/react";
 import type { Rect } from "../floating/FloatingToolbar";
 import "./mobile.css";
+
+const useIso = useIsoLayoutEffect;
 
 export interface SelectionHandlesProps {
   /** Rect of the first and last character of the selection, in the overlay's space. */
   start: Rect | null;
+  /** Viewport rectangle of the selection's end, or null. */
   end: Rect | null;
   /** Called while dragging with the point (overlay space) the handle is at. */
   onDrag: (which: "start" | "end", point: { x: number; y: number }) => void;
+  /** Called when a handle is let go. */
   onDragEnd?: (which: "start" | "end") => void;
+  /** Any CSS colour for the handles. Defaults to the accent. */
   color?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -77,12 +81,15 @@ export interface EditMenuItem {
 }
 
 export interface EditMenuProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
   /** Selection bounds in the overlay's space. */
   rect: Rect | null;
+  /** Actions (Cut, Copy, Paste…), paged when they don't fit. */
   items: EditMenuItem[];
   /** Width of the overlay (to keep the menu on screen). */
   bounds?: { width: number };
+  /** Extra class on the root element. */
   className?: string;
 }
 

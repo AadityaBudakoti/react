@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import { AnchoredPopover } from "@lib/react";
+import { AnchoredPopover, cx } from "@lib/react";
 import "./floating.css";
 
 export interface Rect {
@@ -12,12 +12,16 @@ export interface Rect {
 export interface FloatingToolbarProps {
   /** Viewport rect of the selection (e.g. range.getBoundingClientRect()). null hides it. */
   rect: Rect | null;
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Toolbar buttons. */
   children: ReactNode;
   /** Keyboard shortcut that moves focus into the toolbar. Default Alt+F10 (Word/Docs convention). */
   focusShortcut?: { key: string; altKey?: boolean; shiftKey?: boolean };
   /** Esc inside the toolbar: return focus to the document. */
   onEscape?: () => void;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
@@ -25,7 +29,7 @@ export interface FloatingToolbarProps {
  * flips below the selection near the top of the screen, and hides when the selection
  * scrolls out of view.
  */
-export function FloatingToolbar({ rect, open, children, focusShortcut = { key: "F10", altKey: true }, onEscape }: FloatingToolbarProps) {
+export function FloatingToolbar({ rect, open, children, focusShortcut = { key: "F10", altKey: true }, onEscape, className }: FloatingToolbarProps) {
   const bar = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -43,7 +47,7 @@ export function FloatingToolbar({ rect, open, children, focusShortcut = { key: "
   const offscreen = !!rect && (rect.y + rect.height < 0 || rect.y > (typeof window !== "undefined" ? window.innerHeight : 0));
 
   return (
-    <AnchoredPopover rect={rect} open={open && !offscreen} side="top" label="Text formatting" className="lk-floating">
+    <AnchoredPopover rect={rect} open={open && !offscreen} side="top" label="Text formatting" className={cx("lk-floating", className)}>
       <div
         ref={bar}
         role="toolbar"

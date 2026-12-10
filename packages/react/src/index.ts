@@ -7,7 +7,7 @@ export { Button, ToggleButton } from "./button/Button";
 export type { ButtonProps, ButtonVariant, ButtonSize, ToggleButtonProps } from "./button/Button";
 export { useMagnetic } from "./magnetic";
 export type { MagneticOptions } from "./magnetic";
-export { useControllableState, useIsoLayoutEffect } from "./hooks";
+export { useControllableState, useIsoLayoutEffect, useNow, inertAttr } from "./hooks";
 export { cx } from "./utils";
 export { Tabs, TabList, Tab, TabPanel } from "./tabs/Tabs";
 export type { TabsProps, TabListProps, TabProps, TabPanelProps } from "./tabs/Tabs";
@@ -51,6 +51,12 @@ export type { BottomSheetProps } from "./sheet/BottomSheet";
 export { Reveal, Stagger } from "./motion/Reveal";
 export type { RevealProps, StaggerProps } from "./motion/Reveal";
 export { useViewTransition, useScrollSpy } from "./motion/transitions";
+// Props types added in 2.3 so every component has an exported XxxProps.
+export type { WebGLGateProps } from "./WebGLGate";
+export type { KbdProps } from "./primitives/shortcut";
+export type { AnchoredPopoverProps } from "./primitives/Popover";
+export type { TooltipProps, TooltipProviderProps } from "./primitives/Tooltip";
+export type { ToolbarGroupProps } from "./primitives/Toolbar";
 // Batch 2.1 (forms), 2.2 (app shell and data), 2.4 (motion and effects)
 export * from "./forms";
 export * from "./shell";

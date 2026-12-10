@@ -119,7 +119,7 @@ function Discover({ units }: { units: DistanceUnit }) {
               {changed > 0 && <span className="dt-dot" aria-hidden="true">{changed}</span>}
             </button>
           </div>
-          <ModeSwitch value={mode} onChange={setMode} className="dt-mode" />
+          <ModeSwitch value={mode} onValueChange={setMode} className="dt-mode" />
           <SwipeDeck
             className="dt-deck"
             deckRef={deck}
@@ -150,7 +150,7 @@ function Discover({ units }: { units: DistanceUnit }) {
           />
           <ActionRow
             className="dt-actions"
-            onLocked={(k) => toast({ title: k === "boost" ? "Boost is part of Plus. Be seen first for 30 minutes." : "Part of Plus" })}
+            onLockedPress={(k) => toast({ title: k === "boost" ? "Boost is part of Plus. Be seen first for 30 minutes." : "Part of Plus" })}
             actions={[
               { kind: "undo", onPress: undo, disabled: decided.length === 0, disabledReason: "nothing to undo" },
               { kind: "pass", onPress: () => deck.current?.swipe("pass"), disabled: !items.length },
@@ -165,11 +165,11 @@ function Discover({ units }: { units: DistanceUnit }) {
         open={sheet}
         onOpenChange={setSheet}
         value={filters}
-        onChange={setFilters}
+        onValueChange={setFilters}
         units={units}
         intentOptions={INTENTS}
         locked={["heightCm", "activeToday"]}
-        onLocked={(k) => toast({ title: `${k === "heightCm" ? "Height" : "Active today"} is a Plus filter` })}
+        onLockedPress={(k) => toast({ title: `${k === "heightCm" ? "Height" : "Active today"} is a Plus filter` })}
         resultCount={pool.length}
         contained
       />
@@ -234,7 +234,7 @@ function Gallery({ units, voice }: { units: DistanceUnit; voice: string }) {
       <div className="sd-card">
         <h3>InterestChips (pick up to 5)</h3>
         <p>Real checkboxes. At the limit, the rest dim and say why when tapped. Same piece for any tag set (desires, tribes, kinks) with your own labels.</p>
-        <InterestChips label="Things you enjoy" options={PICKS} value={picked} onChange={setPicked} max={5} highlight={["g"]} />
+        <InterestChips label="Things you enjoy" options={PICKS} value={picked} onValueChange={setPicked} max={5} highlight={["g"]} />
       </div>
       <div className="sd-card">
         <h3>Single choice as chips</h3>
@@ -282,7 +282,7 @@ function Gallery({ units, voice }: { units: DistanceUnit; voice: string }) {
         <p className="dt-onphoto">Frosted discs over a photo; Like is biggest. Arrow keys move along the row; one Tab stop.</p>
         <ActionRow
           variant="float"
-          onLocked={() => toast({ title: "Needs a plan" })}
+          onLockedPress={() => toast({ title: "Needs a plan" })}
           actions={[
             { kind: "pass", onPress: () => toast({ title: "Pass" }) },
             { kind: "rose", onPress: () => toast({ title: "Rose" }), remaining: 1 },

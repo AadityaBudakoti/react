@@ -114,3 +114,8 @@ export { BookmarksDialog, CrossReferenceDialog, checkBookmarkName } from "./extr
 export type { Bookmark, BookmarksDialogProps, RefTarget, RefTargetKind, RefFormat, CrossReferenceDialogProps } from "./extras/Bookmarks";
 export { AutocorrectSettings, AutocorrectUndo } from "./extras/Autocorrect";
 export type { AutocorrectRule, AutocorrectSettingsValue, AutocorrectSettingsProps, AutocorrectUndoProps } from "./extras/Autocorrect";
+// Props types added in 2.3 so every component has an exported XxxProps.
+export type { SaveStatusProps, AvatarStackProps, AvatarProps } from "./title-bar/TitleBar";
+export type { InspectorRowProps } from "./inspector/Inspector";
+export type { ParagraphStylePickerProps, ParagraphStyleListProps, AlignmentControlProps, ListStylePickerProps, SpacingControlProps } from "./paragraph/Paragraph";
+export type { KeyboardToolbarButtonProps } from "./mobile/Keyboard";

@@ -12,12 +12,17 @@ export type ConnectionState =
   | { status: "conflict"; who?: string };
 
 export interface ConnectionBannerProps {
+  /** "offline", "reconnecting", "conflict" or "restored". */
   state: ConnectionState;
+  /** Called when the user presses Try again; show the button only when you pass it. */
   onRetry?: () => void;
   /** Conflict: keep both versions (yours is saved as a copy), or take theirs. */
   onKeepMine?: () => void;
+  /** Conflict: shows Use theirs and is called by it. */
   onUseTheirs?: () => void;
+  /** Conflict: shows Review and is called by it. */
   onReview?: () => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 

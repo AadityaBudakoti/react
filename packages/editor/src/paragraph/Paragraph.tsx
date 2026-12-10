@@ -28,11 +28,15 @@ export const defaultParagraphStyles: ParagraphStyleDef[] = [
 export interface ParagraphStylePickerProps {
   /** null = selection spans several styles. */
   value: string | null;
+  /** Called with the new value. */
   onValueChange: (id: string) => void;
+  /** Styles to list (Title, Heading 1, Body…), each drawn in its own style. */
   styles?: ParagraphStyleDef[];
   /** The current paragraph differs from its style (Pages shows "Update"). */
   modified?: boolean;
+  /** Adds "Update to match selection" and is called by it. */
   onUpdateStyle?: () => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -76,7 +80,9 @@ export function ParagraphStylePicker({ value, onValueChange, styles = defaultPar
 }
 
 /** Gallery version (for an Inspector): live previews in a scrolling list. */
-export function ParagraphStyleList({ value, onValueChange, styles = defaultParagraphStyles }: Omit<ParagraphStylePickerProps, "modified" | "onUpdateStyle">) {
+export type ParagraphStyleListProps = Omit<ParagraphStylePickerProps, "modified" | "onUpdateStyle">;
+
+export function ParagraphStyleList({ value, onValueChange, styles = defaultParagraphStyles }: ParagraphStyleListProps) {
   return (
     <div className="lk-pstyle-list" role="radiogroup" aria-label="Paragraph styles">
       {styles.map((s) => (
@@ -100,9 +106,18 @@ export function ParagraphStyleList({ value, onValueChange, styles = defaultParag
 
 export type Alignment = "left" | "center" | "right" | "justify";
 
-export function AlignmentControl({ value, onValueChange }: { value: Alignment; onValueChange: (a: Alignment) => void }) {
+export interface AlignmentControlProps {
+  /** Current alignment. */
+  value: Alignment;
+  /** Called with the new value. */
+  onValueChange: (a: Alignment) => void;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
+export function AlignmentControl({ value, onValueChange, className }: AlignmentControlProps) {
   return (
-    <SegmentedControl
+    <SegmentedControl className={className}
       aria-label="Alignment"
       iconOnly
       size="sm"
@@ -134,20 +149,28 @@ const LISTS: Array<{ id: ListStyle; name: string; marks: [string, string, string
 ];
 
 export interface ListStylePickerProps {
+  /** Current list style (none, bullet, numbered…). */
   value: ListStyle;
+  /** Called with the new value. */
   onValueChange: (v: ListStyle) => void;
+  /** Called by Indent. */
   onIndent?: () => void;
+  /** Called by Outdent. */
   onOutdent?: () => void;
+  /** Indent is available. Default true. */
   canIndent?: boolean;
+  /** Outdent is available. Default true. */
   canOutdent?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** Bullets & lists: thumbnail grid plus indent/outdent. */
-export function ListStylePicker({ value, onValueChange, onIndent, onOutdent, canIndent = true, canOutdent = true }: ListStylePickerProps) {
+export function ListStylePicker({ value, onValueChange, onIndent, onOutdent, canIndent = true, canOutdent = true, className }: ListStylePickerProps) {
   const [open, setOpen] = useState(false);
   const current = LISTS.find((l) => l.id === value)!;
   return (
-    <div className="lk-lists">
+    <div className={cx("lk-lists", className)}>
       <Popover
         open={open}
         onOpenChange={setOpen}
@@ -211,11 +234,20 @@ export interface SpacingValue {
   after: number;
 }
 
-export function SpacingControl({ value, onValueChange }: { value: SpacingValue; onValueChange: (v: SpacingValue) => void }) {
+export interface SpacingControlProps {
+  /** Line spacing and space before/after. */
+  value: SpacingValue;
+  /** Called with the new value. */
+  onValueChange: (v: SpacingValue) => void;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
+export function SpacingControl({ value, onValueChange, className }: SpacingControlProps) {
   const set = (patch: Partial<SpacingValue>) => onValueChange({ ...value, ...patch });
   const isPt = value.mode !== "lines";
   return (
-    <div className="lk-spacing">
+    <div className={cx("lk-spacing", className)}>
       <div className="lk-spacing__line">
         <DropdownMenu
           items={[
@@ -234,11 +266,11 @@ export function SpacingControl({ value, onValueChange }: { value: SpacingValue; 
             <Icons.chevronDown className="lk-popup__chev" />
           </button>
         </DropdownMenu>
-        <NumberField aria-label="Line spacing" value={value.line} onValueChange={(line) => set({ line })} min={isPt ? 1 : 0.5} max={isPt ? 1000 : 10} step={isPt ? 1 : 0.05} unit={isPt ? "pt" : "×"} size={3} />
+        <NumberField aria-label="Line spacing" value={value.line} onValueChange={(line) => set({ line })} min={isPt ? 1 : 0.5} max={isPt ? 1000 : 10} step={isPt ? 1 : 0.05} unit={isPt ? "pt" : "×"} width={3} />
       </div>
       <div className="lk-spacing__pair">
-        <NumberField label="Before" value={value.before} onValueChange={(before) => set({ before })} min={0} max={1000} step={1} unit="pt" size={3} />
-        <NumberField label="After" value={value.after} onValueChange={(after) => set({ after })} min={0} max={1000} step={1} unit="pt" size={3} />
+        <NumberField label="Before" value={value.before} onValueChange={(before) => set({ before })} min={0} max={1000} step={1} unit="pt" width={3} />
+        <NumberField label="After" value={value.after} onValueChange={(after) => set({ after })} min={0} max={1000} step={1} unit="pt" width={3} />
       </div>
     </div>
   );

@@ -19,18 +19,26 @@ import "./profile.css";
 export type FollowState = "none" | "following" | "requested" | "followsYou";
 
 export interface FollowButtonProps {
+  /** Follow state: "none", "following", "requested" or "followsYou". */
   state: FollowState;
   /** Called with the next state. */
-  onChange: (next: FollowState) => void;
+  onStateChange?: (next: FollowState) => void;
+  /**
+   * Old name for `onStateChange`; still works.
+   * @deprecated Use `onStateChange`.
+   */
+  onChange?: (next: FollowState) => void;
   /** Private account: following sends a request instead. */
   privateAccount?: boolean;
   /** Called instead of unfollowing straight away (show an action sheet, then call onChange("none")). */
   onUnfollowRequest?: () => void;
   /** Whose account, for the spoken label. */
   name: string;
+  /** "sm" in lists, "md" in headers. Default "md". */
   size?: "sm" | "md";
   /** Stretch to fill (profile header). */
   block?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -40,7 +48,8 @@ const followText: Record<FollowState, string> = { none: "Follow", followsYou: "F
  * Follow ⇄ Following ⇄ Requested. The pill morphs colour and width with a spring;
  * the label cross-fades. Unfollow can be routed through a confirmation.
  */
-export function FollowButton({ state, onChange, privateAccount, onUnfollowRequest, name, size = "md", block, className }: FollowButtonProps) {
+export function FollowButton({ state, onStateChange, onChange: onChangeDeprecated, privateAccount, onUnfollowRequest, name, size = "md", block, className }: FollowButtonProps) {
+  const onChange = onStateChange ?? onChangeDeprecated ?? (() => {});
   const reduced = useReducedMotion();
   const primary = state === "none" || state === "followsYou";
   const label = state === "following" ? `Following ${name}. Unfollow` : state === "requested" ? `Requested, ${name}. Cancel follow request` : `${followText[state]} ${name}`;
@@ -99,28 +108,38 @@ export interface ProfileStat {
 }
 
 export interface ProfileHeaderProps {
+  /** Whose profile. */
   person: SocialPerson;
+  /** Story ring on the avatar. */
   ring?: RingState;
+  /** Small line under the name ("Photographer"). */
   category?: string;
+  /** Bio text; #tags and @mentions become links, long text gets "more". */
   bio?: string;
+  /** One website link under the bio. */
   link?: { label: string; href: string };
+  /** Counts row (posts, followers, following); each can be pressable. */
   stats: ProfileStat[];
   /** "Followed by a, b and 12 others". */
   mutuals?: { people: SocialPerson[]; total: number };
   /** Buttons under the bio (Follow, Message, …). */
   actions?: ReactNode;
+  /** Called when the avatar is pressed (open their story). */
   onAvatar?: () => void;
+  /** BCP 47 locale for numbers, dates and plurals (defaults to the browser's). */
   locale?: string;
   /** Visible heading level for the name. Default 2. */
   headingLevel?: 1 | 2 | 3;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** Avatar + stats row, name, category, bio, link, mutual followers, action buttons. */
-export function ProfileHeader({ person, ring = "none", category, bio, link, stats, mutuals, actions, onAvatar, locale, headingLevel = 2 }: ProfileHeaderProps) {
+export function ProfileHeader({ person, ring = "none", category, bio, link, stats, mutuals, actions, onAvatar, locale, headingLevel = 2, className }: ProfileHeaderProps) {
   const H = `h${headingLevel}` as "h2";
   const id = useId();
   return (
-    <section className="lks-profile" aria-labelledby={id}>
+    <section className={cx("lks-profile", className)} aria-labelledby={id}>
       <div className="lks-profile__top">
         {onAvatar ? (
           <button type="button" className="lks-profile__av" onClick={onAvatar} aria-label={ring !== "none" && ring !== "seen" ? `${person.name}, view story` : `${person.name}, profile photo`}>
@@ -189,11 +208,26 @@ export function ProfileHeader({ person, ring = "none", category, bio, link, stat
   );
 }
 
+export interface PillButtonProps {
+  /** Button text. */
+  children?: ReactNode;
+  /** Called when pressed. */
+  onClick?: () => void;
+  /** Icon-only pill: the icon name (pass `label` as its accessible name). */
+  icon?: IconName;
+  /** Accessible name for an icon-only pill. */
+  label?: string;
+  /** Stretch to fill the row. */
+  block?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
 /** Secondary grey pill used beside Follow ("Message", "Edit profile"). */
-export function PillButton({ children, onClick, icon, label, block }: { children?: ReactNode; onClick?: () => void; icon?: IconName; label?: string; block?: boolean }) {
+export function PillButton({ children, onClick, icon, label, block, className }: PillButtonProps) {
   const reduced = useReducedMotion();
   return (
-    <motion.button type="button" className="lks-pill" data-block={block || undefined} data-icon-only={!children || undefined} aria-label={label} onClick={onClick} whileTap={reduced ? undefined : { scale: 0.95 }} transition={{ type: "spring", stiffness: 600, damping: 30 }}>
+    <motion.button type="button" className={cx("lks-pill", className)} data-block={block || undefined} data-icon-only={!children || undefined} aria-label={label} onClick={onClick} whileTap={reduced ? undefined : { scale: 0.95 }} transition={{ type: "spring", stiffness: 600, damping: 30 }}>
       {icon && <Icon name={icon} size={16} strokeWidth={2.2} />}
       {children}
     </motion.button>
@@ -211,19 +245,26 @@ export interface Suggestion {
 }
 
 export interface PeopleSuggestionsProps {
+  /** Heading. Default "Suggested for you". */
   title?: string;
+  /** People to suggest, each with a reason ("Followed by robin"). */
   people: Suggestion[];
+  /** Called with the person's id and their new follow state. */
   onFollowChange: (id: string, next: FollowState) => void;
+  /** Called when the user dismisses it. */
   onDismiss: (id: string) => void;
+  /** Shows "See all" and is called by it. */
   onSeeAll?: () => void;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /** "Suggested for you": a horizontal row of cards; dismissed cards collapse and the rest slide in. */
-export function PeopleSuggestions({ title = "Suggested for you", people, onFollowChange, onDismiss, onSeeAll }: PeopleSuggestionsProps) {
+export function PeopleSuggestions({ title = "Suggested for you", people, onFollowChange, onDismiss, onSeeAll, className }: PeopleSuggestionsProps) {
   const reduced = useReducedMotion();
   const id = useId();
   return (
-    <section className="lks-sugg" aria-labelledby={id}>
+    <section className={cx("lks-sugg", className)} aria-labelledby={id}>
       <div className="lks-sugg__head">
         <h2 id={id}>{title}</h2>
         {onSeeAll && (
@@ -251,7 +292,7 @@ export function PeopleSuggestions({ title = "Suggested for you", people, onFollo
                 {s.person.verified && <VerifiedBadge size={12} />}
               </p>
               <p className="lks-sugg__why">{s.reason}</p>
-              <FollowButton size="sm" block name={s.person.name} state={s.state} onChange={(n) => onFollowChange(s.person.id, n)} />
+              <FollowButton size="sm" block name={s.person.name} state={s.state} onStateChange={(n) => onFollowChange(s.person.id, n)} />
             </motion.li>
           ))}
         </AnimatePresence>
@@ -290,14 +331,22 @@ export interface NotificationGroup {
 }
 
 export interface NotificationsListProps {
+  /** Notifications grouped by time ("Today", "This week"). */
   groups: NotificationGroup[];
+  /** Current time in ms, so previews and tests render the same every time (defaults to `Date.now()`). */
   now?: number;
+  /** BCP 47 locale for numbers, dates and plurals (defaults to the browser's). */
   locale?: string;
+  /** Called when a notification row is pressed. */
   onOpen?: (n: NotificationItem) => void;
+  /** Called when a Follow back button changes state. */
   onFollowChange?: (n: NotificationItem, next: FollowState) => void;
+  /** Called when a follow request is confirmed (true) or deleted (false). */
   onRequest?: (n: NotificationItem, accept: boolean) => void;
   /** Level for the group headings ("Today", "This week"). Default 2. */
   headingLevel?: 2 | 3 | 4;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 const verb: Record<NotificationKind, string> = {
@@ -318,11 +367,11 @@ const kindIcon: Partial<Record<NotificationKind, { name: IconName; bg: string }>
 };
 
 /** Activity list grouped by time, with merged actors ("Ira, Theo and 23 others"). */
-export function NotificationsList({ groups, now, locale, onOpen, onFollowChange, onRequest, headingLevel = 2 }: NotificationsListProps) {
+export function NotificationsList({ groups, now, locale, onOpen, onFollowChange, onRequest, headingLevel = 2, className }: NotificationsListProps) {
   const t = now ?? Date.now();
   const H = `h${headingLevel}` as "h2";
   return (
-    <div className="lks-notifs">
+    <div className={cx("lks-notifs", className)}>
       {groups
         .filter((g) => g.items.length)
         .map((g) => (
@@ -364,7 +413,7 @@ export function NotificationsList({ groups, now, locale, onOpen, onFollowChange,
                       </span>
                     </button>
                     {n.kind === "follow" && n.followState && onFollowChange && (
-                      <FollowButton size="sm" name={n.actors[0]!.name} state={n.followState} onChange={(s) => onFollowChange(n, s)} />
+                      <FollowButton size="sm" name={n.actors[0]!.name} state={n.followState} onStateChange={(s) => onFollowChange(n, s)} />
                     )}
                     {n.kind === "request" && onRequest && (
                       <span className="lks-notif__req">
@@ -397,10 +446,25 @@ export interface GridItem {
   pinned?: boolean;
 }
 
+export interface MediaGridProps {
+  /** Thumbnails, in order. */
+  items: GridItem[];
+  /** Called when a tile is pressed. */
+  onOpen?: (it: GridItem) => void;
+  /** Use 4:5 tiles instead of squares. */
+  tall?: boolean;
+  /** BCP 47 locale for numbers, dates and plurals (defaults to the browser's). */
+  locale?: string;
+  /** Accessible name of the grid. Default "Posts". */
+  label?: string;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
 /** Three-column profile grid (square, or 3:4 for reels). Lazy images, kind icons, pinned marker. */
-export function MediaGrid({ items, onOpen, tall, locale, label = "Posts" }: { items: GridItem[]; onOpen?: (it: GridItem) => void; tall?: boolean; locale?: string; label?: string }) {
+export function MediaGrid({ items, onOpen, tall, locale, label = "Posts", className }: MediaGridProps) {
   return (
-    <ul className="lks-grid" data-tall={tall || undefined} aria-label={label}>
+    <ul className={cx("lks-grid", className)} data-tall={tall || undefined} aria-label={label}>
       {items.map((it) => (
         <li key={it.id}>
           <button type="button" className="lks-grid__cell" style={{ background: it.background }} onClick={() => onOpen?.(it)} aria-label={`${it.alt}${it.kind === "video" ? ", video" : it.kind === "carousel" ? ", several photos" : ""}${it.pinned ? ", pinned" : ""}${it.views != null ? `, ${fullCount(it.views, "view", "views", locale)}` : ""}`}>

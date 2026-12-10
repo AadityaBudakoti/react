@@ -26,15 +26,26 @@ export interface CartLine {
 }
 
 export interface CartLineItemProps {
+  /** The bag line: product, quantity, size/colour, prices. */
   line: CartLine;
+  /** Called with the new value. */
+  onQuantityChange?: (q: number) => void;
+  /**
+   * Old name for `onQuantityChange`; still works.
+   * @deprecated Use `onQuantityChange`.
+   */
   onQtyChange?: (q: number) => void;
+  /** Called by Remove (button or swipe); offer Undo. */
   onRemove: () => void;
+  /** Shows Save for later and is called by it. */
   onSaveForLater?: () => void;
   /** Saved-for-later list: shows "Move to bag" instead of the stepper. */
   saved?: boolean;
+  /** For a saved item: shows Move to bag and is called by it. */
   onMoveToCart?: () => void;
   /** Swipe left to reveal actions; a long swipe removes. Default true. */
   swipe?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -45,7 +56,8 @@ const ACTION_W = 88;
  * for later, Remove). Swipe left to reveal Save / Delete, or swipe all the way to
  * delete; the parent shows "Undo". Every swipe action is also a visible button.
  */
-export function CartLineItem({ line, onQtyChange, onRemove, onSaveForLater, saved, onMoveToCart, swipe = true, className }: CartLineItemProps) {
+export function CartLineItem({ line, onQuantityChange, onQtyChange: onQtyChangeDeprecated, onRemove, onSaveForLater, saved, onMoveToCart, swipe = true, className }: CartLineItemProps) {
+  const onQtyChange = onQuantityChange ?? onQtyChangeDeprecated;
   const reduced = useReducedMotion();
   const shop = useShop(line.product.price.currency);
   const x = useMotionValue(0);
@@ -153,7 +165,7 @@ export function CartLineItem({ line, onQtyChange, onRemove, onSaveForLater, save
             ) : (
               onQtyChange &&
               !line.unavailable && (
-                <AddButton quantity={line.qty} onQuantityChange={(q) => (q === 0 ? onRemove() : onQtyChange(q))} name={p.title} max={Math.min(p.maxQty ?? 10, p.stock ?? 10)} size="sm" variant="filled" />
+                <AddButton value={line.qty} onValueChange={(q) => (q === 0 ? onRemove() : onQtyChange(q))} name={p.title} max={Math.min(p.maxQty ?? 10, p.stock ?? 10)} size="sm" variant="filled" />
               )
             )}
             {onSaveForLater && !saved && (
@@ -174,8 +186,11 @@ export function CartLineItem({ line, onQtyChange, onRemove, onSaveForLater, save
 /* ================================================================== free delivery */
 
 export interface FreeDeliveryProgressProps {
+  /** Current bag subtotal. */
   subtotal: Money;
+  /** Subtotal that unlocks free delivery. */
   threshold: Money;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -212,14 +227,19 @@ export interface SummaryLine {
 }
 
 export interface OrderSummaryProps {
+  /** Rows: label, amount, and optional discount/free/info flags. */
   lines: SummaryLine[];
+  /** Total to pay. */
   total: Money;
+  /** Label of the total row. Default "Total". */
   totalLabel?: string;
   /** "You save ₹540 on this order". */
   savings?: Money;
   /** Under the total ("Inclusive of all taxes"). Defaults to the market's tax note. */
   note?: ReactNode;
+  /** Heading. Default "Price details". */
   title?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -260,11 +280,15 @@ export function OrderSummary({ lines, total, totalLabel = "Total", savings, note
 /* ================================================================== coupon input */
 
 export interface CouponInputProps {
+  /** Called with the trimmed code. */
   onApply: (code: string) => void;
   /** Result of the last attempt. */
   status?: { ok: boolean; message: string } | null;
+  /** Shows progress on Apply. */
   applying?: boolean;
+  /** Shows a View coupons link and is called by it. */
   onBrowse?: () => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -318,10 +342,13 @@ export function CouponInput({ onApply, status, applying, onBrowse, className }: 
 /* ================================================================== steps */
 
 export interface CheckoutStepsProps {
+  /** Step names, in order. */
   steps: string[];
+  /** Index of the current step, from 0. */
   current: number;
   /** Go back to a completed step. */
   onStep?: (i: number) => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -363,16 +390,23 @@ export function CheckoutSteps({ steps, current, onStep, className }: CheckoutSte
 /* ================================================================== place order */
 
 export interface PlaceOrderBarProps {
+  /** Amount to pay. */
   total: Money;
+  /** Called by Place order. */
   onPlace: () => void;
   /** Button text; default "Pay ₹1,234" ("Place order" for cash on delivery). */
   label?: string;
+  /** Cash on delivery: the button reads "Place order" rather than "Pay". */
   cod?: boolean;
+  /** Shows progress on the button. */
   placing?: boolean;
+  /** Disables the control: not focusable or clickable, shown dimmed. */
   disabled?: boolean;
   /** "View details" scrolls to the summary. */
   onDetails?: () => void;
+  /** Small text above the button (terms, savings). */
   note?: ReactNode;
+  /** Extra class on the root element. */
   className?: string;
 }
 

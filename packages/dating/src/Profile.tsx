@@ -11,11 +11,13 @@ import "./profile.css";
 /* ================================================================== prompt card */
 
 export interface PromptCardProps {
+  /** Question and answer. */
   prompt: DatingPrompt;
   /** Heading level of the question (default 3). */
   headingLevel?: 2 | 3 | 4 | 5;
   /** A like button or anything else for the corner. */
   action?: ReactNode;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -37,12 +39,15 @@ export function PromptCard({ prompt, action, headingLevel = 3, className }: Prom
 /* ================================================================== voice intro */
 
 export interface VoiceIntroProps {
+  /** Audio URL, duration and waveform. */
   voice: VoiceIntroData;
   /** Whose voice ("Maya"). */
   name: string;
+  /** Extra button at the end (e.g. like this voice note). */
   action?: ReactNode;
   /** Heading level of the prompt (default 3). */
   headingLevel?: 2 | 3 | 4 | 5;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -184,15 +189,24 @@ function LikeHeart({ label, onPress, liked }: { label: string; onPress: () => vo
 /* ================================================================== like composer */
 
 export interface LikeComposerProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (o: boolean) => void;
+  /** Whose profile is being liked. */
   profile: DatingProfile | null;
+  /** What is being liked (a photo or prompt); shown in the sheet. */
   target: LikeTarget | null;
+  /** Called with the like: target, comment and whether a rose was sent. */
   onSend: (like: SentLike) => void;
   /** Roses left; 0 shows the option as used up, undefined hides it. */
   rosesLeft?: number;
+  /** Longest comment in characters. Default 140. */
   maxComment?: number;
+  /** Render inside the nearest `[data-lks-bounds]` frame (a phone mock-up, a panel) instead of over the whole viewport. */
   contained?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
@@ -200,7 +214,7 @@ export interface LikeComposerProps {
  * more replies, so the field is right there and focused). Optionally send it as a
  * rose, which puts it at the top of their list.
  */
-export function LikeComposer({ open, onOpenChange, profile, target, onSend, rosesLeft, maxComment = 140, contained }: LikeComposerProps) {
+export function LikeComposer({ open, onOpenChange, profile, target, onSend, rosesLeft, maxComment = 140, contained, className }: LikeComposerProps) {
   const [comment, setComment] = useState("");
   const [rose, setRose] = useState(false);
   const id = useId();
@@ -220,11 +234,11 @@ export function LikeComposer({ open, onOpenChange, profile, target, onSend, rose
     const t2 = setTimeout(go, 320);
     return () => (clearTimeout(t1), clearTimeout(t2));
   }, [open, target]);
-  if (!profile || !target) return <BottomSheet open={false} onOpenChange={onOpenChange} title="Send a like" contained={contained}>{null}</BottomSheet>;
+  if (!profile || !target) return <BottomSheet className={className} open={false} onOpenChange={onOpenChange} title="Send a like" contained={contained}>{null}</BottomSheet>;
   const first = profile.members[0]?.name ?? "";
   const name = profileName(profile);
   return (
-    <BottomSheet open={open} onOpenChange={onOpenChange} title={`Like ${name}`} detents={[0.72]} contained={contained}>
+    <BottomSheet className={className} open={open} onOpenChange={onOpenChange} title={`Like ${name}`} detents={[0.72]} contained={contained}>
       <form
         className="lkd-compose"
         onSubmit={(e) => {
@@ -288,14 +302,19 @@ export function LikeComposer({ open, onOpenChange, profile, target, onSend, rose
 /* ================================================================== full profile */
 
 export interface DatingProfileCardProps {
+  /** The full profile: photos, prompts, voice, facts. */
   profile: DatingProfile;
+  /** Distance and height units: "km" (metric) or "mi" (imperial). */
   units?: DistanceUnit;
   /** Called with what was liked, the comment and whether it was a rose. */
   onSendLike?: (like: SentLike) => void;
+  /** Shows Pass and is called by it. */
   onPass?: () => void;
   /** Remove from feed / report: shown in the ⋯ menu. */
   onHide?: () => void;
+  /** Adds Report to the ⋯ menu and is called by it. */
   onReport?: () => void;
+  /** Roses you can still send (0 explains why Rose is off). */
   rosesLeft?: number;
   /** The viewer's interests, to tint shared ones. */
   myInterests?: string[];
@@ -303,6 +322,7 @@ export interface DatingProfileCardProps {
   interestLabels?: Record<string, string>;
   /** Render sheets inside the nearest positioned box (phone frames in demos). */
   contained?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 

@@ -26,10 +26,10 @@
 .lks-vv__n { margin-top: -6px; font-size: 12px; font-weight: 600; text-shadow: 0 1px 3px rgb(0 0 0 / 0.5); }
 .lks-vv__author { position: relative; display: grid; justify-items: center; margin-bottom: 10px; }
 .lks-vv__av { display: grid; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; box-shadow: 0 0 0 1.5px #fff; }
-.lks-vv__av:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.lks-vv__av:focus-visible { outline: var(--lk-focus-width) solid #fff; outline-offset: var(--lk-focus-offset); }
 .lks-vv__follow { position: absolute; bottom: -10px; display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: #ff2d55; color: #fff; cursor: pointer; }
 .lks-vv__follow::before { content: ""; position: absolute; inset: -11px; }
-.lks-vv__follow:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.lks-vv__follow:focus-visible { outline: var(--lk-focus-width) solid #fff; outline-offset: var(--lk-focus-offset); }
 .lks-vv__disc { display: grid; place-items: center; width: 40px; height: 40px; margin-top: 4px; border-radius: 50%; background: radial-gradient(circle, #333 0 30%, #111 31% 100%); box-shadow: inset 0 0 0 6px #1c1c1e, 0 0 0 1px rgb(255 255 255 / 0.15); animation: lks-spin 5s linear infinite; animation-play-state: paused; }
 .lks-vv__disc[data-spin] { animation-play-state: running; }
 @media (prefers-reduced-motion: reduce) { .lks-vv__disc { animation: none; } }
@@ -45,7 +45,7 @@
 @media (prefers-reduced-motion: reduce) { .lks-vv__marquee > span { animation: none; } .lks-vv__marquee > span + span { display: none; } }
 .lks-vv__scrub { position: absolute; inset-inline: 0; bottom: 18px; height: 16px; display: grid; align-items: end; }
 .lks-vv__track { grid-area: 1 / 1; height: 2px; margin: 0 0 7px; background: rgb(255 255 255 / 0.3); transition: height 200ms ease, margin 200ms ease; overflow: hidden; }
-.lks-vv__scrub[data-active] .lks-vv__track, .lks-vv__scrub:focus-within .lks-vv__track { height: 8px; margin: 0 8px 4px; border-radius: 4px; }
+.lks-vv__scrub[data-active] .lks-vv__track, .lks-vv__scrub:focus-within .lks-vv__track { height: 8px; margin: 0 8px 4px; border-radius: var(--lk-radius-2xs); }
 .lks-vv__played { display: block; height: 100%; background: #fff; transform-origin: 0 50%; }
 .lks-vv__range { grid-area: 1 / 1; width: 100%; height: 22px; margin: 0; opacity: 0; cursor: pointer; }
 .lks-vv__stime { position: absolute; left: 50%; bottom: 30px; translate: -50% 0; font: 700 26px var(--lk-font); font-variant-numeric: tabular-nums; text-shadow: 0 1px 6px rgb(0 0 0 / 0.5); white-space: nowrap; }

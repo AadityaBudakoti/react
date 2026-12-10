@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type MutableRefObject } from "react";
 import { Canvas, invalidate as invalidateAll, useFrame, useThree } from "@react-three/fiber";
 import { AdditiveBlending, CanvasTexture, Color, MeshBasicMaterial, SRGBColorSpace, ShaderMaterial, type Group } from "three";
-import { MEDIA, cappedDpr, gradientPalettes, springs, stepSpring, type GradientPaletteName, type SpringState } from "@lib/core";
+import { MEDIA, cappedDpr, formatCount, gradientPalettes, initialsOf, springs, stepSpring, type GradientPaletteName, type SpringState } from "@lib/core";
 import { cx, useControllableState, useMedia, useReducedMotion, useWebGL } from "@lib/react";
 import { useLatest, useVisible } from "../utils";
 import { PixelPerspective, StudioEnvironment, fitLine, isLowPower, roundedRectGeometry, roundedSlabGeometry, wrapText } from "./shared";
@@ -17,6 +17,7 @@ export interface ProfileCardPerson {
 }
 
 export interface ProfileCard3DProps {
+  /** Who: name, handle, photo, bio, stats. */
   person: ProfileCardPerson;
   /** Up to three, e.g. Posts / Followers / Following. */
   stats?: Array<{ label: string; value: number }>;
@@ -26,33 +27,29 @@ export interface ProfileCard3DProps {
   details?: Array<{ label: string; value: string }>;
   /** Draw the profile code pattern on the back (decorative, derived from the handle). */
   code?: boolean;
+  /** Foil palette. Default "aurora". */
   palette?: GradientPaletteName;
+  /** Whether the back is showing (controlled). */
   flipped?: boolean;
+  /** Initial side when uncontrolled. */
   defaultFlipped?: boolean;
+  /** Called with the new flipped state. */
   onFlippedChange?: (flipped: boolean) => void;
   /** Card width (px). Height follows a 5:7 ratio. */
   width?: number;
+  /** Extra class on the root element. */
   className?: string;
+  /** Inline styles for the root element. */
   style?: CSSProperties;
+  /** BCP 47 locale for numbers, dates and plurals (defaults to the browser's). */
   locale?: string;
 }
 
 const RATIO = 1.4;
-const compact = (n: number, locale?: string) => {
-  try {
-    return new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 1 }).format(n);
-  } catch {
-    return String(n);
-  }
-};
+// Same truncating compact count as @lib/social's ProfileHeader (999,950 → "999K", never an early "1M").
+const compact = formatCount;
 const full = (n: number, locale?: string) => new Intl.NumberFormat(locale).format(n);
-const initials = (n: string) =>
-  n
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => [...w][0]!.toUpperCase())
-    .join("");
+const initials = initialsOf;
 
 /**
  * A profile card you can pick up: it tilts toward the pointer with a glossy,

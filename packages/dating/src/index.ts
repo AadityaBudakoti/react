@@ -29,3 +29,8 @@ export type { ReportReason, ReportSubmission, ReportFlowProps, DatePlan, ShareDa
 export { MoodPicker, MoodBadge, DEFAULT_MOODS, RatingFeedback, BoostTimer, PlanCards } from "./Extras";
 export type { Mood, MoodPickerProps, RatingCategory, RatingFeedbackProps, BoostTimerProps, Plan, PlanCardsProps } from "./Extras";
 export { InFrame } from "./InFrame";
+// Props types added in 2.3 so every component has an exported XxxProps.
+export type { ActiveBadgeProps } from "./Badges";
+export type { MoodBadgeProps } from "./Extras";
+export type { InFrameProps } from "./InFrame";
+export type { VerifiedBadgeProps } from "@lib/social";

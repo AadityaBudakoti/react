@@ -14,16 +14,30 @@ import { useOptimisticToggle } from "./Optimistic";
 import { formatCount, formatDuration, fullCount } from "./format";
 import { haptic } from "./haptics";
 import "./video.css";
+import { prefersReducedMotion } from "@lib/core";
 
 /* ------------------------------------------------------------------ */
 /* Snap feed                                                            */
 /* ------------------------------------------------------------------ */
 
+export interface SnapFeedProps<T> {
+  /** Items in the feed; one per screen. */
+  items: T[];
+  /** Stable key for an item. */
+  getKey: (t: T) => string;
+  /** Draws one item; `active` is true for the one on screen (play only that one). */
+  render: (t: T, active: boolean, index: number) => ReactNode;
+  /** Accessible name of the feed. Default "Videos". */
+  label?: string;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
 /**
  * Full-height vertical pager (reels / shorts). One page per item, native snap,
  * and `active` tells each page whether it's the one on screen (so only one plays).
  */
-export function SnapFeed<T>({ items, getKey, render, label = "Videos", className }: { items: T[]; getKey: (t: T) => string; render: (t: T, active: boolean, index: number) => ReactNode; label?: string; className?: string }) {
+export function SnapFeed<T>({ items, getKey, render, label = "Videos", className }: SnapFeedProps<T>) {
   const root = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   useEffect(() => {
@@ -51,7 +65,7 @@ export function SnapFeed<T>({ items, getKey, render, label = "Videos", className
         if (!d) return;
         e.preventDefault();
         const n = Math.max(0, Math.min(items.length - 1, active + d));
-        root.current?.children[n]?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        root.current?.children[n]?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
       }}
     >
       {items.map((t, i) => (
@@ -74,35 +88,58 @@ export interface LiveComment {
 }
 
 export interface VerticalVideoProps {
+  /** Who posted it. */
   author: SocialPerson;
+  /** Caption text (#tags and @mentions linked; long text expands). */
   caption?: string;
+  /** Sound name for the scrolling ticker. */
   sound?: string;
   /** Real video. Without it, playback is simulated over `duration` (demos, loading states). */
   src?: string;
   /** Background (colour/gradient) and artwork shown behind / instead of the video. */
   background?: string;
+  /** Extra overlay content (e.g. live comments). */
   children?: ReactNode;
   /** Seconds (simulated playback). */
   duration?: number;
+  /** True while this video is the one on screen: plays and listens for keys. */
   active: boolean;
+  /** Whether sound is off. */
   muted: boolean;
+  /** Called with the new muted state. */
   onMutedChange: (m: boolean) => void;
+  /** Like count. */
   likes: number;
+  /** Whether you liked it. */
   liked: boolean;
+  /** Called with the new liked state; return a promise to roll back on failure. */
   onLikeChange?: (v: boolean) => void | Promise<unknown>;
+  /** Comment count. */
   comments: number;
+  /** Share count. */
   shares?: number;
+  /** Whether you saved it. */
   saved?: boolean;
+  /** Called by the comment button. */
   onComment?: () => void;
+  /** Called by the share button. */
   onShare?: () => void;
+  /** Called with the new saved state. */
   onSaveChange?: (v: boolean) => void;
+  /** Called by the ⋯ button. */
   onMore?: () => void;
+  /** Whether you follow the author (hides Follow). */
   following?: boolean;
+  /** Called by the Follow button. */
   onFollow?: () => void;
+  /** Called when the author is pressed. */
   onAuthor?: () => void;
   /** Live broadcast: hides the scrubber, shows viewers, a comment stream and floating hearts. */
   live?: { viewers: number; comments: LiveComment[]; onSend?: (t: string) => void };
+  /** BCP 47 locale for numbers, dates and plurals (defaults to the browser's). */
   locale?: string;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
@@ -177,7 +214,7 @@ export function VerticalVideo(props: VerticalVideoProps) {
   return (
     <div
       ref={root}
-      className="lks-vv"
+      className={cx("lks-vv", props.className)}
       style={{ background }}
       tabIndex={-1}
       onKeyDown={(e) => {
@@ -270,7 +307,7 @@ export function VerticalVideo(props: VerticalVideoProps) {
           </AnimatePresence>
         </span>
         <span className="lks-vv__act">
-          <LikeButton liked={like.on} onPress={() => like.toggle()} failed={like.failed} celebrate={celebrate} size={32} label={`Like, ${fullCount(like.count, "like", "likes", locale)}`} />
+          <LikeButton liked={like.on} onClick={() => like.toggle()} failed={like.failed} celebrate={celebrate} size={32} label={`Like, ${fullCount(like.count, "like", "likes", locale)}`} />
           <RollingCount className="lks-vv__n" value={like.count} locale={locale} />
         </span>
         {onComment && (

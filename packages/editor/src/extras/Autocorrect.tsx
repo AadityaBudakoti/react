@@ -20,8 +20,11 @@ export interface AutocorrectSettingsValue {
 }
 
 export interface AutocorrectSettingsProps {
+  /** Autocorrect options and replacements. */
   value: AutocorrectSettingsValue;
+  /** Called with the new value. */
   onValueChange: (v: AutocorrectSettingsValue) => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -87,23 +90,31 @@ export function AutocorrectSettings({ value, onValueChange, className }: Autocor
 }
 
 export interface AutocorrectUndoProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (open: boolean) => void;
+  /** Viewport rectangle of the corrected word. */
   rect: Rect | null;
+  /** What was typed. */
   from: string;
+  /** What it became. */
   to: string;
+  /** Called by Undo (put the typed text back). */
   onUndo: () => void;
   /** Stop correcting this word (adds an exception). */
   onStop?: () => void;
+  /** Extra class on the root element. */
+  className?: string;
 }
 
 /**
  * Small hint after an autocorrection ("teh" → "the"): Undo, or stop correcting it.
  * Never takes focus — typing continues; Cmd/Ctrl+Z is still the fast path.
  */
-export function AutocorrectUndo({ open, onOpenChange, rect, from, to, onUndo, onStop }: AutocorrectUndoProps) {
+export function AutocorrectUndo({ open, onOpenChange, rect, from, to, onUndo, onStop, className }: AutocorrectUndoProps) {
   return (
-    <AnchoredPopover rect={rect} open={open} onOpenChange={onOpenChange} side="bottom" align="start" label="Autocorrect" className="lk-acundo">
+    <AnchoredPopover rect={rect} open={open} onOpenChange={onOpenChange} side="bottom" align="start" label="Autocorrect" className={cx("lk-acundo", className)}>
       <div className="lk-acundo__row">
         <span className="lk-acundo__text">
           <s>{from}</s> → <b>{to}</b>

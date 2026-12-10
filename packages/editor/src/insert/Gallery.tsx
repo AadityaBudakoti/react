@@ -14,12 +14,17 @@ export interface GalleryGroup {
 }
 
 export interface GalleryProps {
+  /** Groups of items (shapes, charts…). */
   groups: GalleryGroup[];
+  /** Called with the id of the item picked. */
   onPick: (id: string) => void;
+  /** Grid columns. Default 4. */
   columns?: number;
   /** Accessible name for the whole gallery. */
   label: string;
+  /** Extra class on the root element. */
   className?: string;
+  /** Tile size in px. */
   tileSize?: number;
 }
 
