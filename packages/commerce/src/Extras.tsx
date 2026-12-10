@@ -24,10 +24,15 @@ export interface CompareAttribute {
 }
 
 export interface CompareTableProps {
+  /** Products to compare (columns). */
   products: Product[];
+  /** Rows: label, value per product, and how to pick the best. */
   attributes: CompareAttribute[];
+  /** Shows Remove per column and is called by it. */
   onRemove?: (p: Product) => void;
+  /** Table caption (also its accessible name). Default "Compare products". */
   caption?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -109,13 +114,20 @@ export interface Store {
 }
 
 export interface StorePickerProps {
+  /** Stores with distance, hours and stock. */
   stores: Store[];
+  /** Id of the chosen store, or null. */
   value: string | null;
   /** Called with the id of the store the user picks. */
   onValueChange?: (id: string) => void;
-  /** @deprecated Use `onValueChange`. */
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
   onChange?: (id: string) => void;
+  /** Group name. Default "Choose a store". */
   legend?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -161,9 +173,13 @@ export function StorePicker({ stores, value, onValueChange, onChange: onChangeDe
 /* ================================================================== scanner */
 
 export interface ScanButtonProps {
+  /** Called when pressed (open the Scanner). */
   onClick: () => void;
+  /** Accessible name. Default "Scan a barcode". */
   label?: string;
+  /** Button size in px. Default 44. */
   size?: number;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -179,10 +195,14 @@ export function ScanButton({ onClick, label = "Scan a product", size = 64, class
 }
 
 export interface ScannerProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
   /** Called with `false` when the user dismisses it (close button, Escape, backdrop). */
   onOpenChange?: (open: boolean) => void;
-  /** @deprecated Use `onOpenChange`. */
+  /**
+   * Old name for `onOpenChange`; still works.
+   * @deprecated Use `onOpenChange`.
+   */
   onClose?: () => void;
   /** Camera stream (getUserMedia). Without one, a placeholder frame is shown. */
   stream?: MediaStream | null;
@@ -190,9 +210,11 @@ export interface ScannerProps {
   onCode: (code: string) => void;
   /** Result to show after a scan (product found / not found). */
   result?: ReactNode;
+  /** Dialog title. Default "Scan a barcode". */
   title?: string;
   /** Validates manual codes (default: 8–14 digits, EAN/UPC/GTIN). */
   pattern?: RegExp;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -308,12 +330,15 @@ export function Scanner({ open, onOpenChange, onClose: onCloseDeprecated, stream
 /* ================================================================== reviews */
 
 export interface RatingSummaryProps {
+  /** Average rating, 0–5. */
   average: number;
   /** Counts for 5★ … 1★. */
   counts: [number, number, number, number, number];
+  /** Makes each bar a filter; called with its star count. */
   onFilter?: (stars: number) => void;
   /** The star filter that's on (its bar shows pressed). */
   active?: number | null;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -370,12 +395,17 @@ export interface Review {
 }
 
 export interface ReviewCardProps {
+  /** The review: author, rating, text, photos, verified purchase. */
   review: Review;
+  /** Whether you marked it helpful. */
   helpful?: boolean;
+  /** Shows Helpful and is called with the new state. */
   onHelpful?: (on: boolean) => void;
+  /** Shows Report and is called by it. */
   onReport?: () => void;
   /** Heading level for the review title (default 3). */
   headingLevel?: 2 | 3 | 4 | 5;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -446,17 +476,23 @@ export interface QuoteFactor {
 export interface QuoteCardProps {
   /** "Your Nimbus 12 is worth". */
   title: string;
+  /** Quoted amount. */
   amount: Money;
   /** "₹18,500 – ₹21,000 depending on inspection". */
   range?: string;
+  /** What changed the quote (condition, accessories), with their effect. */
   factors?: QuoteFactor[];
   /** Price held until. */
   expiresAt?: number;
+  /** Shows the accept button and is called by it. */
   onAccept?: () => void;
+  /** Accept button text. Default "Accept quote". */
   acceptLabel?: string;
+  /** Shows Recalculate and is called by it. */
   onRecalculate?: () => void;
   /** Appears with a soft glow (off with reduced motion). */
   reveal?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -523,14 +559,22 @@ export interface AppointmentService {
 }
 
 export interface AppointmentPickerProps {
+  /** Services to book. */
   services: AppointmentService[];
+  /** Days to offer. */
   days: DeliveryDay[];
+  /** Time slots per day id. */
   slots: Record<string, DeliverySlot[]>;
+  /** Chosen `{ service, day, slot }` (controlled). */
   value: { service: string | null; day: string; slot: string | null };
   /** Called with the new `{ service, day, slot }` on every pick. */
   onValueChange?: (v: { service: string | null; day: string; slot: string | null }) => void;
-  /** @deprecated Use `onValueChange`. */
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
   onChange?: (v: { service: string | null; day: string; slot: string | null }) => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 

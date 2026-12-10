@@ -35,13 +35,20 @@ export const DEFAULT_FILTERS: DiscoveryFilterValues = {
 };
 
 export interface DiscoveryFiltersProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (o: boolean) => void;
+  /** Current filters (controlled). */
   value: DiscoveryFilterValues;
   /** Called with the updated filters on every change. */
   onValueChange?: (v: DiscoveryFilterValues) => void;
-  /** @deprecated Use `onValueChange`. */
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
   onChange?: (v: DiscoveryFilterValues) => void;
+  /** Distance and height units: "km" (metric) or "mi" (imperial). */
   units?: DistanceUnit;
   /** “Looking for” options. */
   intentOptions?: InterestOption[];
@@ -49,12 +56,16 @@ export interface DiscoveryFiltersProps {
   locked?: FilterKey[];
   /** Called with the new value. */
   onLockedPress?: (k: FilterKey) => void;
-  /** @deprecated Use `onLockedPress`. */
+  /**
+   * Old name for `onLockedPress`; still works.
+   * @deprecated Use `onLockedPress`.
+   */
   onLocked?: (k: FilterKey) => void;
   /** Plan name on locked rows ("Plus"). */
   planName?: string;
   /** Live count for the button ("Show 42 people"). */
   resultCount?: number;
+  /** Render inside the nearest `[data-lks-bounds]` frame (a phone mock-up, a panel) instead of over the whole viewport. */
   contained?: boolean;
   /** Extra class on the root element. */
   className?: string;
@@ -211,12 +222,18 @@ export const DEFAULT_MODES: DatingMode[] = [
 ];
 
 export interface ModeSwitchProps {
+  /** Modes to offer. Default `DEFAULT_MODES`. */
   modes?: DatingMode[];
+  /** Id of the current mode. */
   value: string;
   /** Called with the id of the mode the user picks. */
   onValueChange?: (id: string) => void;
-  /** @deprecated Use `onValueChange`. */
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
   onChange?: (id: string) => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 

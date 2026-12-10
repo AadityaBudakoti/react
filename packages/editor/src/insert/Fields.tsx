@@ -95,11 +95,15 @@ export function formatField(v: Pick<FieldValue, "kind" | "format">, ctx: { now?:
 export interface InsertFieldMenuProps {
   /** Trigger (a toolbar button). */
   children: ReactNode;
+  /** Called with the field to insert (page number, date…). */
   onInsert: (v: FieldValue) => void;
   /** Preview context so menu items show real values. */
   page?: number;
+  /** Page count, for the previews. */
   pages?: number;
+  /** Current time in ms, so previews and tests render the same every time (defaults to `Date.now()`). */
   now?: Date;
+  /** BCP 47 locale for numbers, dates and plurals (defaults to the browser's). */
   locale?: string;
   /** Extra class on the root element. */
   className?: string;

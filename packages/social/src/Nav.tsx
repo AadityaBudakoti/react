@@ -19,8 +19,11 @@ export interface TabItem {
 }
 
 export interface TabBarProps {
+  /** Tabs: id, label, icon (and filled icon), optional badge. */
   items: TabItem[];
+  /** Id of the selected tab. */
   value: string;
+  /** Called with the new value. */
   onValueChange: (id: string) => void;
   /** Tapping the active tab again (scroll to top, like iOS). */
   onReselect?: (id: string) => void;
@@ -30,6 +33,7 @@ export interface TabBarProps {
   labels?: boolean;
   /** Position inside a container instead of the viewport. */
   contained?: boolean;
+  /** Extra class on the root element. */
   className?: string;
   /** Accessible name of the navigation landmark. Default "Main". */
   label?: string;
@@ -104,16 +108,21 @@ export function TabBar({ items, value, onValueChange, onReselect, create, labels
 }
 
 export interface LargeTitleBarProps {
+  /** Page title: large at the top, collapses into the bar on scroll. */
   title: string;
   /** The scroll container that drives the collapse. */
   scrollRef: RefObject<HTMLElement | null>;
+  /** Buttons on the left of the bar. */
   leading?: ReactNode;
+  /** Buttons on the right of the bar. */
   trailing?: ReactNode;
   /** Extra row under the title (search field, feed tabs). Scrolls away with the title unless `stickyAccessory`. */
   accessory?: ReactNode;
+  /** Keep `children` (e.g. a search field) pinned under the bar when collapsed. */
   stickyAccessory?: boolean;
   /** Slide the bar away while scrolling down, bring it back on scroll up (feeds). */
   hideOnScroll?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -166,14 +175,19 @@ export function LargeTitleBar({ title, scrollRef, leading, trailing, accessory, 
 }
 
 export interface FeedTabsProps {
+  /** Tabs: id, label and an optional new-content dot. */
   tabs: Array<{ id: string; label: string; badge?: boolean }>;
+  /** Id of the selected tab. */
   value: string;
+  /** Called with the new value. */
   onValueChange: (id: string) => void;
+  /** Accessible name, for when there is no visible label. */
   "aria-label": string;
   /** "underline" (profile tabs) or "text" (feed switcher: bold active, dim others). */
   variant?: "underline" | "text";
   /** Icons instead of words (profile grid tabs). */
   icons?: Record<string, IconName>;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -235,13 +249,19 @@ export interface ActionSheetAction {
 }
 
 export interface ActionSheetProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (open: boolean) => void;
   /** Small grey heading (e.g. "Unfollow Priya?"). */
   title?: string;
+  /** Short explanation under the title. */
   message?: string;
+  /** Buttons, top to bottom; destructive ones are red, `checked` ones ticked. */
   actions: ActionSheetAction[];
+  /** Text of the separate Cancel button. Default "Cancel". */
   cancelLabel?: string;
+  /** Render inside the nearest `[data-lks-bounds]` frame (a phone mock-up, a panel) instead of over the whole viewport. */
   contained?: boolean;
   /** Extra class on the root element. */
   className?: string;
@@ -349,14 +369,20 @@ export function ActionSheet({ open, onOpenChange, title, message, actions, cance
 }
 
 export interface SearchFieldProps {
+  /** Search text (controlled). */
   value: string;
   /** Called with the new text on every keystroke. */
   onValueChange?: (v: string) => void;
-  /** @deprecated Use `onValueChange`. */
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
   onChange?: (v: string) => void;
+  /** Placeholder. Default "Search". */
   placeholder?: string;
   /** Called on Enter. */
   onSubmit?: (v: string) => void;
+  /** Accessible name. Default "Search". */
   label?: string;
   /** Extra class on the root element. */
   className?: string;

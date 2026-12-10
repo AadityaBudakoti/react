@@ -36,15 +36,21 @@ export function normalizeLink(input: string): LinkCheck {
 }
 
 export interface LinkPopoverProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (open: boolean) => void;
+  /** Viewport rectangle of the link or selection to anchor to. */
   rect: Rect | null;
   /** Existing href when editing a link; empty for a new one. */
   href?: string;
   /** Display text. Shown only when the selection is empty or is the link itself. */
   text?: string;
+  /** Show the Text field (off when the selection is not plain text). Default true. */
   showText?: boolean;
+  /** Called with the URL and text (the URL gets https:// if it has no scheme). */
   onSave: (v: { href: string; text: string }) => void;
+  /** Editing a link: shows Remove link and is called by it. */
   onRemove?: () => void;
   /** Called on Esc / after saving, to return focus to the document. */
   onDone?: () => void;

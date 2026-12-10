@@ -35,11 +35,15 @@ export type DatingIconName = keyof typeof D | SocialIconName;
 export const datingIconNames = [...(Object.keys(D) as Array<keyof typeof D>), ...socialNames] as DatingIconName[];
 
 export interface DatingIconProps extends Omit<SVGProps<SVGSVGElement>, "name"> {
+  /** Icon name: a dating glyph, or any @lib/social icon. */
   name: DatingIconName;
+  /** Use the filled glyph where there is one. */
   filled?: boolean;
+  /** Size in px. Default 24. */
   size?: number;
   /** Accessible label. Without it the icon is decorative. */
   label?: string;
+  /** Stroke width of the outline glyph on the 24 px grid. Default 1.8. */
   strokeWidth?: number;
 }
 

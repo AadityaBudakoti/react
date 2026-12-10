@@ -22,15 +22,23 @@ export interface Indents {
 export interface RulerProps {
   /** Page width in px (at 100%). */
   pageWidth: number;
+  /** Left margin in px. */
   marginLeft: number;
+  /** Right margin in px. */
   marginRight: number;
+  /** First-line, left and right indents in px. */
   indents: Indents;
+  /** Called with new indents while a marker moves. */
   onIndentsChange: (i: Indents) => void;
+  /** Tab stops. */
   tabs: TabStop[];
+  /** Called with the new tab stops (click adds, drag off removes). */
   onTabsChange: (t: TabStop[]) => void;
+  /** Unit for numbers and spoken values (cm, in, pt). */
   unit: Unit;
   /** Display scale (zoom). 1 = 100%. */
   scale?: number;
+  /** Extra class on the root element. */
   className?: string;
 }
 

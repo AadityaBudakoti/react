@@ -22,22 +22,33 @@ export interface TrackedChange {
 }
 
 export interface ReviewBarProps {
+  /** Whether Track Changes is on. */
   tracking: boolean;
+  /** Called with the new tracking state. */
   onTrackingChange: (v: boolean) => void;
   /** Number of changes in the document. */
   count: number;
   /** 0-based index of the current change, -1 if the caret isn't on one. */
   current: number;
+  /** Go to the previous change. */
   onPrevious: () => void;
+  /** Go to the next change. */
   onNext: () => void;
+  /** Accept the current change. */
   onAccept: () => void;
+  /** Reject the current change. */
   onReject: () => void;
+  /** Accept every change. */
   onAcceptAll: () => void;
+  /** Reject every change. */
   onRejectAll: () => void;
+  /** How changes are shown: all markup, simple, none or original. */
   markup: MarkupMode;
+  /** Called with the new markup mode. */
   onMarkupChange: (m: MarkupMode) => void;
   /** Set when the document is locked for tracking (only an owner can turn it off). */
   locked?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -109,12 +120,19 @@ export function ReviewBar({
 }
 
 export interface ChangeCardProps {
+  /** The tracked change: author, kind, text, time. */
   change: TrackedChange;
+  /** Highlight the card (its change is selected). */
   active?: boolean;
+  /** Called when the card is clicked (select the change in the text). */
   onSelect?: () => void;
+  /** Called by Accept. */
   onAccept: () => void;
+  /** Called by Reject. */
   onReject: () => void;
+  /** Current time in ms, so previews and tests render the same every time (defaults to `Date.now()`). */
   now?: number;
+  /** Extra class on the root element. */
   className?: string;
 }
 

@@ -7,17 +7,25 @@ import "./extras.css";
 export interface CodeBlockProps {
   /** The code text (for line numbers and Copy). */
   code: string;
+  /** Language id for highlighting. */
   language: string;
+  /** Shows the language menu and is called with the language picked. */
   onLanguageChange?: (lang: string) => void;
+  /** Languages in the menu. */
   languages?: Array<{ value: string; label: string }>;
+  /** Show line numbers. Default true. */
   lineNumbers?: boolean;
+  /** Shows the line numbers toggle and is called with its state. */
   onLineNumbersChange?: (v: boolean) => void;
+  /** Wrap long lines. Default false. */
   wrap?: boolean;
+  /** Shows the wrap toggle and is called with its state. */
   onWrapChange?: (v: boolean) => void;
   /** Highlighted or editable content. Defaults to the plain code. */
   children?: ReactNode;
   /** Lines to highlight, 1-based. */
   highlight?: number[];
+  /** Extra class on the root element. */
   className?: string;
 }
 

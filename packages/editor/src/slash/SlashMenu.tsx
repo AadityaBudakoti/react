@@ -13,16 +13,22 @@ export interface SlashItem {
 }
 
 export interface SlashMenuProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
   /** Caret rectangle to anchor under. */
   rect: Rect | null;
   /** Text typed after the "/" (the editor owns the text; this menu only reads it). */
   query: string;
+  /** Commands to filter: title, description, icon, keywords. */
   items: SlashItem[];
+  /** Called with the chosen command (Enter or click). */
   onSelect: (item: SlashItem) => void;
   /** Called with `false` when the user dismisses it (close button, Escape, backdrop). */
   onOpenChange?: (open: boolean) => void;
-  /** @deprecated Use `onOpenChange`. */
+  /**
+   * Old name for `onOpenChange`; still works.
+   * @deprecated Use `onOpenChange`.
+   */
   onClose?: () => void;
   /** Extra class on the root element. */
   className?: string;

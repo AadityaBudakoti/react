@@ -14,11 +14,15 @@ export interface Collaborator extends Person {
 }
 
 export interface PresencePopoverProps {
+  /** People in the document now. */
   people: Collaborator[];
+  /** Shows Go to per person and is called by it. */
   onGoTo?: (id: string) => void;
   /** Id of the person being followed (your view tracks their cursor). */
   following?: string | null;
+  /** Shows Follow and is called with the person followed, or null. */
   onFollowChange?: (id: string | null) => void;
+  /** Faces in the trigger before "+n". Default 3. */
   max?: number;
   /** Extra class on the root element. */
   className?: string;
@@ -94,7 +98,9 @@ export function PresencePopover({ people, onGoTo, following, onFollowChange, max
 
 export type EditMode = "editing" | "suggesting" | "viewing";
 export interface ModeSwitcherProps {
+  /** Current mode: editing, suggesting or viewing. */
   value: EditMode;
+  /** Called with the new value. */
   onValueChange: (m: EditMode) => void;
   /** Modes the current user's role allows. */
   allowed?: EditMode[];

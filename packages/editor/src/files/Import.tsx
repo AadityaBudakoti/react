@@ -14,14 +14,19 @@ export interface ImportDropzoneProps {
   accept: string[];
   /** Bytes. */
   maxSize?: number;
+  /** Accept more than one file. */
   multiple?: boolean;
+  /** Called with the files accepted (dropped or picked). */
   onFiles: (files: File[]) => void;
+  /** Called with files refused (type or size) and why. */
   onReject?: (rejected: RejectedFile[]) => void;
   /** The area that accepts drops (your document window). */
   children: ReactNode;
   /** Label for the overlay. */
   label?: string;
+  /** Disables the control: not focusable or clickable, shown dimmed. */
   disabled?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -146,12 +151,19 @@ export interface ImportJob {
 }
 
 export interface ImportProgressProps {
+  /** Imports with their progress and state. */
   jobs: ImportJob[];
+  /** Called when the user cancels. */
   onCancel?: (id: string) => void;
+  /** Called when the user presses Try again; show the button only when you pass it. */
   onRetry?: (id: string) => void;
+  /** Called with the id of a finished import to open. */
   onOpen?: (id: string) => void;
+  /** Called with the password for a protected file. */
   onPassword?: (id: string, password: string) => void;
+  /** Called when the user dismisses it. */
   onDismiss?: (id: string) => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 

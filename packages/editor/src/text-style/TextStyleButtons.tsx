@@ -13,11 +13,15 @@ export interface ToggleSpec {
 }
 
 export interface ToggleRowProps {
+  /** Accessible name, for when there is no visible label. */
   "aria-label": string;
+  /** Toggles: key, label, icon, state (on, off or mixed), shortcut. */
   items: ToggleSpec[];
   /** Per key: on, off, or "mixed" (part of the selection has it). */
   value: Record<string, Tri>;
+  /** Called with the toggle's key and its new state. */
   onToggle: (key: string, next: boolean) => void;
+  /** Disables the control: not focusable or clickable, shown dimmed. */
   disabled?: boolean;
   /** Extra class on the root element. */
   className?: string;
@@ -61,8 +65,11 @@ const TEXT_STYLES: ToggleSpec[] = [
 ];
 
 export interface TextStyleButtonsProps {
+  /** State of bold, italic, underline and strike (true, false or "mixed"). */
   value: Partial<Record<"bold" | "italic" | "underline" | "strike", Tri>>;
+  /** Called with the style and its new state. */
   onToggle: (key: "bold" | "italic" | "underline" | "strike", next: boolean) => void;
+  /** Disables the control: not focusable or clickable, shown dimmed. */
   disabled?: boolean;
   /** Extra class on the root element. */
   className?: string;

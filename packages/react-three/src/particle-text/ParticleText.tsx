@@ -8,15 +8,19 @@ import { useCssVar, useLatest, useVisible } from "../utils";
 import "./particle-text.css";
 
 export interface ParticleTextProps {
+  /** The text the particles form (also the accessible text). */
   text: string;
   /** A gradient palette sweeping left to right (default "aurora"), a single tone, or the text colour. */
   colors?: GradientPaletteName | Tone | "text";
   /** CSS font-weight used when sampling the letters. */
   weight?: number;
+  /** Canvas height in px. */
   height?: number;
   /** Pointer pushes particles away within this radius (px). 0 disables. */
   repel?: number;
+  /** Extra class on the root element. */
   className?: string;
+  /** Inline styles for the root element. */
   style?: CSSProperties;
 }
 

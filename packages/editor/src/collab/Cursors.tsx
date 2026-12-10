@@ -16,11 +16,13 @@ export interface RemoteCursor {
 }
 
 export interface CollabCursorsProps {
+  /** Other people's cursors and selections, with names and colours. */
   cursors: RemoteCursor[];
   /** Hide name labels after this long without activity (ms). Default 4000. */
   idleAfter?: number;
   /** Fixed "now" for tests/SSR. */
   now?: number;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -86,9 +88,11 @@ export function CollabCursors({ cursors, idleAfter = 4000, now, className }: Col
 }
 
 export interface CursorEdgeMarkersProps {
+  /** Cursors to point at when they are off screen. */
   cursors: RemoteCursor[];
   /** Visible part of the content, in the same space as the carets (scrollTop, clientHeight). */
   viewport: { top: number; height: number };
+  /** Called with the person's id when a marker is pressed. */
   onJump: (personId: string) => void;
   /** Which edge. Put the "top" one first inside the scroll container and the "bottom" one last. */
   side: "top" | "bottom";

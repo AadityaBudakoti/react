@@ -33,15 +33,20 @@ const DEF: Record<ActionKind, { icon: DatingIconName; label: string; size: "sm" 
 };
 
 export interface ActionRowProps {
+  /** Buttons in order (pass, rewind, super like, like, boost…) with counts and locks. */
   actions: DatingAction[];
   /** Toolbar name. */
   label?: string;
   /** Called with the new value. */
   onLockedPress?: (kind: ActionKind) => void;
-  /** @deprecated Use `onLockedPress`. */
+  /**
+   * Old name for `onLockedPress`; still works.
+   * @deprecated Use `onLockedPress`.
+   */
   onLocked?: (kind: ActionKind) => void;
   /** "float": discs over a photo (frosted); "plain": on the page. */
   variant?: "float" | "plain";
+  /** Extra class on the root element. */
   className?: string;
 }
 

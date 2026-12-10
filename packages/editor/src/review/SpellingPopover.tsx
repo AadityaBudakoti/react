@@ -4,15 +4,21 @@ import type { Rect } from "../floating/FloatingToolbar";
 import "./review.css";
 
 export interface SpellingPopoverProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (open: boolean) => void;
   /** Rect of the misspelled word. */
   rect: Rect | null;
+  /** The misspelled word. */
   word: string;
   /** Best first. Show at most 5; an empty list says "No suggestions". */
   suggestions: string[];
+  /** Called with the suggestion chosen. */
   onReplace: (suggestion: string) => void;
+  /** Shows Ignore and is called by it. */
   onIgnore?: () => void;
+  /** Shows Add to dictionary and is called by it. */
   onAddToDictionary?: () => void;
   /** "spelling" (red squiggle) or "grammar" (blue double underline). */
   kind?: "spelling" | "grammar";

@@ -21,13 +21,19 @@ export function checkBookmarkName(name: string, existing: string[]): string | nu
 }
 
 export interface BookmarksDialogProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (open: boolean) => void;
+  /** Bookmarks in the document. */
   bookmarks: Bookmark[];
   /** Suggested name from the selection. */
   suggestedName?: string;
+  /** Called with the new bookmark's name. */
   onAdd: (name: string) => void;
+  /** Called with the id of the bookmark to go to. */
   onGoTo: (id: string) => void;
+  /** Called with the id of the bookmark deleted. */
   onDelete: (id: string) => void;
   /** Extra class on the root element. */
   className?: string;
@@ -114,9 +120,13 @@ export interface RefTarget {
 export type RefFormat = "text" | "number" | "page" | "aboveBelow";
 
 export interface CrossReferenceDialogProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (open: boolean) => void;
+  /** Headings, figures, tables and bookmarks to refer to. */
   targets: RefTarget[];
+  /** Called with the target, format and whether to link it. */
   onInsert: (v: { targetId: string; format: RefFormat; hyperlink: boolean }) => void;
   /** Extra class on the root element. */
   className?: string;

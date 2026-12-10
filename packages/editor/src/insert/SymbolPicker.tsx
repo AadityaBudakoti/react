@@ -6,11 +6,15 @@ import type { SymbolCategory, SymbolDef } from "./symbols";
 import "./insert.css";
 
 export interface SymbolPickerProps {
+  /** Called with the character picked. */
   onPick: (char: string) => void;
   /** Recently used characters, most recent first. Shown as their own row. */
   recent?: string[];
+  /** Symbol groups to show. */
   categories?: SymbolCategory[];
+  /** Grid columns. Default 8. */
   columns?: number;
+  /** Extra class on the root element. */
   className?: string;
 }
 

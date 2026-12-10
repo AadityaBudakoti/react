@@ -9,10 +9,14 @@ import "./editor.css";
 /* ================================================================== photo grid */
 
 export interface PhotoGridProps {
+  /** Your photos in order (the first is the main one). */
   photos: DatingPhoto[];
   /** Called with the updated photo list after an add, remove or reorder. */
   onPhotosChange?: (photos: DatingPhoto[]) => void;
-  /** @deprecated Use `onPhotosChange`. */
+  /**
+   * Old name for `onPhotosChange`; still works.
+   * @deprecated Use `onPhotosChange`.
+   */
   onChange?: (photos: DatingPhoto[]) => void;
   /** A file was picked for an empty slot. */
   onAdd?: (file: File) => void;
@@ -20,7 +24,9 @@ export interface PhotoGridProps {
   slots?: number;
   /** Fewest photos allowed; Remove is unavailable (and says why) at this count. */
   min?: number;
+  /** Render inside the nearest `[data-lks-bounds]` frame (a phone mock-up, a panel) instead of over the whole viewport. */
   contained?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -199,14 +205,22 @@ export function PhotoGrid({ photos, onPhotosChange, onChange: onChangeDeprecated
 export interface PromptEditorProps {
   /** Questions to choose from. */
   questions: string[];
+  /** Your prompts and answers (controlled). */
   value: DatingPrompt[];
   /** Called with the updated list of prompts. */
   onValueChange?: (v: DatingPrompt[]) => void;
-  /** @deprecated Use `onValueChange`. */
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
   onChange?: (v: DatingPrompt[]) => void;
+  /** Most prompts. Default 3. */
   max?: number;
+  /** Longest answer in characters. Default 150. */
   maxAnswer?: number;
+  /** Render inside the nearest `[data-lks-bounds]` frame (a phone mock-up, a panel) instead of over the whole viewport. */
   contained?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -350,10 +364,13 @@ export function PromptEditor({ questions, value, onValueChange, onChange: onChan
 /* ================================================================== completeness */
 
 export interface CompletenessRingProps {
+  /** Profile completeness, 0–100. */
   value: number;
   /** The single most useful next step ("Add a voice intro"). */
   next?: string;
+  /** Shows the next suggestion's button and is called by it. */
   onNext?: () => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 

@@ -49,15 +49,21 @@ export interface PrintOptions {
 }
 
 export interface PrintDialogProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (open: boolean) => void;
+  /** Pages in the document. */
   pageCount: number;
   /** 1-based current page (for "Current Page"). */
   currentPage: number;
+  /** Printers to choose from, with status. */
   printers: Array<{ id: string; name: string; status?: string }>;
+  /** Called with the print options (printer, copies, range, layout). */
   onPrint: (o: PrintOptions) => void;
   /** Saves as PDF instead of printing. */
   onSavePdf?: (o: PrintOptions) => void;
+  /** Draws a page for the preview. */
   renderPage?: (page: number) => ReactNode;
   /** width / height of a page. */
   aspect?: number;

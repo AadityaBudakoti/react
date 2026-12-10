@@ -19,10 +19,14 @@ import "./profile.css";
 export type FollowState = "none" | "following" | "requested" | "followsYou";
 
 export interface FollowButtonProps {
+  /** Follow state: "none", "following", "requested" or "followsYou". */
   state: FollowState;
   /** Called with the next state. */
   onStateChange?: (next: FollowState) => void;
-  /** @deprecated Use `onStateChange`. */
+  /**
+   * Old name for `onStateChange`; still works.
+   * @deprecated Use `onStateChange`.
+   */
   onChange?: (next: FollowState) => void;
   /** Private account: following sends a request instead. */
   privateAccount?: boolean;
@@ -30,9 +34,11 @@ export interface FollowButtonProps {
   onUnfollowRequest?: () => void;
   /** Whose account, for the spoken label. */
   name: string;
+  /** "sm" in lists, "md" in headers. Default "md". */
   size?: "sm" | "md";
   /** Stretch to fill (profile header). */
   block?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -102,17 +108,25 @@ export interface ProfileStat {
 }
 
 export interface ProfileHeaderProps {
+  /** Whose profile. */
   person: SocialPerson;
+  /** Story ring on the avatar. */
   ring?: RingState;
+  /** Small line under the name ("Photographer"). */
   category?: string;
+  /** Bio text; #tags and @mentions become links, long text gets "more". */
   bio?: string;
+  /** One website link under the bio. */
   link?: { label: string; href: string };
+  /** Counts row (posts, followers, following); each can be pressable. */
   stats: ProfileStat[];
   /** "Followed by a, b and 12 others". */
   mutuals?: { people: SocialPerson[]; total: number };
   /** Buttons under the bio (Follow, Message, …). */
   actions?: ReactNode;
+  /** Called when the avatar is pressed (open their story). */
   onAvatar?: () => void;
+  /** BCP 47 locale for numbers, dates and plurals (defaults to the browser's). */
   locale?: string;
   /** Visible heading level for the name. Default 2. */
   headingLevel?: 1 | 2 | 3;
@@ -194,8 +208,23 @@ export function ProfileHeader({ person, ring = "none", category, bio, link, stat
   );
 }
 
+export interface PillButtonProps {
+  /** Button text. */
+  children?: ReactNode;
+  /** Called when pressed. */
+  onClick?: () => void;
+  /** Icon-only pill: the icon name (pass `label` as its accessible name). */
+  icon?: IconName;
+  /** Accessible name for an icon-only pill. */
+  label?: string;
+  /** Stretch to fill the row. */
+  block?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
 /** Secondary grey pill used beside Follow ("Message", "Edit profile"). */
-export function PillButton({ children, onClick, icon, label, block, className }: { children?: ReactNode; onClick?: () => void; icon?: IconName; label?: string; block?: boolean ; className?: string }) {
+export function PillButton({ children, onClick, icon, label, block, className }: PillButtonProps) {
   const reduced = useReducedMotion();
   return (
     <motion.button type="button" className={cx("lks-pill", className)} data-block={block || undefined} data-icon-only={!children || undefined} aria-label={label} onClick={onClick} whileTap={reduced ? undefined : { scale: 0.95 }} transition={{ type: "spring", stiffness: 600, damping: 30 }}>
@@ -216,10 +245,15 @@ export interface Suggestion {
 }
 
 export interface PeopleSuggestionsProps {
+  /** Heading. Default "Suggested for you". */
   title?: string;
+  /** People to suggest, each with a reason ("Followed by robin"). */
   people: Suggestion[];
+  /** Called with the person's id and their new follow state. */
   onFollowChange: (id: string, next: FollowState) => void;
+  /** Called when the user dismisses it. */
   onDismiss: (id: string) => void;
+  /** Shows "See all" and is called by it. */
   onSeeAll?: () => void;
   /** Extra class on the root element. */
   className?: string;
@@ -297,11 +331,17 @@ export interface NotificationGroup {
 }
 
 export interface NotificationsListProps {
+  /** Notifications grouped by time ("Today", "This week"). */
   groups: NotificationGroup[];
+  /** Current time in ms, so previews and tests render the same every time (defaults to `Date.now()`). */
   now?: number;
+  /** BCP 47 locale for numbers, dates and plurals (defaults to the browser's). */
   locale?: string;
+  /** Called when a notification row is pressed. */
   onOpen?: (n: NotificationItem) => void;
+  /** Called when a Follow back button changes state. */
   onFollowChange?: (n: NotificationItem, next: FollowState) => void;
+  /** Called when a follow request is confirmed (true) or deleted (false). */
   onRequest?: (n: NotificationItem, accept: boolean) => void;
   /** Level for the group headings ("Today", "This week"). Default 2. */
   headingLevel?: 2 | 3 | 4;
@@ -406,8 +446,23 @@ export interface GridItem {
   pinned?: boolean;
 }
 
+export interface MediaGridProps {
+  /** Thumbnails, in order. */
+  items: GridItem[];
+  /** Called when a tile is pressed. */
+  onOpen?: (it: GridItem) => void;
+  /** Use 4:5 tiles instead of squares. */
+  tall?: boolean;
+  /** BCP 47 locale for numbers, dates and plurals (defaults to the browser's). */
+  locale?: string;
+  /** Accessible name of the grid. Default "Posts". */
+  label?: string;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
 /** Three-column profile grid (square, or 3:4 for reels). Lazy images, kind icons, pinned marker. */
-export function MediaGrid({ items, onOpen, tall, locale, label = "Posts", className }: { items: GridItem[]; onOpen?: (it: GridItem) => void; tall?: boolean; locale?: string; label?: string ; className?: string }) {
+export function MediaGrid({ items, onOpen, tall, locale, label = "Posts", className }: MediaGridProps) {
   return (
     <ul className={cx("lks-grid", className)} data-tall={tall || undefined} aria-label={label}>
       {items.map((it) => (

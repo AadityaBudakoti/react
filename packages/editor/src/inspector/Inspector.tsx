@@ -6,11 +6,15 @@ import "./inspector.css";
 export interface InspectorProps<T extends string> {
   /** Tabs across the top, like Pages' Style / Text / Arrange. */
   tabs: Array<{ value: T; label: string }>;
+  /** Selected tab (controlled). */
   tab: T;
+  /** Called with the tab the user picks. */
   onTabChange: (t: T) => void;
+  /** Sections for the selected tab. */
   children: ReactNode;
   /** Names the sidebar landmark. */
   label?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -39,8 +43,11 @@ export function Inspector<T extends string>({ tabs, tab, onTabChange, children, 
 }
 
 export interface InspectorSectionProps {
+  /** Section heading (the disclosure button). */
   title: string;
+  /** Rows in the section. */
   children: ReactNode;
+  /** Initial open state when uncontrolled. */
   defaultOpen?: boolean;
   /** Optional control on the right of the header (e.g. a style menu). */
   accessory?: ReactNode;
@@ -82,8 +89,17 @@ export function InspectorSection({ title, children, defaultOpen = true, accessor
   );
 }
 
+export interface InspectorRowProps {
+  /** Row label; names the controls in the row. */
+  label: string;
+  /** The row's controls. */
+  children: ReactNode;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
 /** Label + control on one line. Groups the label with the control for screen readers. */
-export function InspectorRow({ label, children, className }: { label: string; children: ReactNode ; className?: string }) {
+export function InspectorRow({ label, children, className }: InspectorRowProps) {
   const id = useId();
   return (
     <div className={cx("lk-insp-row", className)} role="group" aria-labelledby={id}>

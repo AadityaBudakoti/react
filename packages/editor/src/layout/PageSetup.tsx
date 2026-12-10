@@ -45,11 +45,17 @@ export function matchPaper(w: number, h: number): PaperSize | undefined {
 }
 
 export interface PageSetupDialogProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (open: boolean) => void;
+  /** Current page size, orientation and margins. */
   value: PageSetupValue;
+  /** Called with the new page setup. */
   onApply: (v: PageSetupValue) => void;
+  /** Unit for the fields. */
   unit: Unit;
+  /** Shows the unit switch and is called with the unit picked. */
   onUnitChange?: (u: Unit) => void;
   /** Extra class on the root element. */
   className?: string;
@@ -201,8 +207,11 @@ export interface ColumnsValue {
 }
 
 export interface ColumnsPickerProps {
+  /** Column count, gap and line between. */
   value: ColumnsValue;
+  /** Called with the new value. */
   onValueChange: (v: ColumnsValue) => void;
+  /** Unit for the gap field. */
   unit: Unit;
   /** Text column width, to cap the count/gap. */
   textWidth: number;

@@ -22,13 +22,17 @@ export interface LikeReceived {
 }
 
 export interface LikesYouGridProps {
+  /** People who liked you; blurred while locked. */
   likes: LikeReceived[];
   /** Free tier: photos blurred, names hidden, one upgrade button. */
   locked?: boolean;
+  /** Called when an unlocked like is opened. */
   onOpen?: (like: LikeReceived) => void;
+  /** Locked: shows the upgrade button and is called by it. */
   onUpgrade?: () => void;
   /** Plan name for the upgrade button ("Plus"). */
   planName?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -96,18 +100,26 @@ export function LikesYouGrid({ likes, locked, onOpen, onUpgrade, planName = "Plu
 /* ================================================================== match celebration */
 
 export interface MatchCelebrationProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
   /** Called with `false` when the user dismisses it (close button, Escape, backdrop). */
   onOpenChange?: (open: boolean) => void;
-  /** @deprecated Use `onOpenChange`. */
+  /**
+   * Old name for `onOpenChange`; still works.
+   * @deprecated Use `onOpenChange`.
+   */
   onClose?: () => void;
+  /** Your name and photo. */
   me: { name: string; photo: string };
+  /** Who you matched with. */
   them: DatingProfile;
   /** One-tap openers. */
   suggestions?: string[];
+  /** Called with the first message (typed or a suggested opener). */
   onSend: (text: string) => void;
   /** Replace the two photos with your own art (e.g. MatchBurst3D). Decorative. */
   visual?: ReactNode;
+  /** Render inside the nearest `[data-lks-bounds]` frame (a phone mock-up, a panel) instead of over the whole viewport. */
   contained?: boolean;
   /** Extra class on the root element. */
   className?: string;
@@ -209,13 +221,17 @@ export function MatchCelebration({ open, onOpenChange, onClose: onCloseDeprecate
 /* ================================================================== expiry avatar */
 
 export interface ExpiryAvatarProps {
+  /** Photo URL. */
   src: string;
   /** ms timestamps. Without `expiresAt` it's a plain avatar. */
   startedAt?: number;
+  /** When the match expires (ms); the ring drains towards it. */
   expiresAt?: number;
+  /** Diameter in px. Default 64. */
   size?: number;
   /** A dot for "your move". */
   yourTurn?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -256,12 +272,19 @@ export interface MatchItem {
 export type MatchSort = "recent" | "turn" | "expiring";
 
 export interface MatchesListProps {
+  /** Matches with their last message and expiry. */
   matches: MatchItem[];
+  /** Called when a match is opened. */
   onOpen: (m: MatchItem) => void;
+  /** Adds Unmatch to each row's menu and is called by it. */
   onUnmatch?: (m: MatchItem) => void;
+  /** Current sort ("recent", "yourTurn", "expiring"). */
   sort?: MatchSort;
+  /** Shows the sort control and is called with the new sort. */
   onSortChange?: (s: MatchSort) => void;
+  /** Render inside the nearest `[data-lks-bounds]` frame (a phone mock-up, a panel) instead of over the whole viewport. */
   contained?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -406,16 +429,23 @@ export function MatchesList({ matches, onOpen, onUnmatch, sort = "recent", onSor
 /* ================================================================== icebreaker */
 
 export interface IcebreakerSheetProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (o: boolean) => void;
+  /** Who the message is for. */
   profile: DatingProfile | null;
   /** “Compliment”, “Note”, “First impression”. */
   kind?: string;
+  /** Suggested openers to tap. */
   suggestions?: string[];
   /** How many you can still send; 0 disables Send and says so. */
   remaining?: number;
+  /** Longest message in characters. Default 150. */
   maxLength?: number;
+  /** Called with the message. */
   onSend: (text: string) => void;
+  /** Render inside the nearest `[data-lks-bounds]` frame (a phone mock-up, a panel) instead of over the whole viewport. */
   contained?: boolean;
   /** Extra class on the root element. */
   className?: string;
@@ -487,15 +517,19 @@ export function IcebreakerSheet({ open, onOpenChange, profile, kind = "Complimen
 /* ================================================================== daily batch */
 
 export interface DailyBatchProps {
+  /** Today's picks. */
   profiles: DatingProfile[];
   /** When the next batch arrives (ms). */
   nextAt: number;
   /** Ids already decided today. */
   seen?: string[];
+  /** Called when a pick is opened. */
   onOpen: (p: DatingProfile) => void;
+  /** Heading. Default "Today's picks". */
   title?: string;
   /** "Hand-picked by your concierge". */
   note?: ReactNode;
+  /** Extra class on the root element. */
   className?: string;
 }
 

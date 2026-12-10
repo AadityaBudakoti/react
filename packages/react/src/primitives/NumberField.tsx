@@ -3,23 +3,34 @@ import { cx } from "../utils";
 import "./number-field.css";
 
 export interface NumberFieldProps {
+  /** Current value (controlled); NaN shows the placeholder. */
   value: number;
+  /** Called with the new value. */
   onValueChange: (v: number) => void;
+  /** Lowest value allowed. */
   min?: number;
+  /** Highest value allowed. */
   max?: number;
+  /** Arrow-key and button step (Shift × 10). Default 1. */
   step?: number;
   /** Shown after the number, e.g. "pt", "%", "×". */
   unit?: string;
   /** Visible label (Pages shows these under or beside fields). */
   label?: string;
+  /** Accessible name, for when there is no visible label. */
   "aria-label"?: string;
+  /** Disables the control: not focusable or clickable, shown dimmed. */
   disabled?: boolean;
   /** Width of the text box in characters. Default 4. */
   width?: number;
-  /** @deprecated Use `width` (`size` is reserved for "sm" | "md" | "lg" across the kit). */
+  /**
+   * Old name for `width`; still works.
+   * @deprecated Use `width` (`size` is reserved for "sm" | "md" | "lg" across the kit).
+   */
   size?: number;
   /** Shown when value is NaN, e.g. a selection with mixed sizes. */
   placeholder?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 

@@ -7,9 +7,11 @@ import "./toolbar.css";
 export interface ToolbarProps {
   /** Required: names the toolbar, e.g. "Formatting". */
   "aria-label": string;
+  /** Toolbar buttons, groups and separators. */
   children: ReactNode;
   /** "labels": icon with caption underneath (Pages). "compact": icons only. */
   variant?: "labels" | "compact";
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -24,7 +26,16 @@ export function Toolbar({ children, variant = "labels", className, ...rest }: To
   );
 }
 
-export function ToolbarGroup({ children, label, className }: { children: ReactNode; label?: string ; className?: string }) {
+export interface ToolbarGroupProps {
+  /** Buttons in the group. */
+  children: ReactNode;
+  /** Accessible name of the group. */
+  label?: string;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
+export function ToolbarGroup({ children, label, className }: ToolbarGroupProps) {
   return (
     <div className={cx("lk-toolbar__group", className)} role="group" aria-label={label}>
       {children}
@@ -36,9 +47,11 @@ export const ToolbarSeparator = () => <TB.Separator className="lk-toolbar__sep" 
 export const ToolbarSpacer = () => <div className="lk-toolbar__spacer" aria-hidden="true" />;
 
 export interface ToolbarButtonProps extends Omit<ComponentPropsWithoutRef<"button">, "children"> {
+  /** Icon; the label shows under it or in a tooltip, depending on the toolbar variant. */
   icon: ReactNode;
   /** Visible caption (labels variant) and accessible name (always). */
   label: string;
+  /** Keyboard shortcut shown in the tooltip. */
   shortcut?: string;
   /** Toggle buttons: pressed state (aria-pressed). */
   pressed?: boolean;

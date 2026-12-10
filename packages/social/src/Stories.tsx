@@ -21,11 +21,15 @@ export interface StoryTrayItem {
 }
 
 export interface StoryTrayProps {
+  /** People with stories, yours first. */
   items: StoryTrayItem[];
+  /** Called with the index of the story pressed. */
   onOpen: (index: number) => void;
   /** "Your story" bubble at the start. */
   self?: { person: SocialPerson; hasStory?: boolean; uploading?: boolean; onAdd: () => void; onOpen?: () => void };
+  /** Avatar size in px. Default 64. */
   size?: number;
+  /** Accessible name of the tray. Default "Stories". */
   label?: string;
   /** Extra class on the root element. */
   className?: string;
@@ -101,21 +105,35 @@ export interface StoryUser {
 }
 
 export interface StoryViewerProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Everyone's stories, in tray order. */
   users: StoryUser[];
+  /** Index of the user to start on. Default 0. */
   startUser?: number;
   /** Called with `false` when the user dismisses it (close button, Escape, backdrop). */
   onOpenChange?: (open: boolean) => void;
-  /** @deprecated Use `onOpenChange`. */
+  /**
+   * Old name for `onOpenChange`; still works.
+   * @deprecated Use `onOpenChange`.
+   */
   onClose?: () => void;
   /** Called as each segment is shown (mark seen). */
   onSegmentView?: (user: number, segment: number) => void;
-  /** @deprecated Use `onSegmentView`. */
+  /**
+   * Old name for `onSegmentView`; still works.
+   * @deprecated Use `onSegmentView`.
+   */
   onSeen?: (user: number, segment: number) => void;
+  /** Shows the reply field; called with the text sent. */
   onReply?: (user: StoryUser, text: string) => void;
+  /** Shows the heart; called when a segment is liked. */
   onLike?: (user: StoryUser, seg: StorySegment) => void;
+  /** Render inside the nearest `[data-lks-bounds]` frame (a phone mock-up, a panel) instead of over the whole viewport. */
   contained?: boolean;
+  /** Current time in ms, so previews and tests render the same every time (defaults to `Date.now()`). */
   now?: number;
+  /** BCP 47 locale for numbers, dates and plurals (defaults to the browser's). */
   locale?: string;
   /** Extra class on the root element. */
   className?: string;

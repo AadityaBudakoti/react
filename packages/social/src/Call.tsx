@@ -182,6 +182,7 @@ function useInert(ref: RefObject<HTMLElement | null>, on: boolean) {
 /* ================================================================== 1. control button */
 
 export interface CallControlButtonProps {
+  /** Icon name from the social icon set. */
   icon: IconName;
   /** Icon while `active` (e.g. micOff). Defaults to `icon`. */
   activeIcon?: IconName;
@@ -193,18 +194,27 @@ export interface CallControlButtonProps {
   active?: boolean;
   /** Called when the button is pressed (not while `unavailable`). */
   onClick?: () => void;
-  /** @deprecated Use `onClick`. */
+  /**
+   * Old name for `onClick`; still works.
+   * @deprecated Use `onClick`.
+   */
   onPress?: () => void;
   /** Present but unusable (e.g. "Camera access is off"). Still focusable so the reason can be read. */
   unavailable?: string;
+  /** Called when an `unavailable` control is pressed (e.g. open settings to explain). */
   onUnavailablePress?: () => void;
   /** "glass" over video/blur (default), "plain" on a normal surface. */
   variant?: "glass" | "plain";
-  /** @deprecated Use `variant` (`tone` is for colours). */
+  /**
+   * Old name for `variant`; still works.
+   * @deprecated Use `variant` (`tone` is for colours).
+   */
   tone?: "glass" | "plain";
+  /** Diameter of the round button in px. Default 64. */
   size?: number;
   /** Hide the visible label (still announced). */
   hideLabel?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -261,6 +271,7 @@ const ACTION: Record<CallActionKind, { icon: IconName; label: string; haptic: "h
 };
 
 export interface CallActionButtonProps {
+  /** Which button: "end", "decline", "accept" or "acceptVideo"; sets colour, icon and default label. */
   kind: CallActionKind;
   /** Visible label. Defaults by kind ("End", "Accept"…). */
   label?: string;
@@ -268,10 +279,16 @@ export interface CallActionButtonProps {
   accessibleLabel?: string;
   /** Called when the button is pressed. */
   onClick?: () => void;
-  /** @deprecated Use `onClick`. */
+  /**
+   * Old name for `onClick`; still works.
+   * @deprecated Use `onClick`.
+   */
   onPress?: () => void;
+  /** Diameter of the round button in px. Default 72. */
   size?: number;
+  /** Disables the control: not focusable or clickable, shown dimmed. */
   disabled?: boolean;
+  /** Hide the visible label (still announced). */
   hideLabel?: boolean;
   /** Extra class on the root element. */
   className?: string;
@@ -299,12 +316,15 @@ export function CallActionButton({ kind, label, accessibleLabel, onClick, onPres
 /* ================================================================== 3. tray */
 
 export interface CallControlsTrayProps {
+  /** The call control buttons, in order. */
   children: ReactNode;
   /** Slide away (video chrome hidden). Hidden trays are inert. */
   hidden?: boolean;
   /** "grid" = 3-column phone-call grid; "row" = single row (video). */
   layout?: "grid" | "row";
+  /** Accessible name of the toolbar. Default "Call controls". */
   label?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -345,13 +365,17 @@ export function CallControlsTray({ children, hidden, layout = "row", label = "Ca
 /* ================================================================== 4. status / timer */
 
 export interface CallStatusProps {
+  /** Call state: ringing, connecting, active, on hold, reconnecting or ended. */
   state: CallState;
   /** When the call connected (ms). Drives the timer. */
   startedAt?: number;
+  /** Why an ended call ended (declined, missed, busy, failed…); worded for the status line. */
   endReason?: CallEndReason;
+  /** "audio" or "video"; changes the wording ("Calling…" / "Video calling…"). */
   kind?: CallKind;
   /** Extra text after the time, e.g. "Mobile" or "Moments Audio". */
   detail?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -431,16 +455,24 @@ const ROUTE: Record<AudioRoute, { label: string; icon: IconName }> = {
 };
 
 export interface AudioRouteSheetProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (open: boolean) => void;
+  /** The route audio plays through now (ticked). */
   value: AudioRoute;
   /** Called with the route the user picks. */
   onValueChange?: (route: AudioRoute) => void;
-  /** @deprecated Use `onValueChange`. */
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
   onChange?: (route: AudioRoute) => void;
+  /** Routes to offer, in order (phone, speaker, bluetooth, headphones…). */
   available: AudioRoute[];
   /** Device names, e.g. { bluetooth: "Car audio", phone: "This phone" }. */
   names?: Partial<Record<AudioRoute, string>>;
+  /** Render inside the nearest `[data-lks-bounds]` frame (a phone mock-up, a panel) instead of over the whole viewport. */
   contained?: boolean;
   /** Extra class on the root element. */
   className?: string;
@@ -461,7 +493,10 @@ export function AudioRouteSheet({ open, onOpenChange, value, onValueChange, onCh
 export interface AudioRouteButtonProps extends Omit<AudioRouteSheetProps, "open" | "onOpenChange"> {
   /** "glass" over video/blur (default), "plain" on a normal surface. */
   variant?: CallControlButtonProps["variant"];
-  /** @deprecated Use `variant`. */
+  /**
+   * Old name for `variant`; still works.
+   * @deprecated Use `variant`.
+   */
   tone?: CallControlButtonProps["variant"];
   /** Diameter of the round button in px. Default 64. */
   size?: number;
@@ -499,7 +534,16 @@ export function AudioRouteButton({ value, onValueChange, onChange: onChangeDepre
 const BARS: Record<ConnectionLevel, number> = { good: 4, fair: 3, poor: 1, lost: 0 };
 const QUALITY_TEXT: Record<ConnectionLevel, string> = { good: "Good connection", fair: "Fair connection", poor: "Poor connection", lost: "No connection" };
 
-export function ConnectionQuality({ level, showLabel, className }: { level: ConnectionLevel; showLabel?: boolean; className?: string }) {
+export interface ConnectionQualityProps {
+  /** Signal level: "good", "fair", "poor" or "lost". */
+  level: ConnectionLevel;
+  /** Show the level as text next to the bars (always announced). */
+  showLabel?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
+export function ConnectionQuality({ level, showLabel, className }: ConnectionQualityProps) {
   const n = BARS[level];
   return (
     <span className={cx("lks-cq", className)} data-level={level} role="img" aria-label={QUALITY_TEXT[level]}>
@@ -514,10 +558,15 @@ export function ConnectionQuality({ level, showLabel, className }: { level: Conn
 }
 
 export interface CallNoticeProps {
+  /** The message. */
   children: ReactNode;
+  /** Icon before the message. */
   icon?: IconName;
+  /** "warning" (amber) or "neutral". */
   tone?: "neutral" | "warning";
+  /** Optional button at the end, e.g. `{ label: "Turn on", onPress }`. */
   action?: { label: string; onPress: () => void };
+  /** Called when the user dismisses it. */
   onDismiss?: () => void;
   /** Extra class on the root element. */
   className?: string;
@@ -557,10 +606,13 @@ export function CallNotice({ children, icon = "alert", tone = "neutral", action,
 export interface SpeakingRingProps {
   /** 0–1. A number, or a motion value (e.g. from useAudioLevel) for per-frame updates without re-renders. */
   level?: number | MotionValue<number>;
+  /** What the ring surrounds (usually an Avatar). */
   children: ReactNode;
   /** Diameter of the child (px); the ring sits just outside it. */
   size: number;
+  /** Any CSS colour for the ring. Defaults to the green speaking colour. */
   color?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -610,6 +662,7 @@ export interface CallVideoProps {
   muted?: boolean;
   /** "cover" fills the frame; "contain" for screen shares. */
   fit?: "cover" | "contain";
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -629,8 +682,17 @@ export function CallVideo({ stream, fallback, mirror, muted = true, fit = "cover
   );
 }
 
+export interface CallBackdropProps {
+  /** Whose photo or colour fills the backdrop (blurred). */
+  person: SocialPerson;
+  /** How much to darken it, 0–1, so white text reads. Default 0.35. */
+  dim?: number;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
 /** Blurred backdrop built from the person (photo or colour). Solid with Reduce Transparency. */
-export function CallBackdrop({ person, dim = 0.35, className }: { person: SocialPerson; dim?: number ; className?: string }) {
+export function CallBackdrop({ person, dim = 0.35, className }: CallBackdropProps) {
   const color = person.color ?? "#3a3a3c";
   return (
     <span className={cx("lks-cbackdrop", className)} aria-hidden="true" style={{ ["--cb-c" as string]: color, ["--cb-dim" as string]: dim }}>
@@ -648,7 +710,9 @@ const KEYS: Array<[string, string]> = [
 export interface CallKeypadProps {
   /** Digits typed so far (shown above the keys). */
   value: string;
+  /** Called with each key pressed ("0"–"9", "*", "#"); also send it as DTMF. */
   onDigit: (d: string) => void;
+  /** Called by the Hide button. */
   onHide: () => void;
   /** Extra class on the root element. */
   className?: string;
@@ -711,22 +775,29 @@ export function CallKeypad({ value, onDigit, onHide, className }: CallKeypadProp
 /* ================================================================== 8. incoming */
 
 export interface IncomingCallScreenProps {
+  /** Who is calling. */
   caller: SocialPerson;
+  /** "audio" or "video" call. */
   kind?: CallKind;
   /** Small line under the name ("Moments Audio", "Mobile"). */
   subtitle?: string;
+  /** Called when the call is answered (button, slide or keyboard). */
   onAccept: () => void;
+  /** Called when the call is declined. */
   onDecline: () => void;
   /** "buttons" (unlocked phone) or "slide" (lock screen). */
   answerStyle?: "buttons" | "slide";
   /** Ready replies for "Message". Leave out to hide the button. */
   quickReplies?: string[];
+  /** Called with a quick reply (null for "Custom…"); shows the Message button when passed. */
   onMessage?: (text: string | null) => void;
   /** Reminder options for "Remind me". Leave out to hide the button. */
   reminders?: string[];
+  /** Called with the chosen reminder ("In 1 hour"…); shows the Remind Me button when passed. */
   onRemind?: (option: string) => void;
   /** Group call: other people in it. */
   others?: SocialPerson[];
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -901,20 +972,33 @@ function SlideToAnswer({ label, onAnswer, onDecline }: { label: string; onAnswer
 /* ================================================================== 9. voice call */
 
 export interface VoiceCallScreenProps {
+  /** The person on the other end. */
   peer: SocialPerson;
+  /** Call state; drives the status line and which controls show. */
   state: CallState;
+  /** When the call connected (ms), for the running timer. */
   startedAt?: number;
+  /** Why the call ended, once `state` is "ended". */
   endReason?: CallEndReason;
+  /** Extra text after the status ("HD", "Wi-Fi"). */
   detail?: string;
+  /** Whether your microphone is muted. */
   muted: boolean;
+  /** Called with the new muted state (button or M key). */
   onMutedChange: (muted: boolean) => void;
+  /** Current audio route. */
   route: AudioRoute;
+  /** Called with the route the user picks. */
   onRouteChange: (r: AudioRoute) => void;
+  /** Routes to offer. Default phone and speaker. */
   routes?: AudioRoute[];
+  /** Device names per route, e.g. `{ bluetooth: "Car audio" }`. */
   routeNames?: Partial<Record<AudioRoute, string>>;
+  /** Called by the red End button. */
   onEnd: () => void;
   /** Switch to video. Leave out to hide. */
   onVideo?: () => void;
+  /** Shows Add and is called by it. */
   onAddPerson?: () => void;
   /** Keypad digits (tones). Leave out to hide the keypad button. */
   onDigit?: (d: string) => void;
@@ -922,12 +1006,15 @@ export interface VoiceCallScreenProps {
   onMinimize?: () => void;
   /** After a failed/unanswered/busy call. */
   onRedial?: () => void;
+  /** After the call ended: shows a Close button and is called by it. */
   onClose?: () => void;
+  /** Connection level; poor or lost shows a notice. */
   quality?: ConnectionLevel;
   /** Their voice level, 0–1 or a motion value. */
   peerLevel?: number | MotionValue<number>;
   /** Microphone permission denied. */
   micUnavailable?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -1021,13 +1108,19 @@ export function VoiceCallScreen(p: VoiceCallScreenProps) {
 export type PipCorner = "top-start" | "top-end" | "bottom-start" | "bottom-end";
 
 export interface VideoCallScreenProps {
+  /** The person on the other end. */
   peer: SocialPerson;
   /** You (for the camera-off tile). */
   self: SocialPerson;
+  /** Call state; drives the status line and which controls show. */
   state: CallState;
+  /** When the call connected (ms), for the running timer. */
   startedAt?: number;
+  /** Why the call ended, once `state` is "ended". */
   endReason?: CallEndReason;
+  /** Their camera stream (shown full screen). */
   remoteStream?: MediaStream | null;
+  /** Your camera stream (the movable picture-in-picture). */
   localStream?: MediaStream | null;
   /** Demo/placeholder content for the remote feed when there's no stream. */
   remote?: ReactNode;
@@ -1035,30 +1128,49 @@ export interface VideoCallScreenProps {
   local?: ReactNode;
   /** Replace the main stage entirely (e.g. a GroupCallGrid). */
   stage?: ReactNode;
+  /** Whether your camera is on. */
   cameraOn: boolean;
+  /** Called with the new camera state (button or V key). */
   onCameraChange: (on: boolean) => void;
+  /** Whether your microphone is muted. */
   muted: boolean;
+  /** Called with the new muted state (button or M key). */
   onMutedChange: (m: boolean) => void;
+  /** They turned their camera off: shows their photo instead. */
   remoteCameraOff?: boolean;
+  /** They muted: shows a muted badge. */
   remoteMuted?: boolean;
+  /** Shows Flip camera and is called by it. */
   onFlip?: () => void;
+  /** Whether you are sharing your screen. */
   screenSharing?: boolean;
+  /** Shows Share screen and is called with the new state. */
   onScreenShareChange?: (on: boolean) => void;
+  /** Current audio route. */
   route: AudioRoute;
+  /** Called with the route the user picks. */
   onRouteChange: (r: AudioRoute) => void;
+  /** Routes to offer. Default phone and speaker. */
   routes?: AudioRoute[];
+  /** Device names per route, e.g. `{ bluetooth: "Car audio" }`. */
   routeNames?: Partial<Record<AudioRoute, string>>;
+  /** Called by the red End button. */
   onEnd: () => void;
+  /** Shows a Minimise button (back to the app with a return-to-call bar) and is called by it. */
   onMinimize?: () => void;
+  /** Connection level; poor or lost shows a notice. */
   quality?: ConnectionLevel;
   /** Shown with a "Switch to audio" action when quality is poor. */
   onAudioOnly?: () => void;
+  /** Why the camera can't be used ("Camera access is off"); the control stays focusable and says so. */
   cameraUnavailable?: string;
+  /** Why the microphone can't be used; the control stays focusable and says so. */
   micUnavailable?: string;
   /** Title in the top bar for group calls ("Weekend crew · 6"). */
   title?: string;
   /** Auto-hide controls after this many ms (0 = never). */
   autoHide?: number;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -1347,13 +1459,17 @@ export interface CallParticipant {
 }
 
 export interface GroupCallGridProps {
+  /** Everyone in the call, you included; speakers are ringed. */
   participants: CallParticipant[];
   /** Who's talking. Highlighted, and swapped into view if they were in the overflow. */
   activeSpeakerId?: string;
   /** Most tiles before the "+N" tile (default 6 on phones). */
   maxTiles?: number;
+  /** Shows "+n" on the last tile when there are more people than fit, and is called by it. */
   onShowAll?: () => void;
+  /** Called when a tile is pressed (e.g. pin that person). */
   onTilePress?: (p: CallParticipant) => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -1433,14 +1549,21 @@ export function GroupCallGrid({ participants, activeSpeakerId, maxTiles = 6, onS
 /* ================================================================== 12. ongoing pill */
 
 export interface OngoingCallPillProps {
+  /** Who you are talking to. */
   name: string;
+  /** When the call connected (ms), for the timer. */
   startedAt?: number;
+  /** Call state (shows "Reconnecting…", "On hold"). */
   state?: CallState;
+  /** "audio" or "video"; picks the icon. */
   kind?: CallKind;
+  /** Shows a muted icon. */
   muted?: boolean;
+  /** Called when the bar is pressed to go back to the call. */
   onReturn: () => void;
   /** "bar" spans the top of the screen; "pill" is a compact capsule. */
   variant?: "bar" | "pill";
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -1505,11 +1628,17 @@ export interface CallLogEntry {
 }
 
 export interface CallHistoryListProps {
+  /** Call log entries, newest first. */
   items: CallLogEntry[];
+  /** Called to call that person back (the row's main action). */
   onCall: (e: CallLogEntry) => void;
+  /** Shows the info button per row and is called by it. */
   onInfo?: (e: CallLogEntry) => void;
+  /** Current time in ms, so previews and tests render the same every time (defaults to `Date.now()`). */
   now?: number;
+  /** Shown when there are no calls. */
   emptyText?: ReactNode;
+  /** Extra class on the root element. */
   className?: string;
 }
 

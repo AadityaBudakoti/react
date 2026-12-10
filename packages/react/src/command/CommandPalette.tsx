@@ -19,9 +19,13 @@ export interface CommandItem {
 }
 
 export interface CommandPaletteProps {
+  /** Commands: label, group, keywords, shortcut and what to run. */
   items: CommandItem[];
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (open: boolean) => void;
+  /** Search field placeholder. Default "Type a command or search". */
   placeholder?: string;
   /** Listen for ⌘K (Mac) / Ctrl+K (others) to open. */
   hotkey?: boolean;

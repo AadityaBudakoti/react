@@ -28,11 +28,15 @@ export const defaultParagraphStyles: ParagraphStyleDef[] = [
 export interface ParagraphStylePickerProps {
   /** null = selection spans several styles. */
   value: string | null;
+  /** Called with the new value. */
   onValueChange: (id: string) => void;
+  /** Styles to list (Title, Heading 1, Body…), each drawn in its own style. */
   styles?: ParagraphStyleDef[];
   /** The current paragraph differs from its style (Pages shows "Update"). */
   modified?: boolean;
+  /** Adds "Update to match selection" and is called by it. */
   onUpdateStyle?: () => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -76,7 +80,9 @@ export function ParagraphStylePicker({ value, onValueChange, styles = defaultPar
 }
 
 /** Gallery version (for an Inspector): live previews in a scrolling list. */
-export function ParagraphStyleList({ value, onValueChange, styles = defaultParagraphStyles }: Omit<ParagraphStylePickerProps, "modified" | "onUpdateStyle">) {
+export type ParagraphStyleListProps = Omit<ParagraphStylePickerProps, "modified" | "onUpdateStyle">;
+
+export function ParagraphStyleList({ value, onValueChange, styles = defaultParagraphStyles }: ParagraphStyleListProps) {
   return (
     <div className="lk-pstyle-list" role="radiogroup" aria-label="Paragraph styles">
       {styles.map((s) => (
@@ -100,7 +106,16 @@ export function ParagraphStyleList({ value, onValueChange, styles = defaultParag
 
 export type Alignment = "left" | "center" | "right" | "justify";
 
-export function AlignmentControl({ value, onValueChange, className }: { value: Alignment; onValueChange: (a: Alignment) => void ; className?: string }) {
+export interface AlignmentControlProps {
+  /** Current alignment. */
+  value: Alignment;
+  /** Called with the new value. */
+  onValueChange: (a: Alignment) => void;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
+export function AlignmentControl({ value, onValueChange, className }: AlignmentControlProps) {
   return (
     <SegmentedControl className={className}
       aria-label="Alignment"
@@ -134,11 +149,17 @@ const LISTS: Array<{ id: ListStyle; name: string; marks: [string, string, string
 ];
 
 export interface ListStylePickerProps {
+  /** Current list style (none, bullet, numbered…). */
   value: ListStyle;
+  /** Called with the new value. */
   onValueChange: (v: ListStyle) => void;
+  /** Called by Indent. */
   onIndent?: () => void;
+  /** Called by Outdent. */
   onOutdent?: () => void;
+  /** Indent is available. Default true. */
   canIndent?: boolean;
+  /** Outdent is available. Default true. */
   canOutdent?: boolean;
   /** Extra class on the root element. */
   className?: string;
@@ -213,7 +234,16 @@ export interface SpacingValue {
   after: number;
 }
 
-export function SpacingControl({ value, onValueChange, className }: { value: SpacingValue; onValueChange: (v: SpacingValue) => void ; className?: string }) {
+export interface SpacingControlProps {
+  /** Line spacing and space before/after. */
+  value: SpacingValue;
+  /** Called with the new value. */
+  onValueChange: (v: SpacingValue) => void;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
+export function SpacingControl({ value, onValueChange, className }: SpacingControlProps) {
   const set = (patch: Partial<SpacingValue>) => onValueChange({ ...value, ...patch });
   const isPt = value.mode !== "lines";
   return (

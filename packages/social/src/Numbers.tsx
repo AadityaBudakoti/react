@@ -3,11 +3,22 @@ import { AnimatePresence, motion } from "motion/react";
 import { useReducedMotion } from "@lib/react";
 import { formatCount } from "./format";
 
+export interface RollingCountProps {
+  /** The number; digits roll when it changes. */
+  value: number;
+  /** Spoken unit ("likes"), read with the full number. */
+  label?: string;
+  /** BCP 47 locale for numbers, dates and plurals (defaults to the browser's). */
+  locale?: string;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
 /**
  * A compact count (1.2K) that rolls up or down when it changes, like iOS.
  * The visible text is hidden from screen readers; pass `label` for the spoken form.
  */
-export function RollingCount({ value, label, locale, className }: { value: number; label?: string; locale?: string; className?: string }) {
+export function RollingCount({ value, label, locale, className }: RollingCountProps) {
   const reduced = useReducedMotion();
   const prev = useRef(value);
   const dir = value >= prev.current ? 1 : -1;

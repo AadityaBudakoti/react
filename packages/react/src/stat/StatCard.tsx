@@ -8,6 +8,7 @@ import "./stat.css";
 import "../charts/charts.css";
 
 export interface StatCardProps extends HTMLAttributes<HTMLDivElement> {
+  /** What the number is ("Revenue"). */
   label: ReactNode;
   /** null/undefined/NaN shows an em dash ("no data"), never a fake 0. */
   value: number | null | undefined;
@@ -19,10 +20,13 @@ export interface StatCardProps extends HTMLAttributes<HTMLDivElement> {
   delta?: number | null;
   /** Some metrics are good when they go down (errors, churn, latency). */
   positiveIsGood?: boolean;
+  /** Text after the change ("vs last week"). */
   deltaLabel?: string;
+  /** Values for the sparkline; null leaves a gap. */
   trend?: Array<number | null | undefined>;
   /** Labels for trend points (dates), shown when scrubbing the trend. */
   trendLabels?: string[];
+  /** Use the glass surface instead of a solid card. */
   glass?: boolean;
 }
 

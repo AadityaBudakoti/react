@@ -8,11 +8,15 @@ export interface Panel3DAction {
 }
 
 export interface Panel3DProps {
+  /** Panel title. */
   title: string;
+  /** Line under the title. */
   subtitle?: string;
+  /** Buttons on the panel. */
   actions?: Panel3DAction[];
   /** Panel width in uikit pixels (1 px = 0.002 world units by default). */
   width?: number;
+  /** Dark glass instead of light. */
   dark?: boolean;
   /** Extra uikit content between the text and the buttons. */
   children?: ReactNode;

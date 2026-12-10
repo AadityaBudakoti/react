@@ -43,7 +43,14 @@ export interface ChatMessage {
 /* Ticks / status                                                       */
 /* ------------------------------------------------------------------ */
 
-export function DeliveryTicks({ status, className }: { status: DeliveryStatus ; className?: string }) {
+export interface DeliveryTicksProps {
+  /** "sending", "sent", "delivered", "read" or "failed". */
+  status: DeliveryStatus;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
+export function DeliveryTicks({ status, className }: DeliveryTicksProps) {
   const label = { sending: "Sending", sent: "Sent", delivered: "Delivered", read: "Read", failed: "Not delivered" }[status];
   return (
     <span className={cx("lks-ticks", className)} data-status={status} role="img" aria-label={label}>
@@ -56,8 +63,15 @@ export function DeliveryTicks({ status, className }: { status: DeliveryStatus ; 
 /* Typing                                                               */
 /* ------------------------------------------------------------------ */
 
+export interface TypingIndicatorProps {
+  /** Who is typing (avatars and the spoken "Robin is typing"). */
+  people: SocialPerson[];
+  /** Extra class on the root element. */
+  className?: string;
+}
+
 /** Three bouncing dots in a bubble. Announces "Theo is typing" politely. */
-export function TypingIndicator({ people, className }: { people: SocialPerson[] ; className?: string }) {
+export function TypingIndicator({ people, className }: TypingIndicatorProps) {
   if (!people.length) return null;
   const who = people.length === 1 ? `${people[0]!.name} is typing` : people.length === 2 ? `${people[0]!.name} and ${people[1]!.name} are typing` : "Several people are typing";
   return (
@@ -76,7 +90,18 @@ export function TypingIndicator({ people, className }: { people: SocialPerson[] 
 /* Voice bubble                                                         */
 /* ------------------------------------------------------------------ */
 
-export function VoiceBubble({ duration, waveform, mine, className }: { duration: number; waveform: number[]; mine?: boolean ; className?: string }) {
+export interface VoiceBubbleProps {
+  /** Length in seconds. */
+  duration: number;
+  /** Bar heights, 0–1. */
+  waveform: number[];
+  /** Your message: right-aligned, accent colour. */
+  mine?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
+export function VoiceBubble({ duration, waveform, mine, className }: VoiceBubbleProps) {
   const [playing, setPlaying] = useState(false);
   const [pos, setPos] = useState(0);
   const [rate, setRate] = useState(1);
@@ -146,21 +171,35 @@ export function VoiceBubble({ duration, waveform, mine, className }: { duration:
 /* ------------------------------------------------------------------ */
 
 export interface MessageThreadProps {
+  /** Messages, oldest first; consecutive ones from the same person are grouped. */
   messages: ChatMessage[];
+  /** Your person id; your messages sit on the right. */
   meId: string;
+  /** Everyone in the chat, by id. */
   people: Record<string, SocialPerson>;
+  /** Current time in ms, so previews and tests render the same every time (defaults to `Date.now()`). */
   now?: number;
+  /** BCP 47 locale for numbers, dates and plurals (defaults to the browser's). */
   locale?: string;
   /** Show sender names and avatars (group chats). */
   group?: boolean;
+  /** People typing now (shows dots at the end). */
   typing?: SocialPerson[];
+  /** Quick reactions offered on a message. Default `defaultReactions`. */
   reactions?: Reaction[];
+  /** Called by Reply (menu or swipe). */
   onReply?: (m: ChatMessage) => void;
+  /** Called with the chosen reaction glyph, or null to remove yours. */
   onReact?: (m: ChatMessage, glyph: string | null) => void;
+  /** Called when the user presses Try again; show the button only when you pass it. */
   onRetry?: (m: ChatMessage) => void;
+  /** Shows Delete for your messages and is called by it. */
   onDelete?: (m: ChatMessage) => void;
+  /** Called by Copy (the text is also copied for you). */
   onCopy?: (m: ChatMessage) => void;
+  /** Shows Edit for your messages and is called by it. */
   onEdit?: (m: ChatMessage) => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -591,20 +630,32 @@ function MessageMenu({ message, rect, container, mine, reactions, meId, actions,
 /* ------------------------------------------------------------------ */
 
 export interface MessageComposerProps {
+  /** Draft text (controlled). */
   value: string;
   /** Called with the new draft text on every keystroke. */
   onValueChange?: (v: string) => void;
-  /** @deprecated Use `onValueChange`. */
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
   onChange?: (v: string) => void;
+  /** Called with the trimmed text (Enter on desktop, the send button anywhere). */
   onSend: (text: string) => void;
+  /** Enables hold-to-record; called with the duration (s) and a waveform (0–1 values). */
   onSendVoice?: (duration: number, waveform: number[]) => void;
+  /** Shows the + button and is called by it. */
   onAttach?: () => void;
+  /** Shows the camera button and is called by it. */
   onCamera?: () => void;
+  /** The message being replied to (shows a banner), or null. */
   replyTo?: { name: string; text: string } | null;
+  /** Called by the banner's close button. */
   onCancelReply?: () => void;
   /** Editing an existing message: shows a banner and a check instead of send. */
   editing?: boolean;
+  /** Called by the editing banner's close button. */
   onCancelEdit?: () => void;
+  /** Placeholder text. Default "Message". */
   placeholder?: string;
   /** Live input level 0..1 while recording (wire to an AnalyserNode). Simulated if omitted. */
   getLevel?: () => number;
@@ -896,7 +947,22 @@ export const defaultAttachmentOptions: AttachmentOption[] = [
   { id: "poll", label: "Poll", icon: "poll", color: "#ff375f" },
 ];
 
-export function AttachmentSheet({ open, onOpenChange, onPick, options = defaultAttachmentOptions, contained, className }: { open: boolean; onOpenChange: (o: boolean) => void; onPick: (id: string) => void; options?: AttachmentOption[]; contained?: boolean ; className?: string }) {
+export interface AttachmentSheetProps {
+  /** Whether it is shown (controlled). */
+  open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
+  onOpenChange: (o: boolean) => void;
+  /** Called with the chosen option's id. */
+  onPick: (id: string) => void;
+  /** What can be attached. Default `defaultAttachmentOptions`. */
+  options?: AttachmentOption[];
+  /** Render inside the nearest `[data-lks-bounds]` frame (a phone mock-up, a panel) instead of over the whole viewport. */
+  contained?: boolean;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
+export function AttachmentSheet({ open, onOpenChange, onPick, options = defaultAttachmentOptions, contained, className }: AttachmentSheetProps) {
   const reduced = useReducedMotion();
   return (
     <BottomSheet className={className} open={open} onOpenChange={onOpenChange} title="Attach" hideTitle detents={[0.36]} contained={contained}>
@@ -928,7 +994,28 @@ export function AttachmentSheet({ open, onOpenChange, onPick, options = defaultA
 /* Chat header                                                          */
 /* ------------------------------------------------------------------ */
 
-export function ChatHeader({ person, subtitle, onBack, onCall, onVideo, online, backLabel = "Back", unread, className }: { person: SocialPerson; subtitle?: string; onBack?: () => void; onCall?: () => void; onVideo?: () => void; online?: boolean; backLabel?: string; unread?: number ; className?: string }) {
+export interface ChatHeaderProps {
+  /** Who you are talking to. */
+  person: SocialPerson;
+  /** Line under the name ("Active now", "typing…"). */
+  subtitle?: string;
+  /** Shows a back button and is called by it. */
+  onBack?: () => void;
+  /** Shows a voice call button and is called by it. */
+  onCall?: () => void;
+  /** Shows a video call button and is called by it. */
+  onVideo?: () => void;
+  /** Shows the presence dot. */
+  online?: boolean;
+  /** Text beside the back chevron. Default "Chats". */
+  backLabel?: string;
+  /** Unread count on the back button (other chats). */
+  unread?: number;
+  /** Extra class on the root element. */
+  className?: string;
+}
+
+export function ChatHeader({ person, subtitle, onBack, onCall, onVideo, online, backLabel = "Back", unread, className }: ChatHeaderProps) {
   return (
     <header className={cx("lks-chathead", className)}>
       {onBack && (
@@ -990,10 +1077,15 @@ export interface ChatSummary {
 export type ChatAction = "pin" | "read" | "mute" | "archive" | "delete";
 
 export interface ChatListProps {
+  /** Conversations, newest first. */
   chats: ChatSummary[];
+  /** Called when a conversation is opened. */
   onOpen: (c: ChatSummary) => void;
+  /** Called with a swipe or menu action (pin, mute, read, delete…). */
   onAction: (c: ChatSummary, a: ChatAction) => void;
+  /** Current time in ms, so previews and tests render the same every time (defaults to `Date.now()`). */
   now?: number;
+  /** BCP 47 locale for numbers, dates and plurals (defaults to the browser's). */
   locale?: string;
   /** Extra class on the root element. */
   className?: string;

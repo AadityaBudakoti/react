@@ -17,24 +17,39 @@ export interface ShareMember {
 }
 
 export interface ShareDialogProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (open: boolean) => void;
+  /** Name in the title ("Share “Plan”"). */
   documentName: string;
+  /** People with access and their roles. */
   members: ShareMember[];
+  /** Your id (you can't remove yourself; owners can transfer). */
   currentUserId: string;
   /** Directory to suggest from as people type. */
   directory?: SharePerson[];
+  /** Called with the emails, role, message and whether to notify. */
   onInvite: (v: { emails: string[]; role: ShareRole; message: string; notify: boolean }) => void;
+  /** Called with a person's id and their new role. */
   onRoleChange: (personId: string, role: ShareRole) => void;
+  /** Called with the id of the person removed. */
   onRemove: (personId: string) => void;
+  /** Adds Make owner to the role menu and is called by it. */
   onTransferOwnership?: (personId: string) => void;
+  /** Who the link works for: "restricted" or "anyone". */
   linkAccess: "restricted" | "anyone";
+  /** Called with the new link access. */
   onLinkAccessChange: (v: "restricted" | "anyone") => void;
+  /** Role for people with the link. */
   linkRole: ShareRole;
+  /** Called with the new link role. */
   onLinkRoleChange: (r: ShareRole) => void;
+  /** The share link (Copy link copies it). */
   link: string;
   /** Optional expiry for "anyone with the link". */
   linkExpires?: Date | null;
+  /** Shows the expiry picker and is called with the date, or null for never. */
   onLinkExpiresChange?: (d: Date | null) => void;
   /** Domains allowed to be invited (e.g. ["northwind.com"]); empty = any. */
   allowedDomains?: string[];
@@ -429,10 +444,13 @@ export function ShareDialog(p: ShareDialogProps) {
 /* ---------------- permission banner & access requests ---------------- */
 
 export interface PermissionBannerProps {
+  /** Your role: "viewer" or "commenter". */
   role: "viewer" | "commenter";
+  /** Shows Request edit access and is called by it. */
   onRequestEdit?: () => void;
   /** Request already sent. */
   requested?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -456,11 +474,17 @@ export function PermissionBanner({ role, onRequestEdit, requested, className }: 
 }
 
 export interface AccessRequestCardProps {
+  /** Who is asking. */
   person: SharePerson;
+  /** Role they asked for (can be changed before approving). */
   role: ShareRole;
+  /** Their note. */
   message?: string;
+  /** Called with the role granted. */
   onApprove: (role: ShareRole) => void;
+  /** Called by Decline. */
   onDecline: () => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 

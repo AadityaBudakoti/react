@@ -23,21 +23,37 @@ export type BrowserView = "recents" | "starred" | "trash";
 export type SortKey = "modified" | "name";
 
 export interface DocumentBrowserProps {
+  /** Documents to show. */
   docs: DocItem[];
+  /** "grid" or "list". */
   view: BrowserView;
+  /** Called with the view picked. */
   onViewChange: (v: BrowserView) => void;
+  /** Called with the id of the document opened. */
   onOpen: (id: string) => void;
+  /** Called with the id and the new name. */
   onRename: (id: string, name: string) => void;
+  /** Called with the id and the new starred state. */
   onStar: (id: string, starred: boolean) => void;
+  /** Called with the id of the document moved to Trash. */
   onTrash: (id: string) => void;
+  /** Called with the id of a document restored from Trash. */
   onRestore: (id: string) => void;
+  /** Called with the id of a document deleted from Trash. */
   onDeleteForever: (id: string) => void;
+  /** Shows New and is called by it. */
   onNew?: () => void;
+  /** Shows skeletons. */
   loading?: boolean;
+  /** Error message with Try again, or null. */
   error?: string | null;
+  /** Called when the user presses Try again; show the button only when you pass it. */
   onRetry?: () => void;
+  /** Current time in ms, so previews and tests render the same every time (defaults to `Date.now()`). */
   now?: number;
+  /** Thumbnail aspect ratio (width / height). */
   aspect?: number;
+  /** Extra class on the root element. */
   className?: string;
 }
 

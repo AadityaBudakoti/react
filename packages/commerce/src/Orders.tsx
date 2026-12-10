@@ -13,14 +13,19 @@ import "./orders.css";
 /* ================================================================== confirmation */
 
 export interface OrderConfirmationProps {
+  /** Order number shown and read out. */
   orderId: string;
   /** "Arriving Thu, 12 Dec" / "Arriving in 9 minutes". */
   eta: string;
+  /** Amount paid. */
   total?: Money;
   /** "Paid with UPI" / "Pay ₹540 on delivery". */
   paymentNote?: string;
+  /** Shows Track order and is called by it. */
   onTrack?: () => void;
+  /** Shows Continue shopping and is called by it. */
   onContinue?: () => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -76,15 +81,19 @@ export interface TrackStep {
 }
 
 export interface OrderTrackerProps {
+  /** Tracking steps with their state (done, current, delayed, skipped). */
   steps: TrackStep[];
   /** Index of the current step. */
   current: number;
   /** "delayed" (amber, with a reason) or "cancelled" (stops the line). */
   status?: "ok" | "delayed" | "cancelled";
+  /** Headline status ("Arriving in 12 min"). */
   statusText?: string;
   /** Quick-commerce header: minutes left and rider. */
   etaMinutes?: number;
+  /** Delivery partner; `onCall` adds a Call button. */
   rider?: { name: string; onCall?: () => void };
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -167,16 +176,25 @@ const STATUS_TEXT: Record<OrderStatus, string> = {
 };
 
 export interface OrderCardProps {
+  /** Order number. */
   id: string;
+  /** Order status; decides which actions show. */
   status: OrderStatus;
   /** "Delivered on 4 Dec". */
   when: string;
+  /** Items in the order (thumbnails). */
   items: Array<Pick<Product, "id" | "title" | "image">>;
+  /** Order total. */
   total: Money;
+  /** Called when the card is opened. */
   onOpen?: () => void;
+  /** Live orders: shows Track and is called by it. */
   onTrack?: () => void;
+  /** Delivered orders in the window: shows Return and is called by it. */
   onReturn?: () => void;
+  /** Shows Buy again and is called by it. */
   onReorder?: () => void;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -260,14 +278,21 @@ export interface ReturnRequestValue {
 }
 
 export interface ReturnRequestProps {
+  /** Items in the order; locked ones say why. */
   items: ReturnItem[];
+  /** Return reasons to choose from. */
   reasons: string[];
   /** Refund options ("Original payment method · 5–7 days", "Store wallet · instant"). */
   refundOptions: Array<{ id: string; label: string; detail?: string }>;
+  /** How the item is handed back (pickup, drop-off…). */
   pickupOptions: Array<{ id: string; label: string }>;
+  /** Called with the items, reason, pickup and refund choice. */
   onSubmit: (v: ReturnRequestValue) => void;
+  /** Called when the user cancels. */
   onCancel?: () => void;
+  /** Shows progress on the last step. */
   submitting?: boolean;
+  /** Extra class on the root element. */
   className?: string;
 }
 

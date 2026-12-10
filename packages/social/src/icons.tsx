@@ -114,12 +114,15 @@ export type IconName = keyof typeof D;
 export const iconNames = Object.keys(D) as IconName[];
 
 export interface IconProps extends Omit<SVGProps<SVGSVGElement>, "name"> {
+  /** Icon name from the social set (24 px grid). */
   name: IconName;
   /** Use the filled variant (active state). */
   filled?: boolean;
+  /** Size in px. Default 24. */
   size?: number;
   /** Accessible label. Without it the icon is decorative (aria-hidden). */
   label?: string;
+  /** Stroke width of the outline glyph on the 24 px grid. Default 1.8. */
   strokeWidth?: number;
 }
 

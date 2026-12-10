@@ -12,7 +12,9 @@ export interface Rect {
 export interface FloatingToolbarProps {
   /** Viewport rect of the selection (e.g. range.getBoundingClientRect()). null hides it. */
   rect: Rect | null;
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Toolbar buttons. */
   children: ReactNode;
   /** Keyboard shortcut that moves focus into the toolbar. Default Alt+F10 (Word/Docs convention). */
   focusShortcut?: { key: string; altKey?: boolean; shiftKey?: boolean };

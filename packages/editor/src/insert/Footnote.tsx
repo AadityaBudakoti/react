@@ -5,12 +5,15 @@ import "./insert.css";
 export interface FootnoteMarkerProps {
   /** Display number (or symbol: *, †). */
   label: string;
+  /** The note's text (shown in the popover). */
   text: string;
   /** Scroll to the note at the bottom of the page / end of the document. */
   onGoTo?: () => void;
   /** Save edited text. Omit for read-only. */
   onEdit?: (text: string) => void;
+  /** Shows Delete in the popover and is called by it. */
   onDelete?: () => void;
+  /** "footnote" or "endnote". Default "footnote". */
   kind?: "footnote" | "endnote";
   /** Extra class on the root element. */
   className?: string;

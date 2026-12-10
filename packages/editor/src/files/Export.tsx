@@ -18,14 +18,19 @@ export interface ExportOptions {
 }
 
 export interface ExportDialogProps {
+  /** Whether it is shown (controlled). */
   open: boolean;
+  /** Called with the new open state; `false` when it is dismissed (close button, Escape, backdrop). */
   onOpenChange: (open: boolean) => void;
+  /** Default file name. */
   documentName: string;
+  /** Called with the format and options. */
   onExport: (o: ExportOptions) => void;
   /** Formats offered; default all. */
   formats?: ExportFormat[];
   /** The document has tracked changes / comments (shows those options). */
   hasChanges?: boolean;
+  /** Offer Include comments. */
   hasComments?: boolean;
   /** Extra class on the root element. */
   className?: string;

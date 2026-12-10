@@ -4,9 +4,13 @@ import { Icons } from "../icons";
 export interface FontSizeFieldProps {
   /** Points. null = the selection has several sizes. */
   value: number | null;
+  /** Called with the new value. */
   onValueChange: (pt: number) => void;
+  /** Sizes in the menu, in points. */
   presets?: number[];
+  /** Smallest size in points. Default 1. */
   min?: number;
+  /** Largest size in points. Default 1638. */
   max?: number;
   /** Extra class on the root element. */
   className?: string;

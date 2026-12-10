@@ -69,15 +69,22 @@ export function defaultPaymentMethods(market: Market, codFee?: Money): PaymentMe
 /* ================================================================== picker */
 
 export interface PaymentMethodPickerProps {
+  /** Methods to offer (see `defaultPaymentMethods(market)`). */
   methods: PaymentMethod[];
+  /** Id of the chosen method, or null. */
   value: string | null;
   /** Called with the id of the method the user picks. */
   onValueChange?: (id: string) => void;
-  /** @deprecated Use `onValueChange`. */
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
   onChange?: (id: string) => void;
   /** Details for the selected method (a UPI field, a card form, a bank list…). */
   renderDetails?: (m: PaymentMethod) => ReactNode;
+  /** Group name. Default "Payment method". */
   legend?: string;
+  /** Extra class on the root element. */
   className?: string;
 }
 
@@ -141,19 +148,26 @@ export function PaymentMethodPicker({ methods, value, onValueChange, onChange: o
 export const UPI_PATTERN = /^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z][a-zA-Z0-9]{1,63}$/;
 
 export interface UpiFieldProps {
+  /** UPI ID (controlled). */
   value: string;
   /** Called with the new UPI ID on every keystroke. */
   onValueChange?: (v: string) => void;
-  /** @deprecated Use `onValueChange`. */
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
   onChange?: (v: string) => void;
   /** Called with the ID when the user taps Verify; set `verified` when it checks out. */
   onVerify?: (id: string) => void;
+  /** Shows progress on Verify. */
   verifying?: boolean;
   /** Name returned by the bank ("Aaditya B."). */
   verifiedName?: string;
+  /** Error message under the field. */
   error?: string;
   /** Apps to offer as one-tap options (names only). */
   apps?: string[];
+  /** Shows UPI app buttons; called with the app chosen. */
   onApp?: (app: string) => void;
   /** Extra class on the root element. */
   className?: string;
@@ -275,10 +289,14 @@ export interface CardDetails {
 }
 
 export interface CardFormProps {
+  /** Card details (controlled). Pass them to your payment provider's fields in production. */
   value: CardDetails;
   /** Called with the updated card details on every edit. */
   onValueChange?: (v: CardDetails) => void;
-  /** @deprecated Use `onValueChange`. */
+  /**
+   * Old name for `onValueChange`; still works.
+   * @deprecated Use `onValueChange`.
+   */
   onChange?: (v: CardDetails) => void;
   /** Show errors (after a submit attempt). */
   showErrors?: boolean;

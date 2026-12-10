@@ -19,11 +19,17 @@ export interface ActivityItem {
 }
 
 export interface ActivityPanelProps {
+  /** Activity: who, what, when, read state. */
   items: ActivityItem[];
+  /** Called with the id of the item opened. */
   onOpen: (id: string) => void;
+  /** Called by Mark all as read. */
   onMarkAllRead: () => void;
+  /** Shows a read toggle per item and is called with its new state. */
   onMarkRead?: (id: string, read: boolean) => void;
+  /** Current time in ms, so previews and tests render the same every time (defaults to `Date.now()`). */
   now?: number;
+  /** Extra class on the root element. */
   className?: string;
 }
 
