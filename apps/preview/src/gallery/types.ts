@@ -1,7 +1,7 @@
 import type { ComponentType } from "react";
 
 export type Category = "foundations" | "effects" | "buttons" | "forms" | "navigation" | "menus" | "overlays" | "feedback" | "data" | "cards" | "media" | "screens" | "3d";
-export type Area = "core" | "editor" | "social" | "calls" | "commerce" | "dating";
+export type Area = "core" | "editor" | "social" | "calls" | "commerce" | "dating" | "media";
 export type Framework = "react" | "r3f" | "three";
 
 /** How the preview is framed. */
@@ -96,6 +96,7 @@ export const AREAS: { id: Area; label: string }[] = [
   { id: "calls", label: "Calls" },
   { id: "commerce", label: "Commerce" },
   { id: "dating", label: "Dating" },
+  { id: "media", label: "Media" },
 ];
 
 export const FRAMEWORKS: { id: Framework; label: string; long: string }[] = [

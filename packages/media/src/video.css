@@ -1,0 +1,173 @@
+@layer lk {
+/* ===================================================================== VideoControls
+   Put the <video> and <VideoControls> in one positioned container; the overlay fills it. */
+.lkm-vc {
+  --lkm-dim: rgb(255 255 255 / 0.8);
+  --lk-focus: #fff;
+  --lk-fill: rgb(255 255 255 / 0.16);
+  --lk-fill-hover: rgb(255 255 255 / 0.24);
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  container-type: inline-size;
+  color: #fff;
+  font-family: var(--lk-font);
+  outline: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.lkm-vc:focus-visible { box-shadow: inset 0 0 0 var(--lk-focus-width) #fff; }
+.lkm-vc[data-hidden] { cursor: none; }
+.lkm-vc__surface { position: absolute; inset: 0; touch-action: manipulation; }
+
+.lkm-vc__top,
+.lkm-vc__bar {
+  position: absolute;
+  inset-inline: 0;
+  transition: opacity 260ms ease, transform 320ms cubic-bezier(0.3, 1, 0.4, 1);
+}
+.lkm-vc__top {
+  top: 0;
+  padding: 12px 16px 28px;
+  background: linear-gradient(rgb(0 0 0 / 0.6), transparent);
+  pointer-events: none;
+}
+.lkm-vc__title { margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 600 16px/1.3 var(--lk-font); text-shadow: 0 1px 2px rgb(0 0 0 / 0.5); }
+.lkm-vc__bar {
+  bottom: 0;
+  display: grid;
+  gap: 0;
+  padding: 36px 12px 8px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.72) 55%);
+}
+.lkm-vc[data-hidden] .lkm-vc__top,
+.lkm-vc[data-hidden] .lkm-vc__bar { opacity: 0; pointer-events: none; }
+.lkm-vc[data-hidden] .lkm-vc__bar { transform: translateY(8px); }
+.lkm-vc[data-still] .lkm-vc__bar { transform: none; transition: opacity 120ms linear; }
+.lkm-vc__bar .lkm-scrub { color: #fff; padding-inline: 4px; }
+.lkm-vc__row { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.lkm-vc__row .lkm-play { color: #fff; }
+.lkm-vc__sp { flex: 1; }
+.lkm-vc__time { padding-inline: 8px; font: 500 13px/1 var(--lk-font); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lkm-vc__vol { width: 150px; color: #fff; }
+.lkm-vc__vol .lk-slider { --_fill: #fff; --_rest: rgb(255 255 255 / 0.3); }
+@container (max-width: 520px) { .lkm-vc__vol .lk-slider, .lkm-vc__vol .lkm-vol__icon { display: none; } .lkm-vc__vol { width: auto; } }
+@media (pointer: coarse) { .lkm-vc__vol .lk-slider, .lkm-vc__vol .lkm-vol__icon { display: none; } .lkm-vc__vol { width: auto; } }
+.lkm-vc__txt span { font: 700 13px/1 var(--lk-font); }
+.lkm-vc__menuwrap { position: relative; }
+.lkm-vc__menu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  inset-inline-end: -40px;
+  z-index: 3;
+  display: grid;
+  min-width: 170px;
+  max-height: 60cqw;
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: var(--lk-radius-md);
+  background: rgb(28 28 32 / 0.82);
+  -webkit-backdrop-filter: blur(16px) saturate(1.8);
+  backdrop-filter: blur(16px) saturate(1.8);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.4);
+}
+[data-lk-transparency="reduce"] .lkm-vc__menu { background: rgb(28 28 32); -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (prefers-reduced-transparency: reduce) { .lkm-vc__menu { background: rgb(28 28 32); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+.lkm-vc__menuh { margin: 4px 10px 6px; color: var(--lkm-dim); font: 600 12px/1.2 var(--lk-font); text-transform: uppercase; letter-spacing: 0.05em; }
+.lkm-vc__mi {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px 0 6px;
+  border: 0;
+  border-radius: var(--lk-radius-xs);
+  background: transparent;
+  color: #fff;
+  font: 400 15px/1 var(--lk-font);
+  text-align: start;
+  cursor: pointer;
+}
+@media (pointer: coarse) { .lkm-vc__mi { min-height: var(--lk-touch-target); } }
+.lkm-vc__mi:hover, .lkm-vc__mi:focus-visible { background: rgb(255 255 255 / 0.14); outline: none; }
+.lkm-vc__mi:focus-visible { box-shadow: inset 0 0 0 2px #fff; }
+.lkm-vc__tick { display: grid; width: 20px; }
+
+.lkm-vc__center { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.lkm-vc__center > * { pointer-events: auto; }
+.lkm-vc__spin {
+  width: 44px;
+  height: 44px;
+  border: 3px solid rgb(255 255 255 / 0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: lkm-spin 800ms linear infinite;
+}
+.lkm-vc__tap, .lkm-vc__retry {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--lk-touch-target);
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--lk-radius-pill);
+  background: rgb(0 0 0 / 0.72);
+  color: #fff;
+  font: 600 16px/1 var(--lk-font);
+  cursor: pointer;
+}
+.lkm-vc__retry { background: #fff; color: #111; }
+.lkm-vc__tap:focus-visible, .lkm-vc__retry:focus-visible { outline: var(--lk-focus-width) solid #fff; outline-offset: var(--lk-focus-offset); }
+.lkm-vc__error {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  max-width: 80%;
+  padding: 16px 20px;
+  border-radius: var(--lk-radius-md);
+  background: rgb(0 0 0 / 0.78);
+  text-align: center;
+}
+.lkm-vc__error p { margin: 0; font: 500 15px/1.35 var(--lk-font); }
+
+.lkm-vc__cues {
+  position: absolute;
+  inset-inline: 8%;
+  bottom: 18px;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  pointer-events: none;
+  transition: bottom 260ms ease;
+}
+.lkm-vc:not([data-hidden]) .lkm-vc__cues { bottom: 104px; }
+.lkm-vc__cues span {
+  padding: 2px 8px;
+  border-radius: var(--lk-radius-2xs);
+  background: rgb(0 0 0 / 0.78);
+  color: #fff;
+  font: 600 clamp(14px, 3.2cqw, 24px)/1.3 var(--lk-font);
+  text-align: center;
+}
+
+.lkm-vc__ripple {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 38%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  background: rgb(255 255 255 / 0.14);
+  font: 600 13px/1 var(--lk-font);
+  pointer-events: none;
+  animation: lkm-ripple 700ms ease-out forwards;
+}
+.lkm-vc__ripple[data-side="left"] { left: 0; border-radius: 0 50% 50% 0 / 0 50% 50% 0; }
+.lkm-vc__ripple[data-side="right"] { right: 0; border-radius: 50% 0 0 50% / 50% 0 0 50%; }
+@keyframes lkm-ripple { 0% { opacity: 0; } 15% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
+.lkm-vc[data-still] .lkm-vc__ripple { animation-duration: 700ms; animation-timing-function: steps(1, end); }
+.lkm-vc[data-fs] .lkm-vc__bar { padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+}
