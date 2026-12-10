@@ -60,6 +60,7 @@ export const SECTIONS: Section[] = [
   { id: "calls", label: "Calls kit", blurb: "Incoming, voice, video and group calls, plus their controls and status.", match: (e) => e.area === "calls" && e.cat !== "3d" },
   { id: "commerce", label: "Commerce kit", blurb: "Browse, product, cart, checkout, orders, loyalty and stores, in ₹, € and $.", match: (e) => e.area === "commerce" && e.cat !== "3d" },
   { id: "dating", label: "Dating kit", blurb: "Discover, connect, profile editing, safety and plans.", match: (e) => e.area === "dating" && e.cat !== "3d" },
+  { id: "media", label: "Media kit", blurb: "Music and video playback on a real media element: mini player, Now Playing, queue, lyrics, outputs, sleep timer and video controls.", match: (e) => e.area === "media" && e.cat !== "3d" },
   { id: "3d", label: "3D", blurb: "WebGL showpieces for React Three Fiber and Three.js, each with a 2D fallback.", match: (e) => e.cat === "3d" },
 ];
 const sectionOf = (e: Entry) => SECTIONS.find((s) => s.match(e))!;
@@ -506,7 +507,7 @@ function Home() {
             <dl className="g-stats">
               <div><dt>Components</dt><dd>{exportsCount}</dd></div>
               <div><dt>Live demos</dt><dd>{entries.length}</dd></div>
-              <div><dt>Kits</dt><dd>5</dd></div>
+              <div><dt>Kits</dt><dd>6</dd></div>
               <div><dt>Renderers</dt><dd>3</dd></div>
             </dl>
           </Reveal>
@@ -563,8 +564,8 @@ function Home() {
   );
 }
 
-const KIT_ART: Record<string, keyof typeof gradientPalettes> = { effects: "dusk", foundations: "aurora", base: "sea", editor: "graphite", social: "dusk", calls: "graphite", commerce: "aurora", dating: "dusk", "3d": "sea" };
-const KIT_GLYPH: Record<string, Category> = { effects: "effects", foundations: "foundations", base: "buttons", editor: "menus", social: "media", calls: "screens", commerce: "cards", dating: "cards", "3d": "3d" };
+const KIT_ART: Record<string, keyof typeof gradientPalettes> = { effects: "dusk", foundations: "aurora", base: "sea", editor: "graphite", social: "dusk", calls: "graphite", commerce: "aurora", dating: "dusk", media: "ember", "3d": "sea" };
+const KIT_GLYPH: Record<string, Category> = { effects: "effects", foundations: "foundations", base: "buttons", editor: "menus", social: "media", calls: "screens", commerce: "cards", dating: "cards", media: "media", "3d": "3d" };
 function KitArt({ id }: { id: string }) {
   return (
     <span className="g-kit__art" aria-hidden="true" style={{ background: paletteToCssFallback(gradientPalettes[KIT_ART[id] ?? "aurora"]) }}>
@@ -634,7 +635,7 @@ function SectionPage({ s }: { s: Section }) {
 
 /* ================================================================== all components (index) */
 type Sort = "recommended" | "newest" | "az";
-const BATCH_ORDER = ["1–2", "2.0", "2.1", "2.2", "2.3", "2.4", "3a", "3b", "3c", "4ab", "4c", "5a", "5b", "5c", "6a", "6b", "6c"];
+const BATCH_ORDER = ["1–2", "2.0", "2.1", "2.2", "2.3", "2.4", "3a", "3b", "3c", "4ab", "4c", "5a", "5b", "5c", "6a", "6b", "6c", "7a"];
 const batchRank = (b: string) => Math.max(0, BATCH_ORDER.indexOf(b));
 
 function Index({ q }: { q: URLSearchParams }) {
@@ -847,7 +848,7 @@ function Thumb({ e }: { e: Entry }) {
   );
 }
 
-const POSTER_PALETTE: Record<string, keyof typeof gradientPalettes> = { core: "aurora", social: "sea", calls: "graphite", commerce: "dusk", dating: "dusk", editor: "sea" };
+const POSTER_PALETTE: Record<string, keyof typeof gradientPalettes> = { core: "aurora", social: "sea", calls: "graphite", commerce: "dusk", dating: "dusk", media: "ember", editor: "sea" };
 
 function Poster({ e }: { e: Entry }) {
   return (
@@ -1233,7 +1234,7 @@ function Docs() {
           <h2>Tailwind and your own CSS</h2>
           <p className="g-p">All library CSS lives in the <code>lk</code> cascade layer, so your unlayered styles always win. With Tailwind v4, declare the order once:</p>
           <CodeBlock code={snippets.tailwind} language="css" languages={[{ value: "css", label: "CSS" }]} lineNumbers={false} className="g-code g-code--short">{snippets.tailwind}</CodeBlock>
-          <p className="g-p g-p--muted">Class names are prefixed <code>lk-</code> (<code>lks-</code> social, <code>lkc-</code> commerce, <code>lkd-</code> dating), so they won’t clash with yours.</p>
+          <p className="g-p g-p--muted">Class names are prefixed <code>lk-</code> (<code>lks-</code> social, <code>lkc-</code> commerce, <code>lkd-</code> dating, <code>lkm-</code> media), so they won’t clash with yours.</p>
         </section>
         <section id="d-packages" className="g-doc__sec">
           <h2>Packages</h2>
@@ -1249,6 +1250,7 @@ function Docs() {
                   ["@lib/social", "Feeds, stories, video, profiles, messaging and calls"],
                   ["@lib/commerce", "Prices, product cards, cart, checkout, orders, loyalty, stores"],
                   ["@lib/dating", "Discover, connect, profile editing, safety, plans"],
+                  ["@lib/media", "Music and video playback: controller, mini player, Now Playing, queue, lyrics, outputs, sleep timer, video controls"],
                 ].map(([p, d]) => (
                   <tr key={p}>
                     <th scope="row"><code>{p}</code></th>

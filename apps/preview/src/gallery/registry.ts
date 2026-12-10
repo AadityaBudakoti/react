@@ -8,6 +8,7 @@ import * as socialMeta from "./meta/social";
 import * as callsMeta from "./meta/calls";
 import * as commerceMeta from "./meta/commerce";
 import * as datingMeta from "./meta/dating";
+import * as mediaMeta from "./meta/media";
 import * as formsMeta from "./meta/forms";
 import * as shellMeta from "./meta/shell";
 import * as effectsMeta from "./meta/effects";
@@ -44,6 +45,7 @@ const files: { key: string; meta: { meta: Meta[]; defaults: FileDefaults }; load
   { key: "calls", meta: callsMeta, load: () => import("./demos/calls"), src: () => import("./demos/calls.tsx?raw").then((m) => m.default) },
   { key: "commerce", meta: commerceMeta, load: () => import("./demos/commerce"), src: () => import("./demos/commerce.tsx?raw").then((m) => m.default) },
   { key: "dating", meta: datingMeta, load: () => import("./demos/dating"), src: () => import("./demos/dating.tsx?raw").then((m) => m.default) },
+  { key: "media", meta: mediaMeta, load: () => import("./demos/media"), src: () => import("./demos/media.tsx?raw").then((m) => m.default) },
   { key: "three", meta: threeMeta, load: () => import("./demos/three"), src: () => import("./demos/three.tsx?raw").then((m) => m.default) },
 ];
 

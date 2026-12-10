@@ -5,7 +5,7 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "preview:build": "node scripts/extract-props.mjs && pnpm --filter preview build",
-    "build": "pnpm -r --filter ./packages/core --filter ./packages/three --filter ./packages/react --filter ./packages/react-three --filter ./packages/editor --filter ./packages/social --filter ./packages/commerce --filter ./packages/dating --workspace-concurrency=1 run build",
+    "build": "pnpm -r --filter ./packages/core --filter ./packages/three --filter ./packages/react --filter ./packages/react-three --filter ./packages/editor --filter ./packages/social --filter ./packages/commerce --filter ./packages/dating --filter ./packages/media --workspace-concurrency=1 run build",
     "gallery:props": "node scripts/extract-props.mjs",
     "gallery": "node scripts/extract-props.mjs && pnpm --filter preview gallery",
     "gallery:dev": "node scripts/extract-props.mjs && pnpm --filter preview gallery:dev",
