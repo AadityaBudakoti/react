@@ -26,3 +26,15 @@ export { DatePicker, DateRangePicker, defaultRangePresets } from "./date-picker/
 export type { DatePickerProps, DateRangePickerProps, DatePickerMessages, RangePreset } from "./date-picker/DatePicker";
 export { TimePicker, parseTime, formatTime, uses12Hour } from "./time-picker/TimePicker";
 export type { TimePickerProps } from "./time-picker/TimePicker";
+export { OTPInput, ResendCode, useResendTimer } from "./otp-input/OTPInput";
+export type { OTPInputProps, ResendCodeProps } from "./otp-input/OTPInput";
+export { PhoneInput, PHONE_COUNTRIES, formatNational } from "./phone-input/PhoneInput";
+export type { PhoneInputProps, PhoneCountry, PhoneValueDetails } from "./phone-input/PhoneInput";
+export { FileUpload, formatBytes } from "./file-upload/FileUpload";
+export type { FileUploadProps, UploadItem, FileRejection } from "./file-upload/FileUpload";
+export { PasswordStrength, scorePassword, defaultPasswordRules } from "./password-strength/PasswordStrength";
+export type { PasswordStrengthProps, PasswordRule } from "./password-strength/PasswordStrength";
+export { SearchInput } from "./search-input/SearchInput";
+export type { SearchInputProps } from "./search-input/SearchInput";
+export { ErrorSummary, focusField } from "./error-summary/ErrorSummary";
+export type { ErrorSummaryProps, FormError } from "./error-summary/ErrorSummary";
