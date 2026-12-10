@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { forwardRef, useEffect, useRef, useState, type ComponentPropsWithoutRef, type CSSProperties, type ReactNode } from "react";
 import { Slider, cx, useReducedMotion } from "@lib/react";
 import { useMediaController, useMediaState, type MediaInput } from "./controller";
 import { MediaIcon } from "./icons";
@@ -157,7 +157,7 @@ export function VolumeSlider({ media, label = "Volume", muteButton, className }:
 /* ================================================================== OutputButton */
 
 /** Props for `OutputButton`. */
-export interface OutputButtonProps {
+export interface OutputButtonProps extends Omit<ComponentPropsWithoutRef<"button">, "children"> {
   /** Opens the output picker. */
   onClick?: () => void;
   /** Name of the current output ("Living Room"); part of the accessible name. */
@@ -169,13 +169,13 @@ export interface OutputButtonProps {
 }
 
 /** Audio output button (generic glyph). Named "Audio output: Living Room". */
-export function OutputButton({ onClick, current, active, className }: OutputButtonProps) {
+export const OutputButton = forwardRef<HTMLButtonElement, OutputButtonProps>(function OutputButton({ onClick, current, active, className, ...rest }, ref) {
   return (
-    <button type="button" className={cx("lkm-iconbtn", className)} data-on={active || undefined} aria-haspopup="dialog" aria-label={current ? `Audio output: ${current}` : "Audio output"} onClick={onClick}>
+    <button ref={ref} type="button" aria-haspopup="dialog" {...rest} className={cx("lkm-iconbtn", className)} data-on={active || undefined} aria-label={current ? `Audio output: ${current}` : "Audio output"} onClick={onClick}>
       <MediaIcon name="output" size={22} />
     </button>
   );
-}
+});
 
 /* ================================================================== ScrollingText */
 

@@ -312,6 +312,8 @@ export interface Player<T extends Track = Track> {
   playTracks: (tracks: T[], opts?: { index?: number; from?: string; shuffle?: boolean }) => void;
   /** Jump to a queue entry and play. */
   playKey: (key: string) => void;
+  /** Play a history entry again and keep playing. */
+  replay: (key: string) => void;
 }
 
 /**
@@ -389,7 +391,12 @@ export function usePlayer<T extends Track>(opts: UsePlayerOptions<T>): Player<T>
     pl.current.playKey(k);
   }, [controller]);
 
+  const replay = useCallback((k: string) => {
+    wantPlay.current = true;
+    pl.current.replay(k);
+  }, []);
+
   useMediaSession(controller, opts.mediaSession === false || !track ? null : { title: track.title, artist: track.artist, album: track.album, artwork: track.artwork }, { onNext: next, onPrevious: previous });
 
-  return { controller, playlist, track, next, previous, playTracks, playKey };
+  return { controller, playlist, track, next, previous, playTracks, playKey, replay };
 }
