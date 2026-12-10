@@ -87,8 +87,8 @@ Every new component (2.1, 2.2, 2.4 and later) follows these. Old components were
 | **2.2** | **App shell and data: header and sidebar navigation, breadcrumbs, pagination, data table, accordion, alerts, empty states, skeletons, progress, tree view, more charts** | Done, awaiting review |
 | **2.3** | **Consistency audit: one prop naming scheme (old names kept as deprecated aliases), shared helpers moved down to `@lib/core`/`@lib/react`, radius/focus/disabled/glass tokens, bug fixes, JSDoc on every prop, `XxxProps` for every component** | Done, awaiting review |
 | **2.4** | **Motion and effects (calm by default): text animations, backgrounds, spotlight cards, floating dock, marquee, scroll reveals** | Done, awaiting review |
-| 7a | Media (`@lib/media`, `lkm-`): mini player, now playing, queue, lyrics, output picker, sleep timer, video controls (real playback via a supplied media element) | **Next** |
-| 7b | Media: hero rotator, rows, top 10, continue watching, title page, episodes, my list, remind me, rent/buy, profiles, pill tabs, mood tiles, downloads | Planned |
+| **7a** | **Media (`@lib/media`, `lkm-`): media controller and queue model, mini player, Now Playing, scrubber, queue, lyrics, output picker, sleep timer, video controls, track rows, album header, equalizer bars (real playback via a supplied media element)** | Done, awaiting review |
+| 7b | Media: hero rotator, rows, top 10, continue watching, title page, episodes, my list, remind me, rent/buy, profiles, pill tabs, mood tiles, downloads | **Next** |
 | 7c | Stores and games: app listing, Get progress, editorial card, charts, library grid/list, collections, download monitor, sign-in approval, devices, 2FA; 3D: cover flow, record disc, game shelf | Planned |
 
 At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violations (light and dark), 122 components server-render on React 18 and 19 with no warnings, consumer app (React 19 + Tailwind v4) OK in all three engines.
@@ -100,6 +100,22 @@ At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violat
 6a (approved): `dating_6a.py` 61/61 in Chromium and WebKit, 60/60 in Firefox (the quick-flick check is skipped there: headless Firefox spaces synthetic moves ~150 ms apart); `a11y_6.py` 0 violations light and dark across 12 states; 193 SSR cases render; `pnpm build` OK; 4ab, 4c, 5b, 5c and batch 1–2 suites re-run green in Chromium, 5a in all three engines.
 
 6b–6c (approved): `dating_6bc.py` 85/85 in Chromium and WebKit, 84/84 in Firefox (the long-press check is skipped there, same synthetic-timing reason as the flick); `dating_6a.py` still 61/61; `a11y_6.py` 0 violations light and dark across 32 states (it skips the preview's fake phone status bar, which is demo chrome); 216 SSR cases render; `pnpm build` OK; 4c and 5c re-run after moving `useTextures` into `shared.tsx`.
+
+7a: `media_7a.py` 123/123 in Chromium, WebKit and Firefox (no skips); `a11y_7a.py` 0 violations light and dark across 13 pages and 22 open states; `ssr_7a.mjs` 43 cases render from source with no warnings; `pnpm build` OK; gallery smoke `bad: 0`; `components_2` 72/72, `social_4ab` 111/111, `dating_6bc` 85/85 in Chromium after the shared edits.
+
+### 7a notes
+
+- **Architecture.** `MediaController` (one per `<audio>`/`<video>`, made by `useMediaController(elOrRef)`; every component's `media` prop takes an element, a ref or the controller) has three layers: commands (`play` resolves `false` instead of throwing, `seek`, `seekBy`, `setRate`, `setVolume`, `setMuted`, `retry`, `setFade`), a coarse snapshot for `useSyncExternalStore` (`paused`, `waiting`, `stalled`, `loading`, `error`, `blocked`, `duration`, `live`, `rate`, `volume`…; never the playhead) and `onTick`, a per-frame callback while playing (paused when the tab is hidden) that components use to write CSS variables and text nodes. So a playing track never re-renders a list (the Media controller demo has a render counter). `useMediaState(c, selector)` re-renders only on the selected value.
+- **Queue model.** `playlistReducer` is pure; `usePlaylist` wraps it; `usePlayer` wires it to the element (sets `src`, plays only when asked: a tap, Next while playing, auto-advance), handles `ended` (repeat one restarts), Previous restarts after 3 s, and publishes Media Session metadata and handlers. Entries have their own `key`, so a song can be queued twice; user-queued entries (`queued`) stay ahead of the album when shuffle changes; shuffle off restores the source order.
+- **Sleep timer fade** is `controller.setFade(gain)` on top of the user's volume, so sliders don't move and full volume comes back after the pause. iOS ignores `volume`: there it just pauses.
+- **Artwork tint**: dominant colour from a 24×24 canvas sample, darkened (`deepen`) until even 76% white text passes 4.5:1. Cross-origin art without CORS taints the canvas; the fallback colour is used.
+- **Gotcha:** WebKit fires `ended` (without `pause`) when you seek to the very end while paused; `usePlayer` only auto-advances when `pause` came right before `ended`, otherwise a paused user pressing End would start the next song.
+- **Gotcha:** axe's `label-content-name-mismatch` flags rows whose name is an `aria-label` that differs from their (aria-hidden) visible text. Rows, the mini player and the sleep button carry their sentence as `lk-sr-only` text inside the button instead (the 6b pattern).
+- **Gotcha:** `<input type=number min=1>` inside a form blocks `onSubmit` for out-of-range values (native validation): the custom sleep length form uses `noValidate` and its own error.
+- **Gotcha:** headless engines don't apply the autoplay policy consistently (Chromium even with `--autoplay-policy=user-gesture-required`, WebKit at times). The e2e suite checks the "Tap to play" path with real refusal when it happens, otherwise by making the first `play()` reject with `NotAllowedError`.
+- **Captions** are drawn by `VideoControls` from the element's text tracks (mode `hidden` + `cuechange`), so they sit above the bar and look the same in every engine. Menus are inside the player (not portalled) so they work in full screen.
+- **Preview media:** audio is rendered with `OfflineAudioContext` into WAV blobs at load; the video is a 20 s clip from `scripts/make-media.mjs` (ffmpeg, committed in `apps/preview/src/media-assets/`, inlined in the single-file build); artwork is canvas PNGs; captions are `VTTCue`s added in script.
+- Shared edits: `ember` gradient palette in `@lib/core`; Media kit section, area and palette in the gallery; `.g-doc__sec h2` no longer styles headings inside a live preview.
 
 ### 2.0.1 notes
 
