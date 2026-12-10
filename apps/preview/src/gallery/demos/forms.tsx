@@ -701,7 +701,7 @@ export function FormExampleDemo({ thumb }: DemoProps) {
   if (done)
     return (
       <div style={wide} role="status" className="fd-done">
-        <h3 style={{ margin: 0, font: "600 20px var(--lk-font)" }}>Booked. See you soon, {b.name.split(" ")[0]}.</h3>
+        <h2 style={{ margin: 0, font: "600 20px var(--lk-font)" }}>Booked. See you soon, {b.name.split(" ")[0]}.</h2>
         <p style={{ margin: 0, color: "var(--lk-text-secondary)", font: "14px var(--lk-font)" }}>This is what the form submitted:</p>
         <dl data-submitted style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "4px 14px", margin: 0, font: "13px var(--lk-font)" }}>
           {done.map(([k, v], i) => (
@@ -730,7 +730,7 @@ export function FormExampleDemo({ thumb }: DemoProps) {
       onBlurCapture={() => tries && window.setTimeout(() => setErrors(validateBooking(latest.current)), 0)}
     >
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
-        <h3 id="bk-title" style={{ margin: 0, font: "650 22px var(--lk-font)", letterSpacing: "-0.02em" }}>Book an appointment</h3>
+        <h2 id="bk-title" style={{ margin: 0, font: "650 22px var(--lk-font)", letterSpacing: "-0.02em" }}>Book an appointment</h2>
         {!thumb && <SegmentedControl size="sm" aria-label="Format" value={locale} onValueChange={setLocale} options={[{ value: "en-IN", label: "India" }, { value: "en-US", label: "US" }, { value: "de-DE", label: "Deutsch" }]} />}
       </div>
       <ErrorSummary errors={tries ? list : []} focusKey={tries} />

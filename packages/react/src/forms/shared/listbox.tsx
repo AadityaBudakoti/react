@@ -171,11 +171,16 @@ export function OptionList<V extends string>({ id, options, active, isSelected, 
     <div
       ref={ref}
       id={id}
-      role="listbox"
-      aria-label={labelledBy ? undefined : label}
-      aria-labelledby={labelledBy}
-      aria-multiselectable={multiple || undefined}
-      aria-activedescendant={focusable && active >= 0 ? optionId(id, active) : undefined}
+      // An empty list (no results) is a plain message, not an empty listbox.
+      {...(options.length || footer
+        ? {
+            role: "listbox",
+            "aria-label": labelledBy ? undefined : label,
+            "aria-labelledby": labelledBy,
+            "aria-multiselectable": multiple || undefined,
+            "aria-activedescendant": focusable && active >= 0 ? optionId(id, active) : undefined,
+          }
+        : {})}
       tabIndex={focusable ? 0 : -1}
       className={cx("lk-listbox", className)}
       onKeyDown={onKeyDown}

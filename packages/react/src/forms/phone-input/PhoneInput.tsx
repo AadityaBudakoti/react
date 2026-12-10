@@ -334,7 +334,7 @@ function CountryPicker({ countries, value, nameOf, onChange, disabled, labelledB
           className="lk-phone__country"
           aria-haspopup="listbox"
           aria-expanded={open}
-          aria-label={`Country: ${nameOf(value)}${current?.dial ? `, +${current.dial}` : ""}`}
+          aria-label={`${value === "ZZ" ? "Other" : value}${current?.dial ? ` +${current.dial}` : ""}, country: ${nameOf(value)}`}
           aria-describedby={labelledBy}
           disabled={disabled}
           onClick={() => (open ? close() : openList())}

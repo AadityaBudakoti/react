@@ -353,11 +353,11 @@ function MonthYear({ locale, month, min, max, onPick }: { locale: string; month:
               className="lk-cal__mbtn"
               data-current={current || undefined}
               aria-pressed={current}
-              aria-label={`${longNames[i]} ${year}`}
               disabled={off}
               onClick={() => onPick(m)}
             >
-              {n}
+              <span aria-hidden="true">{n}</span>
+              <span className="lk-sr-only">{`${longNames[i]} ${year}`}</span>
             </button>
           );
         })}

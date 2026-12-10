@@ -330,7 +330,8 @@ export function FileUpload({
         {over && <span className="lk-upload__drophint" aria-hidden="true">Drop to add</span>}
       </div>
       {rejections.length > 0 && (
-        <ul id={errId} className="lk-upload__errors" role="alert">
+        <div id={errId} role="alert">
+        <ul className="lk-upload__errors">
           {rejections.map((r, i) => (
             <li key={i}>
               <span aria-hidden="true">{Icons.alert}</span>
@@ -338,6 +339,7 @@ export function FileUpload({
             </li>
           ))}
         </ul>
+        </div>
       )}
       {items.length > 0 && (
         <ul id={`${auto}-list`} className="lk-upload__list" aria-label="Files">

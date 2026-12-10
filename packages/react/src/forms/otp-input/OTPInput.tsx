@@ -134,6 +134,7 @@ export function OTPInput({ length = 6, value: valueProp, defaultValue = "", onVa
           spellCheck={false}
           enterKeyHint={i === length - 1 ? "done" : "next"}
           aria-label={`Character ${i + 1} of ${length}`}
+          aria-describedby={i === 0 ? ctl["aria-describedby"] : ctl["aria-errormessage"]}
           aria-invalid={ctl["aria-invalid"]}
           aria-errormessage={ctl["aria-errormessage"]}
           disabled={ctl.disabled}
