@@ -43,7 +43,7 @@ async def run(engine):
 
         # ====================================================== music app
         await go("music-app", 1800)
-        ok("music: generated audio is ready (album rows rendered)", await pg.get_by_role("button", name=re.compile(r"^Harbour Lights at Four, Mira Vale, \d")).count() == 1)
+        ok("music: generated audio is ready (album rows rendered)", await wait_until("!!document.querySelector('.lkm-tracks .lkm-row__main')", 8000))
         await pg.get_by_role("button", name=re.compile(r"^Harbour Lights at Four, Mira Vale, \d")).click()
         ok("music: tapping a row plays it", await wait_until(f"!{AUDIO}.paused && {AUDIO}.currentTime > 0.3"), await at())
         dur = await ev(f"{AUDIO}.duration")
@@ -52,7 +52,7 @@ async def run(engine):
         ok("music: currentTime advances while playing", t2 - t1 > 0.4, (t1, t2))
         mini = pg.locator(".lkm-mini")
         ok("music: mini player shows the track", "Harbour Lights at Four" in await mini.inner_text())
-        ok("music: row is current and says now playing", await pg.locator(".lkm-tracks [aria-current='true']").first.get_attribute("aria-label") == "Harbour Lights at Four, Mira Vale, 42 seconds, now playing")
+        ok("music: row is current and says now playing", (await pg.locator(".lkm-tracks [aria-current='true'] .lk-sr-only").first.inner_text()) == "Harbour Lights at Four, Mira Vale, 42 seconds, now playing")
         await mini.get_by_role("button", name="Pause", exact=True).click(); await pg.wait_for_timeout(250)
         t1 = await at(); await pg.wait_for_timeout(600); t2 = await at()
         ok("music: pause stops time", await paused() and abs(t2 - t1) < 0.01, (t1, t2))
@@ -72,7 +72,7 @@ async def run(engine):
         ok("np: mini player is inert while open", await ev("document.querySelector('.lkm-mini').hasAttribute('inert')"))
         await pg.keyboard.press("Escape"); await pg.wait_for_timeout(700)
         ok("np: Esc closes", await np.count() == 0)
-        ok("np: focus returns to the mini player", "Open player" in (await ev("document.activeElement.getAttribute('aria-label')") or ""))
+        ok("np: focus returns to the mini player", "Open player" in (await ev("document.activeElement.textContent") or ""))
         await mini.get_by_role("button", name=re.compile("Open player$")).click(); await pg.wait_for_timeout(700)
         await np.get_by_role("button", name="Next track").click()
         ok("np: Next changes track and keeps playing", await wait_until(f"document.querySelector('.lkm-np__title').textContent.includes('Paper Moons') && !{AUDIO}.paused && {AUDIO}.currentTime > 0.2"))
@@ -429,10 +429,26 @@ async def run(engine):
         # ====================================================== autoplay refused → "Tap to play"
         kw = chromium_kw(args=["--autoplay-policy=user-gesture-required"]) if engine == "chromium" else {}
         b2 = await getattr(p, engine).launch(**kw)
-        bp = await b2.new_page()
-        await bp.goto(f"{PREVIEW}#/c/mini-player/full"); await bp.wait_for_timeout(2200)
-        m2 = bp.locator(".lkm-mini")
+        async def open_mini(stub):
+            pg2 = await b2.new_page()
+            if stub:
+                # Headless WebKit sometimes allows script-started playback; refuse the first play() the way
+                # a browser's autoplay policy does, so the same UI path is covered in every engine.
+                await pg2.add_init_script("""(()=>{const real=HTMLMediaElement.prototype.play;let first=true;
+                  HTMLMediaElement.prototype.play=function(){if(first){first=false;return Promise.reject(new DOMException('refused','NotAllowedError'));}return real.call(this);};})()""")
+            await pg2.goto(f"{PREVIEW}#/c/mini-player/full")
+            for _ in range(60):  # audio is generated first, then the demo tries to resume
+                if await pg2.locator(".lkm-mini").count() and ("Tap play to start" in await pg2.locator(".lkm-mini").inner_text() or not await pg2.evaluate(f"{AUDIO}.paused")): break
+                await pg2.wait_for_timeout(100)
+            await pg2.wait_for_timeout(300)
+            return pg2
+        bp = await open_mini(False)
         refused = await bp.evaluate(f"{AUDIO}.paused")
+        if not refused:
+            print(f"NOTE {engine} allowed script-started playback; refusing the first play() by script instead")
+            await bp.close(); bp = await open_mini(True)
+            refused = await bp.evaluate(f"{AUDIO}.paused")
+        m2 = bp.locator(".lkm-mini")
         if refused:
             ok("autoplay refused: mini player says Tap play to start", "Tap play to start" in await m2.inner_text())
             await m2.get_by_role("button", name="Play", exact=True).click()
