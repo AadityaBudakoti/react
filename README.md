@@ -15,6 +15,7 @@ Open-source UI components for React DOM, React Three Fiber and plain Three.js, w
 | `@lib/editor` | Document editor kit: title bar, toolbar, menus, inspector, find/replace, ruler, tables, equations (KaTeX), comments and suggestions, version history, collaboration (cursors, presence, sharing), file browser, import/export, mobile keyboard bar and selection handles, diff view, code blocks |
 | `@lib/social` | Social and messaging UI: tab bar, large-title nav bar, posts, likes, reactions, votes, media carousel, stories, vertical video and live, profiles, follow buttons, notifications, comments, chat list, message thread, composer with voice notes, call controls, incoming/voice/video/group call screens, return-to-call bar, call history |
 | `@lib/dating` | Dating UI: swipe deck, action row, profile cards for one person, couples or groups, like-a-specific-thing composer with comments and roses, voice intros, match %, lifestyle facts, interest chips, preferences, modes, likes-you, match celebration, matches with expiry, daily picks, crossed paths (list and map), nearby taps, photo and prompt editors, report, share my date, selfie verification, mood, boost, plans |
+| `@lib/media` | Music and video playback UI driven by your own `<audio>`/`<video>`: media controller and queue model (shuffle, repeat, Play next), mini player, Now Playing with artwork tint, scrubber, queue, synced lyrics, output picker, sleep timer, video controls with captions, speed, PiP and full screen |
 | `@lib/commerce` | Shopping UI for ₹, € and $: prices, product cards, add-to-cart stepper, search and filters, product page pickers, bag, checkout (addresses, slots, UPI/card/COD), orders and tracking, returns, wallet and coins, wishlists, compare, store picker, barcode scanner, reviews, quotes |
 
 ## Getting started (this repo)
@@ -54,7 +55,7 @@ import { Button } from "@lib/react";
   @import "tailwindcss";
   ```
 - **Theming:** set `data-lk-theme="light" | "dark"` on `<html>` (or follow the system), `data-lk-transparency="reduce"` for solid surfaces, and wrap the app in `<LibProvider reducedMotion="user">`.
-- Class names are prefixed `lk-` (`lks-` in the social package, `lkc-` in commerce, `lkd-` in dating) so they won't clash with yours.
+- Class names are prefixed `lk-` (`lks-` in the social package, `lkc-` in commerce, `lkd-` in dating, `lkm-` in media) so they won't clash with yours.
 
 ## Tests
 

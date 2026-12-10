@@ -29,6 +29,7 @@ export default defineConfig({
       "@lib/social": r("../../packages/social/src/index.ts"),
       "@lib/commerce": r("../../packages/commerce/src/index.ts"),
       "@lib/dating": r("../../packages/dating/src/index.ts"),
+      "@lib/media": r("../../packages/media/src/index.ts"),
     },
     dedupe: ["react", "react-dom", "three"],
   },

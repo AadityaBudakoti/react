@@ -49,7 +49,7 @@ Checks that the published build works in a normal app (React 19 + Tailwind v4) a
 ```bash
 # from the repo root
 pnpm build
-for p in core three react react-three editor social commerce dating; do (cd packages/$p && pnpm pack --pack-destination /tmp/packs); done
+for p in core three react react-three editor social commerce dating media; do (cd packages/$p && pnpm pack --pack-destination /tmp/packs); done
 ```
 
 Then make a Vite app using `consumer/package.json` and `consumer/main.jsx` (as `src/main.jsx`), `npm install` (delete `package-lock.json` and run `npm cache clean --force` after re-packing, or npm reuses the old tarballs), and:
