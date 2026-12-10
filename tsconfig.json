@@ -42,6 +42,9 @@
       ],
       "@lib/dating": [
         "packages/dating/src/index.ts"
+      ],
+      "@lib/media": [
+        "packages/media/src/index.ts"
       ]
     },
     "resolveJsonModule": true

@@ -8,7 +8,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const pkgs = ["react", "react-three", "editor", "social", "commerce", "dating"];
+const pkgs = ["react", "react-three", "editor", "social", "commerce", "dating", "media"];
 const files = pkgs.map((p) => resolve(root, `packages/${p}/src/index.ts`));
 
 const cfgPath = resolve(root, "tsconfig.json");
