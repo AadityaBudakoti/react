@@ -222,7 +222,7 @@ function SelectInner<V extends string>(
       aria-errormessage={ctl["aria-errormessage"]}
       aria-required={ctl.required}
       disabled={ctl.disabled}
-      className={cx("lk-control lk-select", className)}
+      className={cx("lk-control lk-sel", className)}
       data-size={size}
       data-invalid={isInvalid || undefined}
       data-disabled={ctl.disabled || undefined}
@@ -238,10 +238,10 @@ function SelectInner<V extends string>(
       }}
     >
       {sel?.icon && <span className="lk-control__icon">{sel.icon}</span>}
-      <span id={valueId} className="lk-select__value">
+      <span id={valueId} className="lk-sel__value">
         {sel ? sel.label : placeholder}
       </span>
-      <span className="lk-select__chev" aria-hidden="true">
+      <span className="lk-sel__chev" aria-hidden="true">
         {Icons.chevronsUpDown}
       </span>
     </button>
@@ -330,7 +330,7 @@ export const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(fun
             )
           : children}
       </select>
-      <span className="lk-select__chev" aria-hidden="true">
+      <span className="lk-sel__chev" aria-hidden="true">
         {Icons.chevronsUpDown}
       </span>
     </div>

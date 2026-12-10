@@ -131,7 +131,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(function T
           {showClear && (
             <button
               type="button"
-              className="lk-iconbtn"
+              className="lk-ctlbtn"
               data-kind="clear"
               aria-label={clearLabel}
               tabIndex={-1}
@@ -147,7 +147,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(function T
           {isPassword && revealable && (
             <button
               type="button"
-              className="lk-iconbtn"
+              className="lk-ctlbtn"
               aria-label={revealed ? "Hide password" : "Show password"}
               aria-controls={ctl.id}
               disabled={ctl.disabled}

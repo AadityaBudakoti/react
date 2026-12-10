@@ -104,7 +104,8 @@
 .lk-cal__day[data-today] { color: var(--lk-red); font-weight: 650; }
 .lk-cal__day[data-selected] { background: var(--lk-tone-fill); color: var(--lk-tone-on-fill); font-weight: 650; }
 .lk-cal__day[data-selected][data-today] { background: var(--lk-red-fill); color: var(--lk-red-on-fill); }
-.lk-cal__day[aria-disabled] { color: var(--lk-text-secondary); text-decoration: line-through; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); }
+.lk-cal__day[aria-disabled] { color: var(--lk-text-secondary); }
+.lk-cal__day[data-blocked] { text-decoration: line-through; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); }
 @media (prefers-reduced-motion: reduce) { .lk-cal__day { transition: none; } .lk-cal__day:active { transform: none; } }
 
 /* Range band behind the day circles. */

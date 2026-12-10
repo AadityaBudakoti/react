@@ -272,6 +272,7 @@ export function Calendar({
                           aria-current={d === today ? "date" : undefined}
                           aria-pressed={sel}
                           aria-disabled={off || undefined}
+                          data-blocked={(off && !!isDateUnavailable?.(d)) || undefined}
                           aria-label={`${formatLong(d, locale)}${d === today ? ", today" : ""}${isStart && range.end ? ", start of range" : ""}${d === range.end ? ", end of range" : ""}${off ? ", unavailable" : ""}`}
                           onClick={() => choose(d)}
                           onFocus={() => setFocused(d)}

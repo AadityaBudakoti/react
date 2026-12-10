@@ -37,7 +37,7 @@ export const Icons = {
 /** Activity spinner (iOS style: 8 fading spokes). Stills under Reduce Motion via CSS. */
 export function Spinner({ className }: { className?: string }) {
   return (
-    <svg className={["lk-spin", className].filter(Boolean).join(" ")} viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+    <svg className={["lk-spinner", className].filter(Boolean).join(" ")} viewBox="0 0 20 20" aria-hidden="true" focusable="false">
       {Array.from({ length: 8 }, (_, i) => (
         <rect key={i} x="9.1" y="2" width="1.8" height="4.6" rx="0.9" fill="currentColor" opacity={0.25 + (i / 8) * 0.75} transform={`rotate(${i * 45} 10 10)`} />
       ))}

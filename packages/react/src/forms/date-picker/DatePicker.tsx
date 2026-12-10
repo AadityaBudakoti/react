@@ -197,7 +197,7 @@ export function DatePicker({
             />
             <span className="lk-control__end">
               <P.Trigger asChild>
-                <button type="button" className="lk-iconbtn" aria-label={value ? `Choose date, ${formatLong(value, locale)}` : "Choose date"} disabled={ctl.disabled}>
+                <button type="button" className="lk-ctlbtn" aria-label={value ? `Choose date, ${formatLong(value, locale)}` : "Choose date"} disabled={ctl.disabled}>
                   {Icons.calendar}
                 </button>
               </P.Trigger>
@@ -389,7 +389,7 @@ export function DateRangePicker({
             ref={btn}
             type="button"
             id={ctl.id}
-            className="lk-control lk-select lk-rangefield"
+            className="lk-control lk-sel lk-rangefield"
             data-size={size}
             data-invalid={isInvalid || undefined}
             data-disabled={ctl.disabled || undefined}
@@ -403,10 +403,10 @@ export function DateRangePicker({
             aria-haspopup="dialog"
           >
             <span className="lk-control__icon">{Icons.calendar}</span>
-            <span className="lk-select__value">{shown ?? placeholder}</span>
+            <span className="lk-sel__value">{shown ?? placeholder}</span>
             {nights > 0 && <span className="lk-rangefield__n" aria-hidden="true">{nights} {nights === 1 ? "day" : "days"}</span>}
             <span id={valueId} className="lk-sr-only">{spoken}</span>
-            <span className="lk-select__chev" aria-hidden="true">{Icons.chevronDown}</span>
+            <span className="lk-sel__chev" aria-hidden="true">{Icons.chevronDown}</span>
           </button>
         </P.Trigger>
         <P.Portal>

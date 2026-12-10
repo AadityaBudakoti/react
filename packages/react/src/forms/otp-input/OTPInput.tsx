@@ -59,18 +59,23 @@ export function OTPInput({ length = 6, value: valueProp, defaultValue = "", onVa
   }, []);
 
   const clean = (s: string) => (type === "numeric" ? s.replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x966)).replace(/\D/g, "") : s.toUpperCase().replace(/[^A-Z0-9]/g, ""));
-  const chars = Array.from({ length }, (_, i) => value[i] ?? "");
+  // Latest code, ahead of React's re-render: focus moves to the next box before it repaints.
+  const live = useRef(value);
+  live.current = value;
+  const chars = Array.from({ length }, (_, i) => live.current[i] ?? "");
   const update = (next: string, focusAt?: number) => {
     const v = next.slice(0, length);
+    const prev = live.current;
+    live.current = v;
     setValue(v);
     if (focusAt != null) refs.current[Math.min(focusAt, length - 1)]?.focus();
-    if (v.length === length && v !== value) onComplete?.(v);
+    if (v.length === length && v !== prev) onComplete?.(v);
   };
   // Write characters starting at box i (typing, paste, SMS autofill all land here).
   const fill = (i: number, raw: string) => {
     const add = clean(raw);
     if (!add) return;
-    const arr = chars.slice();
+    const arr = Array.from({ length }, (_, k) => live.current[k] ?? "");
     for (let k = 0; k < add.length && i + k < length; k++) arr[i + k] = add[k]!;
     // Keep the code contiguous: no gaps before the last filled box.
     const firstGap = arr.findIndex((c) => !c);
@@ -79,6 +84,7 @@ export function OTPInput({ length = 6, value: valueProp, defaultValue = "", onVa
   };
 
   const onKey = (i: number) => (e: KeyboardEvent<HTMLInputElement>) => {
+    const value = live.current;
     if (e.key === "Backspace") {
       e.preventDefault();
       if (chars[i]) update(value.slice(0, i) + value.slice(i + 1), i);
@@ -136,17 +142,18 @@ export function OTPInput({ length = 6, value: valueProp, defaultValue = "", onVa
           // Selecting on focus means typing over a box replaces it.
           onFocus={(e) => {
             // Never let focus land after a gap: jump to the first empty box.
-            if (i > value.length) refs.current[value.length]?.focus();
+            if (i > live.current.length) refs.current[live.current.length]?.focus();
             else e.currentTarget.select();
           }}
           onChange={(e) => {
             const v = e.target.value;
             // Typed over a selected char gives 1 char; SMS autofill gives the whole code.
-            fill(i, v.length > 1 && c && v.startsWith(c) ? v.slice(1) : v);
+            const cur = live.current[i] ?? "";
+            fill(i, v.length > 1 && cur && v.startsWith(cur) ? v.slice(1) : v);
           }}
           onPaste={(e: ClipboardEvent<HTMLInputElement>) => {
             e.preventDefault();
-            fill(i === value.length || i > value.length ? value.length : i, e.clipboardData.getData("text"));
+            fill(Math.min(i, live.current.length), e.clipboardData.getData("text"));
           }}
           onKeyDown={onKey(i)}
         />

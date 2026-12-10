@@ -345,7 +345,7 @@ function ComboboxInner<V extends string>(
         {text && !ctl.disabled && (
           <button
             type="button"
-            className="lk-iconbtn"
+            className="lk-ctlbtn"
             data-kind="clear"
             aria-label="Clear"
             tabIndex={-1}
@@ -362,7 +362,7 @@ function ComboboxInner<V extends string>(
         )}
         <button
           type="button"
-          className="lk-iconbtn lk-combo__toggle"
+          className="lk-ctlbtn lk-combo__toggle"
           aria-label="Show suggestions"
           aria-expanded={open}
           tabIndex={-1}
