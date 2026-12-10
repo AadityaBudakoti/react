@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from "react";
 import type { ReactNode } from "react";
-import { cx } from "@lib/react";
+import { cx, useNow } from "@lib/react";
 import { useShop, percentOff } from "./money";
 import type { Money } from "./money";
 import { ShopIcon } from "./icons";
@@ -167,17 +167,7 @@ export function StockNote({ stock, lowAt = 5, onNotify, notified, className }: S
 
 /* ================================================================== Countdown */
 
-/** Ticks every second; null on the server and before mount (no hydration mismatch). */
-export function useNow(intervalMs = 1000, active = true): number | null {
-  const [now, setNow] = useState<number | null>(null);
-  useEffect(() => {
-    setNow(Date.now());
-    if (!active) return;
-    const t = window.setInterval(() => setNow(Date.now()), intervalMs);
-    return () => window.clearInterval(t);
-  }, [intervalMs, active]);
-  return now;
-}
+// useNow moved to @lib/react in 2.3 (commerce re-exports it from index.ts).
 
 export interface CountdownProps {
   /** End time (ms). */

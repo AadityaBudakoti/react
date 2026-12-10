@@ -16,6 +16,7 @@ import { flyTo } from "./Fly";
 import { fullCount, shortTime, formatCount } from "./format";
 import { haptic } from "./haptics";
 import "./post.css";
+import { prefersReducedMotion } from "@lib/core";
 
 /* ------------------------------------------------------------------ */
 /* Like                                                                 */
@@ -129,7 +130,7 @@ export function MediaCarousel({ items, onDoubleTap, overlay, label = "Media", cl
     const rtl = getComputedStyle(el).direction === "rtl";
     const n = Math.min(items.length - 1, Math.max(0, i));
     programmatic.current = performance.now();
-    el.scrollTo({ left: (rtl ? -1 : 1) * n * el.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    el.scrollTo({ left: (rtl ? -1 : 1) * n * el.clientWidth, behavior: prefersReducedMotion() ? "auto" : "smooth" });
     setIndex(n);
   };
   const tap = (e: RPointerEvent<HTMLDivElement>) => {
