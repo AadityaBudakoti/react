@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
-import { Button, Switch, cx, useReducedMotion } from "@lib/react";
+import { Button, Switch, cx, useNow, useReducedMotion } from "@lib/react";
 import { Pressable, haptic } from "@lib/social";
 import { useShop } from "./money";
 import type { Money } from "./money";
 import { ShopIcon } from "./icons";
-import { RatingStars, useNow } from "./Price";
+import { RatingStars } from "./Price";
 import type { Product } from "./Product";
 import { DeliverySlotPicker } from "./Address";
 import type { DeliveryDay, DeliverySlot } from "./Address";

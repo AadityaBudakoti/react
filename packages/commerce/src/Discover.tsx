@@ -1,13 +1,12 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { BottomSheet, Button, Checkbox, RangeSlider, Switch, cx, useReducedMotion } from "@lib/react";
+import { BottomSheet, Button, Checkbox, RangeSlider, Switch, cx, useNow, useReducedMotion } from "@lib/react";
 import { Pressable } from "@lib/social";
 import { useShop, money } from "./money";
 import type { Money } from "./money";
 import { ShopIcon } from "./icons";
 import type { ShopIconName } from "./icons";
-import { useNow } from "./Price";
 import "./discover.css";
 
 /* ================================================================== ETA */

@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { cx } from "@lib/react";
+import { initialsOf, readableInk } from "@lib/core";
 import "./social.css";
 
 export interface SocialPerson {
@@ -25,32 +27,14 @@ export interface AvatarProps {
   decorative?: boolean;
 }
 
-const initials = (n: string) =>
-  n
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => [...w][0]!.toUpperCase())
-    .join("");
-
-function lum(hex: string) {
-  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
-  if (!m) return null;
-  const n = parseInt(m[1]!, 16);
-  const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => {
-    const x = v / 255;
-    return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * c[0]! + 0.7152 * c[1]! + 0.0722 * c[2]!;
-}
-/** White initials where they read (4.5:1), otherwise a dark ink. */
-const inkOn = (bg: string) => {
-  const l = lum(bg);
-  return l == null || 1.05 / (l + 0.05) >= 4.5 ? "#fff" : "rgb(0 0 0 / 0.78)";
-};
+/** White initials where they read (4.5:1), otherwise a dark ink (shared helper in @lib/core). */
+const inkOn = readableInk;
 
 /** Round avatar with optional story ring (new, close friends, seen, live) and presence dot. */
 export function Avatar({ person, size = 40, ring = "none", online, uploading, className, decorative = true }: AvatarProps) {
+  // A photo that fails to load falls back to initials (no broken-image icon).
+  const [broken, setBroken] = useState<string | null>(null);
+  const photo = person.avatar && broken !== person.avatar ? person.avatar : undefined;
   const gap = ring === "none" ? 0 : Math.max(2, Math.round(size * 0.06));
   const stroke = ring === "none" ? 0 : Math.max(2, Math.round(size * 0.05));
   const inner = size - (gap + stroke) * 2;
@@ -68,10 +52,10 @@ export function Avatar({ person, size = 40, ring = "none", online, uploading, cl
       {/* Initials come from CSS (data attribute), so they never leak into a parent button's text. */}
       <span
         className="lks-avatar__img"
-        data-initials={person.avatar ? undefined : initials(person.name)}
-        style={{ width: inner, height: inner, background: person.avatar ? undefined : person.color ?? "#6e6e73", color: person.avatar ? undefined : inkOn(person.color ?? "#6e6e73"), fontSize: inner * 0.38 }}
+        data-initials={photo ? undefined : initialsOf(person.name)}
+        style={{ width: inner, height: inner, background: photo ? undefined : person.color ?? "#6e6e73", color: photo ? undefined : inkOn(person.color ?? "#6e6e73"), fontSize: inner * 0.38 }}
       >
-        {person.avatar ? <img src={person.avatar} alt="" draggable={false} /> : null}
+        {photo ? <img src={photo} alt="" draggable={false} onError={() => setBroken(photo)} /> : null}
       </span>
       {online && <span className="lks-avatar__dot" style={{ width: Math.max(8, size * 0.26), height: Math.max(8, size * 0.26) }} />}
       {ring === "live" && <span className="lks-avatar__live" style={{ fontSize: Math.max(8, size * 0.16) }}>LIVE</span>}

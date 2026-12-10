@@ -14,6 +14,7 @@ import { useOptimisticToggle } from "./Optimistic";
 import { formatCount, formatDuration, fullCount } from "./format";
 import { haptic } from "./haptics";
 import "./video.css";
+import { prefersReducedMotion } from "@lib/core";
 
 /* ------------------------------------------------------------------ */
 /* Snap feed                                                            */
@@ -51,7 +52,7 @@ export function SnapFeed<T>({ items, getKey, render, label = "Videos", className
         if (!d) return;
         e.preventDefault();
         const n = Math.max(0, Math.min(items.length - 1, active + d));
-        root.current?.children[n]?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        root.current?.children[n]?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
       }}
     >
       {items.map((t, i) => (

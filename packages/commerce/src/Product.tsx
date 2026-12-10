@@ -1,5 +1,6 @@
 import { forwardRef, useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
+import { prefersReducedMotion } from "@lib/core";
 import { AnimatePresence, motion } from "motion/react";
 import { Button, cx, useReducedMotion } from "@lib/react";
 import { Pressable, haptic } from "@lib/social";
@@ -469,7 +470,7 @@ export const CartButton = forwardRef<HTMLButtonElement, CartButtonProps>(functio
  */
 export function flyToCart(from: Element | null | undefined, to: Element | null | undefined, opts: { duration?: number; /** Pass useReducedMotion() so the app setting is honoured, not just the OS one. */ reduced?: boolean } = {}) {
   if (typeof window === "undefined" || !from || !to) return;
-  const reduced = opts.reduced ?? (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.lkMotion === "reduce");
+  const reduced = opts.reduced ?? prefersReducedMotion();
   const bounce = () =>
     (to as HTMLElement).animate?.([{ transform: "scale(1)" }, { transform: "scale(0.86)" }, { transform: "scale(1.08)" }, { transform: "scale(1)" }], { duration: 380, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)" });
   if (reduced || typeof (from as HTMLElement).animate !== "function") {

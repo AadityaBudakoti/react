@@ -1,11 +1,8 @@
-import { useEffect, useState, version, type RefObject } from "react";
+import { useEffect, useState, type RefObject } from "react";
+import { inertAttr, useNow as useNowShared } from "@lib/react";
 
-const R19 = +version.split(".")[0]! >= 19;
-
-/** `inert` that works on React 18 (string attribute) and 19 (boolean prop). */
-export function inertAttr(on: boolean | undefined): Record<string, unknown> {
-  return on ? { inert: R19 ? true : "" } : {};
-}
+// Shared with @lib/react since 2.3.
+export { inertAttr };
 
 /**
  * Where a `contained` sheet should live: the nearest `[data-lks-bounds]` box (a phone
@@ -19,14 +16,9 @@ export function useBoundsHost(ref: RefObject<HTMLElement | null>, on: boolean | 
   return host;
 }
 
-/** Re-render every `ms` (for countdowns and "3 min ago"). */
+/** Re-render every `ms` (for countdowns and "3 min ago"). Wraps @lib/react's `useNow`, always a number. */
 export function useNow(ms = 1000): number {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), ms);
-    return () => clearInterval(t);
-  }, [ms]);
-  return now;
+  return useNowShared(ms) ?? Date.now();
 }
 
 /** "11 min ago", "3 h ago", "2 days ago". */

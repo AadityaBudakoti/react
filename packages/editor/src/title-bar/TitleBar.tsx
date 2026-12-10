@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Tooltip, useReducedMotion, cx } from "@lib/react";
+import { initialsOf } from "@lib/core";
 import { Icons } from "../icons";
 import "./title-bar.css";
 
@@ -144,14 +145,7 @@ export interface Person {
   color?: string;
 }
 
-function initials(name: string) {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (!parts.length) return "?";
-  // Array.from: keeps emoji and non-Latin letters whole.
-  const first = Array.from(parts[0]!)[0] ?? "";
-  const last = parts.length > 1 ? Array.from(parts[parts.length - 1]!)[0] ?? "" : "";
-  return (first + last).toUpperCase();
-}
+const initials = initialsOf;
 
 export function Avatar({ person, size, className }: { person: Person; size: number ; className?: string }) {
   const [broken, setBroken] = useState(false);

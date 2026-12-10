@@ -4,7 +4,9 @@ export type { Currency, Market, Money, FormatMoneyOptions, MarketText, ShopConte
 export { ShopIcon, shopIconNames } from "./icons";
 export type { ShopIconName, ShopIconProps } from "./icons";
 // 5a
-export { Price, RatingStars, ProductBadge, StockNote, Countdown, TrustChips, DEFAULT_TRUST, useNow } from "./Price";
+export { Price, RatingStars, ProductBadge, StockNote, Countdown, TrustChips, DEFAULT_TRUST } from "./Price";
+// useNow moved to @lib/react in 2.3; re-exported so existing imports keep working.
+export { useNow } from "@lib/react";
 export type { PriceProps, RatingStarsProps, BadgeTone, ProductBadgeProps, StockNoteProps, CountdownProps, TrustItem, TrustChipsProps } from "./Price";
 export { WishlistButton, AddButton, ProductCard, SwatchPicker, SizePicker, CartButton, flyToCart, MiniCartBar, BuyBar } from "./Product";
 export type { Product, WishlistButtonProps, AddButtonProps, ProductCardProps, SwatchOption, SwatchPickerProps, SizeOption, SizePickerProps, CartButtonProps, MiniCartBarProps, BuyBarProps } from "./Product";

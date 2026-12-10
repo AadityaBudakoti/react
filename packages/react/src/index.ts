@@ -7,7 +7,7 @@ export { Button, ToggleButton } from "./button/Button";
 export type { ButtonProps, ButtonVariant, ButtonSize, ToggleButtonProps } from "./button/Button";
 export { useMagnetic } from "./magnetic";
 export type { MagneticOptions } from "./magnetic";
-export { useControllableState, useIsoLayoutEffect } from "./hooks";
+export { useControllableState, useIsoLayoutEffect, useNow, inertAttr } from "./hooks";
 export { cx } from "./utils";
 export { Tabs, TabList, Tab, TabPanel } from "./tabs/Tabs";
 export type { TabsProps, TabListProps, TabProps, TabPanelProps } from "./tabs/Tabs";

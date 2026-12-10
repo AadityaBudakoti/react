@@ -13,6 +13,7 @@ import type { Reaction } from "./Post";
 import { formatDuration, shortTime } from "./format";
 import { capturePointer, haptic } from "./haptics";
 import "./chat.css";
+import { prefersReducedMotion } from "@lib/core";
 
 const useIsoLayout = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
@@ -194,7 +195,7 @@ export function MessageThread({ messages, meId, people, now, locale, group, typi
   const jump = (id: string) => {
     const el = root.current?.querySelector<HTMLElement>(`[data-mid="${CSS.escape(id)}"]`);
     if (!el) return;
-    el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    el.scrollIntoView({ block: "center", behavior: prefersReducedMotion() ? "auto" : "smooth" });
     setFlash(id);
     window.setTimeout(() => setFlash(null), 1200);
     el.querySelector<HTMLElement>(".lks-bubble")?.focus({ preventScroll: true });
