@@ -211,6 +211,8 @@ Additions: `className` on every DOM component (83 that lacked it), `DropdownMenu
 - RTL: presence dots, story "+", activity kind badges, toolbar menu chevrons, the "Main" photo label, the map area label and the deck's progress bars were pinned left/right; now logical.
 - Contrast: see the visual fixes (placeholders and hints).
 
+**Verification (2.3)**: `pnpm typecheck` and `pnpm build` clean; all 2,029 props have descriptions; every component has an exported `XxxProps`; 201 SSR cases from `tests/consumer/ssr.mjs` render from source on React 19 with nothing on stderr; unit tests pass. Chromium: components_2 72/72, segmented OK, editor_3a 46/46, review_3b 43/43, collab_3c 60/60, social_4ab 111/111, calls_4c 92/92, shop_5a 67/67, shop_5b 64/64, shop_5c 61/61, dating_6a 61/61, dating_6bc 85/85. WebKit and Firefox: social_4ab 111/111, calls_4c 92/92, shop_5a 67/67, shop_5b 64/64, shop_5c 60/60, dating_6a 61/61 (60/60 Firefox), dating_6bc 85/85 (84/84 Firefox), editor_3a 46/46; review_3b and collab_3c green in WebKit. Every `a11y_*.py` TOTAL 0. Gallery smoke `bad: 0`. (On the shared machine some WebKit timing checks flaked once and passed when rerun alone.)
+
 ## Later
 
 - Test on real phones (iOS Safari, mid-range Android).
