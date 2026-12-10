@@ -530,7 +530,7 @@ function Home() {
       </section>
 
       <section className="g-sec" aria-labelledby="g-new">
-        <Reveal><div className="g-sec__head"><h2 id="g-new">New in batch 6</h2><a href="#/components?cat=new" className="g-more">See what’s new</a></div></Reveal>
+        <Reveal><div className="g-sec__head"><h2 id="g-new">New in phase 2</h2><a href="#/components?cat=new" className="g-more">See what’s new</a></div></Reveal>
         <CardGrid list={fresh.slice(0, 6)} />
       </section>
 
@@ -715,7 +715,7 @@ function Index({ q }: { q: URLSearchParams }) {
 
       <p className="g-count" role="status">
         {shown.length} {shown.length === 1 ? "component" : "components"}
-        {lc !== "all" && lc !== "new" ? ` in ${catLabel(lc)}` : lc === "new" ? " new in batch 6" : ""}
+        {lc !== "all" && lc !== "new" ? ` in ${catLabel(lc)}` : lc === "new" ? " new in phase 2" : ""}
         {filtersOn && (
           <>
             {" · "}

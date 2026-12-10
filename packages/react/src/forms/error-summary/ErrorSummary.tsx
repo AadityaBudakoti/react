@@ -1,4 +1,5 @@
 import { forwardRef, useEffect, useId, useRef, type ReactNode } from "react";
+import { useIsoLayoutEffect } from "../../hooks";
 import { useReducedMotion } from "../../provider";
 import { cx } from "../../utils";
 import { Icons } from "../shared/icons";
@@ -12,7 +13,7 @@ export interface FormError {
 }
 
 export interface ErrorSummaryProps {
-  /** Current errors. Renders nothing when empty. */
+  /** Current errors. Renders nothing when empty (unless `resolved` is set). */
   errors: FormError[];
   /** Heading. Default: “There is a problem” / “There are 3 problems”. */
   title?: ReactNode;
@@ -20,6 +21,12 @@ export interface ErrorSummaryProps {
   focusKey?: unknown;
   /** Move focus to the summary when `focusKey` changes. Default true. */
   autoFocus?: boolean;
+  /**
+   * Shown in place of the list once every error is fixed (e.g. “Everything’s filled in. You can book now.”).
+   * The box keeps the height it had, so nothing below it moves while someone is clicking Submit,
+   * and the message is announced politely. Pass it only after a failed submit.
+   */
+  resolved?: ReactNode;
   className?: string;
 }
 
@@ -39,8 +46,13 @@ export function focusField(id: string, reduced = false) {
  * The list of problems at the top of a form after a failed submit. It takes focus
  * (so screen readers read it), and each item links to and focuses its field.
  */
-export const ErrorSummary = forwardRef<HTMLDivElement, ErrorSummaryProps>(function ErrorSummary({ errors, title, focusKey, autoFocus = true, className }, ref) {
+export const ErrorSummary = forwardRef<HTMLDivElement, ErrorSummaryProps>(function ErrorSummary({ errors, title, focusKey, autoFocus = true, resolved, className }, ref) {
   const own = useRef<HTMLDivElement | null>(null);
+  // Height of the last error list, so the “resolved” box can hold the same space.
+  const lastHeight = useRef(0);
+  useIsoLayoutEffect(() => {
+    if (errors.length && own.current) lastHeight.current = own.current.offsetHeight;
+  });
   const titleId = useId();
   const reduced = useReducedMotion();
   useEffect(() => {
@@ -51,7 +63,17 @@ export const ErrorSummary = forwardRef<HTMLDivElement, ErrorSummaryProps>(functi
     el.focus({ preventScroll: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusKey]);
-  if (!errors.length) return null;
+  if (!errors.length) {
+    if (resolved == null || resolved === false) return null;
+    return (
+      <div className={cx("lk-errsum", className)} data-resolved="" role="status" style={lastHeight.current ? { minBlockSize: lastHeight.current } : undefined}>
+        <p className="lk-errsum__title">
+          <span className="lk-errsum__icon" aria-hidden="true">{Icons.check}</span>
+          {resolved}
+        </p>
+      </div>
+    );
+  }
   const n = errors.length;
   return (
     <div

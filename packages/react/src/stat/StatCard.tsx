@@ -52,7 +52,11 @@ export function StatCard({
 
   const fmt = useMemo(() => new Intl.NumberFormat(locale, format), [locale, JSON.stringify(format)]); // eslint-disable-line react-hooks/exhaustive-deps
   // Decimal places the final value shows; the counter must not show more than that mid-flight.
-  const maxFrac = fmt.resolvedOptions().maximumFractionDigits ?? 0;
+  // It also never shows more than the final value itself has (1280 counts in whole numbers,
+  // not "1,280.609"). Percent formats multiply by 100, so the raw value carries two more decimals.
+  const pct = format?.style === "percent" ? 2 : 0;
+  const ownFrac = valid ? decimalsOf(value!) : 0;
+  const maxFrac = Math.min((fmt.resolvedOptions().maximumFractionDigits ?? 0) + pct, Math.max(ownFrac, pct));
 
   const mv = useMotionValue(0);
   const spring = useSpring(mv, { stiffness: 70, damping: 20, mass: 1 });
@@ -114,4 +118,12 @@ export function StatCard({
       )}
     </div>
   );
+}
+
+/** Number of decimal places in a finite number as written (1280 → 0, 0.9995 → 4). */
+function decimalsOf(n: number): number {
+  const s = String(n);
+  const e = s.match(/e-(\d+)$/);
+  if (e) return Number(e[1]) + (s.split("e")[0]!.split(".")[1]?.length ?? 0);
+  return s.split(".")[1]?.length ?? 0;
 }

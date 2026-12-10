@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode, type RefObject } from "react";
+import { useEffect, useRef, type PointerEvent, type ReactNode, type RefObject } from "react";
 import { Popover as P } from "radix-ui";
 import { createPortal } from "react-dom";
 import { useMedia, useReducedMotion } from "../../provider";
@@ -134,6 +134,16 @@ export const optionId = (listId: string, i: number) => `${listId}-o${i}`;
 export function OptionList<V extends string>({ id, options, active, isSelected, onActive, onPick, query, multiple, label, labelledBy, scrollKey, footer, empty, focusable, onKeyDown, listRef, className, disabledReasonId }: OptionListProps<V>) {
   const own = useRef<HTMLDivElement | null>(null);
   const ref = listRef ?? own;
+  // Where the pointer last really was. Scrolling the list under a still pointer makes some
+  // engines (WebKit) fire pointermove; that must not steal the keyboard highlight.
+  const lastPointer = useRef<{ x: number; y: number } | null>(null);
+  const onRowPointerMove = (e: PointerEvent<HTMLDivElement>, index: number, disabled: boolean | undefined) => {
+    const last = lastPointer.current;
+    lastPointer.current = { x: e.screenX, y: e.screenY };
+    // The first event only records a position: it may come from the list appearing under the pointer.
+    if (!last || (last.x === e.screenX && last.y === e.screenY)) return;
+    if (!disabled && index !== active) onActive(index);
+  };
   useEffect(() => {
     if (active < 0) return;
     const el = (ref.current?.ownerDocument ?? document).getElementById(optionId(id, active));
@@ -154,7 +164,7 @@ export function OptionList<V extends string>({ id, options, active, isSelected, 
         className="lk-option"
         data-active={index === active || undefined}
         onPointerDown={(e) => e.preventDefault()}
-        onPointerMove={() => index !== active && onActive(index)}
+        onPointerMove={(e) => onRowPointerMove(e, index, opt.disabled)}
         onClick={() => !opt.disabled && onPick(index)}
       >
         <span className="lk-option__check" aria-hidden="true">{sel ? (multiple ? Icons.check : Icons.check) : null}</span>

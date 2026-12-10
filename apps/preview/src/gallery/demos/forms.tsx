@@ -682,6 +682,16 @@ export function FormExampleDemo({ thumb }: DemoProps) {
   const [typingErr, setTypingErr] = useState<Record<string, string | null>>({});
   const latest = useRef(b);
   latest.current = b;
+  // After the first submit an error clears the moment its field is fixed (new errors still wait for blur),
+  // so nothing collapses under the pointer while someone heads for the Book button.
+  useEffect(() => {
+    if (!tries) return;
+    const now = validateBooking(b);
+    setErrors((prev) => {
+      const kept = Object.fromEntries(Object.entries(prev).filter(([k]) => k in now).map(([k]) => [k, now[k]!]));
+      return Object.keys(kept).length === Object.keys(prev).length && Object.entries(kept).every(([k, v]) => prev[k] === v) ? prev : kept;
+    });
+  }, [b, tries]);
   const set = <K extends keyof Booking>(k: K, v: Booking[K]) => setB((x) => ({ ...x, [k]: v }));
   const fee = (b.clinic === "video" ? 400 : b.clinic === "rajpur" ? 600 : 500) * 100;
   const money = (paise: number) => new Intl.NumberFormat(locale, { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(paise / 100);
@@ -733,7 +743,7 @@ export function FormExampleDemo({ thumb }: DemoProps) {
         <h2 id="bk-title" style={{ margin: 0, font: "650 22px var(--lk-font)", letterSpacing: "-0.02em" }}>Book an appointment</h2>
         {!thumb && <SegmentedControl size="sm" aria-label="Format" value={locale} onValueChange={setLocale} options={[{ value: "en-IN", label: "India" }, { value: "en-US", label: "US" }, { value: "de-DE", label: "Deutsch" }]} />}
       </div>
-      <ErrorSummary errors={tries ? list : []} focusKey={tries} />
+      <ErrorSummary errors={tries ? list : []} focusKey={tries} resolved={tries ? "Everything’s filled in. You can book now." : undefined} />
       <div className="fd-grid">
         <Field label="Full name" id="bk-name" required error={err("bk-name")}>
           <TextInput name="name" autoComplete="name" leadingIcon={Ico.user} value={b.name} onValueChange={(v) => set("name", v)} />
