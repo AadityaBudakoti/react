@@ -1,7 +1,8 @@
 """Batch 2.1: form basics (field, inputs, select, combobox, multi-select, groups, calendar,
 date/time pickers, OTP, phone, file upload, password strength, search, error summary, form example).
 Usage: python3 forms_21.py chromium|webkit|firefox"""
-import sys, asyncio, re, datetime
+import sys, asyncio, re, datetime, base64
+PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAg0lEQVR4nAXBIQEAIAwAQZKsxmpQgwboGRpgpmmwBmjM9Js14a7JRCd9MiY28UlM3qTJQhd9MRa28EUs3qLJRjd9Mza28U1s3qbJQQ/9MA528EMc3qFJoEEPRmCBBxG8oMlFL/0yLnbxS1zepUmiSU9GYoknkbykSaFFL0ZhhRdRvOIDaUl/gdEjc6MAAAAASUVORK5CYII=")
 from _env import PREVIEW, chromium_kw
 from playwright.async_api import async_playwright
 
@@ -32,9 +33,8 @@ async def run(engine):
         out = lambda i=0: pg.locator("[data-out]").nth(i).inner_text()
         focused = lambda: pg.evaluate("document.activeElement && (document.activeElement.getAttribute('aria-label') || document.activeElement.id || document.activeElement.tagName)")
         async def paste(loc, text):
-            await loc.evaluate("(el, t) => { const dt = new DataTransfer(); dt.setData('text/plain', t); el.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true })); }", text)
+            await loc.evaluate("(el, t) => { const dt = new DataTransfer(); dt.setData('text/plain', t); const ev = new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }); if (!ev.clipboardData || !ev.clipboardData.getData('text')) Object.defineProperty(ev, 'clipboardData', { value: dt }); el.dispatchEvent(ev); }", text)
             await pg.wait_for_timeout(120)
-        mod = "Meta" if engine == "webkit" else "Control"
 
         # ---------------- Field
         await go("field")
@@ -358,7 +358,7 @@ async def run(engine):
         ok("upload: failure shows message + retry", "Connection lost" in await pg.locator(".lk-upload__item[data-status=error]").inner_text())
         await pg.get_by_role("button", name="Retry report-fail.pdf").click(); await pg.wait_for_timeout(1700)
         ok("upload: retry succeeds", "report-fail.pdf (done)" in await out())
-        await fi.set_input_files([{"name": "a.png", "mimeType": "image/png", "buffer": b"\x89PNG" + b"x" * 30}, {"name": "b.png", "mimeType": "image/png", "buffer": b"\x89PNG" + b"x" * 30}])
+        await fi.set_input_files([{"name": "a.png", "mimeType": "image/png", "buffer": PNG}, {"name": "b.png", "mimeType": "image/png", "buffer": PNG}])
         await pg.wait_for_timeout(200)
         ok("upload: count limit", "up to 3 files" in await pg.get_by_role("alert").inner_text() and await pg.locator(".lk-upload__item").count() == 3)
         await pg.get_by_role("button", name=re.compile("Remove pan-card-scan.png")).click(); await pg.wait_for_timeout(200)
@@ -379,6 +379,7 @@ async def run(engine):
         await go("search-input")
         s = pg.get_by_role("searchbox", name="Search orders")
         await pg.locator("body").click(position={"x": 5, "y": 5})
+        mod = "Meta" if await pg.evaluate("/(Mac|iPhone|iPad)/.test(navigator.platform)") else "Control"
         await pg.keyboard.press(f"{mod}+k"); await pg.wait_for_timeout(100)
         ok("search: shortcut focuses", await pg.evaluate("document.activeElement.getAttribute('aria-label')") == "Search orders")
         await pg.keyboard.type("order 1042"); await pg.keyboard.press("Enter"); await pg.wait_for_timeout(50)

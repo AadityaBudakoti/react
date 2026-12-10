@@ -566,8 +566,8 @@ function fakeUpload(file: File, { onProgress, signal }: { onProgress: (p: number
 }
 
 function makeImage(): File {
-  // A tiny generated PNG (no external photos): a 2×2 gradient.
-  const b64 = "iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFklEQVR4AWP4z8DwnxGIGRmBNCOQBgA8/AT9kB6bfQAAAABJRU5ErkJggg==";
+  // A tiny generated PNG (no external photos): an 8×8 gradient.
+  const b64 = "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAg0lEQVR4nAXBIQEAIAwAQZKsxmpQgwboGRpgpmmwBmjM9Js14a7JRCd9MiY28UlM3qTJQhd9MRa28EUs3qLJRjd9Mza28U1s3qbJQQ/9MA528EMc3qFJoEEPRmCBBxG8oMlFL/0yLnbxS1zepUmiSU9GYoknkbykSaFFL0ZhhRdRvOIDaUl/gdEjc6MAAAAASUVORK5CYII=";
   const bin = atob(b64);
   const arr = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
