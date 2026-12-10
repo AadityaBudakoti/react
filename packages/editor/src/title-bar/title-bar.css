@@ -18,7 +18,7 @@
   height: 24px;
   padding: 0 8px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--lk-radius-xs);
   background: transparent;
   color: var(--lk-text);
   font: inherit;
@@ -56,7 +56,7 @@
 .lk-savestatus__retry {
   padding: 0 4px;
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--lk-radius-2xs);
   background: none;
   color: var(--lk-blue);
   font: inherit;
@@ -64,8 +64,8 @@
   cursor: pointer;
 }
 
-.lk-avatars { display: inline-flex; flex-direction: row; border-radius: 999px; }
-.lk-avatars:focus-visible { outline: 3px solid var(--lk-focus); outline-offset: 2px; }
+.lk-avatars { display: inline-flex; flex-direction: row; border-radius: var(--lk-radius-pill); }
+.lk-avatars:focus-visible { outline: var(--lk-focus-width) solid var(--lk-focus); outline-offset: var(--lk-focus-offset); }
 .lk-avatars > .lk-avatar + .lk-avatar { margin-inline-start: -5px; }
 .lk-avatar {
   position: relative;

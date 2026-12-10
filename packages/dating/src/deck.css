@@ -1,9 +1,9 @@
 @layer lk {
 .lkd-deck { --p: 0; position: relative; outline: none; }
-.lkd-deck:focus-visible .lkd-deck__stack { outline: 3px solid var(--lk-focus); outline-offset: 4px; border-radius: 24px; }
+.lkd-deck:focus-visible .lkd-deck__stack { outline: var(--lk-focus-width) solid var(--lk-focus); outline-offset: 4px; border-radius: var(--lk-radius-lg); }
 .lkd-deck__stack { position: relative; height: 100%; min-height: 360px; }
 .lkd-deck__empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--lk-text-secondary); font: 15px/1.4 var(--lk-font); }
-.lkd-deck__card { --dx: 0px; --dy: 0px; --r: 0; --like: 0; --pass: 0; --super: 0; position: absolute; inset: 0; border-radius: 22px; touch-action: none; user-select: none; -webkit-user-select: none; transform-origin: 50% 90%; }
+.lkd-deck__card { --dx: 0px; --dy: 0px; --r: 0; --like: 0; --pass: 0; --super: 0; position: absolute; inset: 0; border-radius: var(--lk-radius-lg); touch-action: none; user-select: none; -webkit-user-select: none; transform-origin: 50% 90%; }
 .lkd-deck__card[data-depth="0"] { z-index: 3; transform: translate(var(--dx), var(--dy)) rotate(calc(var(--r) * 1deg)); transition: transform 460ms cubic-bezier(0.25, 1.35, 0.4, 1); cursor: grab; }
 .lkd-deck__card[data-depth="0"][data-drag] { transition: none; cursor: grabbing; }
 .lkd-deck__card[data-depth="1"] { z-index: 2; transform: translateY(calc(10px * (1 - var(--p)))) scale(calc(0.955 + 0.045 * var(--p))); transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -30,13 +30,13 @@
 
 /* Stamps */
 .lkd-stamps { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; overflow: hidden; }
-.lkd-stamp { position: absolute; top: 28px; display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px 8px 12px; border-radius: 999px; color: #fff; font: 800 20px/1 var(--lk-font); letter-spacing: 0.02em; -webkit-backdrop-filter: blur(10px) saturate(1.6); backdrop-filter: blur(10px) saturate(1.6); box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.4), inset 0 0 0 1px rgb(255 255 255 / 0.35); }
+.lkd-stamp { position: absolute; top: 28px; display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px 8px 12px; border-radius: var(--lk-radius-pill); color: #fff; font: 800 20px/1 var(--lk-font); letter-spacing: 0.02em; -webkit-backdrop-filter: blur(10px) saturate(1.6); backdrop-filter: blur(10px) saturate(1.6); box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.4), inset 0 0 0 1px rgb(255 255 255 / 0.35); }
 .lkd-stamp[data-kind="like"] { inset-inline-start: 22px; background: color-mix(in srgb, var(--lkd-like) 88%, transparent); opacity: var(--like); transform: rotate(-10deg) scale(calc(0.8 + 0.2 * var(--like))); }
 .lkd-stamp[data-kind="pass"] { inset-inline-end: 22px; background: rgb(40 40 44 / 0.86); opacity: var(--pass); transform: rotate(10deg) scale(calc(0.8 + 0.2 * var(--pass))); }
 .lkd-stamp[data-kind="super"] { top: auto; bottom: 34%; left: 50%; background: color-mix(in srgb, var(--lkd-super) 88%, transparent); opacity: var(--super); transform: translateX(-50%) scale(calc(0.8 + 0.2 * var(--super))); }
 
 /* Deck card */
-.lkd-dcard { position: relative; height: 100%; border-radius: 22px; overflow: hidden; background: #1c1c1e; color: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 18px 40px -18px rgb(0 0 0 / 0.45); font-family: var(--lk-font); isolation: isolate; }
+.lkd-dcard { position: relative; height: 100%; border-radius: var(--lk-radius-lg); overflow: hidden; background: #1c1c1e; color: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 18px 40px -18px rgb(0 0 0 / 0.45); font-family: var(--lk-font); isolation: isolate; }
 .lkd-dcard__media { position: absolute; inset: 0; }
 .lkd-dcard__media img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
 .lkd-dcard__media::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.35) 35%, rgb(0 0 0 / 0.82)); pointer-events: none; }
@@ -46,7 +46,7 @@
 .lkd-dcard__tap { position: absolute; z-index: 1; top: 0; bottom: 38%; width: 50%; padding: 0; border: 0; background: none; cursor: pointer; }
 .lkd-dcard__tap[data-side="prev"] { inset-inline-start: 0; }
 .lkd-dcard__tap[data-side="next"] { inset-inline-end: 0; }
-.lkd-dcard__tap:focus-visible { outline: 3px solid #fff; outline-offset: -6px; border-radius: 20px; box-shadow: inset 0 0 0 6px rgb(0 0 0 / 0.25); }
+.lkd-dcard__tap:focus-visible { outline: var(--lk-focus-width) solid #fff; outline-offset: -6px; border-radius: var(--lk-radius-card); box-shadow: inset 0 0 0 6px rgb(0 0 0 / 0.25); }
 .lkd-dcard__tap[aria-disabled] { cursor: default; }
 .lkd-dcard__match { position: absolute; z-index: 2; top: 20px; inset-inline-end: 12px; }
 .lkd-dcard__info { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 0 64px 20px 18px; display: grid; gap: 6px; text-shadow: 0 1px 6px rgb(0 0 0 / 0.35); }
@@ -59,7 +59,7 @@
 .lkd-dcard__meta span { display: inline-flex; align-items: center; gap: 5px; }
 .lkd-dcard__tag { margin: 2px 0 0; font: 400 16px/1.35 var(--lk-font); color: rgb(255 255 255 / 0.95); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .lkd-dcard__open { position: absolute; bottom: 20px; inset-inline-end: 14px; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.22); color: #fff; -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6); box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.4); cursor: pointer; }
-.lkd-dcard__open:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.lkd-dcard__open:focus-visible { outline: var(--lk-focus-width) solid #fff; outline-offset: var(--lk-focus-offset); }
 @media (hover: hover) and (pointer: fine) { .lkd-dcard__open:hover { background: rgb(255 255 255 / 0.32); } }
 @media (prefers-reduced-transparency: reduce) { .lkd-dcard__open, .lkd-dcard__active .lkd-active__item { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: rgb(30 30 32 / 0.92); } }
 /* Depth: real 3D turn + sheen */

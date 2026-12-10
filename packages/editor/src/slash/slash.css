@@ -2,11 +2,11 @@
 .lk-popover.lk-slash { width: 300px; }
 .lk-slash__list { max-height: min(340px, var(--radix-popover-content-available-height, 340px)); overflow-y: auto; overscroll-behavior: contain; padding: 5px; font-family: var(--lk-font); }
 .lk-slash__group { padding: 8px 10px 4px; font-size: 11px; font-weight: 600; color: var(--lk-text-secondary); }
-.lk-slash__item { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 8px; cursor: default; scroll-margin: 5px; }
+.lk-slash__item { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: var(--lk-radius-xs); cursor: default; scroll-margin: 5px; }
 .lk-slash__item[data-active] { background: var(--lk-tone-fill); color: var(--lk-tone-on-fill); }
 .lk-slash__icon {
   display: grid; place-items: center; flex: none;
-  width: 34px; height: 34px; border-radius: 8px;
+  width: 34px; height: 34px; border-radius: var(--lk-radius-xs);
   background: var(--lk-surface);
   box-shadow: inset 0 0 0 1px var(--lk-fill-hover);
   color: var(--lk-text);
