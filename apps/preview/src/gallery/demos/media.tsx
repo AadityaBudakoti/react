@@ -100,6 +100,7 @@ import {
   type GetAction,
   type GetState,
   type LibraryCollection,
+  type LibraryFilter,
   type LibraryGame,
   type SignInStatus,
   type StoreApp,
@@ -1773,7 +1774,9 @@ function useLibrarySim(live = true) {
 export function GameLibraryDemo({ thumb }: DemoProps) {
   const lib = useLibrarySim(!thumb);
   const { toast } = useToast();
-  const [coll, setColl] = useState<string | null>(null);
+  const [filter, setFilter] = useState<LibraryFilter>({});
+  const coll = filter.collection ?? null;
+  const setColl = (c: string | null) => setFilter((f) => ({ ...f, collection: c }));
   const [open, setOpen] = useState<string | null>(null);
   const g = open ? lib.games.find((x) => x.id === open) : null;
   return (
@@ -1787,8 +1790,8 @@ export function GameLibraryDemo({ thumb }: DemoProps) {
           games={lib.games}
           collections={lib.collections}
           onCollectionsChange={lib.setCollections}
-          filter={{ collection: coll }}
-          onFilterChange={(f) => setColl(f.collection ?? null)}
+          filter={filter}
+          onFilterChange={setFilter}
           now={NOW}
           onSelect={(x) => setOpen(x.id)}
           onAction={lib.act}
@@ -1995,7 +1998,9 @@ export function StoreAppDemo({ thumb }: DemoProps) {
   const [listing, setListing] = useState<string | null>(null);
   const [game, setGame] = useState<string | null>(null);
   const [libView, setLibView] = useState<"games" | "downloads">("games");
-  const [coll, setColl] = useState<string | null>(null);
+  const [libFilter, setLibFilter] = useState<LibraryFilter>({});
+  const coll = libFilter.collection ?? null;
+  const setColl = (c: string | null) => setLibFilter((f) => ({ ...f, collection: c }));
   const [sia, setSia] = useState<{ open: boolean; exp: number; status: SignInStatus; n: number } | null>(null);
   const [devices, setDevices] = useState<AccountDevice[]>(ACCOUNT_DEVICES);
   const [tfa, setTfa] = useState(false);
@@ -2078,7 +2083,7 @@ export function StoreAppDemo({ thumb }: DemoProps) {
             <SegmentedControl size="sm" aria-label="Library view" value={libView} onValueChange={setLibView} options={[{ value: "games", label: "Games" }, { value: "downloads", label: `Downloads (${dl.tasks.filter((x) => x.status !== "done").length})` }]} />
             {libView === "games" ? (
               <div className="pvx-libbox">
-                <GameLibrary games={lib.games} collections={lib.collections} onCollectionsChange={lib.setCollections} filter={{ collection: coll }} onFilterChange={(f) => setColl(f.collection ?? null)} now={NOW} onSelect={(x) => setGame(x.id)} onAction={lib.act} onFavouriteChange={(x, f) => lib.patch(x.id, { favourite: f })} sidebar={narrow ? undefined : <LibraryCollections collections={lib.collections} onCollectionsChange={lib.setCollections} games={lib.games} value={coll} onValueChange={setColl} platforms={PLATFORMS} genres={LIB_GENRES} className="pvx-side" />} />
+                <GameLibrary games={lib.games} collections={lib.collections} onCollectionsChange={lib.setCollections} filter={libFilter} onFilterChange={setLibFilter} now={NOW} onSelect={(x) => setGame(x.id)} onAction={lib.act} onFavouriteChange={(x, f) => lib.patch(x.id, { favourite: f })} sidebar={narrow ? undefined : <LibraryCollections collections={lib.collections} onCollectionsChange={lib.setCollections} games={lib.games} value={coll} onValueChange={setColl} platforms={PLATFORMS} genres={LIB_GENRES} className="pvx-side" />} />
               </div>
             ) : (
               <DownloadMonitor tasks={dl.tasks} speedHistory={dl.hist} diskSpeed={(dl.hist[dl.hist.length - 1] ?? 0) * 1.3} limit={dl.limit} onLimitChange={dl.setLimit} onAction={(t, a) => (a === "play" ? toast({ title: `Playing ${t.game.title} (demo)` }) : dl.act(t, a))} onReorder={dl.reorder} now={NOW} />

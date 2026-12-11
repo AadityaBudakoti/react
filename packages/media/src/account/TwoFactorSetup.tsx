@@ -83,8 +83,10 @@ export function TwoFactorSetup({ enabled: enabledProp, defaultEnabled = false, o
       first.current = false;
       return;
     }
+    // The code step focuses its first box instead (OTPInput autoFocus); the heading is just above it.
+    if (step === "verify" && method !== "key") return;
     head.current?.focus();
-  }, [step, enabled, manageCodes]);
+  }, [step, enabled, manageCodes]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const go = (s: Step) => setStep(s);
   const pick = (m: TwoFactorMethod) => {

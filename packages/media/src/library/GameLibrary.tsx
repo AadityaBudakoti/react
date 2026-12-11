@@ -75,9 +75,10 @@ const SORTS: { value: LibrarySort; label: string }[] = [
   { value: "size", label: "Size on disk" },
 ];
 
-type CardProps = { g: LibraryGame; i: number; view: "grid" | "list"; style?: CSSProperties; tab: number; now: number | null; locale: string; act: (g: LibraryGame, a: GameAction) => void; select: (g: LibraryGame) => void; menu: (g: LibraryGame) => MenuEntry[]; setsize: number };
+type CardProps = { g: LibraryGame; i: number; view: "grid" | "list"; x?: number; y?: number; w?: number; h?: number; tab: number; now: number | null; locale: string; act: (g: LibraryGame, a: GameAction) => void; select: (g: LibraryGame) => void; menu: (g: LibraryGame) => MenuEntry[]; setsize: number };
 
-const Card = memo(function Card({ g, i, view, style, tab, now, locale, act, select, menu, setsize }: CardProps) {
+const Card = memo(function Card({ g, i, view, x, y, w, h, tab, now, locale, act, select, menu, setsize }: CardProps) {
+  const style: CSSProperties | undefined = y != null ? { position: "absolute", top: y, insetInlineStart: x, width: w, height: h } : undefined;
   const p = primaryAction(g);
   const pct = Math.round((g.progress ?? 0) * 100);
   const art = view === "grid" ? g.cover : (g.capsule ?? g.cover);
@@ -366,8 +367,8 @@ export function GameLibrary({ games, collections = [], onCollectionsChange, view
                   const g = list[i]!;
                   const r = Math.floor(i / cols);
                   const c = i % cols;
-                  const style: CSSProperties | undefined = measured ? { position: "absolute", top: r * rowH, insetInlineStart: view === "grid" ? c * (cardW + GAP) : 0, width: cardW, height: view === "grid" ? rowH - GAP : LIST_H } : undefined;
-                  return <Card key={g.id} g={g} i={i} view={view} style={style} tab={i === act ? colNow : -1} now={t} locale={locale} act={doAct} select={doSel} menu={menuFor} setsize={list.length} />;
+                  const pos = measured ? { y: r * rowH, x: view === "grid" ? c * (cardW + GAP) : 0, w: cardW, h: view === "grid" ? rowH - GAP : LIST_H } : {};
+                  return <Card key={g.id} g={g} i={i} view={view} {...pos} tab={i === act ? colNow : -1} now={t} locale={locale} act={doAct} select={doSel} menu={menuFor} setsize={list.length} />;
                 })}
               </ul>
             </ContextMenu>

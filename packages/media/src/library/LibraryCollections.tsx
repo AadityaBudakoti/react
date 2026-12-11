@@ -168,8 +168,17 @@ function NameForm({ label, initial, onSave, onCancel }: { label: string; initial
   const [err, setErr] = useState("");
   const ref = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    ref.current?.focus();
-    ref.current?.select();
+    // Opened from a menu: the menu hands focus back to its trigger as it closes, so focus after it.
+    const go = () => {
+      if (document.activeElement !== ref.current) {
+        ref.current?.focus();
+        ref.current?.select();
+      }
+    };
+    go();
+    const a = window.setTimeout(go, 60);
+    const b = window.setTimeout(go, 240);
+    return () => (window.clearTimeout(a), window.clearTimeout(b));
   }, []);
   const submit = (e: FormEvent) => {
     e.preventDefault();
