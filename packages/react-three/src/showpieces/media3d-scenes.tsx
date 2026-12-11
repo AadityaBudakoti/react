@@ -71,6 +71,40 @@ function useLooseTextures(urls: string[]): (Texture | null)[] | null {
 }
 
 /** A vertical alpha ramp for reflections (opaque at the top). */
+/** Stand-in cover for a game without art: its name on its accent colour, so the box never looks blank. */
+function titleTexture(title: string, accent = "#3a3a3c") {
+  const w = 256, h = 360;
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  const g = c.getContext("2d");
+  if (g) {
+    const grad = g.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, accent);
+    grad.addColorStop(1, "#1c1c1e");
+    g.fillStyle = grad;
+    g.fillRect(0, 0, w, h);
+    g.fillStyle = "#ffffff";
+    g.font = "700 26px system-ui, -apple-system, sans-serif";
+    g.textBaseline = "bottom";
+    const words = title.split(/\s+/);
+    const lines: string[] = [];
+    let line = "";
+    for (const wd of words) {
+      const next = line ? `${line} ${wd}` : wd;
+      if (g.measureText(next).width > w - 36 && line) {
+        lines.push(line);
+        line = wd;
+      } else line = next;
+    }
+    if (line) lines.push(line);
+    lines.slice(-4).forEach((l, i, arr) => g.fillText(l, 18, h - 18 - (arr.length - 1 - i) * 32));
+  }
+  const t = new CanvasTexture(c);
+  t.colorSpace = SRGBColorSpace;
+  return t;
+}
+
 function fadeTexture() {
   const c = document.createElement("canvas");
   c.width = 4;
@@ -291,14 +325,16 @@ function Boxes({ games, bus, version, reduced, onReady }: { games: ShelfGame[]; 
     () =>
       tex?.map((t, i) => {
         const spine = new MeshPhysicalMaterial({ color: games[i]?.accent ?? "#3a3a3c", roughness: 0.4, clearcoat: 0.6 });
-        const front = new MeshPhysicalMaterial({ map: t, color: t ? "#ffffff" : games[i]?.accent ?? "#3a3a3c", roughness: 0.35, clearcoat: 0.7, clearcoatRoughness: 0.2 });
-        return { spine, front };
+        // Missing or broken art gets a titled stand-in rather than a blank box.
+        const map = t ?? titleTexture(games[i]?.title ?? "", games[i]?.accent);
+        const front = new MeshPhysicalMaterial({ map, color: "#ffffff", roughness: 0.35, clearcoat: 0.7, clearcoatRoughness: 0.2 });
+        return { spine, front, own: t ? null : map };
       }) ?? null,
     [tex, games],
   );
   useEffect(() => () => (geo.dispose(), plankGeo.dispose()), [geo, plankGeo]);
   useEffect(() => () => (wood.dispose(), page.dispose()), [wood, page]);
-  useEffect(() => () => mats?.forEach((m) => (m.spine.dispose(), m.front.dispose())), [mats]);
+  useEffect(() => () => mats?.forEach((m) => (m.spine.dispose(), m.front.dispose(), m.own?.dispose())), [mats]);
   useEffect(() => {
     if (mats) invalidate();
   }, [mats, invalidate, version]);
