@@ -168,6 +168,8 @@ export function ProfilePicker({ profiles, onSelect, onAdd, max = 5, editing, def
     } else {
       setBad((b) => b + 1);
       setPin("");
+      // Back to the first box for another try (focus must stay inside the dialog).
+      window.setTimeout(() => dlg.current?.querySelector<HTMLInputElement>("input")?.focus(), 0);
     }
   };
 
@@ -231,6 +233,7 @@ export function ProfilePicker({ profiles, onSelect, onAdd, max = 5, editing, def
             aria-modal="true"
             aria-labelledby={`${hid}-d`}
             aria-describedby={panel.kind === "pin" && bad ? pinErr : undefined}
+            aria-busy={checking || undefined}
             initial={reduced ? false : { opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.18 }}
@@ -250,7 +253,6 @@ export function ProfilePicker({ profiles, onSelect, onAdd, max = 5, editing, def
                   onComplete={(c) => void check(c)}
                   invalid={bad > 0}
                   errorKey={bad}
-                  disabled={checking}
                 />
                 <p id={pinErr} className="lkm-pp__err" role="alert">{bad ? "Wrong PIN. Try again." : ""}</p>
               </>
