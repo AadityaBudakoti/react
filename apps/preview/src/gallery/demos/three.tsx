@@ -189,7 +189,7 @@ export function MatchBurst3DDemo() {
   const [n, setN] = useState(1);
   const them = portrait({ scene: "sunset", skin: "#c68c5c", hair: "long", hairColor: "#2a1a14", shirt: "#f2efe9", scale: 1.5 });
   return (
-    <div style={{ display: "grid", justifyItems: "center", gap: 14, padding: 20 }}>
+    <div style={{ display: "grid", justifyItems: "center", alignContent: "center", gap: 14, padding: 20 }}>
       <MatchBurst3D a={ME.photo} b={them} trigger={n} size={280} />
       <Button size="sm" variant="tinted" onClick={() => setN((x) => x + 1)}>Play again</Button>
     </div>
@@ -233,7 +233,7 @@ function RecordPlayer({ tracks }: { tracks: Track[] }) {
   const playing = useMediaState(p.controller, (s) => !s.paused);
   const t = p.track ?? tracks[0]!;
   return (
-    <div style={{ display: "grid", justifyItems: "center", gap: 14, padding: 20 }}>
+    <div style={{ display: "grid", justifyItems: "center", alignContent: "center", gap: 14, padding: 20 }}>
       <audio ref={audio} />
       <RecordDisc3D playing={playing} art={t.artwork ?? ""} title={t.title} subtitle={t.artist} size={300} onScratch={(s) => p.controller.seekBy(s)} />
       <div style={{ ...row, justifyContent: "center" }}>

@@ -20,6 +20,12 @@
   outline: var(--lk-focus-width) solid var(--lk-focus); outline-offset: var(--lk-focus-offset);
 }
 
+/* 7c surfaces use the system blue as their accent (the 7a players keep theirs). */
+.lkm-7c, .lkm-listing, .lkm-charts, .lkm-ssearch, .lkm-coll, .lkm-story, .lkm-wr__form, .lkm-lib, .lkm-colls, .lkm-rule, .lkm-gd, .lkm-dm, .lkm-sia, .lkm-devs, .lkm-2fa {
+  --lkm-accent: var(--lk-blue-fill); --lkm-accent-ink: var(--lk-blue-on-fill); --lkm-accent-text: var(--lk-blue-on-tint);
+}
+.lkm-btn[data-kind="play"] { background: var(--lk-green-fill); color: var(--lk-green-on-fill); }
+
 /* ---------- app icon */
 .lkm-appicon {
   position: relative; display: inline-grid; place-items: center; flex: none; width: var(--s); height: var(--s);
