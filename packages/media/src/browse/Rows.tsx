@@ -612,7 +612,10 @@ export function ContinueWatchingRow({ title = "Continue watching", headingLevel,
         onKeyDownItem={(e) => {
           if ((e.key === "ContextMenu" || (e.shiftKey && e.key === "F10")) && (e.target as HTMLElement).dataset.card != null) {
             e.preventDefault();
-            ((e.target as HTMLElement).parentElement?.querySelector<HTMLElement>(".lkm-cw__more"))?.click();
+            // Radix opens its trigger on pointerdown or Enter, not on click(): focus it and send Enter.
+            const more = (e.target as HTMLElement).parentElement?.querySelector<HTMLElement>(".lkm-cw__more");
+            more?.focus();
+            more?.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
           }
         }}
         renderItem={(i, tab) => {

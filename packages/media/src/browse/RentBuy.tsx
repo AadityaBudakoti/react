@@ -89,6 +89,7 @@ export function RentBuy({ title, prices, currency = "INR", locale = "en-IN", qua
             {owned.note ? ` · ${owned.note}` : ""}
           </span>
         </p>
+        <Announcer message={msg} />
       </div>
     );
   }

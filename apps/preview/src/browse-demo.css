@@ -2,7 +2,7 @@
 .pvs-app { position: relative; height: 860px; overflow: hidden; border-radius: 22px; background: var(--lk-bg); color: var(--lk-text); container-type: inline-size; box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--lk-text) 12%, transparent); }
 .pvs-scroll { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: thin; }
 .pvs-scroll[data-tabs] { padding-bottom: 84px; }
-@container (width < 640px) { .pvs-scroll, .pvs-tabs { --lkm-gutter: 16px; } .pvs-mark > span { font-size: 16px; } }
+@container (width < 640px) { .pvs-scroll, .pvs-tabs { --lkm-gutter: 16px; } .pvs-mark > span { display: none; } }
 .pvs-scroll .lkm-cat[data-overlay] + .pvs-main { margin-top: -66px; }
 .pvs-main { min-height: 60%; }
 .pvs-rows { display: grid; padding: 6px 0 40px; }
