@@ -1,5 +1,5 @@
-/** Gallery demos: @lib/media (batches 7a and 7b). Audio, artwork and video are generated offline; titles, people and names are made up. */
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+/** Gallery demos: @lib/media (batches 7a, 7b and 7c). Audio, artwork and video are generated offline; titles, people and names are made up. */
+import { Suspense, lazy, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { LayoutGroup } from "motion/react";
 import { BottomSheet, Popover, SegmentedControl, Switch, useToast } from "@lib/react";
 import { TabBar } from "@lib/social";
@@ -73,6 +73,40 @@ import "../../browse-demo.css";
 import { ALBUM, VIDEO_SOURCES, addDemoCaptions, clipThumbStyle, coverArt, useDemoLibrary } from "../../media-model";
 import type { DemoProps } from "../types";
 import "../../media-demo.css";
+import {
+  AppListing,
+  AppShelf,
+  ChartsList,
+  DevicesList,
+  DownloadMonitor,
+  EditorialCard,
+  GameDetail,
+  GameLibrary,
+  GetButton,
+  LibraryCollections,
+  MediaIcon,
+  SignInApproval,
+  StoreCollection,
+  StoreRatings,
+  StoreReviewCard,
+  StoreSearch,
+  TwoFactorSetup,
+  WriteReviewSheet,
+  collectionGames,
+  type AccountDevice,
+  type DownloadTask,
+  type DownloadTaskAction,
+  type GameAction,
+  type GetAction,
+  type GetState,
+  type LibraryCollection,
+  type LibraryFilter,
+  type LibraryGame,
+  type SignInStatus,
+  type StoreApp,
+} from "@lib/media";
+import { ACTIVITY, CATEGORIES, COLLECTIONS, DEMO_OTP, DEMO_SECRET, DEVICES as ACCOUNT_DEVICES, DLC, FRIENDS, LAUNCH, LIB_GENRES, NOW, PLATFORMS, SIGNIN, STORIES, TRENDING, achievementsFor, app as storeApp, apps as storeApps, chart, demoBackupCodes, downloads as demoTasks, library, reviewsFor } from "../../store-model";
+import "../../store-demo.css";
 
 const muted = { margin: 0, color: "var(--lk-text-secondary)", fontSize: 14 } as const;
 
@@ -1541,4 +1575,565 @@ export function GeneratedArtDemo() {
       </div>
     </div>
   );
+}
+
+/* ================================================================== 7c: stores and games */
+
+type GetEntry = { state: GetState; progress: number };
+
+/** Simulates the store's downloads so Get buttons walk through their states (demo only). */
+function useGetSim(live = true, initial: Record<string, GetEntry> = {}) {
+  const { toast } = useToast();
+  const [map, setMap] = useState<Record<string, GetEntry>>(initial);
+  const failOnce = useRef(new Set(["cadence"]));
+  const set = useCallback((id: string, e: Partial<GetEntry>) => setMap((m) => ({ ...m, [id]: { ...(m[id] ?? { state: "get", progress: 0 }), ...e } })), []);
+  const downloading = Object.values(map).some((e) => e.state === "downloading" || e.state === "loading" || e.state === "installing");
+  useEffect(() => {
+    if (!live || !downloading) return;
+    const t = window.setInterval(() => {
+      setMap((m) => {
+        const n = { ...m };
+        for (const [id, e] of Object.entries(m)) {
+          if (e.state === "loading") n[id] = { state: "downloading", progress: 0.02 };
+          else if (e.state === "installing") n[id] = { state: "open", progress: 1 };
+          else if (e.state === "downloading") {
+            const p = Math.min(1, e.progress + 0.05 + ((id.length * 7) % 5) / 100);
+            if (failOnce.current.has(id) && p > 0.55) {
+              failOnce.current.delete(id);
+              n[id] = { state: "error", progress: p };
+            } else n[id] = p >= 1 ? { state: "installing", progress: 1 } : { state: "downloading", progress: p };
+          }
+        }
+        return n;
+      });
+    }, 260);
+    return () => window.clearInterval(t);
+  }, [live, downloading]);
+  const act = (a: StoreApp, action: GetAction) => {
+    const cur = map[a.id];
+    if (action === "open") return toast({ title: `Opening ${a.name}`, description: "Demo: nothing to open." });
+    if (action === "stop") return set(a.id, { state: "get", progress: 0 });
+    if (action === "cancel") return set(a.id, { state: "get", progress: 0 });
+    if (action === "resume") return set(a.id, { state: "downloading" });
+    if (action === "retry") return set(a.id, { state: "downloading", progress: cur?.progress ?? 0 });
+    set(a.id, { state: "loading", progress: 0 });
+  };
+  const button = (a: StoreApp, opts: { size?: "sm" | "md"; variant?: "tinted" | "filled" | "glass" } = {}) => {
+    const e = map[a.id] ?? { state: "get" as GetState, progress: 0 };
+    return <GetButton key={`get-${a.id}`} state={e.state} progress={e.progress} appName={a.name} price={a.price} inAppPurchases={a.inAppPurchases} onAction={(x) => act(a, x)} size={opts.size} variant={opts.variant} openLabel={a.kind === "game" ? "Play" : "Open"} />;
+  };
+  return { map, act, button, set };
+}
+
+export function GetButtonDemo({ thumb }: DemoProps) {
+  const sim = useGetSim(!thumb);
+  const lumen = storeApp("lumen-notes");
+  const quill = storeApp("quill");
+  const ember = storeApp("ember-drift");
+  const states: [GetState, string, number?][] = [
+    ["get", "Get"], ["loading", "Loading"], ["downloading", "Downloading 42%", 0.42], ["paused", "Paused at 70%", 0.7], ["waiting", "Waiting"], ["installing", "Installing"], ["open", "Open"], ["update", "Update"], ["redownload", "Re-download"], ["error", "Error"],
+  ];
+  return (
+    <div className="pvx-col">
+      <section className="pvx-try" aria-label="Try it">
+        <div className="pvx-tryrow">{[lumen, quill, ember].map((a) => <div key={a.id} className="pvx-trycell"><span>{a.name}{a.price ? " (paid)" : ""}</span>{sim.button(a, { variant: "filled" })}</div>)}</div>
+        <p className="pvs-note">Press Get: spinner, a ring you can stop, then Open. The paid app asks for a second press (“Buy”). Cadence Run fails once at about 60% so you can try Retry.</p>
+        <div className="pvx-tryrow">{sim.button(storeApp("cadence"))}</div>
+      </section>
+      {!thumb && (
+        <ul className="pvx-states" aria-label="Every state">
+          {states.map(([st, label, p]) => (
+            <li key={st}>
+              <span className="pvx-stlabel">{label}</span>
+              <GetButton state={st} progress={p} appName={`Demo app (${label})`} announce={false} />
+              <GetButton state={st} progress={p} appName={`Demo app (${label}, filled)`} variant="filled" size="sm" announce={false} />
+            </li>
+          ))}
+          <li><span className="pvx-stlabel">Price + in‑app</span><GetButton state="get" price={299} appName="Priced app" inAppPurchases announce={false} /></li>
+          <li className="pvx-onart"><span className="pvx-stlabel">On artwork</span><GetButton state="get" appName="App on art" variant="glass" announce={false} /><GetButton state="downloading" progress={0.3} appName="App on art, downloading" variant="glass" announce={false} /></li>
+        </ul>
+      )}
+    </div>
+  );
+}
+
+export function AppListingDemo({ thumb }: DemoProps) {
+  const sim = useGetSim(!thumb);
+  const { toast } = useToast();
+  const [id, setId] = useState("lumen-notes");
+  const a = storeApp(id);
+  const e = sim.map[a.id];
+  const more = storeApps().filter((x) => x.developer === a.developer && x.id !== a.id);
+  const like = storeApps().filter((x) => x.category === a.category && x.id !== a.id).concat(storeApps().filter((x) => x.kind === a.kind && x.id !== a.id)).filter((x, i, arr) => arr.findIndex((y) => y.id === x.id) === i).slice(0, 6);
+  return (
+    <div className="pvx-col">
+      {!thumb && <SegmentedControl size="sm" aria-label="App" value={id} onValueChange={setId} options={[{ value: "lumen-notes", label: "App" }, { value: "ember-drift", label: "Game" }, { value: "cadence", label: "Paid" }, { value: "new-app", label: "New, empty" }]} />}
+      <AppListing
+        key={a.id}
+        app={a}
+        getState={e?.state ?? "get"}
+        progress={e?.progress}
+        onGetAction={(x) => sim.act(a, x)}
+        reviews={reviewsFor(a.id)}
+        onSubmitReview={(d) => toast({ title: "Review sent", description: `${d.rating} stars. Demo: nothing was posted.`, kind: "success" })}
+        moreByDeveloper={more}
+        alsoLike={like}
+        onSelectApp={(x) => setId(x.id)}
+        renderAction={(x) => sim.button(x, { size: "sm" })}
+        onDeveloper={(n) => toast({ title: n, description: "Developer page (demo)" })}
+        onShare={(x) => toast({ title: `Share ${x.name}`, description: "Demo: nothing was shared." })}
+      />
+    </div>
+  );
+}
+
+export function StoreRatingsDemo() {
+  const a = storeApp("lumen-notes");
+  const [open, setOpen] = useState(false);
+  const { toast } = useToast();
+  return (
+    <div className="pvx-col">
+      <StoreRatings average={a.rating} count={a.ratingCount} distribution={a.ratingDist} />
+      <div className="pvx-reviews">{reviewsFor(a.id).map((r) => <StoreReviewCard key={r.id} review={r} headingLevel={2} />)}</div>
+      <div><button type="button" className="lkm-btn" data-size="sm" onClick={() => setOpen(true)}>Write a Review</button></div>
+      <StoreRatings />
+      <WriteReviewSheet open={open} onOpenChange={setOpen} appName={a.name} onSubmit={(d) => toast({ title: "Review sent", description: `${d.rating} stars (demo)`, kind: "success" })} />
+    </div>
+  );
+}
+
+export function EditorialCardDemo({ thumb }: DemoProps) {
+  const sim = useGetSim(!thumb);
+  const [listing, setListing] = useState<StoreApp | null>(null);
+  const { toast } = useToast();
+  const stories = thumb ? STORIES.slice(0, 1) : STORIES;
+  return (
+    <div className="pvx-today">
+      <header className="pvx-todayh">
+        <p>Friday 11 December</p>
+        <h2>Today</h2>
+      </header>
+      <div className="pvx-cards">
+        {stories.map((s) => (
+          <EditorialCard key={s.id} story={s} renderAction={(a) => sim.button(a, { size: "sm", variant: s.kind === "app-of-day" || s.kind === "game-of-day" ? "glass" : "tinted" })} onSelectApp={(a) => (setListing(a), toast({ title: a.name, description: "Opens the app page in the Store & games demo." }))} />
+        ))}
+      </div>
+      {listing && <p className="pvs-note" role="status">Picked {listing.name}.</p>}
+    </div>
+  );
+}
+
+const LISTS = () => ({ free: chart("free"), paid: chart("paid"), grossing: chart("grossing") });
+
+export function ChartsListDemo({ thumb }: DemoProps) {
+  const sim = useGetSim(!thumb);
+  const { toast } = useToast();
+  const lists = useMemo(LISTS, []);
+  return <ChartsList lists={thumb ? { free: lists.free.slice(0, 6) } : lists} categories={CATEGORIES} renderAction={(a) => sim.button(a, { size: "sm" })} onSelectApp={(a) => toast({ title: a.name, description: "App page (demo)" })} />;
+}
+
+export function StoreSearchDemo({ thumb }: DemoProps) {
+  const sim = useGetSim(!thumb);
+  const all = useMemo(() => [...storeApps(), ...chart("free", 60).slice(storeApps().length)], []);
+  return <StoreSearch apps={all} trending={TRENDING} categories={CATEGORIES} renderAction={(a) => sim.button(a, { size: "sm" })} />;
+}
+
+export function StoreCollectionDemo({ thumb }: DemoProps) {
+  const sim = useGetSim(!thumb);
+  const calm = ["sundial", "lumen-notes", "tally", "monsoon-weather", "quill", "pantry", "metro-mate", "rangoli"].map(storeApp);
+  const games = ["ember-drift", "paper-orchard", "tidal-chess"].map(storeApp);
+  return (
+    <div className="pvx-col pvx-gap">
+      <StoreCollection id="calm" eyebrow="Collection" title="Apps for a calmer week" description="Small tools that do one thing well and get out of your way." apps={calm} renderAction={(a) => sim.button(a, { size: "sm" })} />
+      {!thumb && <StoreCollection id="offline" eyebrow="Editors’ picks" title="Games to play offline" description="No signal, no problem: these play anywhere." art={generatedArt({ seed: "offline-games", shape: "backdrop", scene: 3 })} apps={games} layout="list" renderAction={(a) => sim.button(a, { size: "sm" })} />}
+    </div>
+  );
+}
+
+/* ---------- library */
+
+function useLibrarySim(live = true) {
+  const [games, setGames] = useState<LibraryGame[]>(() => library());
+  const [collections, setCollections] = useState<LibraryCollection[]>(COLLECTIONS);
+  const busy = games.some((g) => g.install === "downloading");
+  useEffect(() => {
+    if (!live || !busy) return;
+    const t = window.setInterval(() => setGames((all) => all.map((g) => (g.install !== "downloading" ? g : (g.progress ?? 0) >= 0.98 ? { ...g, install: "installed", progress: undefined } : { ...g, progress: Math.min(1, (g.progress ?? 0) + 0.04) }))), 400);
+    return () => window.clearInterval(t);
+  }, [live, busy]);
+  const patch = (id: string, p: Partial<LibraryGame>) => setGames((all) => all.map((g) => (g.id === id ? { ...g, ...p } : g)));
+  const act = (g: LibraryGame, a: GameAction) => {
+    if (a === "install" || a === "update") patch(g.id, { install: "downloading", progress: a === "update" ? 0.5 : 0 });
+    else if (a === "pause") patch(g.id, { install: "paused" });
+    else if (a === "resume") patch(g.id, { install: "downloading" });
+    else if (a === "play") patch(g.id, { lastPlayed: Date.now() });
+  };
+  return { games, setGames, collections, setCollections, patch, act };
+}
+
+export function GameLibraryDemo({ thumb }: DemoProps) {
+  const lib = useLibrarySim(!thumb);
+  const { toast } = useToast();
+  const [filter, setFilter] = useState<LibraryFilter>({});
+  const coll = filter.collection ?? null;
+  const setColl = (c: string | null) => setFilter((f) => ({ ...f, collection: c }));
+  const [open, setOpen] = useState<string | null>(null);
+  const g = open ? lib.games.find((x) => x.id === open) : null;
+  return (
+    <div className="pvx-lib">
+      {g ? (
+        <div className="pvx-libscroll">
+          <GameDetail game={g} now={NOW} onBack={() => setOpen(null)} onAction={(a) => lib.act(g, a)} launchOptions={LAUNCH} onLaunch={(id) => toast({ title: `Launching (${id})`, description: "Demo" })} achievements={achievementsFor(g)} friends={FRIENDS} activity={ACTIVITY} dlc={DLC} installPath={`/Games/Library/${g.title.replace(/[^A-Za-z0-9]+/g, "")}`} onUninstall={() => lib.patch(g.id, { install: "not-installed" })} onFavouriteChange={(f) => lib.patch(g.id, { favourite: f })} collections={lib.collections} onCollectionsChange={lib.setCollections} />
+        </div>
+      ) : (
+        <GameLibrary
+          games={lib.games}
+          collections={lib.collections}
+          onCollectionsChange={lib.setCollections}
+          filter={filter}
+          onFilterChange={setFilter}
+          now={NOW}
+          onSelect={(x) => setOpen(x.id)}
+          onAction={lib.act}
+          onFavouriteChange={(x, f) => lib.patch(x.id, { favourite: f })}
+          sidebar={thumb ? undefined : <LibraryCollections collections={lib.collections} onCollectionsChange={lib.setCollections} games={lib.games} value={coll} onValueChange={setColl} platforms={PLATFORMS} genres={LIB_GENRES} className="pvx-side" />}
+        />
+      )}
+    </div>
+  );
+}
+
+export function LibraryCollectionsDemo() {
+  const [games] = useState(() => library(80));
+  const [collections, setCollections] = useState<LibraryCollection[]>(COLLECTIONS);
+  const [value, setValue] = useState<string | null>("c-couch");
+  const c = collections.find((x) => x.id === value);
+  const list = c ? collectionGames(c, games) : games;
+  return (
+    <div className="pvx-collsdemo">
+      <LibraryCollections collections={collections} onCollectionsChange={setCollections} games={games} value={value} onValueChange={setValue} platforms={PLATFORMS} genres={LIB_GENRES} />
+      <section aria-label="Games in the collection" className="pvx-colllist">
+        <h3>{c?.name ?? "All games"} <span>{list.length}</span></h3>
+        <ul>{list.slice(0, 14).map((g) => <li key={g.id}>{g.title}</li>)}</ul>
+        {list.length > 14 && <p className="pvs-note">…and {list.length - 14} more</p>}
+      </section>
+    </div>
+  );
+}
+
+export function GameDetailDemo({ thumb }: DemoProps) {
+  const lib = useLibrarySim(!thumb);
+  const { toast } = useToast();
+  const [id, setId] = useState("g-ember");
+  const [verify, setVerify] = useState<number | null>(null);
+  useEffect(() => {
+    if (verify == null) return;
+    const t = window.setTimeout(() => setVerify(verify >= 1 ? null : Math.min(1, verify + 0.1)), 160);
+    return () => window.clearTimeout(t);
+  }, [verify]);
+  const g = lib.games.find((x) => x.id === id)!;
+  return (
+    <div className="pvx-col">
+      {!thumb && <SegmentedControl size="sm" aria-label="Game" value={id} onValueChange={setId} options={[{ value: "g-ember", label: "Installed" }, { value: "g-orchard", label: "Never played" }, { value: "g-huge", label: "1,204 hours" }, { value: "g-noart", label: "No art" }]} />}
+      <GameDetail game={g} now={NOW} onAction={(a) => lib.act(g, a)} launchOptions={LAUNCH} onLaunch={(o) => toast({ title: `Launching: ${LAUNCH.find((x) => x.id === o)?.label}`, description: "Demo" })} achievements={achievementsFor(g)} friends={id === "g-orchard" ? [] : FRIENDS} activity={id === "g-orchard" ? [] : ACTIVITY} dlc={id === "g-ember" ? DLC : []} onDlcAction={(d, a) => toast({ title: `${a === "buy" ? "Buy" : "Install"} ${d.name}`, description: "Demo" })} installPath={`/Games/Library/${g.title.replace(/[^A-Za-z0-9]+/g, "")}`} onVerify={() => setVerify(0)} verifyProgress={verify} onUninstall={() => lib.patch(g.id, { install: "not-installed" })} onFavouriteChange={(f) => lib.patch(g.id, { favourite: f })} collections={lib.collections} onCollectionsChange={lib.setCollections} />
+    </div>
+  );
+}
+
+const MBs = 1_000_000;
+function useDownloadMonitorSim(live = true) {
+  const [tasks, setTasks] = useState<DownloadTask[]>(() => demoTasks(library(20)));
+  const [hist, setHist] = useState<number[]>(() => Array.from({ length: 40 }, (_, i) => (18 + Math.sin(i / 3) * 4 + ((i * 37) % 7)) * MBs));
+  const [limit, setLimit] = useState<number | null>(null);
+  const activeDownloading = tasks.some((t) => t.status === "downloading");
+  useEffect(() => {
+    if (!live) return;
+    const t = window.setInterval(() => {
+      const raw = (16 + Math.random() * 10) * MBs;
+      const sp = activeDownloading ? (limit ? Math.min(raw, limit * (0.92 + Math.random() * 0.08)) : raw) : 0;
+      setHist((h) => [...h.slice(-59), sp]);
+      if (!activeDownloading) return;
+      setTasks((all) => {
+        const i = all.findIndex((x) => x.status === "downloading");
+        if (i < 0) return all;
+        const a = all[i]!;
+        const done = Math.min(a.bytesTotal, (a.bytesDone ?? 0) + sp * 60); // demo time runs 60× faster
+        const next = all.slice();
+        if (done >= a.bytesTotal) {
+          next[i] = { ...a, bytesDone: done, status: "done", finishedAt: Date.now() };
+          const q = next.findIndex((x) => x.status === "queued");
+          if (q >= 0) next[q] = { ...next[q]!, status: "downloading" };
+        } else next[i] = { ...a, bytesDone: done };
+        return next;
+      });
+    }, 1000);
+    return () => window.clearInterval(t);
+  }, [live, activeDownloading, limit]);
+  const act = (task: DownloadTask, a: DownloadTaskAction) => {
+    setTasks((all) => {
+      let next = all.slice();
+      const i = next.findIndex((x) => x.id === task.id);
+      const cur = next[i]!;
+      if (a === "pause") next[i] = { ...cur, status: "paused" };
+      else if (a === "resume") next[i] = { ...cur, status: "downloading" };
+      else if (a === "retry") next[i] = { ...cur, status: "queued", error: undefined };
+      else if (a === "remove" || a === "cancel") next = next.filter((x) => x.id !== task.id);
+      else if (a === "start") {
+        next = next.map((x) => (x.status === "downloading" || x.status === "paused" ? { ...x, status: "queued" as const } : x));
+        const j = next.findIndex((x) => x.id === task.id);
+        const [moved] = next.splice(j, 1);
+        next.unshift({ ...moved!, status: "downloading", error: undefined });
+      }
+      return next;
+    });
+  };
+  const reorder = (ids: string[]) => setTasks((all) => {
+    const q = ids.map((id) => all.find((x) => x.id === id)!).filter(Boolean);
+    const rest = all.filter((x) => !ids.includes(x.id));
+    const at = all.findIndex((x) => ids.includes(x.id));
+    return [...rest.slice(0, at), ...q, ...rest.slice(at)];
+  });
+  return { tasks, hist, limit, setLimit, act, reorder };
+}
+
+export function DownloadMonitorDemo({ thumb }: DemoProps) {
+  const d = useDownloadMonitorSim(!thumb);
+  const { toast } = useToast();
+  const [offline, setOffline] = useState(false);
+  return (
+    <div className="pvx-col">
+      {!thumb && <Switch checked={offline} onCheckedChange={setOffline}>Simulate offline</Switch>}
+      <DownloadMonitor tasks={d.tasks} speedHistory={d.hist} diskSpeed={(d.hist[d.hist.length - 1] ?? 0) * 1.3} limit={d.limit} onLimitChange={d.setLimit} onAction={(t, a) => (a === "play" ? toast({ title: `Playing ${t.game.title}`, description: "Demo" }) : d.act(t, a))} onReorder={d.reorder} offline={offline} now={NOW} />
+    </div>
+  );
+}
+
+/* ---------- account */
+
+export function SignInApprovalDemo({ thumb }: DemoProps) {
+  const [round, setRound] = useState(0);
+  const [exp, setExp] = useState(() => Date.now() + 60_000);
+  const [status, setStatus] = useState<SignInStatus>("pending");
+  const [variant, setVariant] = useState<"card" | "sheet">("card");
+  const [open, setOpen] = useState(true);
+  const [pick, setPick] = useState<"pick" | "compare">("pick");
+  const { toast } = useToast();
+  const reset = () => (setRound((r) => r + 1), setExp(Date.now() + 60_000), setStatus("pending"), setOpen(true));
+  const req = { ...SIGNIN, time: exp - 60_000, choices: pick === "pick" ? SIGNIN.choices : undefined };
+  return (
+    <div className="pvx-col">
+      {!thumb && (
+        <div className="pvx-ctl">
+          <SegmentedControl size="sm" aria-label="Layout" value={variant} onValueChange={(v) => (setVariant(v), setOpen(true))} options={[{ value: "card", label: "Card" }, { value: "sheet", label: "Sheet" }]} />
+          <SegmentedControl size="sm" aria-label="Number match" value={pick} onValueChange={setPick} options={[{ value: "pick", label: "Pick the number" }, { value: "compare", label: "Compare" }]} />
+          <button type="button" className="lkm-btn" data-size="sm" onClick={reset}>New request</button>
+          <button type="button" className="lkm-btn" data-size="sm" onClick={() => setExp(Date.now() + 1500)}>Expire in 1 s</button>
+        </div>
+      )}
+      <div className="pvx-sia">
+        <div className="pvx-other" aria-label="The other device (demo)" role="group">
+          <span className="lkm-demo">Demo</span>
+          <p>On the laptop that’s signing in:</p>
+          <strong>{SIGNIN.code}</strong>
+        </div>
+        <div className="pvx-siabox" data-lks-bounds="">
+          <SignInApproval key={round} request={req} expiresAt={exp} status={status} onStatusChange={setStatus} variant={variant} open={open} onOpenChange={setOpen} onSecure={() => toast({ title: "Secure your account", description: "Demo: would change your password and sign out everywhere." })} contained={variant === "sheet"} />
+          {variant === "sheet" && !open && <button type="button" className="lkm-btn" data-size="sm" onClick={() => setOpen(true)}>Show the request</button>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function DevicesListDemo() {
+  const [devices, setDevices] = useState<AccountDevice[]>(ACCOUNT_DEVICES);
+  return (
+    <div className="pvx-col">
+      <DevicesList devices={devices} now={NOW} onSignOut={(d) => setDevices((all) => all.filter((x) => x.id !== d.id))} onSignOutOthers={() => setDevices((all) => all.filter((x) => x.current))} />
+      <div><button type="button" className="lkm-btn" data-size="sm" onClick={() => setDevices(ACCOUNT_DEVICES)}>Reset devices</button></div>
+    </div>
+  );
+}
+
+export function TwoFactorDemo() {
+  const [enabled, setEnabled] = useState(false);
+  const [n, setN] = useState(1);
+  const codes = useMemo(() => demoBackupCodes(n), [n]);
+  return (
+    <TwoFactorSetup
+      enabled={enabled}
+      onEnabledChange={setEnabled}
+      secret={DEMO_SECRET}
+      accountLabel="aarav@example.test"
+      phoneEnding="4821"
+      verifyCode={(c) => new Promise((res) => window.setTimeout(() => res(c === DEMO_OTP), 300))}
+      backupCodes={codes}
+      onRegenerateCodes={() => {
+        const next = demoBackupCodes(n + 1);
+        setN((x) => x + 1);
+        return next;
+      }}
+      demoHint={<>the code is <strong>{DEMO_OTP}</strong>; anything else is wrong.</>}
+    />
+  );
+}
+
+/* ---------- showcase */
+
+const CoverFlow3DLazy = lazy(() => import("@lib/react-three").then((m) => ({ default: m.CoverFlow3D })));
+type StoreTab = "today" | "charts" | "search" | "library" | "account";
+const STORE_TABS: { id: StoreTab; label: string; icon: "sparkle" | "chart" | "search" | "gamepad" | "user" }[] = [
+  { id: "today", label: "Today", icon: "sparkle" },
+  { id: "charts", label: "Charts", icon: "chart" },
+  { id: "search", label: "Search", icon: "search" },
+  { id: "library", label: "Library", icon: "gamepad" },
+  { id: "account", label: "Account", icon: "user" },
+];
+
+export function StoreAppDemo({ thumb }: DemoProps) {
+  const root = useRef<HTMLDivElement>(null);
+  const pane = useRef<HTMLDivElement>(null);
+  const [narrow, setNarrow] = useState(false);
+  const [tab, setTab] = useState<StoreTab>("today");
+  const [listing, setListing] = useState<string | null>(null);
+  const [game, setGame] = useState<string | null>(null);
+  const [libView, setLibView] = useState<"games" | "downloads">("games");
+  const [libFilter, setLibFilter] = useState<LibraryFilter>({});
+  const coll = libFilter.collection ?? null;
+  const setColl = (c: string | null) => setLibFilter((f) => ({ ...f, collection: c }));
+  const [sia, setSia] = useState<{ open: boolean; exp: number; status: SignInStatus; n: number } | null>(null);
+  const [devices, setDevices] = useState<AccountDevice[]>(ACCOUNT_DEVICES);
+  const [tfa, setTfa] = useState(false);
+  const [featured, setFeatured] = useState("paper-orchard");
+  const sim = useGetSim(!thumb);
+  const lib = useLibrarySim(!thumb);
+  const dl = useDownloadMonitorSim(!thumb && tab === "library");
+  const { toast } = useToast();
+  const lists = useMemo(LISTS, []);
+  const searchable = useMemo(() => [...storeApps(), ...chart("free", 60).slice(storeApps().length)], []);
+  useEffect(() => {
+    const el = root.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(([e]) => setNarrow((e?.contentRect.width ?? 1000) < 700));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  // A sign-in request pops in a few seconds after you first open Account.
+  const popped = useRef(false);
+  useEffect(() => {
+    if (tab !== "account" || popped.current || thumb) return;
+    const t = window.setTimeout(() => {
+      popped.current = true;
+      setSia({ open: true, exp: Date.now() + 90_000, status: "pending", n: 1 });
+    }, 3500);
+    return () => window.clearTimeout(t);
+  }, [tab, thumb]);
+  const go = (t: StoreTab) => {
+    setTab(t);
+    setListing(null);
+    setGame(null);
+    pane.current?.scrollTo({ top: 0 });
+  };
+  const open = (a: StoreApp) => {
+    setListing(a.id);
+    pane.current?.scrollTo({ top: 0 });
+  };
+  const featuredApps = ["ember-drift", "lumen-notes", "tally", "paper-orchard", "sundial", "tidal-chess", "monsoon-weather", "cadence", "rangoli", "brightboard"].map(storeApp);
+  const flowItems = useMemo(() => featuredApps.map((a) => ({ id: a.id, title: a.name, subtitle: a.category, art: generatedArt({ seed: `feat-${a.id}`, shape: "square", title: a.name }) })), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const la = listing ? storeApp(listing) : null;
+  const g = game ? lib.games.find((x) => x.id === game) : null;
+
+  const body = (() => {
+    if (la) {
+      const e = sim.map[la.id];
+      return (
+        <div className="pvx-page">
+          <button type="button" className="pvx-back" onClick={() => setListing(null)}><MediaIconBack /> {STORE_TABS.find((x) => x.id === tab)?.label}</button>
+          <AppListing app={la} getState={e?.state ?? "get"} progress={e?.progress} onGetAction={(x) => sim.act(la, x)} reviews={reviewsFor(la.id)} onSubmitReview={() => toast({ title: "Review sent (demo)", kind: "success" })} moreByDeveloper={storeApps().filter((x) => x.developer === la.developer && x.id !== la.id)} alsoLike={storeApps().filter((x) => x.category === la.category && x.id !== la.id).slice(0, 6)} onSelectApp={open} renderAction={(x) => sim.button(x, { size: "sm" })} onShare={() => toast({ title: "Share (demo)" })} contained />
+        </div>
+      );
+    }
+    switch (tab) {
+      case "today":
+        return (
+          <div className="pvx-page">
+            <header className="pvx-todayh"><p>Friday 11 December</p><h2>Today</h2></header>
+            <section className="pvx-feat" aria-labelledby="pvx-feat-h">
+              <h3 id="pvx-feat-h" className="lkm-sec__h">Featured</h3>
+              {thumb ? <div style={{ height: 240 }} /> : (
+                <Suspense fallback={<div style={{ height: narrow ? 220 : 280 }} />}>
+                  <CoverFlow3DLazy items={flowItems} value={featured} onValueChange={setFeatured} onSelect={(c) => open(storeApp(c.id))} label="Featured apps and games" height={narrow ? 220 : 280} />
+                </Suspense>
+              )}
+            </section>
+            <div className="pvx-cards">
+              {STORIES.map((s) => <EditorialCard key={s.id} story={s} contained renderAction={(a) => sim.button(a, { size: "sm", variant: s.kind === "app-of-day" || s.kind === "game-of-day" ? "glass" : "tinted" })} onSelectApp={open} />)}
+            </div>
+            <AppShelf title="Apps We Love" apps={storeApps().filter((a) => a.kind !== "game").slice(0, 9)} onSelect={open} renderAction={(a) => sim.button(a, { size: "sm" })} />
+          </div>
+        );
+      case "charts":
+        return <div className="pvx-page"><ChartsList lists={lists} categories={CATEGORIES} renderAction={(a) => sim.button(a, { size: "sm" })} onSelectApp={open} /></div>;
+      case "search":
+        return <div className="pvx-page"><h2 className="pvx-h">Search</h2><StoreSearch apps={searchable} trending={TRENDING} categories={CATEGORIES} renderAction={(a) => sim.button(a, { size: "sm" })} onSelectApp={open} /></div>;
+      case "library":
+        if (g) return <div className="pvx-page"><GameDetail game={g} now={NOW} onBack={() => setGame(null)} onAction={(a) => lib.act(g, a)} launchOptions={LAUNCH} onLaunch={() => toast({ title: "Launching (demo)" })} achievements={achievementsFor(g)} friends={FRIENDS} activity={ACTIVITY} dlc={g.id === "g-ember" ? DLC : []} installPath={`/Games/Library/${g.title.replace(/[^A-Za-z0-9]+/g, "")}`} onUninstall={() => lib.patch(g.id, { install: "not-installed" })} onFavouriteChange={(f) => lib.patch(g.id, { favourite: f })} collections={lib.collections} onCollectionsChange={lib.setCollections} /></div>;
+        return (
+          <div className="pvx-page pvx-libpage">
+            <SegmentedControl size="sm" aria-label="Library view" value={libView} onValueChange={setLibView} options={[{ value: "games", label: "Games" }, { value: "downloads", label: `Downloads (${dl.tasks.filter((x) => x.status !== "done").length})` }]} />
+            {libView === "games" ? (
+              <div className="pvx-libbox">
+                <GameLibrary games={lib.games} collections={lib.collections} onCollectionsChange={lib.setCollections} filter={libFilter} onFilterChange={setLibFilter} now={NOW} onSelect={(x) => setGame(x.id)} onAction={lib.act} onFavouriteChange={(x, f) => lib.patch(x.id, { favourite: f })} sidebar={narrow ? undefined : <LibraryCollections collections={lib.collections} onCollectionsChange={lib.setCollections} games={lib.games} value={coll} onValueChange={setColl} platforms={PLATFORMS} genres={LIB_GENRES} className="pvx-side" />} />
+              </div>
+            ) : (
+              <DownloadMonitor tasks={dl.tasks} speedHistory={dl.hist} diskSpeed={(dl.hist[dl.hist.length - 1] ?? 0) * 1.3} limit={dl.limit} onLimitChange={dl.setLimit} onAction={(t, a) => (a === "play" ? toast({ title: `Playing ${t.game.title} (demo)` }) : dl.act(t, a))} onReorder={dl.reorder} now={NOW} />
+            )}
+          </div>
+        );
+      case "account":
+        return (
+          <div className="pvx-page pvx-acct">
+            <h2 className="pvx-h">Account</h2>
+            <div><button type="button" className="lkm-btn" data-size="sm" onClick={() => setSia({ open: true, exp: Date.now() + 90_000, status: "pending", n: (sia?.n ?? 0) + 1 })}><span className="lkm-demo">Demo</span> Simulate a sign-in request</button></div>
+            <DevicesList devices={devices} now={NOW} headingLevel={3} onSignOut={(d) => setDevices((all) => all.filter((x) => x.id !== d.id))} onSignOutOthers={() => setDevices((all) => all.filter((x) => x.current))} />
+            <TwoFactorSetup enabled={tfa} onEnabledChange={setTfa} secret={DEMO_SECRET} accountLabel="aarav@example.test" phoneEnding="4821" verifyCode={(c) => c === DEMO_OTP} backupCodes={demoBackupCodes(3)} onRegenerateCodes={() => demoBackupCodes(4)} demoHint={<>the code is <strong>{DEMO_OTP}</strong>.</>} />
+          </div>
+        );
+    }
+  })();
+
+  return (
+    <div ref={root} className="pvx-app" data-narrow={narrow || undefined} data-lks-bounds="" data-lkm-browse="">
+      {!narrow && (
+        <nav className="pvx-side-nav" aria-label="Store">
+          <p className="pvx-brand"><span aria-hidden="true" className="pvx-mark" />Store <span className="lkm-demo">Demo</span></p>
+          {STORE_TABS.map((t) => (
+            <button key={t.id} type="button" className="pvx-navbtn" aria-current={tab === t.id ? "page" : undefined} onClick={() => go(t.id)}>
+              <MediaIcon name={t.icon} /> {t.label}
+            </button>
+          ))}
+        </nav>
+      )}
+      <div ref={pane} className="pvx-pane" data-tabs={narrow || undefined} role="region" aria-label={`Store: ${la ? la.name : g ? g.title : STORE_TABS.find((x) => x.id === tab)?.label}`}>
+        {body}
+      </div>
+      {narrow && (
+        <nav className="pvs-tabs pvx-tabs" aria-label="Store">
+          {STORE_TABS.map((t) => (
+            <button key={t.id} type="button" className="pvs-tab" aria-current={tab === t.id ? "page" : undefined} onClick={() => go(t.id)}>
+              <MediaIcon name={t.icon} size={24} />
+              {t.label}
+            </button>
+          ))}
+        </nav>
+      )}
+      {sia && (
+        <SignInApproval key={sia.n} request={{ ...SIGNIN, time: sia.exp - 90_000 }} expiresAt={sia.exp} status={sia.status} onStatusChange={(s) => setSia((x) => (x ? { ...x, status: s } : x))} variant="sheet" open={sia.open} onOpenChange={(o) => setSia((x) => (x ? { ...x, open: o } : x))} onSecure={() => toast({ title: "Secure your account (demo)" })} contained />
+      )}
+    </div>
+  );
+}
+
+function MediaIconBack() {
+  return <MediaIcon name="chevronLeft" size={18} className="lkm-flip" />;
 }

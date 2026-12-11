@@ -1,0 +1,68 @@
+@layer lk {
+/* ---------- CoverFlow3D: the same buttons drive the WebGL scene and the CSS 3D fallback */
+.lk-cflow { position: relative; display: grid; gap: 6px; color: var(--lk-text); -webkit-user-select: none; user-select: none; }
+.lk-cflow__stage { position: relative; overflow: hidden; touch-action: pan-y; perspective-origin: 50% 50%; cursor: grab; }
+.lk-cflow__stage:active { cursor: grabbing; }
+.lk-cflow__canvas { position: absolute !important; inset: 0; pointer-events: none; }
+.lk-cflow__canvas, .lk-cflow__canvas * { pointer-events: none !important; }
+.lk-cflow__list { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; }
+.lk-cflow__li { position: absolute; left: 50%; top: 50%; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); transform-style: preserve-3d; will-change: transform; }
+.lk-cflow__item { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: var(--lk-radius-2xs); background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.lk-cflow__item:focus-visible { outline: var(--lk-focus-width) solid var(--lk-focus); outline-offset: var(--lk-focus-offset); }
+.lk-cflow__art { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--lk-radius-2xs); background: #2c2c2e; box-shadow: 0 14px 34px rgb(0 0 0 / 0.32); -webkit-user-drag: none; }
+.lk-cflow__refl { position: absolute; left: 0; top: calc(100% + 4px); width: 100%; height: 100%; object-fit: cover; opacity: 0.34; transform: scaleY(-1); pointer-events: none; -webkit-mask-image: linear-gradient(to top, #000, transparent 55%); mask-image: linear-gradient(to top, #000, transparent 55%); }
+.lk-cflow[data-mode="3d"] .lk-cflow__art, .lk-cflow[data-mode="3d"] .lk-cflow__refl { opacity: 0; box-shadow: none; }
+.lk-cflow__foot { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.lk-cflow__cap { display: grid; justify-items: center; min-width: 0; max-width: 60%; margin: 0; text-align: center; }
+.lk-cflow__cap strong { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 600 16px/1.3 var(--lk-font); }
+.lk-cflow__cap span { color: var(--lk-text-secondary); font: 400 13px/1.3 var(--lk-font); }
+.lk-cflow__nav { display: grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: var(--lk-fill); color: var(--lk-text); cursor: pointer; }
+.lk-cflow__nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+[dir="rtl"] .lk-cflow__nav svg { transform: scaleX(-1); }
+.lk-cflow__nav:disabled { opacity: var(--lk-disabled-opacity); cursor: default; }
+.lk-cflow__nav:focus-visible { outline: var(--lk-focus-width) solid var(--lk-focus); outline-offset: var(--lk-focus-offset); }
+@media (pointer: coarse) { .lk-cflow__nav { width: var(--lk-touch-target); height: var(--lk-touch-target); } }
+
+/* ---------- RecordDisc3D */
+.lk-vinyl { position: relative; flex: none; }
+.lk-vinyl[data-scratch] { touch-action: none; cursor: grab; }
+.lk-vinyl[data-scratching] { cursor: grabbing; }
+.lk-vinyl__canvas { position: absolute !important; inset: 0; }
+.lk-vinyl[data-mode="3d"] .lk-vinyl__flat { visibility: hidden; }
+.lk-vinyl__flat { position: absolute; inset: 0; }
+.lk-vinyl__scr { position: absolute; left: 2%; top: 8%; width: 84%; aspect-ratio: 1; border-radius: 50%; transform: rotate(var(--lk-scr)); box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.55); }
+.lk-vinyl__scr::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 20deg, transparent 0 6%, rgb(255 255 255 / 0.13) 10%, transparent 15% 50%, rgb(255 255 255 / 0.1) 59%, transparent 64%); pointer-events: none; }
+.lk-vinyl__disc { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle, transparent 0 33%, #0d0d0e 33.5%), repeating-radial-gradient(circle, #121213 0 1px, #1d1d1f 1px 2.6px); animation: lk-vinyl-spin 1.8s linear infinite; animation-play-state: paused; }
+.lk-vinyl[data-playing] .lk-vinyl__disc { animation-play-state: running; }
+.lk-vinyl[data-still] .lk-vinyl__disc { animation: none; }
+.lk-vinyl__label { width: 36%; height: 36%; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #0d0d0e; }
+.lk-vinyl__hole { position: absolute; width: 3%; height: 3%; border-radius: 50%; background: #d1d1d6; box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.5); }
+.lk-vinyl__arm { position: absolute; right: 4%; top: 5%; width: 10%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f2f2f7, #8e8e93); box-shadow: 0 4px 10px rgb(0 0 0 / 0.3); transform: rotate(-14deg); transition: transform 0.9s cubic-bezier(0.3, 1.2, 0.4, 1); }
+.lk-vinyl__arm > span { position: absolute; left: 50%; top: 50%; width: 6%; min-width: 3px; height: 560%; margin-left: -3%; border-radius: 3px; background: linear-gradient(90deg, #8e8e93, #e5e5ea, #8e8e93); transform-origin: top center; }
+.lk-vinyl__arm > span::after { content: ""; position: absolute; bottom: -6%; left: 50%; width: 500%; height: 14%; margin-left: -250%; border-radius: 3px; background: #c7c7cc; box-shadow: 0 2px 4px rgb(0 0 0 / 0.4); }
+.lk-vinyl[data-playing] .lk-vinyl__arm { transform: rotate(24deg); }
+.lk-vinyl[data-still] .lk-vinyl__arm { transition: none; }
+@keyframes lk-vinyl-spin { to { transform: rotate(360deg); } }
+
+/* ---------- GameShelf3D */
+.lk-gshelf { position: relative; display: grid; place-items: center; perspective: 900px; overflow: hidden; }
+.lk-gshelf__canvas { position: absolute !important; inset: 0; }
+.lk-gshelf__canvas, .lk-gshelf__canvas * { pointer-events: none !important; }
+.lk-gshelf__unit { position: relative; max-width: 100%; transform-style: preserve-3d; }
+.lk-gshelf__row { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: calc(var(--bw) * 0.24); margin: 0; padding: 0 calc(var(--bw) * 0.3); list-style: none; transform-style: preserve-3d; }
+.lk-gshelf__li { transform-style: preserve-3d; }
+.lk-gshelf__box { position: relative; display: block; width: var(--bw); height: calc(var(--bw) * 1.4); padding: 0; border: 0; border-radius: 3px; background: none; cursor: pointer; transform-style: preserve-3d; transition: transform 0.35s cubic-bezier(0.3, 1.3, 0.5, 1); -webkit-tap-highlight-color: transparent; }
+.lk-gshelf__front { position: absolute; inset: 0; overflow: hidden; border-radius: 3px; background: var(--spine); transform: translateZ(calc(var(--bw) * 0.08)); box-shadow: 0 10px 22px -8px rgb(0 0 0 / 0.5); }
+.lk-gshelf__front img { width: 100%; height: 100%; object-fit: cover; }
+.lk-gshelf__side { position: absolute; top: 0; right: 0; width: calc(var(--bw) * 0.16); height: 100%; background: var(--spine); filter: brightness(0.75); transform-origin: right center; transform: translateZ(calc(var(--bw) * 0.08)) rotateY(90deg); }
+.lk-gshelf__top { position: absolute; top: 0; left: 0; width: 100%; height: calc(var(--bw) * 0.16); background: #ececec; transform-origin: top center; transform: translateZ(calc(var(--bw) * 0.08)) rotateX(-90deg); }
+@media (hover: hover) { .lk-gshelf__box:hover { transform: translateY(-8px) translateZ(36px) rotateY(-16deg); } }
+.lk-gshelf__box:focus-visible { transform: translateY(-8px) translateZ(36px) rotateY(-16deg); outline: var(--lk-focus-width) solid var(--lk-focus); outline-offset: var(--lk-focus-offset); }
+.lk-gshelf[data-still] .lk-gshelf__box { transition: none; transform: none !important; }
+.lk-gshelf__plank { height: 14px; margin: 0 calc(var(--bw) * -0.05); border-radius: 3px; background: linear-gradient(#a48266, #7c5c43 60%, #5e4431); box-shadow: 0 12px 24px -10px rgb(0 0 0 / 0.5); }
+.lk-gshelf[data-mode="3d"] .lk-gshelf__front, .lk-gshelf[data-mode="3d"] .lk-gshelf__side, .lk-gshelf[data-mode="3d"] .lk-gshelf__top, .lk-gshelf[data-mode="3d"] .lk-gshelf__plank { opacity: 0; box-shadow: none; }
+.lk-gshelf[data-mode="3d"] .lk-gshelf__box { transform: none !important; }
+/* In 3D the focused box is pulled toward the camera: grow the (transparent) button's ring to match. */
+.lk-gshelf[data-mode="3d"] .lk-gshelf__box:focus-visible { transform: translateY(-9px) scale(1.1) !important; }
+.lk-gshelf[data-mode="3d"][data-still] .lk-gshelf__box:focus-visible { transform: translateY(-9px) scale(1.1) !important; }
+}
