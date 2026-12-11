@@ -83,10 +83,10 @@ for (const [i, file] of files.entries()) {
         const f = (p.valueDeclaration ?? p.declarations?.[0])?.getSourceFile().fileName ?? "";
         return f.includes("@types/react");
       });
-      result[`${pkgs[i]}/${name}`] = { name, pkg: `@lib/${pkgs[i]}`, props, inheritsDom };
+      result[`${pkgs[i]}/${name}`] = { name, pkg: `@aadi-ui/${pkgs[i]}`, props, inheritsDom };
       continue;
     }
-    result[`${pkgs[i]}/${name}`] = { name, pkg: `@lib/${pkgs[i]}`, props, inheritsDom: false };
+    result[`${pkgs[i]}/${name}`] = { name, pkg: `@aadi-ui/${pkgs[i]}`, props, inheritsDom: false };
   }
 }
 

@@ -1,6 +1,6 @@
-/** Gallery demos: @lib/social (batch 4ab). People and posts are made up. */
+/** Gallery demos: @aadi-ui/social (batch 4ab). People and posts are made up. */
 import { useEffect, useRef, useState } from "react";
-import { useToast } from "@lib/react";
+import { useToast } from "@aadi-ui/react";
 import {
   ActionSheet,
   AttachmentSheet,
@@ -46,7 +46,7 @@ import {
   type FollowState,
   type RingState,
   type Vote,
-} from "@lib/social";
+} from "@aadi-ui/social";
 import { NOW, Scene, chats as initialChats, comments as initialComments, gridItems, initialPosts, me, notifGroups, people, reels, storyUsers, suggestions as initialSuggestions, thread as initialThread } from "../../social-model";
 import type { DemoProps } from "../types";
 

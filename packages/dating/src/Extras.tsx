@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { Button, cx, useReducedMotion } from "@lib/react";
-import { haptic } from "@lib/social";
+import { Button, cx, useReducedMotion } from "@aadi-ui/react";
+import { haptic } from "@aadi-ui/social";
 import { DatingIcon } from "./icons";
 import { clock, timeLeftSpoken, useNow } from "./utils";
 import "./extras.css";

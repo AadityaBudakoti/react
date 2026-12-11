@@ -1,4 +1,4 @@
-"""Batch 5a: browse and buy (@lib/commerce). Usage: python3 shop_5a.py chromium|webkit|firefox"""
+"""Batch 5a: browse and buy (@aadi-ui/commerce). Usage: python3 shop_5a.py chromium|webkit|firefox"""
 import sys, asyncio, re
 from _env import PREVIEW, chromium_kw
 from playwright.async_api import async_playwright, expect

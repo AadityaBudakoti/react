@@ -1,12 +1,12 @@
 // Server-render every component with no DOM available, as Next.js would.
 import { createElement as h } from "react";
 import { renderToString } from "react-dom/server";
-import * as L from "@lib/react";
-import * as E from "@lib/editor";
-import * as T from "@lib/react-three";
-import * as S from "@lib/social";
-import * as C from "@lib/commerce";
-import * as D from "@lib/dating";
+import * as L from "@aadi-ui/react";
+import * as E from "@aadi-ui/editor";
+import * as T from "@aadi-ui/react-three";
+import * as S from "@aadi-ui/social";
+import * as C from "@aadi-ui/commerce";
+import * as D from "@aadi-ui/dating";
 
 const noop = () => {};
 const cases = {

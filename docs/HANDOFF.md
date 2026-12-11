@@ -12,6 +12,10 @@ Read this first when picking the project up in a new chat or as a new contributo
 - **No emoji dataset.** A handful of hard-coded system emoji glyphs (reaction sets, quick reactions) is fine.
 - **Icons are all original.** No brand look-alikes; we have our own verified badge.
 
+## Name
+
+The kit is **Aadi UI** (renamed from the working name "LK UI" on 2026-12-12). Packages are `@aadi-ui/*` (formerly `@lib/*`). The CSS prefix stays `lk-` / `--lk-*` (and `lks-`, `lkc-`, `lkd-`, `lkm-`): it's internal, never shown, and renaming it would touch thousands of lines for no user-visible gain. Before publishing, register the `@aadi-ui` org on npm.
+
 ## Design rules
 
 - **Apple aesthetic throughout** (iPhone / iOS for social): system font stack, frosted glass bars and sheets, springy motion, 44 px touch targets, large titles, action sheets.
@@ -40,7 +44,7 @@ Every new component (2.1, 2.2, 2.4 and later) follows these. Old components were
 - Locale-sensitive components take `locale`; time-sensitive ones take `now` (ms) so tests and previews are stable; sheets that can live inside a phone frame take `contained`.
 - **Types**: export `XxxProps` for every component (`interface`, not an inline type literal) and give every prop a one-line JSDoc: the gallery's props tables print it. Deprecated props get `Old name for \`x\`; still works.` plus `@deprecated Use \`x\`.`
 
-**Visual tokens** (all in `@lib/core/styles.css`; use them, don't hard-code)
+**Visual tokens** (all in `@aadi-ui/core/styles.css`; use them, don't hard-code)
 
 - Radii: `--lk-radius-2xs` 4 · `xs` 7 · `sm` 10 · `md` 14 · `card` 18 · `lg` 22 · `xl` 30 · `pill`. Anything whose height is twice its radius is a pill: use `--lk-radius-pill`. Hairline marks (1–2 px) and `50%` circles stay as they are.
 - Focus: `outline: var(--lk-focus-width) solid var(--lk-focus); outline-offset: var(--lk-focus-offset)` (3 px / 2 px), or `.lk-focusable`. On dark media (call screens, chat bubbles) the colour may be `#fff` or `currentColor`, the width stays the token.
@@ -51,16 +55,16 @@ Every new component (2.1, 2.2, 2.4 and later) follows these. Old components were
 
 **Shared helpers** (use these rather than writing new ones)
 
-- `@lib/core`: `haptic`, `setHapticBridge`, `formatCount`, `fullCount`, `formatDuration`, `initialsOf`, `readableInk`, `prefersReducedMotion()` (OS setting or `data-lk-motion="reduce"` on `<html>`; for imperative code), `matchMediaSafe`, `subscribeMedia`.
-- `@lib/react`: `useReducedMotion`, `useMedia`, `useControllableState`, `useIsoLayoutEffect` (never `useLayoutEffect` directly), `useNow` (SSR-safe clock, `null` before mount), `inertAttr`, `cx`.
-- `@lib/social`, `@lib/commerce` and `@lib/dating` still export these under their old names (re-exports), so existing imports work.
+- `@aadi-ui/core`: `haptic`, `setHapticBridge`, `formatCount`, `fullCount`, `formatDuration`, `initialsOf`, `readableInk`, `prefersReducedMotion()` (OS setting or `data-lk-motion="reduce"` on `<html>`; for imperative code), `matchMediaSafe`, `subscribeMedia`.
+- `@aadi-ui/react`: `useReducedMotion`, `useMedia`, `useControllableState`, `useIsoLayoutEffect` (never `useLayoutEffect` directly), `useNow` (SSR-safe clock, `null` before mount), `inertAttr`, `cx`.
+- `@aadi-ui/social`, `@aadi-ui/commerce` and `@aadi-ui/dating` still export these under their old names (re-exports), so existing imports work.
 
 ## Code conventions
 
-- pnpm workspace, TypeScript strict with `noUncheckedIndexedAccess`; path aliases `@lib/*` in `tsconfig.json` and `apps/preview/vite.config.ts`.
-- All CSS inside `@layer lk`. Classes prefixed `lk-` (`lks-` in `@lib/social`, `lkc-` in `@lib/commerce`). Tokens are `--lk-*`; tones are `--lk-{colour}-tint / -on-tint / -fill / -on-fill`.
+- pnpm workspace, TypeScript strict with `noUncheckedIndexedAccess`; path aliases `@aadi-ui/*` in `tsconfig.json` and `apps/preview/vite.config.ts`.
+- All CSS inside `@layer lk`. Classes prefixed `lk-` (`lks-` in `@aadi-ui/social`, `lkc-` in `@aadi-ui/commerce`). Tokens are `--lk-*`; tones are `--lk-{colour}-tint / -on-tint / -fill / -on-fill`.
 - Build with tsup (adds a `"use client"` banner). `sideEffects` is added only at pack time by `scripts/publish-fields.mjs` (in the workspace it would make bundlers drop CSS imports).
-- Use `useIsoLayoutEffect` (from `@lib/react`) instead of `useLayoutEffect` so server rendering doesn't warn.
+- Use `useIsoLayoutEffect` (from `@aadi-ui/react`) instead of `useLayoutEffect` so server rendering doesn't warn.
 - `Tooltip` works without a `TooltipProvider`. `Dialog` focuses `[data-autofocus]` if present.
 - **Gotcha:** write `-webkit-backdrop-filter` **before** `backdrop-filter`. In the other order the CSS minifier drops the standard property and Chrome shows no blur.
 - `motion` and `radix-ui` are peer dependencies; packages that import `motion/react` directly must list it as a peer.
@@ -75,19 +79,19 @@ Every new component (2.1, 2.2, 2.4 and later) follows these. Old components were
 | 3c | Collaboration, files, mobile editing, extras | Done |
 | 4ab | Social: navigation, posts, profiles, stories, reels/live, messaging, comments | Done, approved |
 | 4c | Call controls and call screens (incoming, voice, video, group), return-to-call bar, call history; 3D showpieces (glass tab bar, reaction burst, 3D profile card) | Done, approved |
-| **5a** | **Commerce: browse and buy (`@lib/commerce`): money/markets, prices, product cards, Add ⇄ stepper, fly-to-cart, cart button, mini cart, ETA/delivery header, search with suggestions, categories, filter bar and sheet, swatches, sizes, PIN check, coupons, trust chips, buy bar** | Done, approved |
+| **5a** | **Commerce: browse and buy (`@aadi-ui/commerce`): money/markets, prices, product cards, Add ⇄ stepper, fly-to-cart, cart button, mini cart, ETA/delivery header, search with suggestions, categories, filter bar and sheet, swatches, sizes, PIN check, coupons, trust chips, buy bar** | Done, approved |
 | **5b** | **Cart and checkout: bag rows (swipe), free-delivery progress, price details, coupon, steps, addresses + form, delivery slots, payment methods, UPI, card form, place-order bar, confirmation, tracker, order cards, returns** | Done, approved |
 | **5c** | **Loyalty and extras: coins, wallet, buy again, wishlists, save-to-list, compare table, store picker, scanner, reviews, quote card, appointments; 3D: `ProductSpin3D`, `GlassCard3D`, `CartDrop3D`** | Done, approved |
-| **6a** | **Dating (`@lib/dating`, `lkd-`): swipe deck, action row, deck card, full profile (like a photo/prompt + comment or rose), voice intro, match %, active, lifestyle facts, interest chips, couples/groups, preferences sheet, modes** | Done, approved |
+| **6a** | **Dating (`@aadi-ui/dating`, `lkd-`): swipe deck, action row, deck card, full profile (like a photo/prompt + comment or rose), voice intro, match %, active, lifestyle facts, interest chips, couples/groups, preferences sheet, modes** | Done, approved |
 | **6b** | **Dating: likes-you grid (locked/unlocked), match celebration, expiry avatars, matches list (sort, unmatch), icebreaker/note sheet, daily picks, crossed paths timeline + map, nearby grid with taps and favourites** | Done, approved |
 | **6c** | **Dating: photo grid (drag + menu reorder), prompt editor, completeness ring, report flow, share my date, safety toolkit, selfie verification, mood, rating feedback, boost timer, plan cards; 3D: deck depth (CSS 3D), `ActionDiscs3D`, `MatchBurst3D`** | Done, approved |
-| **2.0** | **Gallery v2** (Untitled-style grouped sidebar, overview pages, code-split `pnpm gallery`, view transitions and morphs) and the **motion layer** in `@lib/react`: `Reveal`, `Stagger`, `useViewTransition`, `useScrollSpy` | Done, approved |
+| **2.0** | **Gallery v2** (Untitled-style grouped sidebar, overview pages, code-split `pnpm gallery`, view transitions and morphs) and the **motion layer** in `@aadi-ui/react`: `Reveal`, `Stagger`, `useViewTransition`, `useScrollSpy` | Done, approved |
 | **2.0.1** | **Charts for CacheFlow:** grouped `BarChart` (`series`, lit column, list callout, legend, stable `id`s so new bars grow in and others slide), `DonutChart` (separated round-capped segments, minimum slot for tiny shares, hover/keys swap the centre to name, value and share; 2.2's donut was folded into it as options: `variant="pie"`, `minShare`/`maxSlices`/`otherLabel`, `locale`, `value`/`onValueChange` by id), `AnimatedNumber` | Done, approved |
 | **2.1** | **Form basics: field/label/hint/error, text input, textarea, input with add-ons, select, combobox, multi-select, radio group, checkbox group, date and range pickers, time picker, OTP, phone, file upload, error summary, example form** | Done, awaiting review |
 | **2.2** | **App shell and data: header and sidebar navigation, breadcrumbs, pagination, data table, accordion, alerts, empty states, skeletons, progress, tree view, more charts** | Done, awaiting review |
-| **2.3** | **Consistency audit: one prop naming scheme (old names kept as deprecated aliases), shared helpers moved down to `@lib/core`/`@lib/react`, radius/focus/disabled/glass tokens, bug fixes, JSDoc on every prop, `XxxProps` for every component** | Done, awaiting review |
+| **2.3** | **Consistency audit: one prop naming scheme (old names kept as deprecated aliases), shared helpers moved down to `@aadi-ui/core`/`@aadi-ui/react`, radius/focus/disabled/glass tokens, bug fixes, JSDoc on every prop, `XxxProps` for every component** | Done, awaiting review |
 | **2.4** | **Motion and effects (calm by default): text animations, backgrounds, spotlight cards, floating dock, marquee, scroll reveals** | Done, awaiting review |
-| **7a** | **Media (`@lib/media`, `lkm-`): media controller and queue model, mini player, Now Playing, scrubber, queue, lyrics, output picker, sleep timer, video controls, track rows, album header, equalizer bars (real playback via a supplied media element)** | Done, awaiting review |
+| **7a** | **Media (`@aadi-ui/media`, `lkm-`): media controller and queue model, mini player, Now Playing, scrubber, queue, lyrics, output picker, sleep timer, video controls, track rows, album header, equalizer bars (real playback via a supplied media element)** | Done, awaiting review |
 | **7b** | **Media: streaming browse (TV/Netflix style): hero rotator with muted trailer, content rows (poster, landscape, square, hover/focus preview card), Top 10, continue watching, coming soon, title page (page or morphing modal), episodes, My List, Remind me, rating, maturity and quality badges, rent/buy, profile picker with PIN, category bar, mood tiles, downloads, search, next-episode countdown, “still watching?”, generated art; Streaming app showcase** | Done, awaiting review |
 | **7c** | **Media: stores and games (`store/`, `library/`, `account/`): Get button (all states), app listing (screenshots + lightbox, What’s New, ratings & reviews + write-review sheet, privacy labels, IAP, related shelves), Today cards (morphing story), top charts, store search, collections; game library (500 games, virtualised grid/list, sort, filters, search, recent shelf), library collections (incl. dynamic), game page, download monitor; sign-in approval, devices, two-factor setup; 3D: `CoverFlow3D`, `RecordDisc3D`, `GameShelf3D`; Store & games showcase** | Done, awaiting review (phase 7 complete pending review) |
 | 8 | From “Later”: real-device pass (iOS Safari, mid-range Android) and the packed React 18 SSR run across batches 4c–7c | **Next** |
@@ -106,11 +110,11 @@ At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violat
 
 7b: `media_7b.py` 166/166 in Chromium (incl. 4 frame-cost checks), 162/162 in WebKit and Firefox (no skips); `a11y_7b.py` 0 violations light and dark across 19 pages and 40 open states; `ssr_7b.mjs` 50 cases render from source with no warnings; `pnpm build` OK; gallery smoke `bad: 0`; re-run after 7b: `media_7a` 123/123 (Chromium, WebKit), `a11y_7a` 0, `components_2` 72/72.
 
-7c: `media_7c.py` 154/154 in Chromium (incl. 5 frame-cost checks), 149/149 in WebKit and Firefox (no skips); `a11y_7c.py` 0 violations light and dark across 18 pages and 64 open states; `ssr_7c.mjs` 52 cases render from source with no React warnings (Node prints a `THREE_CJS_DEPRECATED` notice when Vite loads `@lib/react-three` from source; not from our code); `pnpm build` OK; gallery smoke `bad: 0`. Re-run after 7c: `media_7a` 123/123, `media_7b` 166/166, `a11y_7a` 0, `a11y_7b` 0, `components_2` 72/72 (one dark-mode contrast flake on the first run, green on rerun; nothing in `@lib/react`/`@lib/core` changed), `dating_6bc` 85/85 (Chromium).
+7c: `media_7c.py` 154/154 in Chromium (incl. 5 frame-cost checks), 149/149 in WebKit and Firefox (no skips); `a11y_7c.py` 0 violations light and dark across 18 pages and 64 open states; `ssr_7c.mjs` 52 cases render from source with no React warnings (Node prints a `THREE_CJS_DEPRECATED` notice when Vite loads `@aadi-ui/react-three` from source; not from our code); `pnpm build` OK; gallery smoke `bad: 0`. Re-run after 7c: `media_7a` 123/123, `media_7b` 166/166, `a11y_7a` 0, `a11y_7b` 0, `components_2` 72/72 (one dark-mode contrast flake on the first run, green on rerun; nothing in `@aadi-ui/react`/`@aadi-ui/core` changed), `dating_6bc` 85/85 (Chromium).
 
 ### 7c notes
 
-- **Where:** `packages/media/src/store/`, `library/`, `account/` (exported from the package index; CSS `store.css`, `library.css`, `account.css`, classes `lkm-`). 3D showpieces follow precedent and live in `@lib/react-three` (`showpieces/Media3D.tsx`, `media3d-scenes.tsx`, `media3d-layout.ts`, `media3d.css`); gallery entries in `meta/three.ts` with `area: "media"`. Preview data: `apps/preview/src/store-model.ts` (invented apps, games, studios, people, devices; demo-only codes), layout `store-demo.css`.
+- **Where:** `packages/media/src/store/`, `library/`, `account/` (exported from the package index; CSS `store.css`, `library.css`, `account.css`, classes `lkm-`). 3D showpieces follow precedent and live in `@aadi-ui/react-three` (`showpieces/Media3D.tsx`, `media3d-scenes.tsx`, `media3d-layout.ts`, `media3d.css`); gallery entries in `meta/three.ts` with `area: "media"`. Preview data: `apps/preview/src/store-model.ts` (invented apps, games, studios, people, devices; demo-only codes), layout `store-demo.css`.
 - **Lazy 3D:** `Media3D.tsx` imports no three.js. Each component is a DOM/CSS piece first (real buttons, names, keys) and `lazy()`-loads its scene chunk only when `useWebGL()` is true and the context isn’t lost; the scene draws behind the same buttons and flips `data-mode` to `3d` after its first frame. Frame loop `demand` (invalidated only while a spring moves or the record spins), `never` off screen / hidden tab, DPR capped (1.5 on low power), everything disposed. Textures load “loosely” (a broken image becomes a plain face instead of killing the scene). Covers/shelf share layout maths (`coverPose`, `cameraDistance`) between CSS 3D and WebGL so hit targets line up.
 - **Get button:** controlled `state` (+ `progress`); width-stable via an invisible sizer with every label; name always carries state and %; polite announcements of transitions only; a price needs a second press (“Buy”, 5 s, Esc resets).
 - **Library windowing:** `GameLibrary` scrolls inside its own box (give it a height), renders visible rows ± 2, re-renders only when the row range changes (cards are memoised on primitive props), keeps the focused card mounted, and does its own roving keys (arrows by position, Home/End, PgUp/PgDn) so End reaches game 500.
@@ -121,7 +125,7 @@ At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violat
 - **Perf:** library scroll (120 px/frame) has no long tasks; p95 ≈ 39 ms on the 2-core GPU-less box, almost all SVG rasterising of generated covers (without art it matches 7b’s rows at ~20 ms), so the suite’s bound is 50 ms. Real JPEG/WebP art decodes off the main thread.
 - **Security screens are UI only:** labelled Demo; number matching (a wrong pick blocks), countdown is a silent `timer`; the QR-like square is decorative and says so; no map tiles.
 - **Accent:** 7c surfaces set `--lkm-accent` to the system blue (7a players keep theirs); dialogs from 7c components get `className="lkm-7c"` for the same.
-- Shared edits: new 3D files and two export lines in `@lib/react-three/src/index.ts`; new `MediaIcon` glyphs; gallery `meta/three.ts` + `demos/three.tsx` entries. Nothing changed in `@lib/core` or `@lib/react`.
+- Shared edits: new 3D files and two export lines in `@aadi-ui/react-three/src/index.ts`; new `MediaIcon` glyphs; gallery `meta/three.ts` + `demos/three.tsx` entries. Nothing changed in `@aadi-ui/core` or `@aadi-ui/react`.
 
 ### 7b notes
 
@@ -132,14 +136,14 @@ At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violat
 - **Preview card:** rendered outside the scroller (absolute in the row section, which gets `z-index` while open), after 600 ms of hover with a fine pointer, or calmly (fade, no scale) on keyboard focus. It is `aria-hidden` with `tabindex=-1` buttons: the same actions are on the title page.
 - **Morph:** cards and the hero backdrop have a motion `layoutId` per row (`morphId` prefix), handed to `TitleDetail` via `onSelect(t, { layoutId })`; undefined under Reduce Motion (instant).
 - **Hero:** the current dot’s fill is a CSS animation; `animationend` advances, `animation-play-state` pauses (hover, focus inside, hidden tab, off screen, trailer playing, Pause button). The live region is `off` while rotating and `polite` when stopped. Trailers mount a muted `<video>` after `trailerDelay` and use the 7a controller for state; Reduce Motion turns off rotation and trailers.
-- **Reuse:** `@lib/react` `DropdownMenu` (⋯, genres), `NativeSelect` (seasons), `Tabs`, `BottomSheet` (rent confirm), `SegmentedControl` (quality), `OTPInput` (PIN), `SearchInput`, `EmptyState`, `ProgressBar`, `Switch`, `formatBytes`, `useNow`; 7a `VideoControls`, `useMediaController`, `useMediaTick` in the player demos.
+- **Reuse:** `@aadi-ui/react` `DropdownMenu` (⋯, genres), `NativeSelect` (seasons), `Tabs`, `BottomSheet` (rent confirm), `SegmentedControl` (quality), `OTPInput` (PIN), `SearchInput`, `EmptyState`, `ProgressBar`, `Switch`, `formatBytes`, `useNow`; 7a `VideoControls`, `useMediaController`, `useMediaTick` in the player demos.
 - **Gotcha:** `.lkm-row` was already 7a’s track row: shelves are `.lkm-shelf`.
 - **Gotcha:** an `<img>` that is already decoded can be complete before an effect runs; `CardArt` keys its load state by `src` instead of resetting it in an effect (which left cached art invisible).
 - **Gotcha:** a modal rendered through a portal only exists after mount; `TitleDetail` starts its focus trap once mounted (otherwise Esc and the trap attach to nothing).
 - **Gotcha:** Firefox makes horizontal scrollers an extra Tab stop; the row scroller has `tabindex=-1`. WebKit leaves `content-visibility`-skipped cards out of `innerText` (tests read `textContent`).
 - **Gotcha:** Radix triggers open on pointerdown or Enter, not `click()`; Shift+F10 on a continue card focuses its ⋯ and sends Enter.
 - **No payment entry:** `RentBuy` only confirms; prices via `Intl` per locale, tax note per currency.
-- Shared edits: the gallery’s Media kit blurb now mentions streaming browse; new icons in the package’s own `MediaIcon` set. Nothing changed in `@lib/core` or `@lib/react`.
+- Shared edits: the gallery’s Media kit blurb now mentions streaming browse; new icons in the package’s own `MediaIcon` set. Nothing changed in `@aadi-ui/core` or `@aadi-ui/react`.
 
 ### 7a notes
 
@@ -153,14 +157,14 @@ At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violat
 - **Gotcha:** headless engines don't apply the autoplay policy consistently (Chromium even with `--autoplay-policy=user-gesture-required`, WebKit at times). The e2e suite checks the "Tap to play" path with real refusal when it happens, otherwise by making the first `play()` reject with `NotAllowedError`.
 - **Captions** are drawn by `VideoControls` from the element's text tracks (mode `hidden` + `cuechange`), so they sit above the bar and look the same in every engine. Menus are inside the player (not portalled) so they work in full screen.
 - **Preview media:** audio is rendered with `OfflineAudioContext` into WAV blobs at load; the video is a 20 s clip from `scripts/make-media.mjs` (ffmpeg, committed in `apps/preview/src/media-assets/`, inlined in the single-file build); artwork is canvas PNGs; captions are `VTTCue`s added in script.
-- Shared edits: `ember` gradient palette in `@lib/core`; Media kit section, area and palette in the gallery; `.g-doc__sec h2` no longer styles headings inside a live preview.
+- Shared edits: `ember` gradient palette in `@aadi-ui/core`; Media kit section, area and palette in the gallery; `.g-doc__sec h2` no longer styles headings inside a live preview.
 
 ### 2.0.1 notes
 
 - Checks: grouped bars, donut and animated number 27/27 in Chromium, WebKit and Firefox; axe 0 light and dark (focused states included); `components_2.py` 72/72 after the `BarChart` change; all three render on the server with no warnings.
 - `BarChart` without `series` is unchanged (same callout, keys, table). Bars now animate `x` too, so data with `id`s slides instead of jumping.
 - `DonutChart` gives every non-zero part a minimum arc (gap + a little) so a tiny share shows as its own dot; shares, the centre and the table use the real values. Dimmed legend rows dim only the swatch (dimmed text failed 4.5:1).
-- Consumers importing components one by one (not through `index.ts`) must import `@lib/core/styles.css` first, or `.lk-glass { position: relative }` lands after component rules (seen with the tab-scroll arrow).
+- Consumers importing components one by one (not through `index.ts`) must import `@aadi-ui/core/styles.css` first, or `.lk-glass { position: relative }` lands after component rules (seen with the tab-scroll arrow).
 
 ### 6b–6c notes
 
@@ -171,7 +175,7 @@ At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violat
 - **Field focus after a sheet opens** retries once (80 ms and 320 ms) because WebKit focuses the sheet later than Chromium.
 - **PhotoGrid** reorders by drag (nearest slot under the pointer) or its menu; the next empty slot is the only file input (other empty slots are decorative), badges sit outside the button so the name matches the visible text rule.
 - **Live headings:** put `role="alert"`/`"status"` on a wrapper, not on an `h2` (axe `aria-allowed-role`).
-- **3D:** `ActionDiscs3D` measures `[data-kind]` buttons in its children and draws discs under them; `@lib/dating`'s CSS hides the CSS disc faces when `.lk-discs[data-mode="3d"]`. `MatchBurst3D` renders on demand only for the 3 s of the burst. The deck's "depth" is CSS 3D (rotateY/X + sheen), off with Reduced Motion. `useTextures` now lives in `showpieces/shared.tsx`.
+- **3D:** `ActionDiscs3D` measures `[data-kind]` buttons in its children and draws discs under them; `@aadi-ui/dating`'s CSS hides the CSS disc faces when `.lk-discs[data-mode="3d"]`. `MatchBurst3D` renders on demand only for the 3 s of the burst. The deck's "depth" is CSS 3D (rotateY/X + sheen), off with Reduced Motion. `useTextures` now lives in `showpieces/shared.tsx`.
 
 ### 6a notes
 
@@ -182,12 +186,12 @@ At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violat
 - **Gotcha:** after a drag, the browser may not fire a click; clear the "swallow the next click" flag on a timer or it eats the next real tap.
 - **Contained sheets inside a scrolling card** (profile → like composer, ⋯ menu) are portalled to the nearest `[data-lks-bounds]` so they size to the frame, not the tall card (`useBoundsHost`).
 - **Accessibility choices:** deck is a focusable region with ←/→/↑ and a hint; each decision is announced with the next name; lower cards are `aria-hidden` + `inert` (`inertAttr()` works on React 18 and 19); the action row is a toolbar with one Tab stop; locked items stay focusable and explain; chips at their limit say why; locked filters are named by their visible text with a "Needs Plus" description.
-- **RangeSlider moved to `@lib/react`** (classes `lk-range*`, optional `accent`); `@lib/commerce` re-exports it, so existing imports keep working.
+- **RangeSlider moved to `@aadi-ui/react`** (classes `lk-range*`, optional `accent`); `@aadi-ui/commerce` re-exports it, so existing imports keep working.
 - Generic "adult" pieces per the plan: `InterestChips` with `max` covers desires/tribes/kink grids; single-choice chips (role picker) use the same `.lkd-chip` styles with radios. Preview labels are neutral.
 
 ### Batch 6–7 plan (from the owner's dating and entertainment inventories, Dec 2026)
 
-- Order: dating (6a → 6c), then media (7a → 7c). Two packages: `@lib/dating`, `@lib/media`.
+- Order: dating (6a → 6c), then media (7a → 7c). Two packages: `@aadi-ui/dating`, `@aadi-ui/media`.
 - Players do **real playback**: controls drive an `HTMLMediaElement` the app passes in; the preview uses generated audio/video. No DRM or streaming service.
 - Adult-oriented pieces (kink grid, private albums, tribes) are built as **generic** components (chip grid with a pick limit, per-person locked album, role picker) and shown with **neutral demo labels**.
 - No real logos, brand names or trademarked shapes; accents are parameters.
@@ -204,7 +208,7 @@ At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violat
 - **3D showpieces (5c)** follow the 4c rules: DOM is the source of truth, on-demand frames, pause off-screen, context-loss fallback. ProductSpin3D momentum is capped to a quarter turn so a fling always lands one side over. CartDrop3D skips the fall with Reduced Motion.
 - Small shared changes: tinted `Button` hover/press text now mixes toward `--lk-text` for 4.5:1 (`button.css`); `roundedRectShape` is exported from the showpieces `shared.tsx`.
 - **CoinBalance animates** (decided after review): digits roll like an odometer (each digit a CSS-drawn 0–9 strip, keyed from the right so 999 → 1,000 rolls cleanly), the coin turns once, and a “+40” / “−500” chip floats off. The visual number is `aria-hidden`; screen readers get only the final number. Reduced Motion: the number just changes.
-- **Decided to keep in `@lib/commerce` for now:** the pill radios and `.lkc-field*` form styles. Only commerce uses them; move them into `@lib/react` when a second package needs them, not before.
+- **Decided to keep in `@aadi-ui/commerce` for now:** the pill radios and `.lkc-field*` form styles. Only commerce uses them; move them into `@aadi-ui/react` when a second package needs them, not before.
 - **Preview art stays generated SVG** (no photo licensing or downloads).
 - **axe and animated text:** `a11y_5.py` skips search-hint words that are mid-fade (opacity < 1) at the moment of the audit; the resting word is still checked.
 
@@ -255,14 +259,14 @@ Additions: `className` on every DOM component (83 that lacked it), `DropdownMenu
 - Merged (old exports re-export the shared one): haptics and `formatCount`/`fullCount`/`formatDuration` (social → core); `useNow` (commerce → react; dating's own `useNow` now wraps it); `inertAttr` (dating → react); initials (social, editor, 3D profile card → `initialsOf` in core; social's "first two words" became "first and last word" like the editor's, so "Mary Ann Lee" is ML everywhere); `readableInk` (social → core); the 3D profile card's compact counts now use `formatCount` (it rounded 999,950 up to "1M"; social truncates to "999K"); raw `matchMedia(reduced-motion)` calls in social and commerce → `prefersReducedMotion()`.
 - Already merged before 2.3: `VerifiedBadge` (dating re-exports social), `RangeSlider` (commerce re-exports react), icon sets (`ShopIcon` and `DatingIcon` extend social's `Icon` on the same 24 px grid and 1.8 stroke), sheets (commerce and dating sheets are all `BottomSheet` or social's `ActionSheet`).
 - Not merged, and why:
-  - **Avatars** (social `Avatar`, editor `Avatar`/`AvatarStack`, dating `MemberAvatars`/`ExpiryAvatar`): different data (`SocialPerson` with story rings and presence vs editor `Person` with a cursor-colour ring vs plain photo URLs) and deliberately different looks (solid colour vs tinted ring). They now share the initials and ink helpers. Note that `@lib/social` and `@lib/editor` both export a component called `Avatar`; import one per file or alias it.
+  - **Avatars** (social `Avatar`, editor `Avatar`/`AvatarStack`, dating `MemberAvatars`/`ExpiryAvatar`): different data (`SocialPerson` with story rings and presence vs editor `Person` with a cursor-colour ring vs plain photo URLs) and deliberately different looks (solid colour vs tinted ring). They now share the initials and ink helpers. Note that `@aadi-ui/social` and `@aadi-ui/editor` both export a component called `Avatar`; import one per file or alias it.
   - **Count badges** (social `CountBadge`, commerce `CartButton` badge, glass tab bar badge, chat list badge): the cart badge springs and glows on add, the 3D tab bar badge is drawn over WebGL. Same 99+ cap and red fill; merging would change motion.
   - **Steppers** (react `NumberField`, commerce `AddButton`): a desktop number box with units vs a touch Add ⇄ − n + control; different jobs.
   - **Star ratings** (commerce `RatingStars` display, dating `RatingFeedback` input radios): read-only vs input.
-  - **`ActionSheet`** stays in `@lib/social` for now: moving it to `@lib/react` means renaming its `lks-` classes, which the 4ab/4c/6 tests and apps key on. Do it with the media batch if a second non-social package needs it.
+  - **`ActionSheet`** stays in `@aadi-ui/social` for now: moving it to `@aadi-ui/react` means renaming its `lks-` classes, which the 4ab/4c/6 tests and apps key on. Do it with the media batch if a second non-social package needs it.
   - **Time formatting**: social `shortTime` ("5m", feed style) and dating `timeAgo` ("5 min ago", list style) are different outputs on purpose.
 
-**Visual fixes**: radii snapped to the scale (pills became `--lk-radius-pill` so they stay pills); 2 px focus rings (commerce links and steps, editor colour cells and keyboard bar, social rich-text links, call notices) are now 3 px; commerce field focus used a 55–60% mix of the focus colour, now the token; disabled opacity was 0.35/0.38/0.4/0.45/0.5, now 0.4; bar blur was 20/22/24 px with 1.6 or 1.8 saturation, now `--lk-glass-blur` with 1.8; editor equation hint, footnote empty state and three placeholders used `--lk-text-tertiary` (~2.9:1), now secondary (4.5:1); the reaction-scrub label was 8 px, now 10 px; duplicated dark-theme lines removed from `@lib/core`.
+**Visual fixes**: radii snapped to the scale (pills became `--lk-radius-pill` so they stay pills); 2 px focus rings (commerce links and steps, editor colour cells and keyboard bar, social rich-text links, call notices) are now 3 px; commerce field focus used a 55–60% mix of the focus colour, now the token; disabled opacity was 0.35/0.38/0.4/0.45/0.5, now 0.4; bar blur was 20/22/24 px with 1.6 or 1.8 saturation, now `--lk-glass-blur` with 1.8; editor equation hint, footnote empty state and three placeholders used `--lk-text-tertiary` (~2.9:1), now secondary (4.5:1); the reaction-scrub label was 8 px, now 10 px; duplicated dark-theme lines removed from `@aadi-ui/core`.
 
 **Bugs fixed**
 
@@ -278,6 +282,6 @@ Additions: `className` on every DOM component (83 that lacked it), `DropdownMenu
 ## Later
 
 - Test on real phones (iOS Safari, mid-range Android).
-- README notes per package; maybe move general-purpose pieces (e.g. `SearchField`, `ActionSheet`) from `@lib/social` into `@lib/react`.
+- README notes per package; maybe move general-purpose pieces (e.g. `SearchField`, `ActionSheet`) from `@aadi-ui/social` into `@aadi-ui/react`.
 - A Tiptap adapter for the editor kit.
 - Publish to npm (decide the package scope/name first).

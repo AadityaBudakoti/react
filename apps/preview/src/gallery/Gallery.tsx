@@ -8,8 +8,8 @@
  */
 import { Component, Suspense, lazy, useDeferredValue, useEffect, useId, useMemo, useRef, useState, type ErrorInfo, type ReactNode } from "react";
 import { LayoutGroup, motion } from "motion/react";
-import { Button, CommandPalette, LibProvider, Popover, Reveal, SegmentedControl, ToastProvider, Tooltip, TooltipProvider, isApplePlatform, useReducedMotion, useScrollSpy, useViewTransition, type CommandItem, type ReducedMotionSetting } from "@lib/react";
-import { gradientPalettes, paletteToCssFallback, springs } from "@lib/core";
+import { Button, CommandPalette, LibProvider, Popover, Reveal, SegmentedControl, ToastProvider, Tooltip, TooltipProvider, isApplePlatform, useReducedMotion, useScrollSpy, useViewTransition, type CommandItem, type ReducedMotionSetting } from "@aadi-ui/react";
+import { gradientPalettes, paletteToCssFallback, springs } from "@aadi-ui/core";
 import type { ShowcaseView, Theme } from "../App";
 import { byId, componentDocs, entries, packagesOf, preload, sourceOf } from "./registry";
 import { highlight, snippetFor } from "./code";
@@ -21,8 +21,8 @@ const GITHUB = "https://github.com/AadityaBudakoti/react";
 // Heavy parts load on demand so the first page is quick: three.js (hero),
 // the editor package (code blocks) and the old showcase pages.
 const ShowcasePage = lazy(() => import("../App").then((m) => ({ default: m.ShowcasePage })));
-const GradientHeroLazy = lazy(() => import("@lib/react-three").then((m) => ({ default: m.GradientHero })));
-const CodeBlockLazy = lazy(() => import("@lib/editor").then((m) => ({ default: m.CodeBlock })));
+const GradientHeroLazy = lazy(() => import("@aadi-ui/react-three").then((m) => ({ default: m.GradientHero })));
+const CodeBlockLazy = lazy(() => import("@aadi-ui/editor").then((m) => ({ default: m.CodeBlock })));
 type CodeProps = { code: string; language: string; languages: { value: string; label: string }[]; lineNumbers?: boolean; className?: string; children?: ReactNode };
 function CodeBlock(p: CodeProps) {
   return (
@@ -174,7 +174,7 @@ function Shell({ settings: s, set }: { settings: Settings; set: SetSetting }) {
   const first = useRef(true);
   useEffect(() => {
     const t = route.page === "component" ? byId.get(route.id)?.title : route.page === "section" ? SECTIONS.find((x) => x.id === route.id)?.label : route.page === "showcase" ? SHOWCASES.find((x) => x.id === route.id)?.title : { home: "", components: "All components", showcases: "Showcases", docs: "Getting started" }[route.page];
-    document.title = t ? `${t} · LK UI` : "LK UI: components for React and Three.js";
+    document.title = t ? `${t} · Aadi UI` : "Aadi UI: components for React and Three.js";
     setDrawer(false);
     if (first.current) {
       first.current = false;
@@ -319,11 +319,11 @@ function HistoryNav() {
 
 function Logo() {
   return (
-    <a href="#/" className="g-logo" aria-label="LK UI home">
+    <a href="#/" className="g-logo" aria-label="Aadi UI home">
       <span className="g-logo__mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32"><defs><linearGradient id="g-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#5ac8fa" /><stop offset=".5" stopColor="#5e5ce6" /><stop offset="1" stopColor="#ff2d55" /></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#g-lg)" /><path d="M9.5 8.5v15h7M19 8.5v15M19 16l6-7.5M21.2 13.4 25.5 23.5" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        <svg viewBox="0 0 32 32"><defs><linearGradient id="g-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#5ac8fa" /><stop offset=".5" stopColor="#5e5ce6" /><stop offset="1" stopColor="#ff2d55" /></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#g-lg)" /><path d="M9 23.5 16 8.5l7 15M11.7 18h8.6" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </span>
-      <span className="g-logo__text">LK UI</span>
+      <span className="g-logo__text">Aadi UI</span>
       <span className="g-logo__tag">preview</span>
     </a>
   );
@@ -1038,7 +1038,7 @@ function Detail({ e }: { e: Entry }) {
     ...(related.length ? [{ id: "related", label: "Related" }] : []),
   ];
   const active = useScrollSpy(toc.map((t) => t.id));
-  const peers = pkgs.some((p) => p === "@lib/react-three") ? " three @react-three/fiber @react-three/drei" : "";
+  const peers = pkgs.some((p) => p === "@aadi-ui/react-three") ? " three @react-three/fiber @react-three/drei" : "";
   const install = `pnpm add ${pkgs.join(" ")} motion radix-ui${peers}`;
   const names = e.components.map((c) => componentDocs[c]?.name ?? c.split("/")[1]).filter((v, i, a) => a.indexOf(v) === i);
   const imports = `import "${pkgs[0]}/styles.css";\nimport { ${names.join(", ")} } from "${pkgs[0]}";`;
@@ -1246,11 +1246,11 @@ function Showcase({ id, theme }: { id: ShowcaseView; theme: Theme }) {
 /* ================================================================== docs */
 function Docs() {
   const snippets = {
-    install: "pnpm add @lib/react motion radix-ui\n# 3D pieces also need\npnpm add @lib/react-three three @react-three/fiber @react-three/drei @react-three/uikit",
-    app: `import "@lib/react/styles.css";\nimport "@lib/social/styles.css"; // one per package you use\nimport { LibProvider, ToastProvider, Button } from "@lib/react";\n\nexport function App() {\n  return (\n    <LibProvider reducedMotion="user">\n      <ToastProvider>\n        <Button>Continue</Button>\n      </ToastProvider>\n    </LibProvider>\n  );\n}`,
+    install: "pnpm add @aadi-ui/react motion radix-ui\n# 3D pieces also need\npnpm add @aadi-ui/react-three three @react-three/fiber @react-three/drei @react-three/uikit",
+    app: `import "@aadi-ui/react/styles.css";\nimport "@aadi-ui/social/styles.css"; // one per package you use\nimport { LibProvider, ToastProvider, Button } from "@aadi-ui/react";\n\nexport function App() {\n  return (\n    <LibProvider reducedMotion="user">\n      <ToastProvider>\n        <Button>Continue</Button>\n      </ToastProvider>\n    </LibProvider>\n  );\n}`,
     tailwind: `@layer theme, base, lk, components, utilities;\n@import "tailwindcss";`,
     theme: `<html data-lk-theme="dark" data-lk-transparency="reduce" dir="rtl">`,
-    motion: `import { Reveal, Stagger, useViewTransition } from "@lib/react";\n\n<Stagger>\n  {items.map((it) => (\n    <Reveal key={it.id}><Card item={it} /></Reveal>\n  ))}\n</Stagger>`,
+    motion: `import { Reveal, Stagger, useViewTransition } from "@aadi-ui/react";\n\n<Stagger>\n  {items.map((it) => (\n    <Reveal key={it.id}><Card item={it} /></Reveal>\n  ))}\n</Stagger>`,
   };
   const toc = [
     { id: "d-install", label: "Install" },
@@ -1304,14 +1304,14 @@ function Docs() {
               <thead><tr><th scope="col">Package</th><th scope="col">What’s in it</th></tr></thead>
               <tbody>
                 {[
-                  ["@lib/core", "Tokens, springs, colour tones, glass, base styles"],
-                  ["@lib/react", "Buttons, controls, overlays, menus, toolbars, charts, toasts, motion"],
-                  ["@lib/react-three", "3D showpieces with 2D fallbacks"],
-                  ["@lib/editor", "Document editor kit: chrome, review, insert, layout, collaboration, files, mobile"],
-                  ["@lib/social", "Feeds, stories, video, profiles, messaging and calls"],
-                  ["@lib/commerce", "Prices, product cards, cart, checkout, orders, loyalty, stores"],
-                  ["@lib/dating", "Discover, connect, profile editing, safety, plans"],
-                  ["@lib/media", "Music and video playback: controller, mini player, Now Playing, queue, lyrics, outputs, sleep timer, video controls"],
+                  ["@aadi-ui/core", "Tokens, springs, colour tones, glass, base styles"],
+                  ["@aadi-ui/react", "Buttons, controls, overlays, menus, toolbars, charts, toasts, motion"],
+                  ["@aadi-ui/react-three", "3D showpieces with 2D fallbacks"],
+                  ["@aadi-ui/editor", "Document editor kit: chrome, review, insert, layout, collaboration, files, mobile"],
+                  ["@aadi-ui/social", "Feeds, stories, video, profiles, messaging and calls"],
+                  ["@aadi-ui/commerce", "Prices, product cards, cart, checkout, orders, loyalty, stores"],
+                  ["@aadi-ui/dating", "Discover, connect, profile editing, safety, plans"],
+                  ["@aadi-ui/media", "Music and video playback: controller, mini player, Now Playing, queue, lyrics, outputs, sleep timer, video controls"],
                 ].map(([p, d]) => (
                   <tr key={p}>
                     <th scope="row"><code>{p}</code></th>

@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { springs } from "@lib/core";
+import { springs } from "@aadi-ui/core";
 import { useMedia, useReducedMotion } from "../../provider";
 import { cx } from "../../utils";
 import { intensityScale, type Intensity } from "../shared";

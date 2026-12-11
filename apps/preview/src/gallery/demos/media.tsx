@@ -1,8 +1,8 @@
-/** Gallery demos: @lib/media (batches 7a, 7b and 7c). Audio, artwork and video are generated offline; titles, people and names are made up. */
+/** Gallery demos: @aadi-ui/media (batches 7a, 7b and 7c). Audio, artwork and video are generated offline; titles, people and names are made up. */
 import { Suspense, lazy, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { LayoutGroup } from "motion/react";
-import { BottomSheet, Popover, SegmentedControl, Switch, useToast } from "@lib/react";
-import { TabBar } from "@lib/social";
+import { BottomSheet, Popover, SegmentedControl, Switch, useToast } from "@aadi-ui/react";
+import { TabBar } from "@aadi-ui/social";
 import {
   AlbumHeader,
   EqualizerBars,
@@ -67,7 +67,7 @@ import {
   type StreamProfile,
   type TitleRating,
   type RentBuyChoice,
-} from "@lib/media";
+} from "@aadi-ui/media";
 import { GENRES, HERO_IDS, LOCALES, MOODS, PRICES, PROFILES, PROFILE_PIN, STORAGE, TOP10_IDS, byId, catalogue, continueItems, demoDownloads, extrasFor, longList, moreLike, nightFerrySeasons, pick, seasonsFor, upcoming } from "../../browse-model";
 import "../../browse-demo.css";
 import { ALBUM, VIDEO_SOURCES, addDemoCaptions, clipThumbStyle, coverArt, useDemoLibrary } from "../../media-model";
@@ -104,7 +104,7 @@ import {
   type LibraryGame,
   type SignInStatus,
   type StoreApp,
-} from "@lib/media";
+} from "@aadi-ui/media";
 import { ACTIVITY, CATEGORIES, COLLECTIONS, DEMO_OTP, DEMO_SECRET, DEVICES as ACCOUNT_DEVICES, DLC, FRIENDS, LAUNCH, LIB_GENRES, NOW, PLATFORMS, SIGNIN, STORIES, TRENDING, achievementsFor, app as storeApp, apps as storeApps, chart, demoBackupCodes, downloads as demoTasks, library, reviewsFor } from "../../store-model";
 import "../../store-demo.css";
 
@@ -1980,7 +1980,7 @@ export function TwoFactorDemo() {
 
 /* ---------- showcase */
 
-const CoverFlow3DLazy = lazy(() => import("@lib/react-three").then((m) => ({ default: m.CoverFlow3D })));
+const CoverFlow3DLazy = lazy(() => import("@aadi-ui/react-three").then((m) => ({ default: m.CoverFlow3D })));
 type StoreTab = "today" | "charts" | "search" | "library" | "account";
 const STORE_TABS: { id: StoreTab; label: string; icon: "sparkle" | "chart" | "search" | "gamepad" | "user" }[] = [
   { id: "today", label: "Today", icon: "sparkle" },

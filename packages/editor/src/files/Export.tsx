@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from "react";
-import { Button, Checkbox, Dialog, SegmentedControl } from "@lib/react";
+import { Button, Checkbox, Dialog, SegmentedControl } from "@aadi-ui/react";
 import "./files.css";
 
 export type ExportFormat = "pdf" | "docx" | "odt" | "md" | "html" | "txt";

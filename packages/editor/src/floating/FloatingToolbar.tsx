@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import { AnchoredPopover, cx } from "@lib/react";
+import { AnchoredPopover, cx } from "@aadi-ui/react";
 import "./floating.css";
 
 export interface Rect {

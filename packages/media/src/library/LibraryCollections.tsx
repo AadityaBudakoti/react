@@ -4,7 +4,7 @@
  * happens from a game's menu (GameLibrary, GameDetail).
  */
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { Checkbox, cx, Dialog, DropdownMenu, Field, NumberField, TextInput } from "@lib/react";
+import { Checkbox, cx, Dialog, DropdownMenu, Field, NumberField, TextInput } from "@aadi-ui/react";
 import { MediaIcon } from "../icons";
 import { Announcer, useAnnouncer } from "../browse/shared";
 import { collectionGames, ruleText, type CollectionRule, type LibraryCollection, type LibraryGame } from "./model";

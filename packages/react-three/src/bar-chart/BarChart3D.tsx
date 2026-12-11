@@ -3,8 +3,8 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows } from "@react-three/drei";
 import { Color, ExtrudeGeometry, PMREMGenerator, Shape, Vector3, type Group, type Mesh, type MeshPhysicalMaterial } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { stepSpring, springs, type SpringState, type Tone } from "@lib/core";
-import { BarChart, useReducedMotion, useWebGL, cx } from "@lib/react";
+import { stepSpring, springs, type SpringState, type Tone } from "@aadi-ui/core";
+import { BarChart, useReducedMotion, useWebGL, cx } from "@aadi-ui/react";
 import { useCssVar, useLatest, useVisible } from "../utils";
 import "./bar-chart.css";
 

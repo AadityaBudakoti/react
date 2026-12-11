@@ -33,7 +33,7 @@ import {
   usePageVisible,
   useInViewport,
   type DockItem,
-} from "@lib/react";
+} from "@aadi-ui/react";
 import type { DemoProps } from "../types";
 export type { DemoProps };
 

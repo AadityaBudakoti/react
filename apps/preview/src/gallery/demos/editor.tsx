@@ -1,6 +1,6 @@
-/** Gallery demos: @lib/editor (batches 3a–3c). The kit is UI only: wire the callbacks to Tiptap, Lexical, ProseMirror or your own engine. */
+/** Gallery demos: @aadi-ui/editor (batches 3a–3c). The kit is UI only: wire the callbacks to Tiptap, Lexical, ProseMirror or your own engine. */
 import { useMemo, useRef, useState } from "react";
-import { Button, useToast } from "@lib/react";
+import { Button, useToast } from "@aadi-ui/react";
 import {
   A11yChecker,
   AccessRequestCard,
@@ -114,7 +114,7 @@ import {
   type Tri,
   type Version,
   type WrapMode,
-} from "@lib/editor";
+} from "@aadi-ui/editor";
 import type { DemoProps } from "../types";
 
 

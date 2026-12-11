@@ -6,7 +6,7 @@
  * UI only: the app supplies the checks and the codes.
  */
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { Checkbox, CopyButton, cx, Dialog, OTPInput, RadioGroup, Steps, useControllableState } from "@lib/react";
+import { Checkbox, CopyButton, cx, Dialog, OTPInput, RadioGroup, Steps, useControllableState } from "@aadi-ui/react";
 import { MediaIcon } from "../icons";
 import { Announcer, useAnnouncer } from "../browse/shared";
 import { demoQrSvg } from "../store/art";

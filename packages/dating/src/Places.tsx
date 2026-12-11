@@ -1,6 +1,6 @@
 import { useId, useRef, useState } from "react";
-import { BottomSheet, cx, useReducedMotion } from "@lib/react";
-import { haptic } from "@lib/social";
+import { BottomSheet, cx, useReducedMotion } from "@aadi-ui/react";
+import { haptic } from "@aadi-ui/social";
 import { DatingIcon } from "./icons";
 import { formatDistance, profileAges, profileName, profileSpoken, type DatingProfile, type DistanceUnit } from "./types";
 import { timeAgo, timeAgoSpoken, useNow } from "./utils";

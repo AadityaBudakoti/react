@@ -1,5 +1,5 @@
 @layer lk {
-/* ===================================================================== @lib/media account (7c)
+/* ===================================================================== @aadi-ui/media account (7c)
    Security screens: calm, generic, clearly marked as demos. No company sign-in look. */
 
 .lkm-demo { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: var(--lk-radius-pill); background: var(--lk-orange-tint); color: var(--lk-orange-on-tint); font: 700 10px/1.3 var(--lk-font); letter-spacing: 0.06em; text-transform: uppercase; vertical-align: 1px; }

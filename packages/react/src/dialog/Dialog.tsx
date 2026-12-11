@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useIsoLayoutEffect } from "../hooks";
 import { motion, useDragControls, type PanInfo } from "motion/react";
-import { springs } from "@lib/core";
+import { springs } from "@aadi-ui/core";
 import { useReducedMotion } from "../provider";
 import { cx } from "../utils";
 import "./dialog.css";

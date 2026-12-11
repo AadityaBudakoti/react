@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from "react";
 import type { ReactNode } from "react";
-import { cx, useNow } from "@lib/react";
+import { cx, useNow } from "@aadi-ui/react";
 import { useShop, percentOff } from "./money";
 import type { Money } from "./money";
 import { ShopIcon } from "./icons";
@@ -178,7 +178,7 @@ export function StockNote({ stock, lowAt = 5, onNotify, notified, className }: S
 
 /* ================================================================== Countdown */
 
-// useNow moved to @lib/react in 2.3 (commerce re-exports it from index.ts).
+// useNow moved to @aadi-ui/react in 2.3 (commerce re-exports it from index.ts).
 
 export interface CountdownProps {
   /** End time (ms). */

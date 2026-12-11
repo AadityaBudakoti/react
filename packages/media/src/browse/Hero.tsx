@@ -6,7 +6,7 @@
  */
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { cx, useControllableState, useReducedMotion } from "@lib/react";
+import { cx, useControllableState, useReducedMotion } from "@aadi-ui/react";
 import { useMediaController, useMediaState } from "../controller";
 import { MediaIcon } from "../icons";
 import { MaturityBadge, MyListButton, QualityBadges } from "./TitleBits";

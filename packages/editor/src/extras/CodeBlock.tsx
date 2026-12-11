@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { DropdownMenu, Tooltip, cx } from "@lib/react";
-import type { MenuEntry } from "@lib/react";
+import { DropdownMenu, Tooltip, cx } from "@aadi-ui/react";
+import type { MenuEntry } from "@aadi-ui/react";
 import "./extras.css";
 
 export interface CodeBlockProps {

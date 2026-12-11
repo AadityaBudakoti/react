@@ -1,13 +1,13 @@
-// Batch 7c: server-render every new @lib/media store, library and account component and the three
-// @lib/react-three media showpieces with no DOM, as Next.js would. Run like ssr_7b.mjs (`node ssr_7c.mjs`
+// Batch 7c: server-render every new @aadi-ui/media store, library and account component and the three
+// @aadi-ui/react-three media showpieces with no DOM, as Next.js would. Run like ssr_7b.mjs (`node ssr_7c.mjs`
 // in the consumer app), or from source with Vite's SSR loader:
 //   node -e "import('vite').then(async v=>{const s=await v.createServer({configFile:'apps/preview/vite.config.ts',server:{middlewareMode:true},appType:'custom'});await s.ssrLoadModule('/tests/consumer/ssr_7c.mjs');await s.close()})"
 // Expect "all server-rendered" and no warnings on stderr. The 3D pieces must render their DOM fallback
 // on the server (no WebGL work, no three.js loaded).
 import { createElement as h } from "react";
 import { renderToString } from "react-dom/server";
-import * as M from "@lib/media";
-import * as R3 from "@lib/react-three";
+import * as M from "@aadi-ui/media";
+import * as R3 from "@aadi-ui/react-three";
 
 const noop = () => {};
 const now = Date.UTC(2026, 11, 11, 10, 30);

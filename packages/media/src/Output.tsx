@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from "react";
-import { Slider, cx } from "@lib/react";
+import { Slider, cx } from "@aadi-ui/react";
 import { useMediaController, type MediaInput } from "./controller";
 import { MediaIcon, type MediaIconName } from "./icons";
 

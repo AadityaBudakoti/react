@@ -1,8 +1,8 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useBoundsHost } from "./utils";
-import { BottomSheet, Button, Switch, cx, useReducedMotion } from "@lib/react";
-import { ActionSheet, VerifiedBadge, formatDuration, haptic } from "@lib/social";
+import { BottomSheet, Button, Switch, cx, useReducedMotion } from "@aadi-ui/react";
+import { ActionSheet, VerifiedBadge, formatDuration, haptic } from "@aadi-ui/social";
 import { DatingIcon } from "./icons";
 import { ActiveBadge, InterestChips, LifestyleFacts, MatchPercent, MemberAvatars } from "./Badges";
 import { formatDistance, profileAges, profileName, type DatingPhoto, type DatingProfile, type DatingPrompt, type DistanceUnit, type VoiceIntroData } from "./types";

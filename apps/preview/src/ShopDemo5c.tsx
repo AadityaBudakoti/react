@@ -1,6 +1,6 @@
 /** Demo only: batch 5c (loyalty, lists, compare, stores, scan, reviews, quotes, 3D). Everything is made up. */
 import { useEffect, useMemo, useState } from "react";
-import { Button, useReducedMotion, useToast } from "@lib/react";
+import { Button, useReducedMotion, useToast } from "@aadi-ui/react";
 import {
   AppointmentPicker,
   BuyAgainShelf,
@@ -26,8 +26,8 @@ import {
   type Review,
   type Store,
   type WishList,
-} from "@lib/commerce";
-import { CartDrop3D, GlassCard3D, ProductSpin3D } from "@lib/react-three";
+} from "@aadi-ui/commerce";
+import { CartDrop3D, GlassCard3D, ProductSpin3D } from "@aadi-ui/react-three";
 import { Phone } from "./SocialDemo";
 import { Checks, Section } from "./pv-ui";
 import { productsFor } from "./shop-model";

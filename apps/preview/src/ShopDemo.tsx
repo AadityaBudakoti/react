@@ -1,7 +1,7 @@
 /** Demo only: batch 5 (commerce). Currency switch drives every screen below. */
 import { useState } from "react";
-import { SegmentedControl } from "@lib/react";
-import { ShopProvider, type Currency } from "@lib/commerce";
+import { SegmentedControl } from "@aadi-ui/react";
+import { ShopProvider, type Currency } from "@aadi-ui/commerce";
 import { Shop5a } from "./ShopDemo5a";
 import { Shop5b } from "./ShopDemo5b";
 import { Shop5c } from "./ShopDemo5c";

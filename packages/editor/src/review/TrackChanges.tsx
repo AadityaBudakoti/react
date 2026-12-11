@@ -1,6 +1,6 @@
 import { useId } from "react";
-import { Button, DropdownMenu, Switch, Tooltip, cx } from "@lib/react";
-import type { MenuEntry } from "@lib/react";
+import { Button, DropdownMenu, Switch, Tooltip, cx } from "@aadi-ui/react";
+import type { MenuEntry } from "@aadi-ui/react";
 import { Avatar } from "../title-bar/TitleBar";
 import type { Person } from "../title-bar/TitleBar";
 import { fullTime, relativeTime } from "./time";

@@ -1,6 +1,6 @@
 import { useRef, type CSSProperties, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import type { Tone } from "@lib/core";
+import type { Tone } from "@aadi-ui/core";
 import { useReducedMotion } from "../../provider";
 import { useControllableState } from "../../hooks";
 import { cx } from "../../utils";

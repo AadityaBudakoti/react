@@ -1,6 +1,6 @@
-/** Gallery demos: @lib/dating (batch 6a). People are made up and drawn as illustrations. */
+/** Gallery demos: @aadi-ui/dating (batch 6a). People are made up and drawn as illustrations. */
 import { useMemo, useRef, useState } from "react";
-import { SegmentedControl, useToast } from "@lib/react";
+import { SegmentedControl, useToast } from "@aadi-ui/react";
 import {
   ActionRow,
   BoostTimer,
@@ -52,7 +52,7 @@ import {
   type Decision,
   type DiscoveryFilterValues,
   type SwipeDeckHandle,
-} from "@lib/dating";
+} from "@aadi-ui/dating";
 import { INTENTS, INTERESTS, ME, MY_INTERESTS, makeCrossings, makeLikes, makeMatches, makeNearby, makeProfiles } from "../../dating-model";
 import { thing, voiceClip } from "../../dating-art";
 import type { DemoProps } from "../types";

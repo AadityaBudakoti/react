@@ -1,7 +1,7 @@
 import { forwardRef } from "react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { motion } from "motion/react";
-import { cx, useMagnetic, useReducedMotion } from "@lib/react";
+import { cx, useMagnetic, useReducedMotion } from "@aadi-ui/react";
 import { haptic } from "./haptics";
 import type { HapticKind } from "./haptics";
 import "./social.css";

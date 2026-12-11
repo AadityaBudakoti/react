@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { Button, Dialog, cx } from "@lib/react";
+import { Button, Dialog, cx } from "@aadi-ui/react";
 import { Icons } from "../icons";
 import "./files.css";
 

@@ -1,6 +1,6 @@
 /** Demo only: batch 6 (dating). People are made up and drawn as illustrations. */
 import { useMemo, useRef, useState } from "react";
-import { SegmentedControl, useToast } from "@lib/react";
+import { SegmentedControl, useToast } from "@aadi-ui/react";
 import {
   ActionRow,
   ActiveBadge,
@@ -25,7 +25,7 @@ import {
   type DistanceUnit,
   type SentLike,
   type SwipeDeckHandle,
-} from "@lib/dating";
+} from "@aadi-ui/dating";
 import { Phone } from "./SocialDemo";
 import { Checks, Section } from "./pv-ui";
 import { INTENTS, INTERESTS, MY_INTERESTS, makeProfiles } from "./dating-model";

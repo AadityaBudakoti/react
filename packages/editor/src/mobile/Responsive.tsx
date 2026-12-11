@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { DropdownMenu, Toolbar, ToolbarButton, cx, useIsoLayoutEffect } from "@lib/react";
-import type { MenuEntry } from "@lib/react";
+import { DropdownMenu, Toolbar, ToolbarButton, cx, useIsoLayoutEffect } from "@aadi-ui/react";
+import type { MenuEntry } from "@aadi-ui/react";
 import "./mobile.css";
 
 const useIso = useIsoLayoutEffect;

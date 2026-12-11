@@ -4,7 +4,7 @@
 // Expect "all server-rendered" and no warnings on stderr.
 import { createElement as h } from "react";
 import { renderToString } from "react-dom/server";
-import * as L from "@lib/react";
+import * as L from "@aadi-ui/react";
 
 const noop = () => {};
 const rows = Array.from({ length: 60 }, (_, i) => ({ id: `r${i}`, name: `Person ${i}`, amount: i % 7 === 0 ? null : (i - 20) * 101.5, date: new Date(Date.UTC(2026, 0, 1 + i)).toISOString() }));

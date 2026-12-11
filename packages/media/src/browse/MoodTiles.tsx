@@ -1,6 +1,6 @@
 /** MoodTiles: genre / mood tiles with generated gradient art in a responsive grid. */
 import type { CSSProperties } from "react";
-import { cx } from "@lib/react";
+import { cx } from "@aadi-ui/react";
 import { ART_PALETTES } from "./art";
 import { hashString, useRove } from "./shared";
 

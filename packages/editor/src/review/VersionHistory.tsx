@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { Button, Dialog, Switch, cx } from "@lib/react";
+import { Button, Dialog, Switch, cx } from "@aadi-ui/react";
 import { Avatar } from "../title-bar/TitleBar";
 import type { Person } from "../title-bar/TitleBar";
 import { dayLabel } from "./time";

@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useDragControls } from "motion/react";
-import { cx, useControllableState, useReducedMotion } from "@lib/react";
+import { cx, useControllableState, useReducedMotion } from "@aadi-ui/react";
 import { Artwork, deepen, useArtworkColor } from "./artwork";
 import { useMediaController, useMediaState, type MediaInput } from "./controller";
 import { PlayButton, RepeatButton, ScrollingText, ShuffleButton, SkipButton, VolumeSlider } from "./Controls";

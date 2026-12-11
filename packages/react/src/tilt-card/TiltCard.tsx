@@ -1,6 +1,6 @@
 import { forwardRef, useEffect, useRef, type HTMLAttributes, type PointerEvent, type ReactNode } from "react";
 import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from "motion/react";
-import { MEDIA, springs } from "@lib/core";
+import { MEDIA, springs } from "@aadi-ui/core";
 import { useMedia, useReducedMotion } from "../provider";
 import { cx } from "../utils";
 import "./tilt-card.css";

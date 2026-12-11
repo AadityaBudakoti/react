@@ -4,8 +4,8 @@
  */
 import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { cx, formatBytes, useIsoLayoutEffect } from "@lib/react";
-import { initialsOf } from "@lib/core";
+import { cx, formatBytes, useIsoLayoutEffect } from "@aadi-ui/react";
+import { initialsOf } from "@aadi-ui/core";
 import { MediaIcon } from "../icons";
 import { formatPrice, placeholderColor } from "../browse/shared";
 

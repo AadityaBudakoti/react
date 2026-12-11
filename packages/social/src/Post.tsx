@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent as RPointerEvent, ReactNode } from "react";
 import { motion } from "motion/react";
-import { cx, useReducedMotion } from "@lib/react";
+import { cx, useReducedMotion } from "@aadi-ui/react";
 import { Icon } from "./icons";
 import type { IconName } from "./icons";
 import { Avatar, VerifiedBadge } from "./Avatar";
@@ -16,7 +16,7 @@ import { flyTo } from "./Fly";
 import { fullCount, shortTime, formatCount } from "./format";
 import { haptic } from "./haptics";
 import "./post.css";
-import { prefersReducedMotion } from "@lib/core";
+import { prefersReducedMotion } from "@aadi-ui/core";
 
 /* ------------------------------------------------------------------ */
 /* Like                                                                 */

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { cx, useReducedMotion, useIsoLayoutEffect } from "@lib/react";
+import { cx, useReducedMotion, useIsoLayoutEffect } from "@aadi-ui/react";
 import type { Rect } from "../floating/FloatingToolbar";
 import "./mobile.css";
 

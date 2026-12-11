@@ -6,11 +6,11 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@lib/core": "file:/tmp/packs/lib-core-0.0.0.tgz",
-    "@lib/editor": "file:/tmp/packs/lib-editor-0.0.0.tgz",
-    "@lib/react": "file:/tmp/packs/lib-react-0.0.0.tgz",
-    "@lib/react-three": "file:/tmp/packs/lib-react-three-0.0.0.tgz",
-    "@lib/three": "file:/tmp/packs/lib-three-0.0.0.tgz",
+    "@aadi-ui/core": "file:/tmp/packs/aadi-ui-core-0.0.0.tgz",
+    "@aadi-ui/editor": "file:/tmp/packs/aadi-ui-editor-0.0.0.tgz",
+    "@aadi-ui/react": "file:/tmp/packs/aadi-ui-react-0.0.0.tgz",
+    "@aadi-ui/react-three": "file:/tmp/packs/aadi-ui-react-three-0.0.0.tgz",
+    "@aadi-ui/three": "file:/tmp/packs/aadi-ui-three-0.0.0.tgz",
     "@react-three/drei": "*",
     "@react-three/fiber": "*",
     "@react-three/uikit": "*",
@@ -20,10 +20,10 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "three": "*",
-    "@lib/social": "file:/tmp/packs/lib-social-0.0.0.tgz",
-    "@lib/commerce": "file:/tmp/packs/lib-commerce-0.0.0.tgz",
-    "@lib/dating": "file:/tmp/packs/lib-dating-0.0.0.tgz",
-    "@lib/media": "file:/tmp/packs/lib-media-0.0.0.tgz"
+    "@aadi-ui/social": "file:/tmp/packs/aadi-ui-social-0.0.0.tgz",
+    "@aadi-ui/commerce": "file:/tmp/packs/aadi-ui-commerce-0.0.0.tgz",
+    "@aadi-ui/dating": "file:/tmp/packs/aadi-ui-dating-0.0.0.tgz",
+    "@aadi-ui/media": "file:/tmp/packs/aadi-ui-media-0.0.0.tgz"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4",
@@ -32,9 +32,9 @@
     "vite": "*"
   },
   "overrides": {
-    "@lib/core": "file:/tmp/packs/lib-core-0.0.0.tgz",
-    "@lib/three": "file:/tmp/packs/lib-three-0.0.0.tgz",
-    "@lib/react": "file:/tmp/packs/lib-react-0.0.0.tgz",
-    "@lib/social": "file:/tmp/packs/lib-social-0.0.0.tgz"
+    "@aadi-ui/core": "file:/tmp/packs/aadi-ui-core-0.0.0.tgz",
+    "@aadi-ui/three": "file:/tmp/packs/aadi-ui-three-0.0.0.tgz",
+    "@aadi-ui/react": "file:/tmp/packs/aadi-ui-react-0.0.0.tgz",
+    "@aadi-ui/social": "file:/tmp/packs/aadi-ui-social-0.0.0.tgz"
   }
 }

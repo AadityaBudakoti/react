@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { BottomSheet, useReducedMotion } from "@lib/react";
+import { BottomSheet, useReducedMotion } from "@aadi-ui/react";
 import { Icon } from "./icons";
 import { Avatar, VerifiedBadge } from "./Avatar";
 import type { SocialPerson } from "./Avatar";

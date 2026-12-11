@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useThree } from "@react-three/fiber";
 import { ExtrudeGeometry, PMREMGenerator, PerspectiveCamera, SRGBColorSpace, Shape, ShapeGeometry, TextureLoader, type Texture } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { MEDIA, subscribeMedia, matchMediaSafe } from "@lib/core";
+import { MEDIA, subscribeMedia, matchMediaSafe } from "@aadi-ui/core";
 
 /**
  * A soft studio environment for reflections, generated on the GPU (no HDR file to

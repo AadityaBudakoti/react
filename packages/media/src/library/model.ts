@@ -2,7 +2,7 @@
  * Game library model (batch 7c): the game record, collections (hand-picked or dynamic by rules),
  * sorting, filtering and the text helpers the library screens share. Pure functions.
  */
-import { formatBytes } from "@lib/react";
+import { formatBytes } from "@aadi-ui/react";
 
 /** Install state of a game. */
 export type InstallState = "installed" | "not-installed" | "update" | "downloading" | "queued" | "paused";

@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { SegmentedControl, Slider, Switch, useToast } from "@lib/react";
+import { SegmentedControl, Slider, Switch, useToast } from "@aadi-ui/react";
 import {
   AlignmentControl,
   BottomSheet,
@@ -13,7 +13,7 @@ import {
   type Alignment,
   type Rect,
   type ResponsiveItem,
-} from "@lib/editor";
+} from "@aadi-ui/editor";
 
 const TEXT =
   "Setup took an average of forty-seven minutes. The longest took over three hours, almost all of it spent waiting for updates to download. People who had the one-page checklist finished in half the time.";

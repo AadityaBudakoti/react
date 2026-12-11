@@ -1,5 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from "react";
-import { MEDIA } from "@lib/core";
+import { MEDIA } from "@aadi-ui/core";
 import { useMedia, useReducedMotion } from "../../provider";
 import { cx } from "../../utils";
 import { intensityScale, useShouldAnimate, type Intensity } from "../shared";

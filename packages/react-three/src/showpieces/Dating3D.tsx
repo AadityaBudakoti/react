@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from "react";
 import { Canvas, invalidate as invalidateAll, useFrame, useThree } from "@react-three/fiber";
 import { CircleGeometry, Color, CylinderGeometry, ExtrudeGeometry, InstancedMesh, MeshBasicMaterial, Object3D, Shape, type Group, type Mesh } from "three";
-import { cappedDpr, stepSpring, type SpringState } from "@lib/core";
-import { cx, useIsoLayoutEffect, useReducedMotion, useWebGL } from "@lib/react";
+import { cappedDpr, stepSpring, type SpringState } from "@aadi-ui/core";
+import { cx, useIsoLayoutEffect, useReducedMotion, useWebGL } from "@aadi-ui/react";
 import { useVisible } from "../utils";
 import { PixelPerspective, StudioEnvironment, isLowPower, useTextures } from "./shared";
 import "./dating3d.css";

@@ -1,5 +1,5 @@
 import { forwardRef, useEffect, useRef, type ComponentPropsWithoutRef, type CSSProperties, type ReactNode } from "react";
-import type { Tone } from "@lib/core";
+import type { Tone } from "@aadi-ui/core";
 import { useControllableState, useFormReset } from "../hooks";
 import { cx } from "../utils";
 import "./slider.css";

@@ -1,5 +1,5 @@
 /** Demo data: made-up people and posts. Artwork is generated (no photos). */
-import type { ChatMessage, ChatSummary, CommentData, GridItem, LiveComment, MediaItem, NotificationGroup, PostData, SocialPerson, StoryUser, Suggestion } from "@lib/social";
+import type { ChatMessage, ChatSummary, CommentData, GridItem, LiveComment, MediaItem, NotificationGroup, PostData, SocialPerson, StoryUser, Suggestion } from "@aadi-ui/social";
 
 export const me: SocialPerson = { id: "me", name: "Alex Moreno", handle: "alex.moreno", color: "#5e5ce6" };
 export const people: Record<string, SocialPerson> = {

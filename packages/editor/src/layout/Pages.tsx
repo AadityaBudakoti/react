@@ -1,7 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Button, Checkbox, cx, useReducedMotion } from "@lib/react";
+import { Button, Checkbox, cx, useReducedMotion } from "@aadi-ui/react";
 import "./layout.css";
 
 /* ---------------- Breaks ---------------- */

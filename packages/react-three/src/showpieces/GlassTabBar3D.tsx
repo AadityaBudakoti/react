@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Color, type Group, type Mesh, type MeshPhysicalMaterial } from "three";
-import { springs, stepSpring, cappedDpr, type SpringState } from "@lib/core";
-import { cx, useIsoLayoutEffect, useReducedMotion, useWebGL } from "@lib/react";
+import { springs, stepSpring, cappedDpr, type SpringState } from "@aadi-ui/core";
+import { cx, useIsoLayoutEffect, useReducedMotion, useWebGL } from "@aadi-ui/react";
 import { GradientPlane } from "../GradientPlane";
 import { useLatest, useVisible } from "../utils";
 import { PixelPerspective, StudioEnvironment, glassCapsuleGeometry, isLowPower, useReducedTransparency } from "./shared";

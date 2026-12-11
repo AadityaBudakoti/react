@@ -1,5 +1,5 @@
 import type { HTMLAttributes, ReactNode } from "react";
-import type { Tone } from "@lib/core";
+import type { Tone } from "@aadi-ui/core";
 import { cx } from "../../utils";
 import type { Size } from "../internal";
 import "./badge.css";

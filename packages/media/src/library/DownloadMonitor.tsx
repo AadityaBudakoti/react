@@ -6,7 +6,7 @@
  */
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { Reorder, useDragControls } from "motion/react";
-import { cx, EmptyState, formatBytes, NativeSelect, ProgressBar, Sparkline, useNow, useReducedMotion } from "@lib/react";
+import { cx, EmptyState, formatBytes, NativeSelect, ProgressBar, Sparkline, useNow, useReducedMotion } from "@aadi-ui/react";
 import { MediaIcon } from "../icons";
 import { Announcer, placeholderColor, useAnnouncer } from "../browse/shared";
 import type { LibraryGame } from "./model";

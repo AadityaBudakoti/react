@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
-import { readableInk } from "@lib/core";
-import { DropdownMenu, cx, useReducedMotion, type MenuEntry } from "@lib/react";
+import { readableInk } from "@aadi-ui/core";
+import { DropdownMenu, cx, useReducedMotion, type MenuEntry } from "@aadi-ui/react";
 import { Artwork } from "./artwork";
 import { formatTime, isKnownDuration, spokenTime } from "./format";
 import { MediaIcon } from "./icons";

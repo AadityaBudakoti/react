@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useState } from "react";
-import { Button, Checkbox, Dialog, NumberField, SegmentedControl, cx } from "@lib/react";
+import { Button, Checkbox, Dialog, NumberField, SegmentedControl, cx } from "@aadi-ui/react";
 import { PX, fromPx, toPx } from "./units";
 import type { Unit } from "./units";
 import "./layout.css";

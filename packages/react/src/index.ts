@@ -1,4 +1,4 @@
-import "@lib/core/styles.css";
+import "@aadi-ui/core/styles.css";
 
 export { LibProvider, useMedia, useReducedMotion, useWebGL } from "./provider";
 export type { LibProviderProps, ReducedMotionSetting, WebGLSetting } from "./provider";

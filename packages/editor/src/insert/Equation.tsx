@@ -1,5 +1,5 @@
 import { useDeferredValue, useEffect, useId, useRef, useState } from "react";
-import { Button, SegmentedControl, Tooltip, cx } from "@lib/react";
+import { Button, SegmentedControl, Tooltip, cx } from "@aadi-ui/react";
 import "./insert.css";
 
 type Katex = typeof import("katex");

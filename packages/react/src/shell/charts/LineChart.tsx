@@ -1,6 +1,6 @@
 import { useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { motion } from "motion/react";
-import type { Tone } from "@lib/core";
+import type { Tone } from "@aadi-ui/core";
 import { useReducedMotion } from "../../provider";
 import { useControllableState } from "../../hooks";
 import { cx } from "../../utils";

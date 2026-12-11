@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
-import { cx, useReducedMotion } from "@lib/react";
+import { cx, useReducedMotion } from "@aadi-ui/react";
 import { useMediaController, useMediaState, useMediaTick, type MediaController, type MediaInput } from "./controller";
 import { PlayButton, VolumeSlider } from "./Controls";
 import { formatTime, isKnownDuration } from "./format";

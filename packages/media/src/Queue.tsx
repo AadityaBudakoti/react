@@ -1,6 +1,6 @@
 import { useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { Reorder, useDragControls } from "motion/react";
-import { cx, useReducedMotion } from "@lib/react";
+import { cx, useReducedMotion } from "@aadi-ui/react";
 import { Artwork } from "./artwork";
 import { formatTime, isKnownDuration } from "./format";
 import { MediaIcon } from "./icons";

@@ -2,8 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { CanvasTexture, DoubleSide, InstancedMesh, MeshBasicMaterial, Object3D, PlaneGeometry, SRGBColorSpace, type Texture } from "three";
 import { AnimatePresence, motion } from "motion/react";
-import { cappedDpr } from "@lib/core";
-import { cx, useReducedMotion, useWebGL } from "@lib/react";
+import { cappedDpr } from "@aadi-ui/core";
+import { cx, useReducedMotion, useWebGL } from "@aadi-ui/react";
 import { PixelPerspective, isLowPower } from "./shared";
 import "./showpieces.css";
 

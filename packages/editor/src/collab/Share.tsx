@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { Button, Checkbox, Dialog, DropdownMenu, cx } from "@lib/react";
-import type { MenuEntry } from "@lib/react";
+import { Button, Checkbox, Dialog, DropdownMenu, cx } from "@aadi-ui/react";
+import type { MenuEntry } from "@aadi-ui/react";
 import { Avatar } from "../title-bar/TitleBar";
 import type { Person } from "../title-bar/TitleBar";
 import "./collab.css";

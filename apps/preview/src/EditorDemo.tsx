@@ -4,7 +4,7 @@
  * engine-agnostic: in a real app these callbacks would call Tiptap, Lexical, etc.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Button, ContextMenu, MenuBar, Switch, Checkbox, NumberField, SegmentedControl, DropdownMenu, TooltipProvider, useToast } from "@lib/react";
+import { Button, ContextMenu, MenuBar, Switch, Checkbox, NumberField, SegmentedControl, DropdownMenu, TooltipProvider, useToast } from "@aadi-ui/react";
 import {
   AlignmentControl,
   AvatarStack,
@@ -38,7 +38,7 @@ import {
   type SlashItem,
   type SpacingValue,
   type Tri,
-} from "@lib/editor";
+} from "@aadi-ui/editor";
 
 const exec = (cmd: string, value?: string) => {
   // eslint-disable-next-line @typescript-eslint/no-deprecated

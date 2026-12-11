@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Button, Tooltip, useReducedMotion, cx } from "@lib/react";
+import { Button, Tooltip, useReducedMotion, cx } from "@aadi-ui/react";
 import { Icons } from "../icons";
 import type { FindOptions } from "./find";
 import "./review.css";

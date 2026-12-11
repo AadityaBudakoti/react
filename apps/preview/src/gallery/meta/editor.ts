@@ -1,6 +1,6 @@
 /** Gallery metadata for demos/editor.tsx (kept apart so demos load only when shown). */
 import type { FileDefaults, Meta } from "../types";
-export const defaults: FileDefaults = { area: "editor", pkg: "@lib/editor", batch: "3a", fw: ["react"] };
+export const defaults: FileDefaults = { area: "editor", pkg: "@aadi-ui/editor", batch: "3a", fw: ["react"] };
 const W = "wide" as const;
 export const meta: Meta[] = [
   { id: "title-bar", fn: "TitleBarDemo", title: "Title bar", summary: "Document title you can rename in place, save status with retry, collaborators and Share.", cat: "navigation", components: ["editor/TitleBar", "editor/DocumentTitle", "editor/SaveStatus", "editor/AvatarStack"], stage: W, height: 200, tags: ["document header", "autosave"] },

@@ -4,7 +4,7 @@
  * sheet (BottomSheet). The commerce kit's `RatingSummary` / `ReviewCard` are the shop versions.
  */
 import { useId, useRef, useState, type CSSProperties, type FormEvent } from "react";
-import { BottomSheet, cx, Field, TextInput, Textarea } from "@lib/react";
+import { BottomSheet, cx, Field, TextInput, Textarea } from "@aadi-ui/react";
 import { MediaIcon } from "../icons";
 import { longDate } from "../browse/shared";
 import { compactCount, fullNumber, InBounds, ratingText, Stars } from "./shared";

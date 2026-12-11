@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { Button, Checkbox, cx } from "@lib/react";
+import { Button, Checkbox, cx } from "@aadi-ui/react";
 import { useShop } from "./money";
 import type { Market, Money } from "./money";
 import { ShopIcon } from "./icons";

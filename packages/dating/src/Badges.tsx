@@ -1,5 +1,5 @@
 import { useId, useState, type ReactNode } from "react";
-import { cx } from "@lib/react";
+import { cx } from "@aadi-ui/react";
 import { DatingIcon, type DatingIconName } from "./icons";
 import { formatHeight, spokenHeight, type DistanceUnit, type LifestyleFact, type LifestyleKind } from "./types";
 import "./base.css";

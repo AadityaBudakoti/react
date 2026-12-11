@@ -44,7 +44,7 @@ import {
   type HeaderLink,
   type SidebarSection,
   type TreeNode,
-} from "@lib/react";
+} from "@aadi-ui/react";
 import type { DemoProps } from "../types";
 export type { DemoProps };
 

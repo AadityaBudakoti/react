@@ -6,7 +6,7 @@
  * says the state, and changes are announced politely once (never the progress).
  */
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
-import { cx, useReducedMotion } from "@lib/react";
+import { cx, useReducedMotion } from "@aadi-ui/react";
 import { MediaIcon } from "../icons";
 import { Announcer, useAnnouncer } from "../browse/shared";
 import { priceText } from "./shared";

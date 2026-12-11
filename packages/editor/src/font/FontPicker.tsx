@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { Popover, cx } from "@lib/react";
+import { Popover, cx } from "@aadi-ui/react";
 import { Icons } from "../icons";
 import { defaultFonts, fontStack, isFontAvailable } from "./fonts";
 import "./font.css";

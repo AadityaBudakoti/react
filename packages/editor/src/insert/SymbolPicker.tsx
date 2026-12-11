@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { cx } from "@lib/react";
+import { cx } from "@aadi-ui/react";
 import { Icons } from "../icons";
 import { defaultSymbols } from "./symbols";
 import type { SymbolCategory, SymbolDef } from "./symbols";

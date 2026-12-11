@@ -1,5 +1,5 @@
 @layer lk {
-/* ===================================================================== @lib/media browse (7b)
+/* ===================================================================== @aadi-ui/media browse (7b)
    Tokens: --lkm-gutter (page side padding), --lkm-accent (fills), --lkm-inv (text on a --lk-text fill).
    Art surfaces (hero, title page hero, player overlays) are always dark: they set their own text tokens. */
 :root,

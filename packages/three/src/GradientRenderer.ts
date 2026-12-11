@@ -16,7 +16,7 @@ import {
   hexToRgb01,
   isWebGLAvailable,
   type GradientColors,
-} from "@lib/core";
+} from "@aadi-ui/core";
 
 export type GradientStatus = "running" | "paused" | "static" | "lost" | "disposed";
 

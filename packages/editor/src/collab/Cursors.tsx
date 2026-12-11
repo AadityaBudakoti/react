@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { cx, useReducedMotion } from "@lib/react";
+import { cx, useReducedMotion } from "@aadi-ui/react";
 import type { Person } from "../title-bar/TitleBar";
 import type { Rect } from "../floating/FloatingToolbar";
 import "./collab.css";

@@ -11,7 +11,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, type PanInfo } from "motion/react";
-import { springs, type Tone } from "@lib/core";
+import { springs, type Tone } from "@aadi-ui/core";
 import { useReducedMotion } from "../provider";
 import "./toast.css";
 

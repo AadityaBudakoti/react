@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, type HTMLAttributes, type ReactNode } from "react";
 import { useInView, useMotionValue, useSpring, useTransform, motion } from "motion/react";
-import type { Tone } from "@lib/core";
+import type { Tone } from "@aadi-ui/core";
 import { useReducedMotion } from "../provider";
 import { cx } from "../utils";
 import { Sparkline } from "./Sparkline";

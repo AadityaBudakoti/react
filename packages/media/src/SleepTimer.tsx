@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { Popover, cx } from "@lib/react";
+import { Popover, cx } from "@aadi-ui/react";
 import { useMediaController, type MediaController, type MediaInput } from "./controller";
 import { formatTime, spokenTime } from "./format";
 import { MediaIcon } from "./icons";

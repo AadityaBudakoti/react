@@ -1,6 +1,6 @@
 /** Gallery metadata for demos/dating.tsx (kept apart so demos load only when shown). */
 import type { FileDefaults, Meta } from "../types";
-export const defaults: FileDefaults = { area: "dating", pkg: "@lib/dating", batch: "6a", fw: ["react"] };
+export const defaults: FileDefaults = { area: "dating", pkg: "@aadi-ui/dating", batch: "6a", fw: ["react"] };
 const S = "screen" as const;
 export const meta: Meta[] = [
   { id: "swipe-deck", fn: "SwipeDeckDemo", title: "Swipe deck", summary: "Drag right to like, left to pass, up to super like; flicks, undo, keyboard and an action row.", cat: "cards", components: ["dating/SwipeDeck", "dating/DeckCard"], stage: S, height: 680, featured: true, tags: ["tinder", "swipe", "cards"], notes: ["Past 28% of the width (or a quick flick) it flies off; otherwise springs back", "Undo flies the card back in from the side it left", "Lower cards are inert and hidden from screen readers"], a11y: ["← → ↑ on the focused deck; each decision is announced with the next name"] },

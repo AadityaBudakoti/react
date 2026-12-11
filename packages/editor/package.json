@@ -1,13 +1,13 @@
 {
-  "name": "@lib/editor",
+  "name": "@aadi-ui/editor",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "main": "src/index.ts",
   "types": "src/index.ts",
   "dependencies": {
-    "@lib/core": "workspace:*",
-    "@lib/react": "workspace:*",
+    "@aadi-ui/core": "workspace:*",
+    "@aadi-ui/react": "workspace:*",
     "katex": "^0.16.47"
   },
   "scripts": {

@@ -1,6 +1,6 @@
 /** Gallery metadata for demos/shell.tsx (batch 2.2). */
 import type { FileDefaults, Meta } from "../types";
-export const defaults: FileDefaults = { area: "core", pkg: "@lib/react", batch: "2.2", fw: ["react"] };
+export const defaults: FileDefaults = { area: "core", pkg: "@aadi-ui/react", batch: "2.2", fw: ["react"] };
 export const meta: Meta[] = [
   {
     id: "dashboard", fn: "DashboardDemo", title: "Dashboard example", summary: "AppShell, SidebarNav, HeaderNav, PageHeader, stat cards, a line chart and a 1,000-row table with pagination, working together.",

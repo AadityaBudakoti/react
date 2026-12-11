@@ -1,14 +1,14 @@
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./app.css";
-import "@lib/react/styles.css";
-import "@lib/editor/styles.css";
-import { Button, Switch, Checkbox, Tabs, TabList, Tab, TabPanel, Dialog, ToastProvider, useToast, TooltipProvider, DropdownMenu, BarChart } from "@lib/react";
-import { EditorToolbar, FontPicker, ColorWell, editorMenus, FindReplaceBar, Ruler, EquationEditor, TableGridPicker, findMatches, ShareDialog, ResponsiveToolbar, BottomSheet, CodeBlock, Icons } from "@lib/editor";
+import "@aadi-ui/react/styles.css";
+import "@aadi-ui/editor/styles.css";
+import { Button, Switch, Checkbox, Tabs, TabList, Tab, TabPanel, Dialog, ToastProvider, useToast, TooltipProvider, DropdownMenu, BarChart } from "@aadi-ui/react";
+import { EditorToolbar, FontPicker, ColorWell, editorMenus, FindReplaceBar, Ruler, EquationEditor, TableGridPicker, findMatches, ShareDialog, ResponsiveToolbar, BottomSheet, CodeBlock, Icons } from "@aadi-ui/editor";
 import "katex/dist/katex.min.css";
-import "@lib/social/styles.css";
-import { PostCard, ChatList, TabBar } from "@lib/social";
-import { MenuBar } from "@lib/react";
+import "@aadi-ui/social/styles.css";
+import { PostCard, ChatList, TabBar } from "@aadi-ui/social";
+import { MenuBar } from "@aadi-ui/react";
 import { Menubar as RM } from "radix-ui";
 function Raw(){return <RM.Root>{["X","Y"].map(l=><RM.Menu key={l}><RM.Trigger>{l}</RM.Trigger><RM.Portal><RM.Content className="lk-menu lk-glass"><RM.Item className="lk-menu__item">{l}1</RM.Item><RM.Item>{l}2</RM.Item></RM.Content></RM.Portal></RM.Menu>)}</RM.Root>}
 

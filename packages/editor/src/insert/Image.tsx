@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { Button, Checkbox, Dialog, DropdownMenu, cx } from "@lib/react";
-import type { MenuEntry } from "@lib/react";
+import { Button, Checkbox, Dialog, DropdownMenu, cx } from "@aadi-ui/react";
+import type { MenuEntry } from "@aadi-ui/react";
 import "./insert.css";
 
 type Dir = "n" | "s" | "e" | "w" | "ne" | "nw" | "se" | "sw";

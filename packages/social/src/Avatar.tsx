@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { cx } from "@lib/react";
-import { initialsOf, readableInk } from "@lib/core";
+import { cx } from "@aadi-ui/react";
+import { initialsOf, readableInk } from "@aadi-ui/core";
 import "./social.css";
 
 export interface SocialPerson {
@@ -31,7 +31,7 @@ export interface AvatarProps {
   decorative?: boolean;
 }
 
-/** White initials where they read (4.5:1), otherwise a dark ink (shared helper in @lib/core). */
+/** White initials where they read (4.5:1), otherwise a dark ink (shared helper in @aadi-ui/core). */
 const inkOn = readableInk;
 
 /** Round avatar with optional story ring (new, close friends, seen, live) and presence dot. */

@@ -2,7 +2,7 @@ import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState } fr
 import type { ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, animate, motion, useMotionValue, useTransform } from "motion/react";
-import { BottomSheet, cx, useReducedMotion, useIsoLayoutEffect } from "@lib/react";
+import { BottomSheet, cx, useReducedMotion, useIsoLayoutEffect } from "@aadi-ui/react";
 import { Icon } from "./icons";
 import type { IconName } from "./icons";
 import { Avatar } from "./Avatar";
@@ -13,7 +13,7 @@ import type { Reaction } from "./Post";
 import { formatDuration, shortTime } from "./format";
 import { capturePointer, haptic } from "./haptics";
 import "./chat.css";
-import { prefersReducedMotion } from "@lib/core";
+import { prefersReducedMotion } from "@aadi-ui/core";
 
 const useIsoLayout = useIsoLayoutEffect;
 

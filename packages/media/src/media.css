@@ -1,5 +1,5 @@
 @layer lk {
-/* ===================================================================== @lib/media base
+/* ===================================================================== @aadi-ui/media base
    Tokens: --lkm-accent (fills), --lkm-accent-ink (text on it), --lkm-accent-text (accent text on the page). */
 :root,
 [data-lk-theme] {

@@ -1,5 +1,5 @@
 /** Demo only: made-up people, drawn as illustrations. */
-import type { DatingProfile } from "@lib/dating";
+import type { DatingProfile } from "@aadi-ui/dating";
 import { portrait, thing } from "./dating-art";
 
 export const INTERESTS: Record<string, string> = {
@@ -151,7 +151,7 @@ export function makeProfiles(): DatingProfile[] {
 }
 
 /* ---------------- 6b/6c demo data ---------------- */
-import type { Crossing, LikeReceived, MatchItem, NearbyPerson } from "@lib/dating";
+import type { Crossing, LikeReceived, MatchItem, NearbyPerson } from "@aadi-ui/dating";
 
 export const ME = { name: "You", photo: portrait({ scene: "studio", skin: "#d6a27c", hair: "short", hairColor: "#2b1d16", shirt: "#3a6ea5", scale: 1.5 }) };
 

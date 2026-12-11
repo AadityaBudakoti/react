@@ -5,8 +5,8 @@
  */
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { Button, Dialog, DropdownMenu, Popover, SegmentedControl, Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator, ToolbarSpacer, TooltipProvider, useToast } from "@lib/react";
-import type { MenuEntry } from "@lib/react";
+import { Button, Dialog, DropdownMenu, Popover, SegmentedControl, Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator, ToolbarSpacer, TooltipProvider, useToast } from "@aadi-ui/react";
+import type { MenuEntry } from "@aadi-ui/react";
 import {
   A11yChecker,
   AltTextDialog,
@@ -65,7 +65,7 @@ import {
   type TocEntry,
   type Unit,
   type Version,
-} from "@lib/editor";
+} from "@aadi-ui/editor";
 import {
   MISSPELLINGS,
   blockText,

@@ -4,7 +4,7 @@
  * charges the account's saved method.
  */
 import { useId, useState } from "react";
-import { BottomSheet, SegmentedControl, cx, useControllableState } from "@lib/react";
+import { BottomSheet, SegmentedControl, cx, useControllableState } from "@aadi-ui/react";
 import { MediaIcon } from "../icons";
 import { Announcer, formatPrice, useAnnouncer, type BrowseTitle } from "./shared";
 

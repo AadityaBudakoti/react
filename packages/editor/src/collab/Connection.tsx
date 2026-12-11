@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { ReactElement } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Button, cx, useReducedMotion } from "@lib/react";
+import { Button, cx, useReducedMotion } from "@aadi-ui/react";
 import "./collab.css";
 
 export type ConnectionState =

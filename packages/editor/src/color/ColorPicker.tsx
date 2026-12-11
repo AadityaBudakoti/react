@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent as RPointerEvent } from "react";
-import { Popover, cx } from "@lib/react";
+import { Popover, cx } from "@aadi-ui/react";
 import { Icons } from "../icons";
 import "./color.css";
 

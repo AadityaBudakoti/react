@@ -47,7 +47,7 @@ export function useFormReset(ref: { current: HTMLElement | null }, onReset: () =
 
 /**
  * The current time, re-read every `intervalMs` while `active`. `null` on the server and
- * before mount, so countdowns never cause a hydration mismatch. (Moved from @lib/commerce in 2.3.)
+ * before mount, so countdowns never cause a hydration mismatch. (Moved from @aadi-ui/commerce in 2.3.)
  */
 export function useNow(intervalMs = 1000, active = true): number | null {
   const [now, setNow] = useState<number | null>(null);
@@ -62,7 +62,7 @@ export function useNow(intervalMs = 1000, active = true): number | null {
 
 const R19 = +version.split(".")[0]! >= 19;
 
-/** Spread onto an element to make it `inert`; works on React 18 (string attribute) and 19 (boolean). (Moved from @lib/dating in 2.3.) */
+/** Spread onto an element to make it `inert`; works on React 18 (string attribute) and 19 (boolean). (Moved from @aadi-ui/dating in 2.3.) */
 export function inertAttr(on: boolean | undefined): Record<string, unknown> {
   return on ? { inert: R19 ? true : "" } : {};
 }

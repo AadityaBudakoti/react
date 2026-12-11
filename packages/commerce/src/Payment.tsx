@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import type { ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Button, cx, useReducedMotion } from "@lib/react";
+import { Button, cx, useReducedMotion } from "@aadi-ui/react";
 import { useShop } from "./money";
 import type { Market, Money } from "./money";
 import { ShopIcon } from "./icons";

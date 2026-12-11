@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { BottomSheet, Button, Checkbox, cx, useReducedMotion } from "@lib/react";
-import { haptic } from "@lib/social";
+import { BottomSheet, Button, Checkbox, cx, useReducedMotion } from "@aadi-ui/react";
+import { haptic } from "@aadi-ui/social";
 import { DatingIcon, type DatingIconName } from "./icons";
 import { InFrame } from "./InFrame";
 import "./safety.css";

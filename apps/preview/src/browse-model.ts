@@ -3,7 +3,7 @@
  * invented; all art is generated SVG (deterministic per id, so server and client match), drawn
  * on first use. The trailer and the player use the 7a generated clip.
  */
-import { generatedArt, titleArt, type BrowseTitle, type ContinueItem, type DownloadItem, type Episode, type MoodTile, type Season, type StreamProfile } from "@lib/media";
+import { generatedArt, titleArt, type BrowseTitle, type ContinueItem, type DownloadItem, type Episode, type MoodTile, type Season, type StreamProfile } from "@aadi-ui/media";
 
 type Raw = Omit<BrowseTitle, "poster" | "backdrop" | "still" | "square" | "logo"> & { noArt?: boolean; logo?: boolean };
 

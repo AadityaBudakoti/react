@@ -1,7 +1,7 @@
 import { useId, type ReactNode } from "react";
 import { ToggleGroup } from "radix-ui";
 import { motion } from "motion/react";
-import { springs } from "@lib/core";
+import { springs } from "@aadi-ui/core";
 import { useReducedMotion } from "../provider";
 import { cx } from "../utils";
 import "./segmented.css";

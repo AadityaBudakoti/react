@@ -4,7 +4,7 @@
  * Driven entirely by props: the app owns the downloads.
  */
 import { useEffect, useId, useRef, type CSSProperties, type ReactNode } from "react";
-import { EmptyState, ProgressBar, Switch, cx, formatBytes, useNow } from "@lib/react";
+import { EmptyState, ProgressBar, Switch, cx, formatBytes, useNow } from "@aadi-ui/react";
 import { MediaIcon } from "../icons";
 import { CardArt, plainArt } from "./Rows";
 import { Announcer, daysUntil, useAnnouncer, type BrowseTitle } from "./shared";

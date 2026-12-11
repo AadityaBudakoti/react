@@ -3,7 +3,7 @@
  * the network and file imports are simulated in the browser.
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Button, Dialog, SegmentedControl, TooltipProvider, useToast } from "@lib/react";
+import { Button, Dialog, SegmentedControl, TooltipProvider, useToast } from "@aadi-ui/react";
 import {
   AccessRequestCard,
   ActivityPanel,
@@ -49,7 +49,7 @@ import {
   type ShareMember,
   type SharePerson,
   type Template,
-} from "@lib/editor";
+} from "@aadi-ui/editor";
 import { Section, Checks } from "./pv-ui";
 import { MobileDemo, ResponsiveDemo } from "./MobileDemo";
 import "./collab-demo.css";

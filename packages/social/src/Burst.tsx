@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { useReducedMotion, cx } from "@lib/react";
+import { useReducedMotion, cx } from "@aadi-ui/react";
 import { Icon } from "./icons";
 import type { IconName } from "./icons";
 import "./social.css";

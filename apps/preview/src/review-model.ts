@@ -2,7 +2,7 @@
  * Demo-only document model for the batch 3b preview: a few pages of blocks made
  * of runs. Just enough to drive the review / insert / layout UI for real.
  */
-import type { BorderPreset, BreakKind, CropRect, FieldValue, Indents, Person, WrapMode } from "@lib/editor";
+import type { BorderPreset, BreakKind, CropRect, FieldValue, Indents, Person, WrapMode } from "@aadi-ui/editor";
 
 export type Run =
   | { t: "text"; s: string }

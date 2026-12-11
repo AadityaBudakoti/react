@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { DropdownMenu, Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator, cx } from "@lib/react";
-import type { MenuEntry } from "@lib/react";
+import { DropdownMenu, Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator, cx } from "@aadi-ui/react";
+import type { MenuEntry } from "@aadi-ui/react";
 import { ColorWell } from "../color/ColorPicker";
 import "./insert.css";
 

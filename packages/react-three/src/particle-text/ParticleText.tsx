@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type MutableRefObject } from "react";
 import { Canvas, invalidate as invalidateAll, useFrame, useThree } from "@react-three/fiber";
 import { BufferAttribute, BufferGeometry, Color, ShaderMaterial } from "three";
-import { MEDIA, gradientPalettes, type GradientPaletteName, type Tone } from "@lib/core";
-import { useMedia, useReducedMotion, useWebGL, cx } from "@lib/react";
+import { MEDIA, gradientPalettes, type GradientPaletteName, type Tone } from "@aadi-ui/core";
+import { useMedia, useReducedMotion, useWebGL, cx } from "@aadi-ui/react";
 import { useDisposable } from "../useDisposable";
 import { useCssVar, useLatest, useVisible } from "../utils";
 import "./particle-text.css";

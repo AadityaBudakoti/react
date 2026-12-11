@@ -1,4 +1,4 @@
-// @lib/media account (batch 7c): sign-in approval, devices and two-factor setup. UI only.
+// @aadi-ui/media account (batch 7c): sign-in approval, devices and two-factor setup. UI only.
 import "./account.css";
 export { SignInApproval, deviceIcon } from "./SignInApproval";
 export type { SignInApprovalProps, SignInRequest, SignInStatus, DeviceKind } from "./SignInApproval";
