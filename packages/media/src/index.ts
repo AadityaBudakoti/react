@@ -39,3 +39,4 @@ export * from "./browse";
 // 7c: stores and games (store, library, account)
 export * from "./store";
 export * from "./library";
+export * from "./account";
