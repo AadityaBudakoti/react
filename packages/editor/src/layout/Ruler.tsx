@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { Tooltip, cx } from "@lib/react";
+import { Tooltip, cx } from "@aadi-ui/react";
 import { fromPx, formatLength, PX, snapPx } from "./units";
 import type { Unit } from "./units";
 import "./layout.css";

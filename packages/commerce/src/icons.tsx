@@ -1,11 +1,11 @@
 import { forwardRef } from "react";
 import type { SVGProps } from "react";
-import { Icon as SocialIcon, iconNames as socialNames } from "@lib/social";
-import type { IconName as SocialIconName } from "@lib/social";
+import { Icon as SocialIcon, iconNames as socialNames } from "@aadi-ui/social";
+import type { IconName as SocialIconName } from "@aadi-ui/social";
 
 type Def = { o: string; f?: string };
 
-/** Commerce glyphs, same 24 px grid and 1.8 stroke as @lib/social. */
+/** Commerce glyphs, same 24 px grid and 1.8 stroke as @aadi-ui/social. */
 const D = {
   bag: { o: "M5.5 8h13l-.9 11.2a1.9 1.9 0 0 1-1.9 1.8H8.3a1.9 1.9 0 0 1-1.9-1.8zM9 10V7a3 3 0 0 1 6 0v3", f: "M9 7a3 3 0 0 1 6 0v1h3.5a1 1 0 0 1 1 1.08l-.9 11.2A2.9 2.9 0 0 1 15.7 23H8.3a2.9 2.9 0 0 1-2.9-2.72L4.5 9.08A1 1 0 0 1 5.5 8H9zm2 1h2V7a1 1 0 0 0-2 0zm-2 3a1 1 0 0 0 2 0v-1H9zm4 0a1 1 0 0 0 2 0v-1h-2z" },
   cart: { o: "M3 4h2.2l2 11h10.6l1.9-8H6.4M9.5 19.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0zM18 19.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z" },
@@ -45,7 +45,7 @@ export type ShopIconName = keyof typeof D | SocialIconName;
 export const shopIconNames = [...(Object.keys(D) as Array<keyof typeof D>), ...socialNames] as ShopIconName[];
 
 export interface ShopIconProps extends Omit<SVGProps<SVGSVGElement>, "name"> {
-  /** Icon name: a commerce glyph, or any @lib/social icon. */
+  /** Icon name: a commerce glyph, or any @aadi-ui/social icon. */
   name: ShopIconName;
   /** Use the filled glyph where there is one. */
   filled?: boolean;
@@ -57,7 +57,7 @@ export interface ShopIconProps extends Omit<SVGProps<SVGSVGElement>, "name"> {
   strokeWidth?: number;
 }
 
-/** Commerce icon set; falls through to @lib/social's icons for shared names (heart, search, star…). */
+/** Commerce icon set; falls through to @aadi-ui/social's icons for shared names (heart, search, star…). */
 export const ShopIcon = forwardRef<SVGSVGElement, ShopIconProps>(function ShopIcon({ name, filled, size = 24, label, strokeWidth = 1.8, ...rest }, ref) {
   if (!(name in D)) return <SocialIcon ref={ref} name={name as SocialIconName} filled={filled} size={size} label={label} strokeWidth={strokeWidth} {...rest} />;
   const d: Def = D[name as keyof typeof D];

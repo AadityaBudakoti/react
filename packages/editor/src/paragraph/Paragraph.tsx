@@ -1,5 +1,5 @@
 import { type CSSProperties, useState } from "react";
-import { DropdownMenu, NumberField, Popover, SegmentedControl, cx } from "@lib/react";
+import { DropdownMenu, NumberField, Popover, SegmentedControl, cx } from "@aadi-ui/react";
 import { Icons } from "../icons";
 import "./paragraph.css";
 

@@ -1,5 +1,5 @@
 import { forwardRef, type CSSProperties, type ElementType, type FocusEvent, type HTMLAttributes, type PointerEvent, type ReactNode } from "react";
-import { MEDIA } from "@lib/core";
+import { MEDIA } from "@aadi-ui/core";
 import { useMedia, useReducedMotion } from "../../provider";
 import { cx } from "../../utils";
 import { intensityScale, type Intensity } from "../shared";

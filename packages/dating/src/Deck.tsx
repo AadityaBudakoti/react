@@ -1,6 +1,6 @@
 import { useEffect, useId, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from "react";
-import { cx, useReducedMotion } from "@lib/react";
-import { VerifiedBadge, haptic } from "@lib/social";
+import { cx, useReducedMotion } from "@aadi-ui/react";
+import { VerifiedBadge, haptic } from "@aadi-ui/social";
 import { DatingIcon } from "./icons";
 import { ActiveBadge, MatchPercent, MemberAvatars } from "./Badges";
 import { formatDistance, profileAges, profileName, profileSpoken, type DatingProfile, type Decision, type DistanceUnit } from "./types";

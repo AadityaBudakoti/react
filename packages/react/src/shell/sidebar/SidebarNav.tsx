@@ -1,6 +1,6 @@
 import { useId, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { LayoutGroup, motion } from "motion/react";
-import { springs } from "@lib/core";
+import { springs } from "@aadi-ui/core";
 import { useMedia, useReducedMotion } from "../../provider";
 import { useControllableState, useIsoLayoutEffect } from "../../hooks";
 import { cx } from "../../utils";

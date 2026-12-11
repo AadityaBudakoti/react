@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode, RefObject } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { cx, useReducedMotion } from "@lib/react";
+import { cx, useReducedMotion } from "@aadi-ui/react";
 import { Icon } from "./icons";
 import type { IconName } from "./icons";
 import { CountBadge } from "./Avatar";

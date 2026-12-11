@@ -1,5 +1,5 @@
 {
-  "name": "@lib/core",
+  "name": "@aadi-ui/core",
   "version": "0.0.0",
   "private": true,
   "type": "module",

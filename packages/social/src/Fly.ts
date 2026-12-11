@@ -1,4 +1,4 @@
-import { prefersReducedMotion } from "@lib/core";
+import { prefersReducedMotion } from "@aadi-ui/core";
 
 /**
  * "Save to tab" flight: a copy of an icon arcs from one element to another,

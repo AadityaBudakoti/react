@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Button, SegmentedControl, cx } from "@lib/react";
+import { Button, SegmentedControl, cx } from "@aadi-ui/react";
 import { Avatar } from "../title-bar/TitleBar";
 import type { Person } from "../title-bar/TitleBar";
 import { dayLabel, fullTime, relativeTime } from "../review/time";

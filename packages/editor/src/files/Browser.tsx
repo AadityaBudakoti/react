@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { Button, ContextMenu, DropdownMenu, SegmentedControl, cx } from "@lib/react";
-import type { MenuEntry } from "@lib/react";
+import { Button, ContextMenu, DropdownMenu, SegmentedControl, cx } from "@aadi-ui/react";
+import type { MenuEntry } from "@aadi-ui/react";
 import { Icons } from "../icons";
 import { relativeTime } from "../review/time";
 import "./files.css";

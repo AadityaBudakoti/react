@@ -1,5 +1,5 @@
 import { useId, type ReactNode } from "react";
-import { BottomSheet, Button, RangeSlider, SegmentedControl, Slider, Switch, cx } from "@lib/react";
+import { BottomSheet, Button, RangeSlider, SegmentedControl, Slider, Switch, cx } from "@aadi-ui/react";
 import { DatingIcon, type DatingIconName } from "./icons";
 import { InterestChips, type InterestOption } from "./Badges";
 import { formatHeight, spokenHeight, type DistanceUnit } from "./types";

@@ -6,8 +6,8 @@
 import { useId, useRef, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
-import { springs } from "@lib/core";
-import { cx, useControllableState, useReducedMotion } from "@lib/react";
+import { springs } from "@aadi-ui/core";
+import { cx, useControllableState, useReducedMotion } from "@aadi-ui/react";
 import { MediaIcon } from "../icons";
 import { placeholderColor, useModalFocus, useMounted } from "../browse/shared";
 import { AppLockup } from "./Lockups";

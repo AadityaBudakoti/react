@@ -20,7 +20,7 @@ import {
   type SignInRequest,
   type StoreApp,
   type StoreReview,
-} from "@lib/media";
+} from "@aadi-ui/media";
 
 const GB = 1_000_000_000;
 const MB = 1_000_000;

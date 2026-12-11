@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { DropdownMenu } from "@lib/react";
-import type { MenuEntry } from "@lib/react";
+import { DropdownMenu } from "@aadi-ui/react";
+import type { MenuEntry } from "@aadi-ui/react";
 import "./insert.css";
 
 export type FieldKind = "date" | "time" | "dateTime" | "pageNumber" | "pageCount" | "pageOfCount";

@@ -1,6 +1,6 @@
 import { useRef, useState, type KeyboardEvent } from "react";
-import { cx, useReducedMotion } from "@lib/react";
-import { haptic } from "@lib/social";
+import { cx, useReducedMotion } from "@aadi-ui/react";
+import { haptic } from "@aadi-ui/social";
 import { DatingIcon, type DatingIconName } from "./icons";
 import "./actions.css";
 

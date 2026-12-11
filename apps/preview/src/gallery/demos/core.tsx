@@ -1,4 +1,4 @@
-/** Gallery demos: @lib/react (batches 1–2) and the foundations from @lib/core. */
+/** Gallery demos: @aadi-ui/react (batches 1–2) and the foundations from @aadi-ui/core. */
 import { useState } from "react";
 import {
   Reveal,
@@ -39,8 +39,8 @@ import {
   isApplePlatform,
   useToast,
   type CommandItem,
-} from "@lib/react";
-import { gradientPalettes, paletteToCssFallback, tones } from "@lib/core";
+} from "@aadi-ui/react";
+import { gradientPalettes, paletteToCssFallback, tones } from "@aadi-ui/core";
 import type { DemoProps } from "../types";
 
 

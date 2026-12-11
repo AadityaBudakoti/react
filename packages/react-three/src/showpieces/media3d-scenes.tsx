@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { BoxGeometry, CanvasTexture, TextureLoader, type Texture, CircleGeometry, CylinderGeometry, DoubleSide, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, PlaneGeometry, SRGBColorSpace, type Group, type Mesh } from "three";
-import { cappedDpr, stepSpring, type SpringState } from "@lib/core";
+import { cappedDpr, stepSpring, type SpringState } from "@aadi-ui/core";
 import { PixelPerspective, StudioEnvironment, isLowPower } from "./shared";
 import { MEDIA3D_FOV, coverPose } from "./media3d-layout";
 import type { CoverFlowBus, CoverFlowItem, RecordBus, ShelfBus, ShelfGame } from "./Media3D";

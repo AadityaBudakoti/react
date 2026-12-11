@@ -1,4 +1,4 @@
-// @lib/media library (batch 7c): Steam-like game library, detail, downloads and collections.
+// @aadi-ui/media library (batch 7c): Steam-like game library, detail, downloads and collections.
 import "./library.css";
 export { gameMatches, collectionGames, ruleText, filterGames, sortGames, hoursText, hoursSpoken, lastPlayedText, installText, primaryAction, gameSpoken, isInstalled } from "./model";
 export type { LibraryGame, InstallState, CollectionRule, LibraryCollection, LibrarySort, LibraryFilter, GameAction } from "./model";

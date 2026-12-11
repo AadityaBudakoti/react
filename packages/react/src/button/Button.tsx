@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { motion, useAnimationControls } from "motion/react";
-import { springs, type Tone } from "@lib/core";
+import { springs, type Tone } from "@aadi-ui/core";
 import { useReducedMotion } from "../provider";
 import { useControllableState } from "../hooks";
 import { useMagnetic } from "../magnetic";

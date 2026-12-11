@@ -1,5 +1,5 @@
-/** Time and lyrics helpers for @lib/media. Pure functions, safe on the server. */
-import { formatDuration } from "@lib/core";
+/** Time and lyrics helpers for @aadi-ui/media. Pure functions, safe on the server. */
+import { formatDuration } from "@aadi-ui/core";
 
 /** True for a usable, finite, positive duration (not NaN, not 0, not Infinity for live streams). */
 export function isKnownDuration(d: number | undefined | null): d is number {

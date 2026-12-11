@@ -1,7 +1,7 @@
 import { useEffect, useState, type RefObject } from "react";
-import { inertAttr, useNow as useNowShared } from "@lib/react";
+import { inertAttr, useNow as useNowShared } from "@aadi-ui/react";
 
-// Shared with @lib/react since 2.3.
+// Shared with @aadi-ui/react since 2.3.
 export { inertAttr };
 
 /**
@@ -16,7 +16,7 @@ export function useBoundsHost(ref: RefObject<HTMLElement | null>, on: boolean | 
   return host;
 }
 
-/** Re-render every `ms` (for countdowns and "3 min ago"). Wraps @lib/react's `useNow`, always a number. */
+/** Re-render every `ms` (for countdowns and "3 min ago"). Wraps @aadi-ui/react's `useNow`, always a number. */
 export function useNow(ms = 1000): number {
   return useNowShared(ms) ?? Date.now();
 }

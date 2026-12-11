@@ -1,6 +1,6 @@
 import { useId, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { SegmentedControl, useReducedMotion, cx } from "@lib/react";
+import { SegmentedControl, useReducedMotion, cx } from "@aadi-ui/react";
 import "./inspector.css";
 
 export interface InspectorProps<T extends string> {

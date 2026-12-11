@@ -1,10 +1,10 @@
-// Batch 7b: server-render every @lib/media streaming browse component with no DOM, as Next.js would.
+// Batch 7b: server-render every @aadi-ui/media streaming browse component with no DOM, as Next.js would.
 // Run like ssr_7a.mjs (`node ssr_7b.mjs` in the consumer app), or from source with Vite's SSR loader:
 //   node -e "import('vite').then(async v=>{const s=await v.createServer({configFile:'apps/preview/vite.config.ts',server:{middlewareMode:true},appType:'custom'});await s.ssrLoadModule('/tests/consumer/ssr_7b.mjs');await s.close()})"
 // Expect "all server-rendered" and no warnings on stderr.
 import { createElement as h } from "react";
 import { renderToString } from "react-dom/server";
-import * as M from "@lib/media";
+import * as M from "@aadi-ui/media";
 
 const noop = () => {};
 const art = (id, title) => ({

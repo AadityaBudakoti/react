@@ -2,7 +2,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import type { KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useSpring, useTransform } from "motion/react";
 import type { MotionValue } from "motion/react";
-import { cx, useReducedMotion } from "@lib/react";
+import { cx, useReducedMotion } from "@aadi-ui/react";
 import { Avatar } from "./Avatar";
 import type { SocialPerson } from "./Avatar";
 import { Icon } from "./icons";

@@ -23,9 +23,9 @@ import {
   useToast,
   type CommandItem,
   type ReducedMotionSetting,
-} from "@lib/react";
-import { BarChart3D, GradientHero, GradientPlane, ModelViewer, Panel3D, ParticleText } from "@lib/react-three";
-import { gradientPalettes, paletteToCssFallback, tones, type Tone } from "@lib/core";
+} from "@aadi-ui/react";
+import { BarChart3D, GradientHero, GradientPlane, ModelViewer, Panel3D, ParticleText } from "@aadi-ui/react-three";
+import { gradientPalettes, paletteToCssFallback, tones, type Tone } from "@aadi-ui/core";
 import { makeDemoModelUrl } from "./model";
 import { EditorDemo } from "./EditorDemo";
 import { ReviewDemo } from "./ReviewDemo";

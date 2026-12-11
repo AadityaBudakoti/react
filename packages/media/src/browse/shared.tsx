@@ -4,7 +4,7 @@
  * a few small hooks. Everything here is safe on the server.
  */
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type RefObject } from "react";
-import { prefersReducedMotion } from "@lib/core";
+import { prefersReducedMotion } from "@aadi-ui/core";
 
 /* ================================================================== model */
 

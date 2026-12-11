@@ -4,7 +4,7 @@
  * (install folder, size, verify files) and uninstall with a confirmation.
  */
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
-import { cx, Dialog, DropdownMenu, ProgressBar, ProgressRing, useNow, type MenuEntry } from "@lib/react";
+import { cx, Dialog, DropdownMenu, ProgressBar, ProgressRing, useNow, type MenuEntry } from "@aadi-ui/react";
 import { MediaIcon } from "../icons";
 import { Announcer, placeholderColor, useAnnouncer } from "../browse/shared";
 import { ProfileAvatar } from "../browse/Profiles";

@@ -5,7 +5,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useMotionValue } from "motion/react";
-import { useToast } from "@lib/react";
+import { useToast } from "@aadi-ui/react";
 import {
   AudioRouteButton,
   CallActionButton,
@@ -33,8 +33,8 @@ import {
   type CallState,
   type ConnectionLevel,
   type SocialPerson,
-} from "@lib/social";
-import { GlassTabBar3D, ProfileCard3D, ReactionBurst3D } from "@lib/react-three";
+} from "@aadi-ui/social";
+import { GlassTabBar3D, ProfileCard3D, ReactionBurst3D } from "@aadi-ui/react-three";
 import { me, people } from "./social-model";
 import { Phone } from "./SocialDemo";
 import { Section, Checks } from "./pv-ui";

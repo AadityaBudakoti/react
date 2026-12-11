@@ -1,11 +1,11 @@
 import { forwardRef } from "react";
 import type { SVGProps } from "react";
-import { Icon as SocialIcon, iconNames as socialNames } from "@lib/social";
-import type { IconName as SocialIconName } from "@lib/social";
+import { Icon as SocialIcon, iconNames as socialNames } from "@aadi-ui/social";
+import type { IconName as SocialIconName } from "@aadi-ui/social";
 
 type Def = { o: string; f?: string };
 
-/** Dating glyphs, same 24 px grid and 1.8 stroke as @lib/social. */
+/** Dating glyphs, same 24 px grid and 1.8 stroke as @aadi-ui/social. */
 const D = {
   undo: { o: "M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11" },
   bolt: { o: "M13 2.5 5 13.5h6l-1 8 8-11h-6z", f: "M13.6 1.6a1 1 0 0 1 .4 1L13.2 9.5H18a1 1 0 0 1 .8 1.6l-8 11a1 1 0 0 1-1.8-.7l.8-6.9H5a1 1 0 0 1-.8-1.6l8-11a1 1 0 0 1 1.4-.3z" },
@@ -35,7 +35,7 @@ export type DatingIconName = keyof typeof D | SocialIconName;
 export const datingIconNames = [...(Object.keys(D) as Array<keyof typeof D>), ...socialNames] as DatingIconName[];
 
 export interface DatingIconProps extends Omit<SVGProps<SVGSVGElement>, "name"> {
-  /** Icon name: a dating glyph, or any @lib/social icon. */
+  /** Icon name: a dating glyph, or any @aadi-ui/social icon. */
   name: DatingIconName;
   /** Use the filled glyph where there is one. */
   filled?: boolean;
@@ -47,7 +47,7 @@ export interface DatingIconProps extends Omit<SVGProps<SVGSVGElement>, "name"> {
   strokeWidth?: number;
 }
 
-/** Commerce icon set; falls through to @lib/social's icons for shared names (heart, search, star…). */
+/** Commerce icon set; falls through to @aadi-ui/social's icons for shared names (heart, search, star…). */
 export const DatingIcon = forwardRef<SVGSVGElement, DatingIconProps>(function DatingIcon({ name, filled, size = 24, label, strokeWidth = 1.8, ...rest }, ref) {
   if (!(name in D)) return <SocialIcon ref={ref} name={name as SocialIconName} filled={filled} size={size} label={label} strokeWidth={strokeWidth} {...rest} />;
   const d: Def = D[name as keyof typeof D];

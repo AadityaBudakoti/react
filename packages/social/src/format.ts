@@ -1,5 +1,5 @@
-// formatCount / fullCount / formatDuration live in @lib/core since 2.3; re-exported here unchanged.
-export { formatCount, fullCount, formatDuration } from "@lib/core";
+// formatCount / fullCount / formatDuration live in @aadi-ui/core since 2.3; re-exported here unchanged.
+export { formatCount, fullCount, formatDuration } from "@aadi-ui/core";
 
 /** "now", "5m", "3h", "2d", "4w", then "12 Mar" — compact feed timestamps. */
 export function shortTime(t: number, now = Date.now(), locale?: string): string {

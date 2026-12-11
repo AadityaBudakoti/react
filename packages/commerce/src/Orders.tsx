@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
-import { Button, cx, useReducedMotion } from "@lib/react";
-import { haptic } from "@lib/social";
+import { Button, cx, useReducedMotion } from "@aadi-ui/react";
+import { haptic } from "@aadi-ui/social";
 import { useShop } from "./money";
 import type { Money } from "./money";
 import { ShopIcon } from "./icons";

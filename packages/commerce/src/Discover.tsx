@@ -1,8 +1,8 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { BottomSheet, Button, Checkbox, RangeSlider, Switch, cx, useNow, useReducedMotion } from "@lib/react";
-import { Pressable } from "@lib/social";
+import { BottomSheet, Button, Checkbox, RangeSlider, Switch, cx, useNow, useReducedMotion } from "@aadi-ui/react";
+import { Pressable } from "@aadi-ui/social";
 import { useShop, money } from "./money";
 import type { Money } from "./money";
 import { ShopIcon } from "./icons";

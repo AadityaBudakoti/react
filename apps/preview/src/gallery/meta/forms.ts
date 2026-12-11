@@ -1,6 +1,6 @@
 /** Gallery metadata for demos/forms.tsx (batch 2.1). */
 import type { FileDefaults, Meta } from "../types";
-export const defaults: FileDefaults = { area: "core", pkg: "@lib/react", batch: "2.1", fw: ["react"] };
+export const defaults: FileDefaults = { area: "core", pkg: "@aadi-ui/react", batch: "2.1", fw: ["react"] };
 export const meta: Meta[] = [
   {
     id: "form-example", fn: "FormExampleDemo", title: "Form example", summary: "“Book an appointment”: every form piece working together, with validation on submit and on leaving a field after that.",

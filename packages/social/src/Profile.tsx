@@ -1,7 +1,7 @@
 import { useId } from "react";
 import type { ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { cx, useReducedMotion } from "@lib/react";
+import { cx, useReducedMotion } from "@aadi-ui/react";
 import { Icon } from "./icons";
 import type { IconName } from "./icons";
 import { Avatar, VerifiedBadge } from "./Avatar";

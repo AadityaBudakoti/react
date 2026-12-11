@@ -1,5 +1,5 @@
 /**
- * Haptics shared by every package (moved here from @lib/social in 2.3; @lib/social
+ * Haptics shared by every package (moved here from @aadi-ui/social in 2.3; @aadi-ui/social
  * re-exports the same functions, so the bridge set in one place works everywhere).
  */
 import { prefersReducedMotion } from "./env";

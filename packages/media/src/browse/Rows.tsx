@@ -5,8 +5,8 @@
  */
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { motion } from "motion/react";
-import { springs } from "@lib/core";
-import { DropdownMenu, cx, useReducedMotion } from "@lib/react";
+import { springs } from "@aadi-ui/core";
+import { DropdownMenu, cx, useReducedMotion } from "@aadi-ui/react";
 import { MediaIcon } from "../icons";
 import { MaturityBadge, MyListButton, QualityBadges, RemindMeButton, RoundAction } from "./TitleBits";
 import { Announcer, lengthText, longDate, placeholderColor, runtimeSpoken, shortDate, titleSpoken, useAnnouncer, useRove, type BrowseTitle } from "./shared";

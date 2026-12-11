@@ -5,7 +5,7 @@
  * Only the rows on screen are rendered, so 500+ games scroll without jank.
  */
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
-import { ContextMenu, cx, DropdownMenu, EmptyState, NativeSelect, SegmentedControl, useControllableState, useIsoLayoutEffect, useNow, type MenuEntry } from "@lib/react";
+import { ContextMenu, cx, DropdownMenu, EmptyState, NativeSelect, SegmentedControl, useControllableState, useIsoLayoutEffect, useNow, type MenuEntry } from "@aadi-ui/react";
 import { MediaIcon } from "../icons";
 import { Announcer, placeholderColor, useAnnouncer, useRove } from "../browse/shared";
 import { collectionGames, filterGames, gameSpoken, hoursText, installText, isInstalled, lastPlayedText, primaryAction, sortGames, type GameAction, type LibraryCollection, type LibraryFilter, type LibraryGame, type LibrarySort } from "./model";

@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { motion } from "motion/react";
-import { cx, inertAttr, useReducedMotion } from "@lib/react";
+import { cx, inertAttr, useReducedMotion } from "@aadi-ui/react";
 import { Artwork } from "./artwork";
 import { useMediaController, useMediaState, type MediaInput } from "./controller";
 import { PlayButton, ScrollingText, SkipButton } from "./Controls";

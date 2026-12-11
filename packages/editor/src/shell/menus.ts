@@ -1,4 +1,4 @@
-import type { MenuEntry } from "@lib/react";
+import type { MenuEntry } from "@aadi-ui/react";
 
 export interface EditorMenuState {
   inspector?: boolean;

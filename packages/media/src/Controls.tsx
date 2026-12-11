@@ -1,5 +1,5 @@
 import { forwardRef, useEffect, useRef, useState, type ComponentPropsWithoutRef, type CSSProperties, type ReactNode } from "react";
-import { Slider, cx, useReducedMotion } from "@lib/react";
+import { Slider, cx, useReducedMotion } from "@aadi-ui/react";
 import { useMediaController, useMediaState, type MediaInput } from "./controller";
 import { MediaIcon } from "./icons";
 import type { RepeatMode } from "./playlist";

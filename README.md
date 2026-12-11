@@ -1,22 +1,24 @@
-# React + Three.js UI library
+# Aadi UI
+
+A React + Three.js UI library.
 
 Open-source UI components for React DOM, React Three Fiber and plain Three.js, with an Apple-style look: frosted glass, smooth spring animations, magnetic hover and motion trails where they mean something. Everything works with Reduce Motion and Reduce Transparency, with a keyboard, and with screen readers.
 
-> Status: pre-release (0.0.0). Packages are private and not published to npm yet.
+> Status: pre-release (0.0.0). Packages are private and not published to npm yet. They are named `@aadi-ui/*`; register the `@aadi-ui` scope on npm before the first publish.
 
 ## Packages
 
 | Package | What's in it |
 | --- | --- |
-| `@lib/core` | Design tokens (`--lk-*` CSS variables), colour tones, glass surfaces, base styles |
-| `@lib/three` | Plain Three.js pieces (gradient renderer) |
-| `@lib/react` | Buttons, tabs, switch, checkbox, slider, range slider, dialog, toasts, command palette, menus, tooltips, toolbar, segmented control, number field, bottom sheet, stat card, sparkline, bar chart, tilt card, magnetic hover; forms (field, inputs, select, combobox, date/time pickers, OTP, phone, file upload); app shell and data (sidebar, header nav, breadcrumbs, pagination, data table, tree view, line and donut charts, alerts, progress); motion and effects (text reveals, aurora, spotlight cards, bento, marquee, floating dock, scroll effects) |
-| `@lib/react-three` | 3D components with 2D fallbacks: gradient hero, particle text, 3D bar chart, model viewer, glass panel, glass tab bar, reaction burst, 3D profile card, product spin, glass card, cart drop, 3D action discs, match burst, cover flow, record disc, game shelf (lazy-loaded scenes) |
-| `@lib/editor` | Document editor kit: title bar, toolbar, menus, inspector, find/replace, ruler, tables, equations (KaTeX), comments and suggestions, version history, collaboration (cursors, presence, sharing), file browser, import/export, mobile keyboard bar and selection handles, diff view, code blocks |
-| `@lib/social` | Social and messaging UI: tab bar, large-title nav bar, posts, likes, reactions, votes, media carousel, stories, vertical video and live, profiles, follow buttons, notifications, comments, chat list, message thread, composer with voice notes, call controls, incoming/voice/video/group call screens, return-to-call bar, call history |
-| `@lib/dating` | Dating UI: swipe deck, action row, profile cards for one person, couples or groups, like-a-specific-thing composer with comments and roses, voice intros, match %, lifestyle facts, interest chips, preferences, modes, likes-you, match celebration, matches with expiry, daily picks, crossed paths (list and map), nearby taps, photo and prompt editors, report, share my date, selfie verification, mood, boost, plans |
-| `@lib/media` | Music and video playback UI driven by your own `<audio>`/`<video>`: media controller and queue model (shuffle, repeat, Play next), mini player, Now Playing with artwork tint, scrubber, queue, synced lyrics, output picker, sleep timer, video controls with captions, speed, PiP and full screen; streaming browse: featured hero, content rows with preview cards, Top 10, continue watching, title page, episodes, My List, Remind me, rent/buy, profiles with PIN, category bar, mood tiles, downloads, search, next-episode countdown, generated artwork; stores and games: Get button, app listing with screenshots and reviews, Today cards, charts, store search, collections, a virtualised game library with collections, game page, download monitor; account: sign-in approval, devices, two-factor setup |
-| `@lib/commerce` | Shopping UI for ₹, € and $: prices, product cards, add-to-cart stepper, search and filters, product page pickers, bag, checkout (addresses, slots, UPI/card/COD), orders and tracking, returns, wallet and coins, wishlists, compare, store picker, barcode scanner, reviews, quotes |
+| `@aadi-ui/core` | Design tokens (`--lk-*` CSS variables), colour tones, glass surfaces, base styles |
+| `@aadi-ui/three` | Plain Three.js pieces (gradient renderer) |
+| `@aadi-ui/react` | Buttons, tabs, switch, checkbox, slider, range slider, dialog, toasts, command palette, menus, tooltips, toolbar, segmented control, number field, bottom sheet, stat card, sparkline, bar chart, tilt card, magnetic hover; forms (field, inputs, select, combobox, date/time pickers, OTP, phone, file upload); app shell and data (sidebar, header nav, breadcrumbs, pagination, data table, tree view, line and donut charts, alerts, progress); motion and effects (text reveals, aurora, spotlight cards, bento, marquee, floating dock, scroll effects) |
+| `@aadi-ui/react-three` | 3D components with 2D fallbacks: gradient hero, particle text, 3D bar chart, model viewer, glass panel, glass tab bar, reaction burst, 3D profile card, product spin, glass card, cart drop, 3D action discs, match burst, cover flow, record disc, game shelf (lazy-loaded scenes) |
+| `@aadi-ui/editor` | Document editor kit: title bar, toolbar, menus, inspector, find/replace, ruler, tables, equations (KaTeX), comments and suggestions, version history, collaboration (cursors, presence, sharing), file browser, import/export, mobile keyboard bar and selection handles, diff view, code blocks |
+| `@aadi-ui/social` | Social and messaging UI: tab bar, large-title nav bar, posts, likes, reactions, votes, media carousel, stories, vertical video and live, profiles, follow buttons, notifications, comments, chat list, message thread, composer with voice notes, call controls, incoming/voice/video/group call screens, return-to-call bar, call history |
+| `@aadi-ui/dating` | Dating UI: swipe deck, action row, profile cards for one person, couples or groups, like-a-specific-thing composer with comments and roses, voice intros, match %, lifestyle facts, interest chips, preferences, modes, likes-you, match celebration, matches with expiry, daily picks, crossed paths (list and map), nearby taps, photo and prompt editors, report, share my date, selfie verification, mood, boost, plans |
+| `@aadi-ui/media` | Music and video playback UI driven by your own `<audio>`/`<video>`: media controller and queue model (shuffle, repeat, Play next), mini player, Now Playing with artwork tint, scrubber, queue, synced lyrics, output picker, sleep timer, video controls with captions, speed, PiP and full screen; streaming browse: featured hero, content rows with preview cards, Top 10, continue watching, title page, episodes, My List, Remind me, rent/buy, profiles with PIN, category bar, mood tiles, downloads, search, next-episode countdown, generated artwork; stores and games: Get button, app listing with screenshots and reviews, Today cards, charts, store search, collections, a virtualised game library with collections, game page, download monitor; account: sign-in approval, devices, two-factor setup |
+| `@aadi-ui/commerce` | Shopping UI for ₹, € and $: prices, product cards, add-to-cart stepper, search and filters, product page pickers, bag, checkout (addresses, slots, UPI/card/COD), orders and tracking, returns, wallet and coins, wishlists, compare, store picker, barcode scanner, reviews, quotes |
 
 ## Getting started (this repo)
 
@@ -40,10 +42,10 @@ The original batch pages are still there as Showcases, and directly with `?view=
 ## Using the packages in an app
 
 ```tsx
-import "@lib/react/styles.css";
-import "@lib/social/styles.css";          // per package you use
+import "@aadi-ui/react/styles.css";
+import "@aadi-ui/social/styles.css";          // per package you use
 import "katex/dist/katex.min.css";        // only if you use the editor's equations
-import { Button } from "@lib/react";
+import { Button } from "@aadi-ui/react";
 ```
 
 - **React 18.2+ and 19** are supported, including server rendering (Next.js etc.).

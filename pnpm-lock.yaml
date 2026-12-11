@@ -66,13 +66,13 @@ importers:
 
   apps/preview:
     dependencies:
-      '@lib/core':
+      '@aadi-ui/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@lib/react':
+      '@aadi-ui/react':
         specifier: workspace:*
         version: link:../../packages/react
-      '@lib/react-three':
+      '@aadi-ui/react-three':
         specifier: workspace:*
         version: link:../../packages/react-three
       katex:
@@ -81,13 +81,13 @@ importers:
 
   packages/commerce:
     dependencies:
-      '@lib/core':
+      '@aadi-ui/core':
         specifier: workspace:*
         version: link:../core
-      '@lib/react':
+      '@aadi-ui/react':
         specifier: workspace:*
         version: link:../react
-      '@lib/social':
+      '@aadi-ui/social':
         specifier: workspace:*
         version: link:../social
       motion:
@@ -104,13 +104,13 @@ importers:
 
   packages/dating:
     dependencies:
-      '@lib/core':
+      '@aadi-ui/core':
         specifier: workspace:*
         version: link:../core
-      '@lib/react':
+      '@aadi-ui/react':
         specifier: workspace:*
         version: link:../react
-      '@lib/social':
+      '@aadi-ui/social':
         specifier: workspace:*
         version: link:../social
       motion:
@@ -125,10 +125,10 @@ importers:
 
   packages/editor:
     dependencies:
-      '@lib/core':
+      '@aadi-ui/core':
         specifier: workspace:*
         version: link:../core
-      '@lib/react':
+      '@aadi-ui/react':
         specifier: workspace:*
         version: link:../react
       katex:
@@ -150,10 +150,10 @@ importers:
 
   packages/media:
     dependencies:
-      '@lib/core':
+      '@aadi-ui/core':
         specifier: workspace:*
         version: link:../core
-      '@lib/react':
+      '@aadi-ui/react':
         specifier: workspace:*
         version: link:../react
       motion:
@@ -168,7 +168,7 @@ importers:
 
   packages/react:
     dependencies:
-      '@lib/core':
+      '@aadi-ui/core':
         specifier: workspace:*
         version: link:../core
       motion:
@@ -186,13 +186,13 @@ importers:
 
   packages/react-three:
     dependencies:
-      '@lib/core':
+      '@aadi-ui/core':
         specifier: workspace:*
         version: link:../core
-      '@lib/react':
+      '@aadi-ui/react':
         specifier: workspace:*
         version: link:../react
-      '@lib/three':
+      '@aadi-ui/three':
         specifier: workspace:*
         version: link:../three
       '@react-three/drei':
@@ -216,10 +216,10 @@ importers:
 
   packages/social:
     dependencies:
-      '@lib/core':
+      '@aadi-ui/core':
         specifier: workspace:*
         version: link:../core
-      '@lib/react':
+      '@aadi-ui/react':
         specifier: workspace:*
         version: link:../react
       motion:
@@ -234,7 +234,7 @@ importers:
 
   packages/three:
     dependencies:
-      '@lib/core':
+      '@aadi-ui/core':
         specifier: workspace:*
         version: link:../core
       three:

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Button, SegmentedControl, cx, useReducedMotion } from "@lib/react";
+import { Button, SegmentedControl, cx, useReducedMotion } from "@aadi-ui/react";
 import "./review.css";
 
 export type IssueSeverity = "error" | "warning" | "tip";

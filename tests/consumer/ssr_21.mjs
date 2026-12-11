@@ -1,11 +1,11 @@
 // Batch 2.1: server-render every new form component with no DOM, as Next.js would.
 // Packed:      node ssr_21.mjs (inside the consumer app, like ssr.mjs)
 // From source: npx esbuild ssr_21.mjs --bundle --platform=node --format=esm --loader:.css=empty \
-//                --alias:@lib/react=../../packages/react/src/index.ts --alias:@lib/core=../../packages/core/src \
+//                --alias:@aadi-ui/react=../../packages/react/src/index.ts --alias:@aadi-ui/core=../../packages/core/src \
 //                --external:react --external:react-dom --external:motion --external:radix-ui --outfile=../../.ssr21.mjs && node ../../.ssr21.mjs
 import { createElement as h } from "react";
 import { renderToString } from "react-dom/server";
-import * as L from "@lib/react";
+import * as L from "@aadi-ui/react";
 
 const noop = () => {};
 const opts = [

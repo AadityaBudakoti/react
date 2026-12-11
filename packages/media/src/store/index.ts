@@ -1,4 +1,4 @@
-// @lib/media store (batch 7c): App Store–style store screens.
+// @aadi-ui/media store (batch 7c): App Store–style store screens.
 import "./store.css";
 export { appIconArt, appIconArtSvg, screenshotArt, screenshotArtSvg, badgeArt, demoQrSvg, ICON_PALETTES, ICON_MOTIFS } from "./art";
 export type { IconPalette, AppIconArtOptions, ScreenshotArtOptions, BadgeArtOptions } from "./art";

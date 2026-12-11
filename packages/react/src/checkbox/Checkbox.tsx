@@ -1,6 +1,6 @@
 import { forwardRef, useEffect, useRef, type ComponentPropsWithoutRef, type ReactNode } from "react";
 import { motion } from "motion/react";
-import type { Tone } from "@lib/core";
+import type { Tone } from "@aadi-ui/core";
 import { useReducedMotion } from "../provider";
 import { useControllableState, useFormReset } from "../hooks";
 import { cx } from "../utils";

@@ -1,4 +1,4 @@
-import "@lib/core/styles.css";
+import "@aadi-ui/core/styles.css";
 
 export { Icon, iconNames } from "./icons";
 export type { IconName, IconProps } from "./icons";

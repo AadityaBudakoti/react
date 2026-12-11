@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type HTMLAttributes, type ReactNode } from "react";
-import { gradientPalettes, paletteToCssFallback, type GradientColors, type GradientPaletteName } from "@lib/core";
-import { GradientRenderer, type GradientStatus } from "@lib/three";
-import { useReducedMotion, useWebGL } from "@lib/react";
+import { gradientPalettes, paletteToCssFallback, type GradientColors, type GradientPaletteName } from "@aadi-ui/core";
+import { GradientRenderer, type GradientStatus } from "@aadi-ui/three";
+import { useReducedMotion, useWebGL } from "@aadi-ui/react";
 
 import "./gradient-hero.css";
 

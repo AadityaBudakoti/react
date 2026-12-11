@@ -1,6 +1,6 @@
 /** Gallery metadata for demos/social.tsx (kept apart so demos load only when shown). */
 import type { FileDefaults, Meta } from "../types";
-export const defaults: FileDefaults = { area: "social", pkg: "@lib/social", batch: "4ab", fw: ["react"] };
+export const defaults: FileDefaults = { area: "social", pkg: "@aadi-ui/social", batch: "4ab", fw: ["react"] };
 const S = "screen" as const;
 export const meta: Meta[] = [
   { id: "tab-bar", fn: "TabBarDemo", title: "Tab bar", summary: "iOS tab bar with badges, a create button, reselect-to-top and frosted glass.", cat: "navigation", components: ["social/TabBar"], stage: S, height: 420, featured: true, tags: ["bottom navigation"], a11y: ["Badges read as “3 new”", "Solid with Reduce Transparency"] },

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { cx, useReducedMotion } from "@lib/react";
+import { cx, useReducedMotion } from "@aadi-ui/react";
 import { useMediaController, useMediaState, useMediaTick, type MediaInput } from "./controller";
 import { formatTime, lineAt, parseLrc, type LyricLine } from "./format";
 

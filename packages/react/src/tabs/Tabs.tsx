@@ -12,7 +12,7 @@ import {
   type ReactNode,
 } from "react";
 import { motion } from "motion/react";
-import { springs } from "@lib/core";
+import { springs } from "@aadi-ui/core";
 import { useReducedMotion } from "../provider";
 import { useControllableState, useIsoLayoutEffect } from "../hooks";
 import { cx } from "../utils";

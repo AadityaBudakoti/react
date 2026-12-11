@@ -1,12 +1,12 @@
 /**
- * Preview content for @lib/media (batch 7a). Everything is generated in the browser, offline:
+ * Preview content for @aadi-ui/media (batch 7a). Everything is generated in the browser, offline:
  * - audio: soft chord progressions rendered with the Web Audio API (OfflineAudioContext) into WAV blobs;
  * - artwork: canvas gradients exported as PNG data URLs (so the colour sampler can read them);
  * - video: a 20 s clip made with ffmpeg at build time (scripts/make-media.mjs), inlined in the single-file build.
  * Track, artist and album names are invented.
  */
 import { useEffect, useState } from "react";
-import type { Track } from "@lib/media";
+import type { Track } from "@aadi-ui/media";
 import clipWebm from "./media-assets/clip.webm?url";
 import clipMp4 from "./media-assets/clip.mp4?url";
 

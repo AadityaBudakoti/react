@@ -4,7 +4,7 @@
  */
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { useToast } from "@lib/react";
+import { useToast } from "@aadi-ui/react";
 import {
   ActionSheet,
   AttachmentSheet,
@@ -44,7 +44,7 @@ import {
   type FollowState,
   type PostData,
   type Vote,
-} from "@lib/social";
+} from "@aadi-ui/social";
 import { NOW, Scene, chats as initialChats, comments as initialComments, gridItems, initialPosts, liveLines, liveSeed, me, notifGroups, people, reelItems, reels, storyUsers, suggestions as initialSuggestions, thread as initialThread } from "./social-model";
 import { Section, Checks } from "./pv-ui";
 import "./social-demo.css";

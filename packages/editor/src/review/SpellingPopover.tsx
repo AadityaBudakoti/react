@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { AnchoredPopover, cx } from "@lib/react";
+import { AnchoredPopover, cx } from "@aadi-ui/react";
 import type { Rect } from "../floating/FloatingToolbar";
 import "./review.css";
 

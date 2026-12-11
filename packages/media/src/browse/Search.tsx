@@ -3,7 +3,7 @@
  * cards) and "Films & shows" (a poster grid). Uses the kit's SearchInput.
  */
 import { useEffect, useId, useMemo } from "react";
-import { EmptyState, SearchInput, cx, useControllableState, useReducedMotion } from "@lib/react";
+import { EmptyState, SearchInput, cx, useControllableState, useReducedMotion } from "@aadi-ui/react";
 import { MediaIcon } from "../icons";
 import { CardArt, plainArt, type SelectInfo } from "./Rows";
 import { Announcer, lengthText, titleSpoken, useAnnouncer, useRove, type BrowseTitle } from "./shared";

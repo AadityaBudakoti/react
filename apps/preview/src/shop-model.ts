@@ -1,5 +1,5 @@
 /** Demo only: made-up products priced per market (not FX-converted, so they look real in each). */
-import type { Currency, Money, Product } from "@lib/commerce";
+import type { Currency, Money, Product } from "@aadi-ui/commerce";
 import { art } from "./shop-art";
 
 type P3 = [inr: number, usd: number, eur: number];

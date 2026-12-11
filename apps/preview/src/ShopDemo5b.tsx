@@ -1,6 +1,6 @@
 /** Demo only: batch 5b (cart and checkout). Nothing is charged; addresses and orders are made up. */
 import { useMemo, useState } from "react";
-import { BottomSheet, useToast } from "@lib/react";
+import { BottomSheet, useToast } from "@aadi-ui/react";
 import {
   AddressForm,
   AddressList,
@@ -29,7 +29,7 @@ import {
   type Market,
   type Money,
   type SummaryLine,
-} from "@lib/commerce";
+} from "@aadi-ui/commerce";
 import { Phone } from "./SocialDemo";
 import { Checks, Section } from "./pv-ui";
 import { productsFor } from "./shop-model";

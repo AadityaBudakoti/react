@@ -7,9 +7,9 @@ import {
   gradientVertexWorld,
   type GradientColors,
   type GradientPaletteName,
-} from "@lib/core";
-import { toColors } from "@lib/three";
-import { useReducedMotion } from "@lib/react";
+} from "@aadi-ui/core";
+import { toColors } from "@aadi-ui/three";
+import { useReducedMotion } from "@aadi-ui/react";
 import { useDisposable } from "./useDisposable";
 
 export type GradientPlaneProps = Omit<ThreeElements["mesh"], "args" | "children"> & {

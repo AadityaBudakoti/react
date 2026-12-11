@@ -5,7 +5,7 @@
  * sheet, privacy labels, in-app purchases, information, More by this developer and You might also like.
  */
 import { useId, useState, type ReactNode } from "react";
-import { cx, SegmentedControl } from "@lib/react";
+import { cx, SegmentedControl } from "@aadi-ui/react";
 import { MediaIcon, type MediaIconName } from "../icons";
 import { longDate } from "../browse/shared";
 import { GetButton, type GetAction, type GetState } from "./GetButton";

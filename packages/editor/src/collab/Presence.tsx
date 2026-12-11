@@ -1,6 +1,6 @@
 import { useId } from "react";
-import { DropdownMenu, Popover, Switch, cx } from "@lib/react";
-import type { MenuEntry } from "@lib/react";
+import { DropdownMenu, Popover, Switch, cx } from "@aadi-ui/react";
+import type { MenuEntry } from "@aadi-ui/react";
 import { Avatar, AvatarStack } from "../title-bar/TitleBar";
 import type { Person } from "../title-bar/TitleBar";
 import "./collab.css";

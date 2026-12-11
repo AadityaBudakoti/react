@@ -1,7 +1,7 @@
 /** Demo only: batches 6b and 6c (dating). People are made up and drawn as illustrations. */
 import { useMemo, useRef, useState } from "react";
-import { SegmentedControl, useToast } from "@lib/react";
-import { ActionSheet } from "@lib/social";
+import { SegmentedControl, useToast } from "@aadi-ui/react";
+import { ActionSheet } from "@aadi-ui/social";
 import {
   ActionRow,
   BoostTimer,
@@ -42,8 +42,8 @@ import {
   type NearbyPerson,
   type SwipeDeckHandle,
   type VerifyStatus,
-} from "@lib/dating";
-import { ActionDiscs3D, MatchBurst3D } from "@lib/react-three";
+} from "@aadi-ui/dating";
+import { ActionDiscs3D, MatchBurst3D } from "@aadi-ui/react-three";
 import { Phone } from "./SocialDemo";
 import { Checks, Section } from "./pv-ui";
 import { ME, makeCrossings, makeLikes, makeMatches, makeNearby, makeProfiles } from "./dating-model";

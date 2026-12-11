@@ -1,6 +1,6 @@
 /** Small title pieces: maturity and quality badges, My List, Remind me and the 3-state rating. */
 import { useId, type ButtonHTMLAttributes, type ReactNode } from "react";
-import { cx, useControllableState, useReducedMotion } from "@lib/react";
+import { cx, useControllableState, useReducedMotion } from "@aadi-ui/react";
 import { MediaIcon } from "../icons";
 import { Announcer, badgeSpoken, longDate, shortDate, useAnnouncer, type QualityBadge } from "./shared";
 

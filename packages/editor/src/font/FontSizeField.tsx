@@ -1,4 +1,4 @@
-import { DropdownMenu, NumberField, cx } from "@lib/react";
+import { DropdownMenu, NumberField, cx } from "@aadi-ui/react";
 import { Icons } from "../icons";
 
 export interface FontSizeFieldProps {

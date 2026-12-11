@@ -1,5 +1,5 @@
 import { useId, useMemo, useState } from "react";
-import { AnchoredPopover, Button, Switch, cx } from "@lib/react";
+import { AnchoredPopover, Button, Switch, cx } from "@aadi-ui/react";
 import type { Rect } from "../floating/FloatingToolbar";
 import "./extras.css";
 

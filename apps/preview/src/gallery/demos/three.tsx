@@ -1,16 +1,16 @@
-/** Gallery demos: @lib/react-three. Each falls back to 2D without WebGL. */
+/** Gallery demos: @aadi-ui/react-three. Each falls back to 2D without WebGL. */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
-import { Button, WebGLGate } from "@lib/react";
-import { ActionDiscs3D, CoverFlow3D, GameShelf3D, RecordDisc3D, BarChart3D, CartDrop3D, MatchBurst3D, GlassCard3D, GlassTabBar3D, GradientHero, GradientPlane, ModelViewer, Panel3D, ParticleText, ProductSpin3D, ProfileCard3D, ReactionBurst3D } from "@lib/react-three";
-import { QuoteCard, money } from "@lib/commerce";
-import { Icon } from "@lib/social";
-import { ActionRow } from "@lib/dating";
+import { Button, WebGLGate } from "@aadi-ui/react";
+import { ActionDiscs3D, CoverFlow3D, GameShelf3D, RecordDisc3D, BarChart3D, CartDrop3D, MatchBurst3D, GlassCard3D, GlassTabBar3D, GradientHero, GradientPlane, ModelViewer, Panel3D, ParticleText, ProductSpin3D, ProfileCard3D, ReactionBurst3D } from "@aadi-ui/react-three";
+import { QuoteCard, money } from "@aadi-ui/commerce";
+import { Icon } from "@aadi-ui/social";
+import { ActionRow } from "@aadi-ui/dating";
 import { ME } from "../../dating-model";
 import { portrait } from "../../dating-art";
-import { gradientPalettes, paletteToCssFallback } from "@lib/core";
-import { GameDetail, PlayButton, usePlayer, useMediaState, type Track } from "@lib/media";
-import { Dialog } from "@lib/react";
+import { gradientPalettes, paletteToCssFallback } from "@aadi-ui/core";
+import { GameDetail, PlayButton, usePlayer, useMediaState, type Track } from "@aadi-ui/media";
+import { Dialog } from "@aadi-ui/react";
 import { useDemoLibrary } from "../../media-model";
 import { ACTIVITY, COVERS, FRIENDS, LAUNCH, NOW, achievementsFor, library } from "../../store-model";
 import { makeDemoModelUrl } from "../../model";

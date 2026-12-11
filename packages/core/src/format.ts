@@ -1,6 +1,6 @@
 /**
- * Number and text helpers shared by every package (moved here from @lib/social in 2.3;
- * @lib/social re-exports them unchanged).
+ * Number and text helpers shared by every package (moved here from @aadi-ui/social in 2.3;
+ * @aadi-ui/social re-exports them unchanged).
  */
 
 /** "1.2K", "12M", "८.४ हज़ार" — short counts for display, in the user's locale. */

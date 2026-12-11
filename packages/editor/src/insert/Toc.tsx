@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "motion/react";
-import { Button, cx, useReducedMotion } from "@lib/react";
+import { Button, cx, useReducedMotion } from "@aadi-ui/react";
 import "./insert.css";
 
 export interface TocEntry {

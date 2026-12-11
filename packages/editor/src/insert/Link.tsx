@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { AnchoredPopover, Button, Tooltip, cx } from "@lib/react";
+import { AnchoredPopover, Button, Tooltip, cx } from "@aadi-ui/react";
 import type { Rect } from "../floating/FloatingToolbar";
 import "./insert.css";
 

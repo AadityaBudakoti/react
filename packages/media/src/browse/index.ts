@@ -1,4 +1,4 @@
-// @lib/media browse (batch 7b): streaming browse UI, TV/Netflix style.
+// @aadi-ui/media browse (batch 7b): streaming browse UI, TV/Netflix style.
 import "./browse.css";
 export { generatedArt, generatedArtSvg, titleArt, ART_PALETTES } from "./art";
 export type { ArtShape, ArtPalette, GeneratedArtOptions, TitleArtOptions } from "./art";

@@ -1,6 +1,6 @@
 /** Player overlays for streaming: the "Next episode in 5 s" card and "Are you still watching?". */
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
-import { cx, useReducedMotion } from "@lib/react";
+import { cx, useReducedMotion } from "@aadi-ui/react";
 import { MediaIcon } from "../icons";
 import { Announcer, useAnnouncer, useModalFocus } from "./shared";
 

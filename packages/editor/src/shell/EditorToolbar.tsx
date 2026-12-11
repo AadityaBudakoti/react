@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { DropdownMenu, Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator, ToolbarSpacer, type MenuEntry } from "@lib/react";
+import { DropdownMenu, Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator, ToolbarSpacer, type MenuEntry } from "@aadi-ui/react";
 import { Icons } from "../icons";
 
 export type EditorCommand =

@@ -1,6 +1,6 @@
 /** Gallery metadata for demos/calls.tsx (kept apart so demos load only when shown). */
 import type { FileDefaults, Meta } from "../types";
-export const defaults: FileDefaults = { area: "calls", pkg: "@lib/social", batch: "4c", fw: ["react"] };
+export const defaults: FileDefaults = { area: "calls", pkg: "@aadi-ui/social", batch: "4c", fw: ["react"] };
 const S = "screen" as const;
 export const meta: Meta[] = [
   { id: "call-controls", fn: "CallControlsDemo", title: "Call controls", summary: "Mute, camera, audio route and accept/decline/end buttons for custom call screens.", cat: "buttons", components: ["social/CallControlButton", "social/CallActionButton", "social/CallControlsTray", "social/AudioRouteButton", "social/AudioRouteSheet"], stage: "dark", height: 320, tags: ["webrtc", "mute", "speaker"], notes: ["Off is frosted, on is solid white", "Unavailable controls stay focusable and say why", "Speaker toggles with phone+speaker; with Bluetooth it opens a route sheet"] },

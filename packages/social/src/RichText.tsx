@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { useIsoLayoutEffect } from "@lib/react";
-import { cx } from "@lib/react";
+import { useIsoLayoutEffect } from "@aadi-ui/react";
+import { cx } from "@aadi-ui/react";
 
 export interface RichTextHandlers {
   /** Called with a #tag from the caption. */

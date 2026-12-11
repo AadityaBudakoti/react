@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { BottomSheet, Button, SegmentedControl, cx, useReducedMotion } from "@lib/react";
-import { ActionSheet, VerifiedBadge, haptic } from "@lib/social";
+import { BottomSheet, Button, SegmentedControl, cx, useReducedMotion } from "@aadi-ui/react";
+import { ActionSheet, VerifiedBadge, haptic } from "@aadi-ui/social";
 import { DatingIcon } from "./icons";
 import { profileAges, profileName, profileSpoken, type DatingProfile } from "./types";
 import { clock, timeAgo, timeAgoSpoken, timeLeft, timeLeftSpoken, useBoundsHost, useModalFocus, useNow } from "./utils";

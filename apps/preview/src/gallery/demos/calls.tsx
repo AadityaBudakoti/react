@@ -1,7 +1,7 @@
-/** Gallery demos: calls from @lib/social (batch 4c). People and calls are simulated. */
+/** Gallery demos: calls from @aadi-ui/social (batch 4c). People and calls are simulated. */
 import { useEffect, useMemo, useState } from "react";
 import { useMotionValue } from "motion/react";
-import { useToast } from "@lib/react";
+import { useToast } from "@aadi-ui/react";
 import {
   AudioRouteButton,
   Avatar,
@@ -24,7 +24,7 @@ import {
   type CallState,
   type ConnectionLevel,
   type SocialPerson,
-} from "@lib/social";
+} from "@aadi-ui/social";
 import { CamScene } from "../../CallsDemo";
 import { me, people } from "../../social-model";
 

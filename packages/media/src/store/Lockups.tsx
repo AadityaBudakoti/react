@@ -5,7 +5,7 @@
  */
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { cx, useReducedMotion } from "@lib/react";
+import { cx, useReducedMotion } from "@aadi-ui/react";
 import { MediaIcon } from "../icons";
 import { Announcer, focusItem, useAnnouncer, useModalFocus, useMounted, useRove } from "../browse/shared";
 import { AppIcon, appSpoken, InBounds, type StoreApp, type StoreScreenshot } from "./shared";

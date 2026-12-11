@@ -10,9 +10,9 @@
     "gallery:dev": "vite -c vite.gallery.config.ts"
   },
   "dependencies": {
-    "@lib/core": "workspace:*",
-    "@lib/react": "workspace:*",
-    "@lib/react-three": "workspace:*",
+    "@aadi-ui/core": "workspace:*",
+    "@aadi-ui/react": "workspace:*",
+    "@aadi-ui/react-three": "workspace:*",
     "katex": "^0.16.47"
   }
 }

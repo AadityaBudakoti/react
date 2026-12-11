@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Button, Dialog, Switch, cx, useReducedMotion } from "@lib/react";
+import { Button, Dialog, Switch, cx, useReducedMotion } from "@aadi-ui/react";
 import { fullTime } from "../review/time";
 import "./files.css";
 

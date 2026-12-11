@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { AnimatePresence, motion, useMotionValue, useTransform, animate } from "motion/react";
-import { cx, useReducedMotion } from "@lib/react";
+import { cx, useReducedMotion } from "@aadi-ui/react";
 import { Icon } from "./icons";
 import { Avatar, VerifiedBadge } from "./Avatar";
 import type { RingState, SocialPerson } from "./Avatar";

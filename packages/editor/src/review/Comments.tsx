@@ -1,8 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
-import { Button, DropdownMenu, cx, useReducedMotion, useIsoLayoutEffect } from "@lib/react";
-import type { MenuEntry } from "@lib/react";
+import { Button, DropdownMenu, cx, useReducedMotion, useIsoLayoutEffect } from "@aadi-ui/react";
+import type { MenuEntry } from "@aadi-ui/react";
 import { Avatar } from "../title-bar/TitleBar";
 import type { Person } from "../title-bar/TitleBar";
 import { fullTime, relativeTime } from "./time";

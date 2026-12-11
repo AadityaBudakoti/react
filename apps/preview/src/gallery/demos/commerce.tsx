@@ -1,6 +1,6 @@
-/** Gallery demos: @lib/commerce (batches 5a–5c). Products, prices and stores are made up. */
+/** Gallery demos: @aadi-ui/commerce (batches 5a–5c). Products, prices and stores are made up. */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Button, useReducedMotion, useToast } from "@lib/react";
+import { Button, useReducedMotion, useToast } from "@aadi-ui/react";
 import {
   AddButton,
   AddressForm,
@@ -68,7 +68,7 @@ import {
   type Product,
   type Review,
   type WishList,
-} from "@lib/commerce";
+} from "@aadi-ui/commerce";
 import { productsFor } from "../../shop-model";
 import { catArt } from "../../shop-art";
 import type { DemoProps } from "../types";

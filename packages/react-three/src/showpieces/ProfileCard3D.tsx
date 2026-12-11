@@ -1,8 +1,8 @@
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type MutableRefObject } from "react";
 import { Canvas, invalidate as invalidateAll, useFrame, useThree } from "@react-three/fiber";
 import { AdditiveBlending, CanvasTexture, Color, MeshBasicMaterial, SRGBColorSpace, ShaderMaterial, type Group } from "three";
-import { MEDIA, cappedDpr, formatCount, gradientPalettes, initialsOf, springs, stepSpring, type GradientPaletteName, type SpringState } from "@lib/core";
-import { cx, useControllableState, useMedia, useReducedMotion, useWebGL } from "@lib/react";
+import { MEDIA, cappedDpr, formatCount, gradientPalettes, initialsOf, springs, stepSpring, type GradientPaletteName, type SpringState } from "@aadi-ui/core";
+import { cx, useControllableState, useMedia, useReducedMotion, useWebGL } from "@aadi-ui/react";
 import { useLatest, useVisible } from "../utils";
 import { PixelPerspective, StudioEnvironment, fitLine, isLowPower, roundedRectGeometry, roundedSlabGeometry, wrapText } from "./shared";
 import "./showpieces.css";
@@ -46,7 +46,7 @@ export interface ProfileCard3DProps {
 }
 
 const RATIO = 1.4;
-// Same truncating compact count as @lib/social's ProfileHeader (999,950 → "999K", never an early "1M").
+// Same truncating compact count as @aadi-ui/social's ProfileHeader (999,950 → "999K", never an early "1M").
 const compact = formatCount;
 const full = (n: number, locale?: string) => new Intl.NumberFormat(locale).format(n);
 const initials = initialsOf;

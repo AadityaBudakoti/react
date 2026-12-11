@@ -15,7 +15,7 @@ mkdirSync(out, { recursive: true });
 const entry = `
 import { createElement as h } from "react";
 import { renderToString } from "react-dom/server";
-import * as L from "@lib/react";
+import * as L from "@aadi-ui/react";
 const noop = () => {};
 const items = [{ id: "a", title: "A", body: "x", media: h("div") }, { id: "b", title: "B", body: "y", media: h("div") }];
 export const cases = {

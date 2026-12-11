@@ -4,7 +4,7 @@
  * and rows use `content-visibility`, so 100+ rows stay smooth.
  */
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
-import { cx, NativeSelect, SegmentedControl, useControllableState } from "@lib/react";
+import { cx, NativeSelect, SegmentedControl, useControllableState } from "@aadi-ui/react";
 import { Announcer, focusItem, useAnnouncer, useRove } from "../browse/shared";
 import { AppLockup } from "./Lockups";
 import type { StoreApp } from "./shared";

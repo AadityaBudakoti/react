@@ -1,6 +1,6 @@
 import { useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import { motion } from "motion/react";
-import type { Tone } from "@lib/core";
+import type { Tone } from "@aadi-ui/core";
 import { useReducedMotion } from "../provider";
 import { cx } from "../utils";
 import { monotonePath, useWidth } from "../charts/scale";

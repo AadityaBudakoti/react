@@ -1,5 +1,5 @@
 import { useMemo, type ReactNode } from "react";
-import { DropdownMenu, Popover, SegmentedControl, cx } from "@lib/react";
+import { DropdownMenu, Popover, SegmentedControl, cx } from "@aadi-ui/react";
 import "./status-bar.css";
 
 export interface DocumentStats {

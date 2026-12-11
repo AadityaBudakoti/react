@@ -6,7 +6,7 @@
  * disposes everything on unmount. Nothing here imports three.js: the scenes are a separate chunk.
  */
 import { Suspense, lazy, useCallback, useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent as RPointerEvent } from "react";
-import { cx, useControllableState, useIsoLayoutEffect, useReducedMotion, useWebGL } from "@lib/react";
+import { cx, useControllableState, useIsoLayoutEffect, useReducedMotion, useWebGL } from "@aadi-ui/react";
 import { useVisible } from "../utils";
 import { cameraDistance, coverPose, coverSize, springStep } from "./media3d-layout";
 import "./media3d.css";
@@ -313,7 +313,7 @@ export interface RecordBus {
 
 /** Props for `RecordDisc3D`. */
 export interface RecordDisc3DProps {
-  /** Spinning (e.g. `useMediaState(controller, s => !s.paused)` from @lib/media). */
+  /** Spinning (e.g. `useMediaState(controller, s => !s.paused)` from @aadi-ui/media). */
   playing: boolean;
   /** Label art URL (square). */
   art: string;

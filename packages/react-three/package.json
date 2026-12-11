@@ -1,14 +1,14 @@
 {
-  "name": "@lib/react-three",
+  "name": "@aadi-ui/react-three",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "main": "src/index.ts",
   "types": "src/index.ts",
   "dependencies": {
-    "@lib/core": "workspace:*",
-    "@lib/react": "workspace:*",
-    "@lib/three": "workspace:*"
+    "@aadi-ui/core": "workspace:*",
+    "@aadi-ui/react": "workspace:*",
+    "@aadi-ui/three": "workspace:*"
   },
   "scripts": {
     "build": "tsup --config ../../tsup.config.ts --env.CLIENT 1",

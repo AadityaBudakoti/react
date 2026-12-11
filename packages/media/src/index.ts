@@ -1,6 +1,6 @@
-// @lib/media — music and video playback UI (batch 7a) and streaming browse UI (batch 7b). Components drive an <audio>/<video>
+// @aadi-ui/media — music and video playback UI (batch 7a) and streaming browse UI (batch 7b). Components drive an <audio>/<video>
 // element the app supplies; they never own playback.
-import "@lib/core/styles.css";
+import "@aadi-ui/core/styles.css";
 import "./media.css";
 import "./player.css";
 import "./video.css";

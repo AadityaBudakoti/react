@@ -3,7 +3,7 @@
  * (a combobox), results with screenshots, category and price filters, and a no-results state.
  */
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
-import { cx, EmptyState, NativeSelect, SegmentedControl, useControllableState } from "@lib/react";
+import { cx, EmptyState, NativeSelect, SegmentedControl, useControllableState } from "@aadi-ui/react";
 import { MediaIcon } from "../icons";
 import { Announcer, useAnnouncer } from "../browse/shared";
 import { AppLockup } from "./Lockups";

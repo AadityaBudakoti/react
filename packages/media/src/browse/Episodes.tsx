@@ -3,7 +3,7 @@
  * synopsis, progress and a download button). The next episode to watch is highlighted.
  */
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
-import { NativeSelect, cx, useControllableState } from "@lib/react";
+import { NativeSelect, cx, useControllableState } from "@aadi-ui/react";
 import { MediaIcon } from "../icons";
 import { Announcer, placeholderColor, runtimeSpoken, runtimeText, useAnnouncer } from "./shared";
 

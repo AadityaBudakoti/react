@@ -2,8 +2,8 @@ import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "rea
 import { Canvas, invalidate as invalidateAll, useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows, RoundedBox } from "@react-three/drei";
 import { BoxGeometry, Color, DoubleSide, ExtrudeGeometry, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, SRGBColorSpace, TextureLoader, type Group, type Mesh, type Texture } from "three";
-import { cappedDpr, stepSpring, type SpringState } from "@lib/core";
-import { cx, useIsoLayoutEffect, useReducedMotion, useWebGL } from "@lib/react";
+import { cappedDpr, stepSpring, type SpringState } from "@aadi-ui/core";
+import { cx, useIsoLayoutEffect, useReducedMotion, useWebGL } from "@aadi-ui/react";
 import { useLatest, useVisible } from "../utils";
 import { PixelPerspective, StudioEnvironment, isLowPower, roundedRectShape, useReducedTransparency, useTextures } from "./shared";
 import "./showpieces.css";

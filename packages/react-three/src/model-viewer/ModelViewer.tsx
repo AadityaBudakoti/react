@@ -3,8 +3,8 @@ import { Canvas, useThree } from "@react-three/fiber";
 import { Bounds, Center, OrbitControls, useGLTF, useProgress } from "@react-three/drei";
 import { PMREMGenerator } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { MEDIA } from "@lib/core";
-import { Button, useMedia, useReducedMotion, useWebGL, cx } from "@lib/react";
+import { MEDIA } from "@aadi-ui/core";
+import { Button, useMedia, useReducedMotion, useWebGL, cx } from "@aadi-ui/react";
 import { useVisible } from "../utils";
 import "./model-viewer.css";
 

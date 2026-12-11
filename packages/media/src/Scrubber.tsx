@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
-import { cx } from "@lib/react";
+import { cx } from "@aadi-ui/react";
 import { useMediaController, useMediaState, useMediaTick, type MediaInput } from "./controller";
 import { clamp, formatRemaining, formatTime, isKnownDuration, positionText, spokenTime } from "./format";
 

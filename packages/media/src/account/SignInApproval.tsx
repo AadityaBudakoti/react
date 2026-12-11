@@ -4,7 +4,7 @@
  * “Wasn't me? Secure your account” path. UI only: it never talks to a server.
  */
 import { useEffect, useId, useRef, type CSSProperties, type ReactNode } from "react";
-import { BottomSheet, cx, useControllableState, useNow } from "@lib/react";
+import { BottomSheet, cx, useControllableState, useNow } from "@aadi-ui/react";
 import { MediaIcon, type MediaIconName } from "../icons";
 import { Announcer, useAnnouncer } from "../browse/shared";
 import { InBounds } from "../store/shared";

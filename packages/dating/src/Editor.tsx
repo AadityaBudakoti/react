@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { BottomSheet, Button, cx } from "@lib/react";
-import { ActionSheet, haptic } from "@lib/social";
+import { BottomSheet, Button, cx } from "@aadi-ui/react";
+import { ActionSheet, haptic } from "@aadi-ui/social";
 import { DatingIcon } from "./icons";
 import { InFrame } from "./InFrame";
 import type { DatingPhoto, DatingPrompt } from "./types";

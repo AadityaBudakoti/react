@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useState } from "react";
-import { Button, Checkbox, Dialog, SegmentedControl, cx } from "@lib/react";
+import { Button, Checkbox, Dialog, SegmentedControl, cx } from "@aadi-ui/react";
 import "./extras.css";
 
 export interface Bookmark {

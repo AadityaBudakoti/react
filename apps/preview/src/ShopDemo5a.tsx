@@ -1,7 +1,7 @@
 /** Demo only: batch 5a (browse and buy). Products, prices and stores are made up. */
 import { useMemo, useRef, useState } from "react";
-import { BottomSheet, useReducedMotion, useToast } from "@lib/react";
-import { Pressable } from "@lib/social";
+import { BottomSheet, useReducedMotion, useToast } from "@aadi-ui/react";
+import { Pressable } from "@aadi-ui/social";
 import {
   AddButton,
   BuyBar,
@@ -38,7 +38,7 @@ import {
   type FilterValues,
   type Product,
   type SearchSuggestion,
-} from "@lib/commerce";
+} from "@aadi-ui/commerce";
 import { Phone } from "./SocialDemo";
 import { Checks, Section } from "./pv-ui";
 import { CATALOGUE, PRICE_MAX, QUICK, UNDER, productsFor, tagsOf } from "./shop-model";

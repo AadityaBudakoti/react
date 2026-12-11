@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Dialog, Kbd, cx } from "@lib/react";
+import { Dialog, Kbd, cx } from "@aadi-ui/react";
 import "./shortcuts.css";
 
 export interface ShortcutGroup {

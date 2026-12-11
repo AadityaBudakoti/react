@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { SegmentedControl, cx } from "@lib/react";
+import { SegmentedControl, cx } from "@aadi-ui/react";
 import { diffParagraphs } from "./diff";
 import type { DiffPart, ParaDiff } from "./diff";
 import "./extras.css";

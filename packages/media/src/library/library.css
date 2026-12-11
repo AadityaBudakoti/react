@@ -1,5 +1,5 @@
 @layer lk {
-/* ===================================================================== @lib/media library (7c)
+/* ===================================================================== @aadi-ui/media library (7c)
    Dense desktop library: give `.lkm-lib` a height; its grid scrolls inside and only renders what
    is on screen. Chips are `.lkm-chip` (aria-pressed). */
 

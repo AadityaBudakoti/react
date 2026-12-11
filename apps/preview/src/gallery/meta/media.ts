@@ -1,6 +1,6 @@
 /** Gallery metadata for demos/media.tsx (kept apart so demos load only when shown). 7a: music and video; 7b: streaming browse; 7c: stores, games and account. */
 import type { FileDefaults, Meta } from "../types";
-export const defaults: FileDefaults = { area: "media", pkg: "@lib/media", batch: "7a", fw: ["react"] };
+export const defaults: FileDefaults = { area: "media", pkg: "@aadi-ui/media", batch: "7a", fw: ["react"] };
 const S = "screen" as const;
 const N = true;
 export const meta: Meta[] = [
@@ -48,7 +48,7 @@ export const meta: Meta[] = [
       "Very long titles scroll slowly while playing and truncate when paused or under Reduce Motion",
       "Autoplay refused: a “Tap to play” pill on the artwork; failed source: an inline message with Retry",
       "Lyrics and Queue shrink the artwork into a row and keep the controls in place",
-      "Reuses @lib/react’s Slider for volume (native keys, RTL) and Popover for the sleep timer",
+      "Reuses @aadi-ui/react’s Slider for volume (native keys, RTL) and Popover for the sleep timer",
     ],
     a11y: ["Esc closes; focus starts on Close and returns to the opener", "Lyrics and Queue are toggle buttons (aria-pressed)", "Scrubber and volume are sliders with spoken values"],
   },
@@ -144,7 +144,7 @@ export const meta: Meta[] = [
       "Device names can be blank until the page has microphone permission (browser privacy rule): shown as “Output 1”…",
       "Unavailable devices stay visible, dimmed, with the reason",
       "Generic output glyph: no platform icons",
-      "Host it in @lib/react’s Popover (here) or BottomSheet (Music app)",
+      "Host it in @aadi-ui/react’s Popover (here) or BottomSheet (Music app)",
     ],
     a11y: ["A radio group with real radio inputs; the chosen device is announced", "Volume sliders are named per device"],
   },
@@ -186,7 +186,7 @@ export const meta: Meta[] = [
       "PiP and full screen buttons only appear where supported (WebKit full screen on iPhone uses the video itself)",
       "Loading spinner, an error card with Retry (try “Broken source”), and “Tap to play” when autoplay is refused",
       "In menus: ↑/↓, Home/End, Enter, Esc; menus stay inside the player so they work in full screen",
-      "For vertical feed video (reels, stories) use @lib/social’s VerticalVideo and StoryViewer",
+      "For vertical feed video (reels, stories) use @aadi-ui/social’s VerticalVideo and StoryViewer",
     ],
     a11y: ["Space/K, J/L, ←/→, ↑/↓, F, M, C while the player is focused (described to screen readers)", "Speed, captions, mute and skips are announced once; the time is not"],
   },
@@ -315,7 +315,7 @@ export const meta: Meta[] = [
       "Lazy images with fixed aspect ratios and a placeholder colour: nothing shifts when art arrives; missing or broken art sets the title in type",
       "Skeleton cards are the same size as real ones; empty rows say so",
       "Rows with 60 cards stay smooth: items use content-visibility, scrolling never re-renders React (arrow state is written as attributes)",
-      "Not a marquee: for auto-scrolling strips use @lib/react’s Marquee; for vertical video use @lib/social’s reels",
+      "Not a marquee: for auto-scrolling strips use @aadi-ui/react’s Marquee; for vertical video use @aadi-ui/social’s reels",
     ],
     a11y: ["Cards read “Night Ferry, 2026, rated 16+, 2 seasons, Thriller, Drama, New season”", "The preview card is a visual extra (aria-hidden, its buttons out of the Tab order): the same actions are in the title page"],
   },
@@ -348,7 +348,7 @@ export const meta: Meta[] = [
     tags: ["resume", "progress", "watch history", "up next"],
     notes: [
       "0% reads “Not started”, 100% “Finished” (accent bar); under a minute “Under 1 min left”",
-      "⋯ uses @lib/react’s DropdownMenu; Shift+F10 or the Menu key on a card opens it",
+      "⋯ uses @aadi-ui/react’s DropdownMenu; Shift+F10 or the Menu key on a card opens it",
       "Removing a card moves focus to its neighbour and is announced once",
       "Missing art and very long titles are on show",
     ],
@@ -371,7 +371,7 @@ export const meta: Meta[] = [
       "Modal: focus goes to Close, Tab stays inside, Esc / Close / backdrop close it and focus returns to the card; page scroll is locked behind it",
       "The artwork morphs from the card (motion layoutId); Reduce Motion makes it instant",
       "Synopsis clamps to three lines with “more” only when it overflows; long cast lists show “+3 more”",
-      "Tabs reuse @lib/react’s Tabs; More like this swaps the title in place and scrolls back to the top",
+      "Tabs reuse @aadi-ui/react’s Tabs; More like this swaps the title in place and scrolls back to the top",
       "Resume shows a thin progress bar and “S2 · E4 · 18 min left”; Paper Satellites shows Rent / Buy instead of Play",
       "No backdrop: generated type on the accent colour; no synopsis: “No synopsis yet.”",
       "Contained mode fills the nearest positioned ancestor (used in the Streaming app)",
@@ -391,7 +391,7 @@ export const meta: Meta[] = [
     tags: ["episodes", "seasons", "series", "download"],
     notes: [
       "Next episode: the last one you started if unfinished (“Resume”), otherwise the one after it (“Up next”); its season opens first",
-      "Season picker is the system select (@lib/react’s NativeSelect), so phones get their own picker",
+      "Season picker is the system select (@aadi-ui/react’s NativeSelect), so phones get their own picker",
       "Long synopses collapse to two lines with “more”; empty seasons and not-yet-released episodes (“Coming 20 Dec”) are handled",
       "Download button: Download → ring with progress → Downloaded; Pause/Resume; failed shows Retry",
     ],
@@ -439,10 +439,10 @@ export const meta: Meta[] = [
     tags: ["purchase", "rental", "price", "4k", "checkout", "tvod"],
     notes: [
       "Prices use Intl: ₹149 (en-IN), 3,99 € (de-DE), $3.99 (en-US); whole amounts drop the decimals",
-      "Quality uses @lib/react’s SegmentedControl; a missing price shows “Not available in 4K” (try $ US)",
-      "Confirm opens @lib/react’s BottomSheet with the title, what you get, price and total, tax note per market and the rental terms",
+      "Quality uses @aadi-ui/react’s SegmentedControl; a missing price shows “Not available in 4K” (try $ US)",
+      "Confirm opens @aadi-ui/react’s BottomSheet with the title, what you get, price and total, tax note per market and the rental terms",
       "Confirm can be async (“Confirming…”); a rejected promise shows the error and says you weren’t charged",
-      "Afterwards it shows “Rented in 4K”; there is never a card form here (use @lib/commerce’s checkout for that)",
+      "Afterwards it shows “Rented in 4K”; there is never a card form here (use @aadi-ui/commerce’s checkout for that)",
     ],
     a11y: ["Rent describes itself with the rental terms", "The sheet is a modal dialog; focus starts on Confirm"],
   },
@@ -459,7 +459,7 @@ export const meta: Meta[] = [
     isNew: N,
     tags: ["profiles", "accounts", "who's watching", "pin", "kids", "avatar"],
     notes: [
-      "Locked profiles ask for a PIN with @lib/react’s OTPInput (masked, 4 boxes); wrong: shake (still under Reduce Motion), clear and “Wrong PIN. Try again.”; right: selected",
+      "Locked profiles ask for a PIN with @aadi-ui/react’s OTPInput (masked, 4 boxes); wrong: shake (still under Reduce Motion), clear and “Wrong PIN. Try again.”; right: selected",
       "verifyPin can be async",
       "Manage profiles turns tiles into Edit buttons and adds Delete (confirm dialog, Keep is focused)",
       "Add profile hides at `max` (5); with no profiles only Add shows, with a note",
@@ -484,9 +484,9 @@ export const meta: Meta[] = [
       "Sticky; over hero art (`overlay`) it is light text on a soft gradient, then glass after 12 px of scroll",
       "The pill slides with the glide spring (motion layoutId); instant under Reduce Motion",
       "Reduce Transparency: a solid bar",
-      "Genres is @lib/react’s DropdownMenu with radio items (“All genres” resets)",
+      "Genres is @aadi-ui/react’s DropdownMenu with radio items (“All genres” resets)",
       "Pills scroll sideways on narrow screens; 44 px tall on touch",
-      "For a bottom phone tab bar see @lib/social’s TabBar or the Streaming app",
+      "For a bottom phone tab bar see @aadi-ui/social’s TabBar or the Streaming app",
     ],
     a11y: ["A nav landmark; the current category is aria-current=page"],
   },
@@ -521,7 +521,7 @@ export const meta: Meta[] = [
       "Errors (“Not enough storage”) with Retry and Remove; Retry is disabled offline",
       "Offline: a banner, downloads wait for a connection, finished ones still play",
       "Storage bar: downloads, other and free (warns under 1 GB free)",
-      "Reuses @lib/react’s ProgressBar, Switch, EmptyState and formatBytes",
+      "Reuses @aadi-ui/react’s ProgressBar, Switch, EmptyState and formatBytes",
     ],
     a11y: ["Progress bars are named per title and never announced; finishing and failing are announced once", "Actions are announced (“Paused Night Ferry”)"],
   },
@@ -540,7 +540,7 @@ export const meta: Meta[] = [
     notes: [
       "Matches titles (start of title first), then people, then genres and moods; accents ignored",
       "Enter saves a recent search; each can be removed, or Clear all",
-      "No results: @lib/react’s EmptyState with the query",
+      "No results: @aadi-ui/react’s EmptyState with the query",
       "Pass `results` to use server-side search; `loading` shows skeletons",
     ],
     a11y: ["The result count is announced once typing settles, not per key", "Each result grid is one Tab stop with arrow keys"],
@@ -556,7 +556,7 @@ export const meta: Meta[] = [
     batch: "7b",
     isNew: N,
     tags: ["age rating", "badges", "thumbs", "rating", "audio description", "subtitles"],
-    notes: ["Plain text badges: no trademarked marks", "Rating: pressing the current one clears it", "For star ratings see @lib/commerce’s RatingStars"],
+    notes: ["Plain text badges: no trademarked marks", "Rating: pressing the current one clears it", "For star ratings see @aadi-ui/commerce’s RatingStars"],
     a11y: ["“Rated 16+ for language, violence”; “AD” reads “audio description”, “CC” “closed captions”"],
   },
   {

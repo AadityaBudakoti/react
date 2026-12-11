@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Button, Popover, cx } from "@lib/react";
+import { Button, Popover, cx } from "@aadi-ui/react";
 import "./insert.css";
 
 export interface FootnoteMarkerProps {

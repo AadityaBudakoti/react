@@ -1,12 +1,12 @@
 {
-  "name": "@lib/react",
+  "name": "@aadi-ui/react",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "main": "src/index.ts",
   "types": "src/index.ts",
   "dependencies": {
-    "@lib/core": "workspace:*"
+    "@aadi-ui/core": "workspace:*"
   },
   "scripts": {
     "build": "tsup --config ../../tsup.config.ts --env.CLIENT 1",

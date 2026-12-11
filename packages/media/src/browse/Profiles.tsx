@@ -4,7 +4,7 @@
  */
 import { useEffect, useId, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { OTPInput, cx, useControllableState, useReducedMotion } from "@lib/react";
+import { OTPInput, cx, useControllableState, useReducedMotion } from "@aadi-ui/react";
 import { MediaIcon } from "../icons";
 import { Announcer, hashString, useAnnouncer, useModalFocus } from "./shared";
 

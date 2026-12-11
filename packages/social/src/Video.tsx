@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { AnimatePresence, motion, useMotionValue, useMotionValueEvent } from "motion/react";
-import { cx, useReducedMotion } from "@lib/react";
+import { cx, useReducedMotion } from "@aadi-ui/react";
 import { Icon } from "./icons";
 import { Avatar, LiveBadge, VerifiedBadge } from "./Avatar";
 import type { SocialPerson } from "./Avatar";
@@ -14,7 +14,7 @@ import { useOptimisticToggle } from "./Optimistic";
 import { formatCount, formatDuration, fullCount } from "./format";
 import { haptic } from "./haptics";
 import "./video.css";
-import { prefersReducedMotion } from "@lib/core";
+import { prefersReducedMotion } from "@aadi-ui/core";
 
 /* ------------------------------------------------------------------ */
 /* Snap feed                                                            */

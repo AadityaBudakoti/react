@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { useReducedMotion } from "@lib/react";
+import { useReducedMotion } from "@aadi-ui/react";
 import { formatCount } from "./format";
 
 export interface RollingCountProps {

@@ -3,7 +3,7 @@
  * description and optional art, then apps as a grid of lockups or a numbered list, and “See All”.
  */
 import { useId, useState, type CSSProperties, type ReactNode } from "react";
-import { cx } from "@lib/react";
+import { cx } from "@aadi-ui/react";
 import { placeholderColor, useRove } from "../browse/shared";
 import { AppLockup } from "./Lockups";
 import type { StoreApp } from "./shared";

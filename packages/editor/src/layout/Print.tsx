@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { Button, Dialog, NumberField, SegmentedControl, Switch, Tooltip } from "@lib/react";
+import { Button, Dialog, NumberField, SegmentedControl, Switch, Tooltip } from "@aadi-ui/react";
 import "./layout.css";
 
 export type RangeResult = { ok: true; pages: number[] } | { ok: false; error: string };

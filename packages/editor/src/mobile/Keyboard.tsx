@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import { cx } from "@lib/react";
+import { cx } from "@aadi-ui/react";
 import "./mobile.css";
 
 /**

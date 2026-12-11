@@ -4,8 +4,8 @@
  */
 import { useEffect, useId, useState, type ReactNode, type RefObject } from "react";
 import { motion } from "motion/react";
-import { springs } from "@lib/core";
-import { DropdownMenu, cx, useControllableState, useReducedMotion } from "@lib/react";
+import { springs } from "@aadi-ui/core";
+import { DropdownMenu, cx, useControllableState, useReducedMotion } from "@aadi-ui/react";
 import { MediaIcon } from "../icons";
 
 /** One category. */

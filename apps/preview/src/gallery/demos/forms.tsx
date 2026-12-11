@@ -33,7 +33,7 @@ import {
   type FormError,
   type ListOption,
   type UploadItem,
-} from "@lib/react";
+} from "@aadi-ui/react";
 import type { DemoProps } from "../types";
 export type { DemoProps };
 

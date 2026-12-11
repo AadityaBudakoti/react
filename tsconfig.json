@@ -19,31 +19,31 @@
     ],
     "baseUrl": ".",
     "paths": {
-      "@lib/core": [
+      "@aadi-ui/core": [
         "packages/core/src/index.ts"
       ],
-      "@lib/three": [
+      "@aadi-ui/three": [
         "packages/three/src/index.ts"
       ],
-      "@lib/react": [
+      "@aadi-ui/react": [
         "packages/react/src/index.ts"
       ],
-      "@lib/react-three": [
+      "@aadi-ui/react-three": [
         "packages/react-three/src/index.ts"
       ],
-      "@lib/editor": [
+      "@aadi-ui/editor": [
         "packages/editor/src/index.ts"
       ],
-      "@lib/social": [
+      "@aadi-ui/social": [
         "packages/social/src/index.ts"
       ],
-      "@lib/commerce": [
+      "@aadi-ui/commerce": [
         "packages/commerce/src/index.ts"
       ],
-      "@lib/dating": [
+      "@aadi-ui/dating": [
         "packages/dating/src/index.ts"
       ],
-      "@lib/media": [
+      "@aadi-ui/media": [
         "packages/media/src/index.ts"
       ]
     },

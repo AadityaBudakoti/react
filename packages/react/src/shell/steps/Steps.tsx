@@ -46,7 +46,7 @@ const SPOKEN: Record<StepStatus, string> = { complete: "Completed", current: "Cu
 
 /**
  * Generic steps indicator (horizontal or vertical). Completed steps can be clicked to go back.
- * For the commerce checkout there's `CheckoutSteps` in `@lib/commerce`; this is the general one.
+ * For the commerce checkout there's `CheckoutSteps` in `@aadi-ui/commerce`; this is the general one.
  */
 export function Steps({ steps, value, defaultValue, onValueChange, orientation = "horizontal", allowSkip = false, size = "md", label = "Progress", className, ...rest }: StepsProps) {
   const [current, setCurrent] = useControllableState(value, defaultValue ?? steps[0]?.id ?? "", onValueChange, "Steps");

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Tooltip, useReducedMotion, cx } from "@lib/react";
-import { initialsOf } from "@lib/core";
+import { Tooltip, useReducedMotion, cx } from "@aadi-ui/react";
+import { initialsOf } from "@aadi-ui/core";
 import { Icons } from "../icons";
 import "./title-bar.css";
 

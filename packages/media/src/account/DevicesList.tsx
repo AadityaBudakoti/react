@@ -4,7 +4,7 @@
  * confirmation) and sign out of all other devices.
  */
 import { useId, useRef, useState } from "react";
-import { cx, Dialog, useNow } from "@lib/react";
+import { cx, Dialog, useNow } from "@aadi-ui/react";
 import { MediaIcon } from "../icons";
 import { Announcer, useAnnouncer } from "../browse/shared";
 import { deviceIcon, type DeviceKind } from "./SignInApproval";

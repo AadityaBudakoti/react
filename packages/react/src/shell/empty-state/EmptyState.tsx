@@ -1,5 +1,5 @@
 import { createElement, type HTMLAttributes, type ReactNode } from "react";
-import type { Tone } from "@lib/core";
+import type { Tone } from "@aadi-ui/core";
 import { cx } from "../../utils";
 import { Icon, type Size } from "../internal";
 import "./empty-state.css";

@@ -1,6 +1,6 @@
 /** Artwork image with a fallback, and the artwork's dominant colour for tinted backgrounds. */
 import { useEffect, useState, type CSSProperties } from "react";
-import { cx } from "@lib/react";
+import { cx } from "@aadi-ui/react";
 import { MediaIcon } from "./icons";
 
 type RGB = [number, number, number];

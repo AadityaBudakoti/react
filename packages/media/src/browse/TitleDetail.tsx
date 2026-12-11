@@ -7,8 +7,8 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
-import { springs } from "@lib/core";
-import { Tab, TabList, TabPanel, Tabs, cx, useReducedMotion } from "@lib/react";
+import { springs } from "@aadi-ui/core";
+import { Tab, TabList, TabPanel, Tabs, cx, useReducedMotion } from "@aadi-ui/react";
 import { MediaIcon } from "../icons";
 import { CardArt, plainArt } from "./Rows";
 import { MaturityBadge, MyListButton, QualityBadges, RatingButtons, type TitleRating } from "./TitleBits";

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Tooltip, cx } from "@lib/react";
+import { Tooltip, cx } from "@aadi-ui/react";
 import { Icons } from "../icons";
 import "./text-style.css";
 

@@ -1,6 +1,6 @@
 /** Gallery metadata for demos/commerce.tsx (kept apart so demos load only when shown). */
 import type { FileDefaults, Meta } from "../types";
-export const defaults: FileDefaults = { area: "commerce", pkg: "@lib/commerce", batch: "5a", fw: ["react"] };
+export const defaults: FileDefaults = { area: "commerce", pkg: "@aadi-ui/commerce", batch: "5a", fw: ["react"] };
 const S = "screen" as const;
 export const meta: Meta[] = [
   { id: "price", fn: "PriceDemo", title: "Price", summary: "Prices in ₹, € and $ with each market’s grouping, MRP/Was wording, discounts and tax notes.", cat: "data", components: ["commerce/Price", "commerce/ShopProvider"], featured: true, tags: ["currency", "money", "mrp", "inr"], notes: ["Money is integer minor units; totals never drift", "Discount rounds down, never overstates"], a11y: ["Reads as one sentence: “Price ₹3,499. MRP ₹5,999. 41% off”"] },
