@@ -150,13 +150,25 @@ async def run(engine):
         ok("hero: Previous slide goes back", "Slide 1 of 4" in await idx.inner_text())
         # leave: no hover, no focus → rotating, live region off
         await pg.mouse.move(5, 890); await ev("document.activeElement && document.activeElement.blur()"); await pg.wait_for_timeout(300)
-        running = await ev("getComputedStyle(document.querySelector('.lkm-hero__fill:not([data-full])')).animationPlayState")
+        running = await ev("getComputedStyle(document.querySelector('.lkm-hero__fill[style]')).animationPlayState")
         ok("hero: rotates when left alone (live region off)", running == "running" and await hero.locator(".lkm-hero__content").get_attribute("aria-live") == "off", running)
         await hero.hover(); await pg.wait_for_timeout(200)
-        ok("hero: hover pauses", await ev("getComputedStyle(document.querySelector('.lkm-hero__fill:not([data-full])')).animationPlayState") == "paused")
+        ok("hero: hover pauses", await ev("getComputedStyle(document.querySelector('.lkm-hero__fill[style]')).animationPlayState") == "paused")
         await pg.mouse.move(5, 890); await pg.wait_for_timeout(200)
-        await ev("document.querySelector('.lkm-hero__fill:not([data-full])').style.animationDuration='300ms'")
+        await ev("document.querySelector('.lkm-hero__fill[style]').style.animationDuration='300ms'")
         ok("hero: advances when its segment fills", await wait_until("document.querySelector('[data-testid=hero-index]').textContent.includes('Slide 2')", 2500))
+        if engine == "chromium":
+            res = await ev("""async()=>{
+              const longs=[]; const po=new PerformanceObserver(l=>l.getEntries().forEach(e=>longs.push(Math.round(e.duration)))); po.observe({type:'longtask',buffered:false});
+              const frames=[]; let last=performance.now(); let run=true;
+              const tick=(t)=>{frames.push(t-last); last=t; if(run) requestAnimationFrame(tick)}; requestAnimationFrame(tick);
+              const next=document.querySelector('.lkm-hero button[aria-label="Next slide"]');
+              for(let i=0;i<4;i++){ next.click(); await new Promise(r=>setTimeout(r,1000)); }
+              run=false; po.disconnect(); frames.sort((a,b)=>a-b);
+              return {longs, p95: Math.round(frames[Math.floor(frames.length*0.95)]), slide: document.querySelector('[data-testid=hero-index]').textContent};
+            }""")
+            ok("perf: hero slide changes (4 cross-fades) with no long tasks", not res["longs"] and "Slide 2" in res["slide"], res)
+            ok("perf: hero slide change 95th percentile frame under 34 ms", res["p95"] < 34, res)
         await hero.get_by_role("button", name="Pause slideshow").focus(); await pg.keyboard.press("Enter"); await pg.wait_for_timeout(200)
         ok("hero: Pause button stops rotation (name flips to Play slideshow)", await hero.get_by_role("button", name="Play slideshow").count() == 1)
         await ev("document.activeElement.blur()"); await pg.mouse.move(5, 890); await pg.wait_for_timeout(200)

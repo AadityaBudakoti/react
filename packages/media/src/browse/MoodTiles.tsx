@@ -54,13 +54,6 @@ function Art({ id, colors }: { id: string; colors?: [string, string] }) {
         </g>
       )}
       {shape === 3 && <path d="M100 0 L160 0 L160 100 L60 100Z" fill="#fff" opacity="0.14" />}
-      <rect width="160" height="100" fill="url(#lkm-mood-scrim)" />
-      <defs>
-        <linearGradient id="lkm-mood-scrim" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0.3" stopColor="#000" stopOpacity="0" />
-          <stop offset="1" stopColor="#000" stopOpacity="0.55" />
-        </linearGradient>
-      </defs>
     </svg>
   );
 }

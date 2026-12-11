@@ -594,7 +594,7 @@ export const meta: Meta[] = [
     fn: "GeneratedArtDemo",
     title: "Generated artwork",
     summary: "generatedArt and titleArt: deterministic SVG posters, backdrops, stills and title art for previews, placeholders and tests.",
-    cat: "foundations",
+    cat: "media",
     components: [],
     height: 760,
     batch: "7b",
