@@ -42,6 +42,8 @@ export interface TwoFactorSetupProps {
   demoHint?: ReactNode;
   /** File name for the downloaded codes. Default "backup-codes.txt". */
   fileName?: string;
+  /** Mark the key and codes as demo values (default true; turn off with real codes). */
+  demo?: boolean;
   /** Extra class on the root element. */
   className?: string;
 }
@@ -64,7 +66,7 @@ export function groupKey(k: string): string {
  * Setup and manage. Each step moves focus to its heading; a wrong code keeps you on the step with
  * an error (and a shake, unless Reduce Motion); the backup step needs the “saved” box ticked.
  */
-export function TwoFactorSetup({ enabled: enabledProp, defaultEnabled = false, onEnabledChange, method: methodProp = "app", onMethodChange, secret, accountLabel, phoneEnding, verifyCode, backupCodes, onRegenerateCodes, demoHint, fileName = "backup-codes.txt", className }: TwoFactorSetupProps) {
+export function TwoFactorSetup({ enabled: enabledProp, defaultEnabled = false, onEnabledChange, method: methodProp = "app", onMethodChange, secret, accountLabel, phoneEnding, verifyCode, backupCodes, onRegenerateCodes, demoHint, fileName = "backup-codes.txt", demo = true, className }: TwoFactorSetupProps) {
   const [enabled, setEnabled] = useControllableState(enabledProp, defaultEnabled, onEnabledChange, "TwoFactorSetup");
   const [step, setStep] = useState<Step>("method");
   const [method, setMethod] = useState<TwoFactorMethod>(methodProp);
@@ -101,7 +103,7 @@ export function TwoFactorSetup({ enabled: enabledProp, defaultEnabled = false, o
           <>
             <h2 id={hid} ref={head} tabIndex={-1} className="lkm-2fa__h">New backup codes</h2>
             <p className="lkm-muted">Your old codes no longer work.</p>
-            <BackupCodes codes={manageCodes} fileName={fileName} onDone={() => (setManageCodes(null), say("New backup codes saved"))} />
+            <BackupCodes codes={manageCodes} demo={demo} fileName={fileName} onDone={() => (setManageCodes(null), say("New backup codes saved"))} />
           </>
         ) : (
           <>
@@ -191,7 +193,7 @@ export function TwoFactorSetup({ enabled: enabledProp, defaultEnabled = false, o
               <div className="lkm-2fa__key">
                 <p>In your authenticator app, choose <strong>Add account</strong>, then <strong>Enter a setup key</strong>:</p>
                 {accountLabel && <p className="lkm-muted">Account: {accountLabel}</p>}
-                <p className="lkm-2fa__secret"><code aria-hidden="true">{groupKey(secret)}</code><span className="lk-sr-only">Setup key: {secret.replace(/\s+/g, "").split("").join(" ")}</span></p>
+                <p className="lkm-2fa__secret">{demo && <><span className="lkm-demo">Demo</span> </>}<code aria-hidden="true">{groupKey(secret)}</code><span className="lk-sr-only">Setup key: {secret.replace(/\s+/g, "").split("").join(" ")}</span></p>
                 <CopyButton value={secret.replace(/\s+/g, "")} label="Copy key" copiedLabel="Key copied" className="lkm-btn" data-size="sm" />
                 <p className="lkm-muted">Time-based, 6 digits.</p>
               </div>
@@ -219,7 +221,7 @@ export function TwoFactorSetup({ enabled: enabledProp, defaultEnabled = false, o
         <>
           <h2 id={hid} ref={head} tabIndex={-1} className="lkm-2fa__h">Save your backup codes</h2>
           <p className="lkm-muted">If you lose your {method === "key" ? "key" : "phone"}, each code lets you sign in once. Keep them somewhere safe and private.</p>
-          <BackupCodes codes={codes} fileName={fileName} onDone={() => { go("done"); setChanging(false); setEnabled(true); say("Two-factor authentication is on"); }} />
+          <BackupCodes codes={codes} demo={demo} fileName={fileName} onDone={() => { go("done"); setChanging(false); setEnabled(true); say("Two-factor authentication is on"); }} />
         </>
       )}
       {step === "done" && (
@@ -279,7 +281,7 @@ function KeyTouch({ onDone }: { onDone: () => void }) {
   );
 }
 
-function BackupCodes({ codes, fileName, onDone }: { codes: string[]; fileName: string; onDone: () => void }) {
+function BackupCodes({ codes, fileName, demo, onDone }: { codes: string[]; fileName: string; demo?: boolean; onDone: () => void }) {
   const [saved, setSaved] = useState(false);
   const [err, setErr] = useState(false);
   const id = useId();
@@ -297,6 +299,7 @@ function BackupCodes({ codes, fileName, onDone }: { codes: string[]; fileName: s
   };
   return (
     <div className="lkm-2fa__codes">
+      {demo && <p className="lkm-2fa__hint"><span className="lkm-demo">Demo</span> Made-up codes for this preview.</p>}
       <ol className="lkm-2fa__list" aria-label="Backup codes">
         {codes.map((c) => (
           <li key={c}><code>{c}</code></li>

@@ -62,4 +62,7 @@
 .lk-gshelf__plank { height: 14px; margin: 0 calc(var(--bw) * -0.05); border-radius: 3px; background: linear-gradient(#a48266, #7c5c43 60%, #5e4431); box-shadow: 0 12px 24px -10px rgb(0 0 0 / 0.5); }
 .lk-gshelf[data-mode="3d"] .lk-gshelf__front, .lk-gshelf[data-mode="3d"] .lk-gshelf__side, .lk-gshelf[data-mode="3d"] .lk-gshelf__top, .lk-gshelf[data-mode="3d"] .lk-gshelf__plank { opacity: 0; box-shadow: none; }
 .lk-gshelf[data-mode="3d"] .lk-gshelf__box { transform: none !important; }
+/* In 3D the focused box is pulled toward the camera: grow the (transparent) button's ring to match. */
+.lk-gshelf[data-mode="3d"] .lk-gshelf__box:focus-visible { transform: translateY(-9px) scale(1.1) !important; }
+.lk-gshelf[data-mode="3d"][data-still] .lk-gshelf__box:focus-visible { transform: translateY(-9px) scale(1.1) !important; }
 }

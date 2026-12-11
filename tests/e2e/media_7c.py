@@ -134,7 +134,7 @@ async def run(engine):
         await sheet.get_by_label("Title").fill("Lovely")
         await sheet.get_by_role("button", name="Send").click(); await pg.wait_for_timeout(700)
         ok("listing: review is added at the top", await pg.get_by_role("dialog", name="Write a Review").count() == 0 and "Lovely" in await pg.get_by_role("list", name="Reviews of Lumen Notes").locator("li").first.inner_text())
-        await pg.get_by_role("radio", name="Fieldkit (new)").click(); await pg.wait_for_timeout(400)
+        await pg.get_by_role("radio", name="New, empty").click(); await pg.wait_for_timeout(400)
         t = await pg.locator(".lkm-listing").inner_text()
         ok("listing: new app with no ratings, reviews or screenshots says so", "Not enough ratings" in t and "No screenshots yet" in t and "No reviews yet" in t and "not provided details" in t)
 
