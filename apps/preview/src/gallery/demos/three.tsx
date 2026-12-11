@@ -1,14 +1,18 @@
 /** Gallery demos: @lib/react-three. Each falls back to 2D without WebGL. */
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Button, WebGLGate } from "@lib/react";
-import { ActionDiscs3D, BarChart3D, CartDrop3D, MatchBurst3D, GlassCard3D, GlassTabBar3D, GradientHero, GradientPlane, ModelViewer, Panel3D, ParticleText, ProductSpin3D, ProfileCard3D, ReactionBurst3D } from "@lib/react-three";
+import { ActionDiscs3D, CoverFlow3D, GameShelf3D, RecordDisc3D, BarChart3D, CartDrop3D, MatchBurst3D, GlassCard3D, GlassTabBar3D, GradientHero, GradientPlane, ModelViewer, Panel3D, ParticleText, ProductSpin3D, ProfileCard3D, ReactionBurst3D } from "@lib/react-three";
 import { QuoteCard, money } from "@lib/commerce";
 import { Icon } from "@lib/social";
 import { ActionRow } from "@lib/dating";
 import { ME } from "../../dating-model";
 import { portrait } from "../../dating-art";
 import { gradientPalettes, paletteToCssFallback } from "@lib/core";
+import { GameDetail, PlayButton, usePlayer, useMediaState, type Track } from "@lib/media";
+import { Dialog } from "@lib/react";
+import { useDemoLibrary } from "../../media-model";
+import { ACTIVITY, COVERS, FRIENDS, LAUNCH, NOW, achievementsFor, library } from "../../store-model";
 import { makeDemoModelUrl } from "../../model";
 import { boxFaces } from "../../shop-art";
 import { productsFor } from "../../shop-model";
@@ -185,7 +189,7 @@ export function MatchBurst3DDemo() {
   const [n, setN] = useState(1);
   const them = portrait({ scene: "sunset", skin: "#c68c5c", hair: "long", hairColor: "#2a1a14", shirt: "#f2efe9", scale: 1.5 });
   return (
-    <div style={{ display: "grid", justifyItems: "center", gap: 14, padding: 20 }}>
+    <div style={{ display: "grid", justifyItems: "center", alignContent: "center", gap: 14, padding: 20 }}>
       <MatchBurst3D a={ME.photo} b={them} trigger={n} size={280} />
       <Button size="sm" variant="tinted" onClick={() => setN((x) => x + 1)}>Play again</Button>
     </div>
@@ -200,6 +204,56 @@ export function ActionDiscs3DDemo() {
         <ActionRow label="Actions" actions={[{ kind: "pass", onPress: () => setLast("Pass") }, { kind: "super", onPress: () => setLast("Super like") }, { kind: "like", onPress: () => setLast("Like") }, { kind: "boost", onPress: () => {}, locked: true }]} />
       </ActionDiscs3D>
       <p style={{ margin: 0, color: "var(--lk-text-secondary)", fontSize: 14 }} aria-live="polite">{last || "Embossed 3D discs under real DOM buttons."}</p>
+    </div>
+  );
+}
+
+/* ================================================================== 7c: media showpieces */
+
+export function CoverFlow3DDemo() {
+  const [value, setValue] = useState(COVERS[3]!.id);
+  const [picked, setPicked] = useState<string | null>(null);
+  return (
+    <div style={{ padding: "18px 0 10px" }}>
+      <CoverFlow3D items={COVERS} value={value} onValueChange={setValue} onSelect={(c) => setPicked(c.title)} label="Albums" height={300} />
+      <p style={{ textAlign: "center", margin: "8px 0 0", color: "var(--lk-text-secondary)", font: "400 13px/1.4 var(--lk-font)" }}>{picked ? `Opened “${picked}”` : "Drag, scroll sideways, or use ← →. Enter opens the centre cover."}</p>
+    </div>
+  );
+}
+
+export function RecordDisc3DDemo() {
+  const lib = useDemoLibrary();
+  if (!lib.ready) return <p style={{ padding: 24, color: "var(--lk-text-secondary)" }} role="status">Generating audio…</p>;
+  return <RecordPlayer tracks={lib.tracks} />;
+}
+
+function RecordPlayer({ tracks }: { tracks: Track[] }) {
+  const audio = useRef<HTMLAudioElement>(null);
+  const p = usePlayer({ media: audio, tracks, from: "Demo album" });
+  const playing = useMediaState(p.controller, (s) => !s.paused);
+  const t = p.track ?? tracks[0]!;
+  return (
+    <div style={{ display: "grid", justifyItems: "center", alignContent: "center", gap: 14, padding: 20 }}>
+      <audio ref={audio} />
+      <RecordDisc3D playing={playing} art={t.artwork ?? ""} title={t.title} subtitle={t.artist} size={300} onScratch={(s) => p.controller.seekBy(s)} />
+      <div style={{ ...row, justifyContent: "center" }}>
+        <PlayButton media={p.controller} size="lg" />
+        <span style={{ font: "500 14px/1.3 var(--lk-font)", color: "var(--lk-text-secondary)" }}>{t.title} · {t.artist}</span>
+      </div>
+    </div>
+  );
+}
+
+export function GameShelf3DDemo() {
+  const games = useMemo(() => library(12).slice(0, 7), []);
+  const [open, setOpen] = useState<string | null>(null);
+  const g = games.find((x) => x.id === open);
+  return (
+    <div style={{ padding: "10px 0" }}>
+      <GameShelf3D games={games.map((x) => ({ id: x.id, title: x.title, subtitle: x.developer, cover: x.cover ?? "", accent: x.accent }))} onSelect={(x) => setOpen(x.id)} label="Favourite games" height={300} />
+      <Dialog open={!!g} onOpenChange={(o) => !o && setOpen(null)} title={g?.title ?? ""} hideTitle width={880}>
+        {g && <GameDetail game={g} now={NOW} launchOptions={LAUNCH} achievements={achievementsFor(g)} friends={FRIENDS} activity={ACTIVITY} headingLevel={2} />}
+      </Dialog>
     </div>
   );
 }
