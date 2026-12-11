@@ -164,9 +164,11 @@ export function GameLibrary({ games, collections = [], onCollectionsChange, view
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  const cols = view === "grid" ? Math.max(1, Math.floor((width + GAP) / (MIN_CARD + GAP))) : 1;
+  const minCard = width && width < 520 ? 112 : MIN_CARD;
+  const cols = view === "grid" ? Math.max(1, Math.floor((width + GAP) / (minCard + GAP))) : 1;
   const cardW = view === "grid" ? (width - GAP * (cols - 1)) / cols : width;
-  const rowH = view === "grid" ? Math.round(cardW * 1.5 + META + GAP) : LIST_H;
+  const meta = width && width < 560 ? 102 : META;
+  const rowH = view === "grid" ? Math.round(cardW * 1.5 + meta + GAP) : LIST_H;
   const rows = Math.ceil(list.length / cols);
   const compute = useCallback(() => {
     const s = sc.current;

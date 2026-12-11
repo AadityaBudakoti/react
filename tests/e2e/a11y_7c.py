@@ -49,8 +49,8 @@ async def main():
             await pg.get_by_role("button", name=re.compile("Write a Review")).click(); await pg.wait_for_timeout(600)
             await pg.get_by_role("dialog", name="Write a Review").get_by_role("button", name="Send").click(); await audit("listing: write review, error")
             await pg.keyboard.press("Escape"); await pg.wait_for_timeout(400)
-            await pg.get_by_role("radio", name="Fieldkit (new)").click(); await audit("listing: new app, nothing yet")
-            await pg.get_by_role("radio", name="Ember Drift (game)").click(); await audit("listing: game")
+            await pg.get_by_role("radio", name="New, empty").click(); await audit("listing: new app, nothing yet")
+            await pg.get_by_role("radio", name="Game").click(); await audit("listing: game")
 
             # ---- today: open story, tip story
             await go("editorial-card")

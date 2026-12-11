@@ -1667,7 +1667,7 @@ export function AppListingDemo({ thumb }: DemoProps) {
   const like = storeApps().filter((x) => x.category === a.category && x.id !== a.id).concat(storeApps().filter((x) => x.kind === a.kind && x.id !== a.id)).filter((x, i, arr) => arr.findIndex((y) => y.id === x.id) === i).slice(0, 6);
   return (
     <div className="pvx-col">
-      {!thumb && <SegmentedControl size="sm" aria-label="App" value={id} onValueChange={setId} options={[{ value: "lumen-notes", label: "Lumen Notes" }, { value: "ember-drift", label: "Ember Drift (game)" }, { value: "cadence", label: "Cadence (paid)" }, { value: "new-app", label: "Fieldkit (new)" }]} />}
+      {!thumb && <SegmentedControl size="sm" aria-label="App" value={id} onValueChange={setId} options={[{ value: "lumen-notes", label: "App" }, { value: "ember-drift", label: "Game" }, { value: "cadence", label: "Paid" }, { value: "new-app", label: "New, empty" }]} />}
       <AppListing
         key={a.id}
         app={a}
