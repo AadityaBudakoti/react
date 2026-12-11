@@ -867,7 +867,8 @@ function StreamingHome({ profile, narrow, thumb, onSwitch }: { profile: StreamPr
             </>
           }
         />
-        <main className="pvs-main" data-tab={tab}>
+        {/* A div, not <main>: the gallery page already has the main landmark. */}
+        <div className="pvs-main" data-tab={tab}>
           {tab === "home" && (
             <>
               <HeroRotator
@@ -932,7 +933,7 @@ function StreamingHome({ profile, narrow, thumb, onSwitch }: { profile: StreamPr
               <BrowseSearch value={q} onValueChange={setQ} items={[...all, ...upcoming()]} recent={recent} onSearch={(s) => setRecent((r) => [s, ...r.filter((x) => x !== s)].slice(0, 6))} onRecentRemove={(s) => setRecent((r) => r.filter((x) => x !== s))} onRecentClear={() => setRecent([])} suggestions={pick("night-ferry", "orbit-small", "kitchen-midnight")} onSelect={(t) => select(t)} autoFocus={!narrow} />
             </div>
           )}
-        </main>
+        </div>
       </div>
       {narrow && (
         <nav className="pvs-tabs" aria-label="Main">

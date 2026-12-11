@@ -245,6 +245,7 @@
   -webkit-overflow-scrolling: touch;
 }
 .lkm-shelf__scroll::-webkit-scrollbar { display: none; }
+.lkm-shelf__scroll:focus { outline: none; }
 .lkm-shelf__list { display: flex; margin: 0; padding: 4px calc(var(--lkm-gutter) - 5px); list-style: none; width: max-content; }
 .lkm-shelf__item { flex: none; padding: 5px; scroll-snap-align: start; --w: var(--pw); content-visibility: auto; contain-intrinsic-size: auto calc(var(--w) + 10px) auto 120px; }
 .lkm-shelf[data-variant="landscape"] .lkm-shelf__item { --w: var(--lw); }

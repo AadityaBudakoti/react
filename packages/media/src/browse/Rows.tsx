@@ -241,7 +241,8 @@ function RowFrame({ title, headingLevel = 2, keys, roveKeys, variant, loading, s
         <p className="lkm-shelf__empty">{emptyText}</p>
       ) : (
         <div className="lkm-shelf__frame">
-          <div ref={scRef} className="lkm-shelf__scroll">
+          {/* tabIndex -1: Firefox would otherwise add the scroller itself as an extra Tab stop. */}
+          <div ref={scRef} className="lkm-shelf__scroll" tabIndex={-1}>
             <ul
               ref={rove.ref}
               className="lkm-shelf__list"
