@@ -45,7 +45,7 @@ export interface AppListingProps {
   locale?: string;
   /** Heading level of the app name; sections use the next level. Default 2. */
   headingLevel?: 1 | 2 | 3;
-  /** Sheets and the lightbox fill the nearest positioned ancestor instead of the viewport. */
+  /** Render inside the nearest `[data-lks-bounds]` frame (a phone mock-up, an app window) instead of over the whole viewport. */
   contained?: boolean;
   /** Extra class on the root element. */
   className?: string;

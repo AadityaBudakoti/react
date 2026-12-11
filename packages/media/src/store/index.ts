@@ -2,8 +2,8 @@
 import "./store.css";
 export { appIconArt, appIconArtSvg, screenshotArt, screenshotArtSvg, badgeArt, demoQrSvg, ICON_PALETTES, ICON_MOTIFS } from "./art";
 export type { IconPalette, AppIconArtOptions, ScreenshotArtOptions, BadgeArtOptions } from "./art";
-export { AppIcon, Stars, priceText, compactCount, fullNumber, ratingText, sizeText, appSpoken, rankText } from "./shared";
-export type { StoreApp, StoreScreenshot, StoreVersion, StorePrivacy, StorePurchase, AppIconProps, StarsProps } from "./shared";
+export { AppIcon, Stars, InBounds, priceText, compactCount, fullNumber, ratingText, sizeText, appSpoken, rankText } from "./shared";
+export type { StoreApp, StoreScreenshot, StoreVersion, StorePrivacy, StorePurchase, AppIconProps, StarsProps, InBoundsProps } from "./shared";
 export { GetButton } from "./GetButton";
 export type { GetButtonProps, GetState, GetAction } from "./GetButton";
 export { AppLockup, AppShelf, ExpandableText, ScreenshotGallery, focusLockup } from "./Lockups";
