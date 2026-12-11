@@ -194,9 +194,9 @@ export function focusItem(el: HTMLElement | null | undefined) {
  * row's item nearest the current one horizontally. Returns false when there is no such row.
  */
 export function focusAdjacentRow(from: HTMLElement, dir: 1 | -1): boolean {
-  const row = from.closest<HTMLElement>("[data-lkm-shelf]");
+  const row = from.closest<HTMLElement>("[data-lkm-row]");
   const root = from.closest<HTMLElement>("[data-lkm-browse]") ?? document.body;
-  const rows = Array.from(root.querySelectorAll<HTMLElement>("[data-lkm-shelf]")).filter((r) => r.offsetParent !== null && !r.closest("[inert]"));
+  const rows = Array.from(root.querySelectorAll<HTMLElement>("[data-lkm-row]")).filter((r) => r.offsetParent !== null && !r.closest("[inert]"));
   let i = row ? rows.indexOf(row) : -1;
   const x = center(from).x;
   for (i += dir; i >= 0 && i < rows.length; i += dir) {

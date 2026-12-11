@@ -152,7 +152,8 @@ export function TitleDetail({ title: t, mode = "modal", open = true, onOpenChang
   const hid = useId();
   const modal = mode === "modal";
   const close = () => onOpenChange?.(false);
-  useModalFocus(panel, modal && open, close);
+  // The portal only exists after mount, so the trap starts once the panel can be in the DOM.
+  useModalFocus(panel, modal && open && (contained || mounted), close);
   // Lock page scroll behind a full-viewport modal.
   useEffect(() => {
     if (!modal || !open || contained) return;

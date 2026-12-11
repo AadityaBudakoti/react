@@ -740,7 +740,7 @@ function DetailModal({ host, myList, setMyList, contained, onPlay, rent }: { hos
 /* ================================================================== Streaming app (showcase) */
 
 const WORDMARK = (
-  <span className="pvs-mark" aria-label="Lanternbox">
+  <span className="pvs-mark" role="img" aria-label="Lanternbox">
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4" fill="var(--lkm-accent)" /><path d="M10 9.2v5.6l4.6-2.8z" fill="#fff" /></svg>
     <span aria-hidden="true">Lanternbox</span>
   </span>
