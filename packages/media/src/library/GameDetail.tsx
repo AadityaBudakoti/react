@@ -321,6 +321,7 @@ export function GameDetail({ game: g, onAction, launchOptions = [], onLaunch, ac
       </div>
 
       <Dialog
+        className="lkm-7c"
         open={confirm}
         onOpenChange={setConfirm}
         title={`Uninstall ${g.title}?`}

@@ -4,11 +4,11 @@
  * demand (only while something moves), stops off screen, caps the pixel ratio and disposes its
  * geometry, materials and textures on unmount.
  */
-import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { BoxGeometry, CanvasTexture, CircleGeometry, CylinderGeometry, DoubleSide, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, PlaneGeometry, SRGBColorSpace, type Group, type Mesh } from "three";
+import { BoxGeometry, CanvasTexture, TextureLoader, type Texture, CircleGeometry, CylinderGeometry, DoubleSide, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, PlaneGeometry, SRGBColorSpace, type Group, type Mesh } from "three";
 import { cappedDpr, stepSpring, type SpringState } from "@lib/core";
-import { PixelPerspective, StudioEnvironment, isLowPower, useTextures } from "./shared";
+import { PixelPerspective, StudioEnvironment, isLowPower } from "./shared";
 import { MEDIA3D_FOV, coverPose } from "./media3d-layout";
 import type { CoverFlowBus, CoverFlowItem, RecordBus, ShelfBus, ShelfGame } from "./Media3D";
 
@@ -33,6 +33,43 @@ function useBusInvalidate(bus: MutableRefObject<{ invalidate: (() => void) | nul
   return invalidate;
 }
 
+/**
+ * Loads textures and keeps going when some fail (missing or broken art): failed slots are null,
+ * so the scene can draw a plain face instead of giving up. Disposes them on change and unmount.
+ */
+function useLooseTextures(urls: string[]): (Texture | null)[] | null {
+  const [tex, setTex] = useState<(Texture | null)[] | null>(null);
+  const key = urls.join("|");
+  useEffect(() => {
+    let live = true;
+    const loader = new TextureLoader();
+    Promise.all(
+      urls.map(
+        (u) =>
+          new Promise<Texture | null>((res) => {
+            if (!u) return res(null);
+            loader.load(
+              u,
+              (t) => {
+                t.colorSpace = SRGBColorSpace;
+                t.anisotropy = 8;
+                res(t);
+              },
+              undefined,
+              () => res(null),
+            );
+          }),
+      ),
+    ).then((t) => (live ? setTex(t) : t.forEach((x) => x?.dispose())));
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  useEffect(() => () => tex?.forEach((t) => t?.dispose()), [tex]);
+  return tex;
+}
+
 /** A vertical alpha ramp for reflections (opaque at the top). */
 function fadeTexture() {
   const c = document.createElement("canvas");
@@ -40,9 +77,10 @@ function fadeTexture() {
   c.height = 128;
   const g = c.getContext("2d")!;
   const gr = g.createLinearGradient(0, 0, 0, 128);
-  gr.addColorStop(0, "#fff");
-  gr.addColorStop(0.55, "#222");
-  gr.addColorStop(1, "#000");
+  // Flipped plane: the canvas bottom ends up next to the cover, so that end is opaque.
+  gr.addColorStop(0, "#000");
+  gr.addColorStop(0.5, "#1a1a1a");
+  gr.addColorStop(1, "#fff");
   g.fillStyle = gr;
   g.fillRect(0, 0, 4, 128);
   return new CanvasTexture(c);
@@ -61,7 +99,7 @@ export function CoverFlowScene({ items, bus, size, reflection, visible, reduced,
 
 function Covers({ items, bus, S, reflection, rtl, onReady }: { items: CoverFlowItem[]; bus: MutableRefObject<CoverFlowBus>; S: number; reflection: boolean; reduced: boolean; rtl: MutableRefObject<boolean>; onReady: () => void }) {
   const invalidate = useBusInvalidate(bus);
-  const tex = useTextures(items.map((i) => i.art));
+  const tex = useLooseTextures(items.map((i) => i.art));
   const box = useMemo(() => new BoxGeometry(S, S, 3), [S]);
   const plane = useMemo(() => new PlaneGeometry(S, S), [S]);
   const fade = useMemo(() => fadeTexture(), []);
@@ -69,8 +107,8 @@ function Covers({ items, bus, S, reflection, rtl, onReady }: { items: CoverFlowI
   const mats = useMemo(
     () =>
       tex?.map((t) => ({
-        front: new MeshBasicMaterial({ map: t, toneMapped: false }),
-        refl: new MeshBasicMaterial({ map: t, alphaMap: fade, transparent: true, opacity: 0.38, side: DoubleSide, depthWrite: false, toneMapped: false }),
+        front: new MeshBasicMaterial({ map: t, color: t ? "#ffffff" : "#3a3a3c", toneMapped: false }),
+        refl: new MeshBasicMaterial({ map: t, color: t ? "#ffffff" : "#3a3a3c", alphaMap: fade, transparent: true, opacity: 0.32, side: DoubleSide, depthWrite: false, toneMapped: false }),
       })) ?? null,
     [tex, fade],
   );
@@ -151,9 +189,9 @@ export function RecordScene({ art, bus, playing, reduced, visible, onReady, onLo
   return (
     <Canvas className="lk-vinyl__canvas" aria-hidden="true" dpr={dpr()} gl={{ antialias: true, alpha: true }} frameloop={visible ? "demand" : "never"} onCreated={created(onLost)}>
       <PixelPerspective fov={MEDIA3D_FOV} />
-      <StudioEnvironment intensity={0.7} />
-      <ambientLight intensity={0.5} />
-      <directionalLight position={[-200, 300, 500]} intensity={1.2} />
+      <StudioEnvironment intensity={0.35} />
+      <ambientLight intensity={0.35} />
+      <directionalLight position={[-200, 300, 500]} intensity={0.8} />
       <Record art={art} bus={bus} playing={playing} reduced={reduced} onReady={onReady} />
     </Canvas>
   );
@@ -163,7 +201,7 @@ function Record({ art, bus, playing, reduced, onReady }: { art: string; bus: Mut
   const invalidate = useBusInvalidate(bus);
   const size = useThree((s) => Math.min(s.size.width, s.size.height));
   const R = size * 0.4;
-  const tex = useTextures([art]);
+  const tex = useLooseTextures([art]);
   const grooves = useMemo(() => grooveTexture(), []);
   const disc = useMemo(() => new CylinderGeometry(R, R, 3, 128), [R]);
   const label = useMemo(() => new CircleGeometry(R * 0.34, 64), [R]);
@@ -171,9 +209,9 @@ function Record({ art, bus, playing, reduced, onReady }: { art: string; bus: Mut
   const armGeo = useMemo(() => new CylinderGeometry(size * 0.012, size * 0.012, size * 0.5, 16), [size]);
   const head = useMemo(() => new BoxGeometry(size * 0.05, size * 0.09, size * 0.025), [size]);
   const base = useMemo(() => new CylinderGeometry(size * 0.05, size * 0.06, size * 0.03, 32), [size]);
-  const discMat = useMemo(() => new MeshPhysicalMaterial({ map: grooves, roughness: 0.32, metalness: 0.2, clearcoat: 0.8, clearcoatRoughness: 0.3 }), [grooves]);
+  const discMat = useMemo(() => new MeshPhysicalMaterial({ map: grooves, color: "#ffffff", roughness: 0.62, metalness: 0, clearcoat: 0.25, clearcoatRoughness: 0.4, envMapIntensity: 0.12 }), [grooves]);
   const metal = useMemo(() => new MeshStandardMaterial({ color: "#d8d8dc", metalness: 0.9, roughness: 0.25 }), []);
-  const labelMat = useMemo(() => (tex ? new MeshBasicMaterial({ map: tex[0], toneMapped: false }) : null), [tex]);
+  const labelMat = useMemo(() => (tex ? new MeshBasicMaterial({ map: tex[0] ?? null, color: tex[0] ? "#ffffff" : "#c2457e", toneMapped: false }) : null), [tex]);
   useEffect(() => () => (disc.dispose(), label.dispose(), pin.dispose(), armGeo.dispose(), head.dispose(), base.dispose()), [disc, label, pin, armGeo, head, base]);
   useEffect(() => () => (grooves.dispose(), discMat.dispose(), metal.dispose()), [grooves, discMat, metal]);
   useEffect(() => () => labelMat?.dispose(), [labelMat]);
@@ -236,7 +274,7 @@ export function ShelfScene({ games, bus, version, reduced, visible, onReady, onL
 
 function Boxes({ games, bus, version, reduced, onReady }: { games: ShelfGame[]; bus: MutableRefObject<ShelfBus>; version: number; reduced: boolean; onReady: () => void }) {
   const invalidate = useBusInvalidate(bus);
-  const tex = useTextures(games.map((g) => g.cover));
+  const tex = useLooseTextures(games.map((g) => g.cover));
   const b0 = bus.current.boxes[0];
   const W = b0?.w ?? 120;
   const H = b0?.h ?? 168;
@@ -253,7 +291,7 @@ function Boxes({ games, bus, version, reduced, onReady }: { games: ShelfGame[]; 
     () =>
       tex?.map((t, i) => {
         const spine = new MeshPhysicalMaterial({ color: games[i]?.accent ?? "#3a3a3c", roughness: 0.4, clearcoat: 0.6 });
-        const front = new MeshPhysicalMaterial({ map: t, roughness: 0.35, clearcoat: 0.7, clearcoatRoughness: 0.2 });
+        const front = new MeshPhysicalMaterial({ map: t, color: t ? "#ffffff" : games[i]?.accent ?? "#3a3a3c", roughness: 0.35, clearcoat: 0.7, clearcoatRoughness: 0.2 });
         return { spine, front };
       }) ?? null,
     [tex, games],

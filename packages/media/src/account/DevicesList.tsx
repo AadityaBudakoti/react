@@ -122,6 +122,7 @@ export function DevicesList({ devices, onSignOut, onSignOutOthers, now, locale =
       )}
       {sorted.length > 0 && others.length === 0 && <p className="lkm-muted">You’re not signed in anywhere else.</p>}
       <Dialog
+        className="lkm-7c"
         open={!!confirm}
         onOpenChange={(o) => !o && setConfirm(null)}
         title={confirm === "others" ? `Sign out of ${others.length} other ${others.length === 1 ? "device" : "devices"}?` : `Sign out of ${confirm?.name ?? ""}?`}

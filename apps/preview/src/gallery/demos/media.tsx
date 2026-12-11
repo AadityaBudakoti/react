@@ -1999,7 +1999,7 @@ export function StoreAppDemo({ thumb }: DemoProps) {
   const [sia, setSia] = useState<{ open: boolean; exp: number; status: SignInStatus; n: number } | null>(null);
   const [devices, setDevices] = useState<AccountDevice[]>(ACCOUNT_DEVICES);
   const [tfa, setTfa] = useState(false);
-  const [featured, setFeatured] = useState("ember-drift");
+  const [featured, setFeatured] = useState("paper-orchard");
   const sim = useGetSim(!thumb);
   const lib = useLibrarySim(!thumb);
   const dl = useDownloadMonitorSim(!thumb && tab === "library");

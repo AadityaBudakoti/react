@@ -233,7 +233,7 @@ export function DownloadMonitor({ tasks, speedHistory = [], speed, diskSpeed, li
               <li key={x.id} className="lkm-dm__row">
                 <Art t={x} />
                 <span className="lkm-dm__rt"><strong>{x.game.title}</strong><span className="lkm-dm__s">{x.label ? `${x.label} · ` : ""}{formatBytes(x.bytesTotal, locale)}</span></span>
-                <button type="button" className="lkm-btn" data-size="sm" data-kind="accent" onClick={() => act(x, "play")}><MediaIcon name="play" size={14} /> Play<span className="lk-sr-only"> {x.game.title}</span></button>
+                <button type="button" className="lkm-btn" data-size="sm" data-kind="play" onClick={() => act(x, "play")}><MediaIcon name="play" size={14} /> Play<span className="lk-sr-only"> {x.game.title}</span></button>
                 <button type="button" className="lkm-dl__btn" aria-label={`Clear ${x.game.title} from the list`} onClick={() => act(x, "remove")}><MediaIcon name="close" size={16} /></button>
               </li>
             ))}

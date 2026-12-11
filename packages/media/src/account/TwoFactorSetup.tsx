@@ -122,6 +122,7 @@ export function TwoFactorSetup({ enabled: enabledProp, defaultEnabled = false, o
           </>
         )}
         <Dialog
+        className="lkm-7c"
           open={confirmOff}
           onOpenChange={setConfirmOff}
           title="Turn off two-factor authentication?"
@@ -135,6 +136,7 @@ export function TwoFactorSetup({ enabled: enabledProp, defaultEnabled = false, o
           }
         />
         <Dialog
+        className="lkm-7c"
           open={confirmRegen}
           onOpenChange={setConfirmRegen}
           title="Make new backup codes?"

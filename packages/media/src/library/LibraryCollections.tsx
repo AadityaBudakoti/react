@@ -142,6 +142,7 @@ export function LibraryCollections({ collections, onCollectionsChange, games, va
       {collections.length === 0 && !creating && <p className="lkm-muted lkm-colls__empty">No collections yet. Group games your way, or make a dynamic one that fills itself.</p>}
 
       <Dialog
+        className="lkm-7c"
         open={!!deleting}
         onOpenChange={(o) => !o && setDeleting(null)}
         title={`Delete “${deleting?.name ?? ""}”?`}
@@ -154,7 +155,7 @@ export function LibraryCollections({ collections, onCollectionsChange, games, va
           </>
         }
       />
-      <Dialog open={!!ruleFor} onOpenChange={(o) => !o && setRuleFor(null)} title={ruleFor === "new" ? "New dynamic collection" : "Edit dynamic collection"} description="Games that match every rule appear automatically." width={480}>
+      <Dialog className="lkm-7c" open={!!ruleFor} onOpenChange={(o) => !o && setRuleFor(null)} title={ruleFor === "new" ? "New dynamic collection" : "Edit dynamic collection"} description="Games that match every rule appear automatically." width={480}>
         {ruleFor && <RuleForm key={ruleFor === "new" ? "new" : ruleFor.id} initial={ruleFor === "new" ? null : ruleFor} platforms={platforms} genres={genres} games={games} onSave={saveRule} onCancel={() => setRuleFor(null)} />}
       </Dialog>
       <Announcer message={msg} />
