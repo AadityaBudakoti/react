@@ -304,6 +304,12 @@ code { font: 13px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
   .g-layout .g-page { width: calc(100% - 32px); }
 }
 .g-menubtn { display: none; }
+.g-histnav { display: inline-flex; gap: 2px; margin-inline-end: 4px; }
+.g-histnav .g-iconbtn:disabled { opacity: var(--lk-disabled-opacity, 0.4); cursor: default; background: transparent; }
+[dir="rtl"] .g-histnav svg { transform: scaleX(-1); }
+@media (max-width: 640px) { .g-histnav .g-iconbtn[aria-label="Forward"] { display: none; } }
+/* Phones: the menu button already leads to the logo and home, so drop the logo next to it to make room for Back. */
+@media (max-width: 440px) { .g-menubtn ~ .g-logo { display: none; } .g-histnav { margin-inline-end: 0; } }
 @media (max-width: 1000px) { .g-menubtn { display: inline-grid; } }
 
 /* header */
