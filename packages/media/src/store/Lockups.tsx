@@ -202,6 +202,8 @@ export function ScreenshotGallery({ shots, appName, contained, className }: Scre
   const keys = shots.map((_, i) => String(i));
   const rove = useRove<HTMLUListElement>(keys);
   const [open, setOpen] = useState<number | null>(null);
+  const current = useRef(0);
+  if (open != null) current.current = open;
   if (!shots.length) return <p className="lkm-shots__none">No screenshots yet.</p>;
   return (
     <div className={cx("lkm-shots", className)}>
@@ -215,7 +217,20 @@ export function ScreenshotGallery({ shots, appName, contained, className }: Scre
           </li>
         ))}
       </ul>
-      {open != null && <Lightbox shots={shots} index={open} onIndex={setOpen} appName={appName} contained={contained} onClose={() => setOpen(null)} returnTo={() => rove.ref.current?.querySelector<HTMLElement>(`[data-rove="${rove.active}"]`)} />}
+      {open != null && (
+        <Lightbox
+          shots={shots}
+          index={open}
+          onIndex={(i) => {
+            setOpen(i);
+            rove.setActive(String(i));
+          }}
+          appName={appName}
+          contained={contained}
+          onClose={() => setOpen(null)}
+          returnTo={() => rove.ref.current?.querySelector<HTMLElement>(`[data-rove="${current.current}"]`)}
+        />
+      )}
     </div>
   );
 }
@@ -234,14 +249,6 @@ function Lightbox({ shots, index, onIndex, appName, contained, onClose, returnTo
     onIndex(n);
     say(`Screenshot ${n + 1} of ${shots.length}`);
   };
-  // Keep the strip's Tab stop on the shot being viewed, so focus returns there.
-  useEffect(() => {
-    const strip = returnTo()?.closest("ul");
-    const target = strip?.querySelector<HTMLElement>(`[data-rove="${index}"]`);
-    if (target) {
-      strip?.querySelectorAll<HTMLElement>("[data-rove]").forEach((b) => (b.tabIndex = b === target ? 0 : -1));
-    }
-  }, [index]); // eslint-disable-line react-hooks/exhaustive-deps
   const box = (
     <div className="lkm-lbx" data-contained={contained || undefined} data-still={reduced || undefined}>
       <div className="lkm-lbx__bg" aria-hidden="true" onClick={onClose} />

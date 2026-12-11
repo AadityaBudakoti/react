@@ -208,8 +208,9 @@ export function library(n = 500): LibraryGame[] {
       developer: STUDIOS[i % STUDIOS.length],
       achievements: r() > 0.3 ? { unlocked: Math.floor(r() * 40), total: 40 } : undefined,
     };
-    lazy(g as LibraryGame & { cover: string }, "cover", () => generatedArt({ seed: id, shape: "poster", title }));
-    lazy(g as LibraryGame & { capsule: string }, "capsule", () => generatedArt({ seed: id, shape: "still", title }));
+    // Generated covers skip the set title (the card prints it): text in SVG is the costly part to draw.
+    lazy(g as LibraryGame & { cover: string }, "cover", () => generatedArt({ seed: id, shape: "poster" }));
+    lazy(g as LibraryGame & { capsule: string }, "capsule", () => generatedArt({ seed: id, shape: "still" }));
     lazy(g as LibraryGame & { hero: string }, "hero", () => generatedArt({ seed: id, shape: "backdrop" }));
     out.push(g);
   }

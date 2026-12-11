@@ -108,12 +108,9 @@ export function CoverFlow3D({ items, value, defaultValue, onValueChange, onSelec
     const dir = rtl.current ? -1 : 1;
     el.querySelectorAll<HTMLElement>("[data-cf]").forEach((li) => {
       const o = Number(li.dataset.cf) - bus.current.x;
-      if (Math.abs(o) > 6.5) {
-        li.style.visibility = "hidden";
-        return;
-      }
-      const p = coverPose(o, S);
-      li.style.visibility = "";
+      // Far covers are faded out, not hidden: one may be focused next (End) before the spring arrives.
+      li.style.opacity = Math.abs(o) > 6.5 ? "0" : "";
+      const p = coverPose(Math.max(-7, Math.min(7, o)), S);
       li.style.transform = `translate3d(${(p.x * dir).toFixed(1)}px, ${(-S * 0.1).toFixed(1)}px, ${p.z.toFixed(1)}px) rotateY(${(p.ry * dir).toFixed(2)}deg)`;
       li.style.zIndex = String(100 - Math.round(Math.abs(o) * 10));
     });
@@ -167,7 +164,12 @@ export function CoverFlow3D({ items, value, defaultValue, onValueChange, onSelec
     const c = Math.max(0, Math.min(n - 1, i));
     if (items[c]) setCur(items[c].id);
   };
+  const readDir = () => {
+    const el = stage.current;
+    if (el) rtl.current = getComputedStyle(el).direction === "rtl";
+  };
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    readDir();
     const fwd = rtl.current ? "ArrowLeft" : "ArrowRight";
     const back = rtl.current ? "ArrowRight" : "ArrowLeft";
     if (e.key === fwd) go(idx + 1);
@@ -180,6 +182,7 @@ export function CoverFlow3D({ items, value, defaultValue, onValueChange, onSelec
   const swallow = useRef(false);
   const down = (e: RPointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
+    readDir();
     dragging.current = { id: e.pointerId, x0: e.clientX, p0: bus.current.x, on: false, lastX: e.clientX, lastT: performance.now(), vx: 0 };
   };
   const move = (e: RPointerEvent<HTMLDivElement>) => {
