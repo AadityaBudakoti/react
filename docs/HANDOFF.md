@@ -88,8 +88,8 @@ Every new component (2.1, 2.2, 2.4 and later) follows these. Old components were
 | **2.3** | **Consistency audit: one prop naming scheme (old names kept as deprecated aliases), shared helpers moved down to `@lib/core`/`@lib/react`, radius/focus/disabled/glass tokens, bug fixes, JSDoc on every prop, `XxxProps` for every component** | Done, awaiting review |
 | **2.4** | **Motion and effects (calm by default): text animations, backgrounds, spotlight cards, floating dock, marquee, scroll reveals** | Done, awaiting review |
 | **7a** | **Media (`@lib/media`, `lkm-`): media controller and queue model, mini player, Now Playing, scrubber, queue, lyrics, output picker, sleep timer, video controls, track rows, album header, equalizer bars (real playback via a supplied media element)** | Done, awaiting review |
-| 7b | Media: hero rotator, rows, top 10, continue watching, title page, episodes, my list, remind me, rent/buy, profiles, pill tabs, mood tiles, downloads | **Next** |
-| 7c | Stores and games: app listing, Get progress, editorial card, charts, library grid/list, collections, download monitor, sign-in approval, devices, 2FA; 3D: cover flow, record disc, game shelf | Planned |
+| **7b** | **Media: streaming browse (TV/Netflix style): hero rotator with muted trailer, content rows (poster, landscape, square, hover/focus preview card), Top 10, continue watching, coming soon, title page (page or morphing modal), episodes, My List, Remind me, rating, maturity and quality badges, rent/buy, profile picker with PIN, category bar, mood tiles, downloads, search, next-episode countdown, “still watching?”, generated art; Streaming app showcase** | Done, awaiting review |
+| 7c | Stores and games: app listing, Get progress, editorial card, charts, library grid/list, collections, download monitor, sign-in approval, devices, 2FA; 3D: cover flow, record disc, game shelf | **Next** |
 
 At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violations (light and dark), 122 components server-render on React 18 and 19 with no warnings, consumer app (React 19 + Tailwind v4) OK in all three engines.
 
@@ -102,6 +102,26 @@ At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violat
 6b–6c (approved): `dating_6bc.py` 85/85 in Chromium and WebKit, 84/84 in Firefox (the long-press check is skipped there, same synthetic-timing reason as the flick); `dating_6a.py` still 61/61; `a11y_6.py` 0 violations light and dark across 32 states (it skips the preview's fake phone status bar, which is demo chrome); 216 SSR cases render; `pnpm build` OK; 4c and 5c re-run after moving `useTextures` into `shared.tsx`.
 
 7a: `media_7a.py` 123/123 in Chromium, WebKit and Firefox (no skips); `a11y_7a.py` 0 violations light and dark across 13 pages and 22 open states; `ssr_7a.mjs` 43 cases render from source with no warnings; `pnpm build` OK; gallery smoke `bad: 0`; `components_2` 72/72, `social_4ab` 111/111, `dating_6bc` 85/85 in Chromium after the shared edits.
+
+7b: `media_7b.py` 166/166 in Chromium (incl. 4 frame-cost checks), 162/162 in WebKit and Firefox (no skips); `a11y_7b.py` 0 violations light and dark across 19 pages and 40 open states; `ssr_7b.mjs` 50 cases render from source with no warnings; `pnpm build` OK; gallery smoke `bad: 0`; re-run after 7b: `media_7a` 123/123 (Chromium, WebKit), `a11y_7a` 0, `components_2` 72/72.
+
+### 7b notes
+
+- **Where:** `packages/media/src/browse/` (exported from the package index; CSS in `browse.css`, classes `lkm-`). Preview data: `apps/preview/src/browse-model.ts` (invented titles, people and the “Lanternbox” wordmark), demo layout `browse-demo.css`.
+- **Model:** `BrowseTitle` is plain data (only `id` and `title` required): art URLs (`poster`, `still`, `backdrop`, `square`, `logo`), `accent` for placeholders, `maturity` + `maturityReasons`, `badges` (plain text HD/4K/HDR/5.1/AD/CC), `runtime` or `seasons`, `label`, `releaseDate`. Lists that can change are id arrays with `onXxxChange(next, changed)` (`myList`, `reminders`).
+- **Generated art:** `generatedArt({ seed, shape, title })` and `titleArt({ title })` build small SVG strings (8 scenes × 10 palettes, 2–5 KB) as data URLs: same bytes on the server and the client, offline, nothing embedded. Missing or broken art falls back to the title set in type on the accent colour.
+- **Rows:** `useRove` (exported) gives one Tab stop per row/grid over `[data-rove]` items (←/→ mirrored in RTL, Home/End); ↑/↓ call `focusAdjacentRow`, which jumps to the nearest item in the previous/next `[data-lkm-row]` inside the nearest `[data-lkm-browse]` (hero buttons count as a row). Scrolling never re-renders: the arrows read `data-can-prev/next` written in a rAF. Items use `content-visibility: auto` with padding for the focus ring. The ⋯ menu and Remind bells are in the row’s arrow order (card, ⋯, next card).
+- **Preview card:** rendered outside the scroller (absolute in the row section, which gets `z-index` while open), after 600 ms of hover with a fine pointer, or calmly (fade, no scale) on keyboard focus. It is `aria-hidden` with `tabindex=-1` buttons: the same actions are on the title page.
+- **Morph:** cards and the hero backdrop have a motion `layoutId` per row (`morphId` prefix), handed to `TitleDetail` via `onSelect(t, { layoutId })`; undefined under Reduce Motion (instant).
+- **Hero:** the current dot’s fill is a CSS animation; `animationend` advances, `animation-play-state` pauses (hover, focus inside, hidden tab, off screen, trailer playing, Pause button). The live region is `off` while rotating and `polite` when stopped. Trailers mount a muted `<video>` after `trailerDelay` and use the 7a controller for state; Reduce Motion turns off rotation and trailers.
+- **Reuse:** `@lib/react` `DropdownMenu` (⋯, genres), `NativeSelect` (seasons), `Tabs`, `BottomSheet` (rent confirm), `SegmentedControl` (quality), `OTPInput` (PIN), `SearchInput`, `EmptyState`, `ProgressBar`, `Switch`, `formatBytes`, `useNow`; 7a `VideoControls`, `useMediaController`, `useMediaTick` in the player demos.
+- **Gotcha:** `.lkm-row` was already 7a’s track row: shelves are `.lkm-shelf`.
+- **Gotcha:** an `<img>` that is already decoded can be complete before an effect runs; `CardArt` keys its load state by `src` instead of resetting it in an effect (which left cached art invisible).
+- **Gotcha:** a modal rendered through a portal only exists after mount; `TitleDetail` starts its focus trap once mounted (otherwise Esc and the trap attach to nothing).
+- **Gotcha:** Firefox makes horizontal scrollers an extra Tab stop; the row scroller has `tabindex=-1`. WebKit leaves `content-visibility`-skipped cards out of `innerText` (tests read `textContent`).
+- **Gotcha:** Radix triggers open on pointerdown or Enter, not `click()`; Shift+F10 on a continue card focuses its ⋯ and sends Enter.
+- **No payment entry:** `RentBuy` only confirms; prices via `Intl` per locale, tax note per currency.
+- Shared edits: the gallery’s Media kit blurb now mentions streaming browse; new icons in the package’s own `MediaIcon` set. Nothing changed in `@lib/core` or `@lib/react`.
 
 ### 7a notes
 

@@ -2,7 +2,7 @@
  * BrowseSearch: a search field with recent searches, then results as "Top results" (landscape
  * cards) and "Films & shows" (a poster grid). Uses the kit's SearchInput.
  */
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo } from "react";
 import { EmptyState, SearchInput, cx, useControllableState, useReducedMotion } from "@lib/react";
 import { MediaIcon } from "../icons";
 import { CardArt, plainArt, type SelectInfo } from "./Rows";
