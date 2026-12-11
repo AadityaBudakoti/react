@@ -257,6 +257,66 @@ const NAV = [
   { href: "#/showcases", label: "Showcases", match: ["showcases", "showcase"] },
 ];
 
+/**
+ * Back/forward within the gallery. Every new route gets a position in history.state, so we know
+ * whether there is somewhere to go back or forward to (the browser doesn't expose that).
+ */
+const NAV_MAX = "lk-gallery-navmax";
+function useGalleryHistory() {
+  const [pos, setPos] = useState({ idx: 0, max: 0 });
+  useEffect(() => {
+    const readMax = () => {
+      try { return Number(sessionStorage.getItem(NAV_MAX) ?? 0) || 0; } catch { return 0; }
+    };
+    const writeMax = (m: number) => {
+      try { sessionStorage.setItem(NAV_MAX, String(m)); } catch { /* storage may be blocked */ }
+    };
+    let idx = typeof history.state?.lkIdx === "number" ? (history.state.lkIdx as number) : -1;
+    if (idx < 0) {
+      idx = 0;
+      history.replaceState({ ...(history.state ?? {}), lkIdx: 0 }, "");
+      writeMax(0);
+    }
+    setPos({ idx, max: Math.max(idx, readMax()) });
+    const on = () => {
+      const known = history.state?.lkIdx;
+      if (typeof known === "number") {
+        idx = known; // moved through history: back, forward or a jump
+      } else {
+        idx += 1; // a new page: everything after it is gone
+        history.replaceState({ ...(history.state ?? {}), lkIdx: idx }, "");
+        writeMax(idx);
+      }
+      setPos({ idx, max: Math.max(idx, readMax()) });
+    };
+    window.addEventListener("hashchange", on);
+    window.addEventListener("popstate", on);
+    return () => {
+      window.removeEventListener("hashchange", on);
+      window.removeEventListener("popstate", on);
+    };
+  }, []);
+  return { canBack: pos.idx > 0, canForward: pos.idx < pos.max };
+}
+
+function HistoryNav() {
+  const { canBack, canForward } = useGalleryHistory();
+  return (
+    <div className="g-histnav" role="group" aria-label="History">
+      <Tooltip label="Back">
+        <button type="button" className="g-iconbtn" aria-label="Back" disabled={!canBack} onClick={() => history.back()}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+      </Tooltip>
+      <Tooltip label="Forward">
+        <button type="button" className="g-iconbtn" aria-label="Forward" disabled={!canForward} onClick={() => history.forward()}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </Tooltip>
+    </div>
+  );
+}
+
 function Logo() {
   return (
     <a href="#/" className="g-logo" aria-label="LK UI home">
@@ -287,6 +347,7 @@ function Header({ route, settings: s, set, onSearch, onMenu }: { route: Route; s
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
           </button>
         )}
+        <HistoryNav />
         <Logo />
         <LayoutGroup id="g-nav">
           <nav aria-label="Main" className="g-nav">
