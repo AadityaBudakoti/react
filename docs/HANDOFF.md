@@ -83,6 +83,7 @@ Every new component (2.1, 2.2, 2.4 and later) follows these. Old components were
 | **6c** | **Dating: photo grid (drag + menu reorder), prompt editor, completeness ring, report flow, share my date, safety toolkit, selfie verification, mood, rating feedback, boost timer, plan cards; 3D: deck depth (CSS 3D), `ActionDiscs3D`, `MatchBurst3D`** | Done, approved |
 | **2.0** | **Gallery v2** (Untitled-style grouped sidebar, overview pages, code-split `pnpm gallery`, view transitions and morphs) and the **motion layer** in `@lib/react`: `Reveal`, `Stagger`, `useViewTransition`, `useScrollSpy` | Done, approved |
 | **2.0.1** | **Charts for CacheFlow:** grouped `BarChart` (`series`, lit column, list callout, legend, stable `id`s so new bars grow in and others slide), `DonutChart` (separated round-capped segments, minimum slot for tiny shares, hover/keys swap the centre to name, value and share; 2.2's donut was folded into it as options: `variant="pie"`, `minShare`/`maxSlices`/`otherLabel`, `locale`, `value`/`onValueChange` by id), `AnimatedNumber` | Done, approved |
+| **2.0.2** | **Treemap for CacheFlow’s Space map:** zoomable squarified `Treemap` (`path`/`onPathChange`, `selected`/`onSelectedChange`, `depth` 1–2 with folders drawn inside folders, one-folder chains shown as “Users › you”, “N smaller items” tile, `categories` colours + legend that picks one out, details strip with `renderDetail`, breadcrumb and Up, RTL) | Done, awaiting review |
 | **2.1** | **Form basics: field/label/hint/error, text input, textarea, input with add-ons, select, combobox, multi-select, radio group, checkbox group, date and range pickers, time picker, OTP, phone, file upload, error summary, example form** | Done, awaiting review |
 | **2.2** | **App shell and data: header and sidebar navigation, breadcrumbs, pagination, data table, accordion, alerts, empty states, skeletons, progress, tree view, more charts** | Done, awaiting review |
 | **2.3** | **Consistency audit: one prop naming scheme (old names kept as deprecated aliases), shared helpers moved down to `@lib/core`/`@lib/react`, radius/focus/disabled/glass tokens, bug fixes, JSDoc on every prop, `XxxProps` for every component** | Done, awaiting review |
@@ -100,6 +101,15 @@ At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violat
 6a (approved): `dating_6a.py` 61/61 in Chromium and WebKit, 60/60 in Firefox (the quick-flick check is skipped there: headless Firefox spaces synthetic moves ~150 ms apart); `a11y_6.py` 0 violations light and dark across 12 states; 193 SSR cases render; `pnpm build` OK; 4ab, 4c, 5b, 5c and batch 1–2 suites re-run green in Chromium, 5a in all three engines.
 
 6b–6c (approved): `dating_6bc.py` 85/85 in Chromium and WebKit, 84/84 in Firefox (the long-press check is skipped there, same synthetic-timing reason as the flick); `dating_6a.py` still 61/61; `a11y_6.py` 0 violations light and dark across 32 states (it skips the preview's fake phone status bar, which is demo chrome); 216 SSR cases render; `pnpm build` OK; 4c and 5c re-run after moving `useTextures` into `shared.tsx`.
+
+### 2.0.2 notes
+
+- Checks: `treemap_202.py` 46/46 in Chromium, WebKit and Firefox; `a11y_202.py` 0 light and dark across 6 states (picked, legend pinned, opened, smaller items, empty); `consumer/ssr_202.mjs` 6 cases render with no warnings; `components_2.py` 72/72, `shell_22.py` 99/99 and `a11y_22.py` 0 after the shared `charts.css` change.
+- Each tile is a wrapper (colour, position, nested tiles) holding a `.lk-treemap__hit` button with only the tile's own text, so the accessible name starts with exactly what's drawn (“Space Racer, 25.0 GB, folder, …”). Putting nested tiles inside the button failed axe's label-content-name-mismatch.
+- Legend dimming fades the fill toward the page colour and keeps the text at full contrast (opacity failed 4.5:1).
+- Arrow keys move by screen position, so they stay physical in RTL (the layout itself is mirrored).
+- Zoom animates transforms only: the new layer grows out of the tile it came from (or the old one shrinks back into its tile). Data changes slide tiles with `x`/`y`; sizes jump.
+- Only top-level tiles are in the tab order; nested ones are reached by opening their folder. Every child of the open folder is in the hidden table, including the ones gathered into “smaller items”.
 
 ### 2.0.1 notes
 
