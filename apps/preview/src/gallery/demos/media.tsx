@@ -1,7 +1,7 @@
 /** Gallery demos: @lib/media (batches 7a and 7b). Audio, artwork and video are generated offline; titles, people and names are made up. */
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { LayoutGroup } from "motion/react";
-import { BottomSheet, Popover, SegmentedControl, Switch, useReducedMotion, useToast } from "@lib/react";
+import { BottomSheet, Popover, SegmentedControl, Switch, useToast } from "@lib/react";
 import { TabBar } from "@lib/social";
 import {
   AlbumHeader,
