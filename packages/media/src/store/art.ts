@@ -52,12 +52,14 @@ function motif(i: number, ink: string, r: () => number): string {
       return `<g ${s} stroke-width="16"><path d="M52 100q19-24 38 0t38 0 38 0 38 0"/><path d="M52 140q19-24 38 0t38 0 38 0 38 0" opacity=".75"/><path d="M52 180q19-24 38 0t38 0 38 0 38 0" opacity=".5"/></g>`;
     case 2: // peaks
       return `<path d="M40 190 100 96l34 50 24-34 58 78z" fill="${ink}"/><circle cx="178" cy="74" r="16" fill="${ink}" opacity=".85"/>`;
-    case 3: // quarter circles
-      return `<g fill="${ink}"><path d="M64 64h64v64a64 64 0 0 1-64-64z"/><path d="M192 64v64h-64a64 64 0 0 1 64-64z" opacity=".7"/><path d="M64 192v-64h64a64 64 0 0 1-64 64z" opacity=".7"/><path d="M128 128h64a64 64 0 0 1-64 64z" opacity=".45"/></g>`;
+    case 3: { // hexagon in a hexagon
+      const hex = (r: number) => Array.from({ length: 6 }, (_, k) => { const t = (Math.PI / 3) * k + Math.PI / 6; return `${f1(128 + Math.cos(t) * r)},${f1(128 + Math.sin(t) * r)}`; }).join(" ");
+      return `<polygon points="${hex(76)}" fill="none" stroke="${ink}" stroke-width="14" stroke-linejoin="round"/><polygon points="${hex(34)}" fill="${ink}" opacity=".8"/>`;
+    }
     case 4: // dot grid with one accent
       return `<g fill="${ink}">${Array.from({ length: 16 }, (_, k) => `<circle cx="${80 + (k % 4) * 32}" cy="${80 + Math.floor(k / 4) * 32}" r="${k === Math.floor(r() * 16) ? 13 : 8}" opacity="${k % 3 ? 0.65 : 1}"/>`).join("")}</g>`;
-    case 5: // nested rounded squares
-      return `<g ${s} stroke-width="14"><rect x="58" y="58" width="140" height="140" rx="34"/><rect x="92" y="92" width="72" height="72" rx="18" opacity=".7"/></g><circle cx="128" cy="128" r="10" fill="${ink}"/>`;
+    case 5: // a ring of dots, one bigger
+      return `<g fill="${ink}">${Array.from({ length: 8 }, (_, k) => { const t = (Math.PI / 4) * k - Math.PI / 2; return `<circle cx="${f1(128 + Math.cos(t) * 66)}" cy="${f1(128 + Math.sin(t) * 66)}" r="${k === 0 ? 20 : 12}" opacity="${k === 0 ? 1 : 0.4 + k * 0.07}"/>`; }).join("")}</g>`;
     case 6: // leaf of two arcs
       return `<path d="M70 186C70 110 116 70 186 70c0 76-40 116-116 116z" fill="${ink}"/><path d="M78 178 170 86" fill="none" stroke="#000" stroke-linecap="round" stroke-width="8" opacity=".18"/>`;
     case 7: // chevrons
@@ -71,8 +73,8 @@ function motif(i: number, ink: string, r: () => number): string {
       return `<g fill="${ink}"><rect x="58" y="138" width="28" height="60" rx="8" opacity=".6"/><rect x="100" y="98" width="28" height="100" rx="8" opacity=".8"/><rect x="142" y="62" width="28" height="136" rx="8"/><rect x="184" y="118" width="16" height="80" rx="8" opacity=".5"/></g>`;
     case 10: // orbit (ellipse + planet), tilted
       return `<g ${s} stroke-width="12"><ellipse cx="128" cy="128" rx="84" ry="34" transform="rotate(-24 128 128)"/></g><circle cx="128" cy="128" r="30" fill="${ink}"/><circle cx="196" cy="98" r="10" fill="${ink}" opacity=".8"/>`;
-    default: // blocks (puzzle-ish, generic)
-      return `<g fill="${ink}"><rect x="60" y="60" width="62" height="62" rx="14"/><rect x="134" y="60" width="62" height="62" rx="31" opacity=".75"/><rect x="60" y="134" width="62" height="62" rx="31" opacity=".75"/><rect x="134" y="134" width="62" height="62" rx="14" opacity=".5"/></g>`;
+    default: // shape toys: a triangle, a circle and a bar
+      return `<g fill="${ink}"><path d="M64 176 104 104 144 176z" opacity=".75"/><circle cx="168" cy="98" r="30"/><rect x="128" y="160" width="76" height="24" rx="12" opacity=".55"/></g>`;
   }
 }
 
