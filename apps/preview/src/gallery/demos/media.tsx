@@ -741,7 +741,7 @@ function DetailModal({ host, myList, setMyList, contained, onPlay, rent }: { hos
 
 const WORDMARK = (
   <span className="pvs-mark" role="img" aria-label="Lanternbox">
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4" fill="var(--lkm-accent)" /><path d="M10 9.2v5.6l4.6-2.8z" fill="#fff" /></svg>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 4.5a3 3 0 0 1 6 0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /><rect x="8" y="6" width="8" height="2" rx="1" fill="currentColor" /><path d="M8.5 9h7l1 9.5a1.5 1.5 0 0 1-1.5 1.5h-6a1.5 1.5 0 0 1-1.5-1.5z" fill="var(--lkm-accent)" /><ellipse cx="12" cy="14.5" rx="1.6" ry="2.4" fill="#ffd27a" /></svg>
     <span aria-hidden="true">Lanternbox</span>
   </span>
 );
