@@ -249,7 +249,7 @@ export function GameShelf3DDemo() {
   const [open, setOpen] = useState<string | null>(null);
   const g = games.find((x) => x.id === open);
   return (
-    <div style={{ padding: "10px 0" }}>
+    <div style={{ padding: "10px 0", minBlockSize: "100%", display: "grid", alignContent: "center" }}>
       <GameShelf3D games={games.map((x) => ({ id: x.id, title: x.title, subtitle: x.developer, cover: x.cover ?? "", accent: x.accent }))} onSelect={(x) => setOpen(x.id)} label="Favourite games" height={300} />
       <Dialog open={!!g} onOpenChange={(o) => !o && setOpen(null)} title={g?.title ?? ""} hideTitle width={880}>
         {g && <GameDetail game={g} now={NOW} launchOptions={LAUNCH} achievements={achievementsFor(g)} friends={FRIENDS} activity={ACTIVITY} headingLevel={2} />}
