@@ -1,4 +1,4 @@
-// @lib/media — music and video playback UI (batch 7a). Components drive an <audio>/<video>
+// @lib/media — music and video playback UI (batch 7a) and streaming browse UI (batch 7b). Components drive an <audio>/<video>
 // element the app supplies; they never own playback.
 import "@lib/core/styles.css";
 import "./media.css";
@@ -34,3 +34,5 @@ export { SleepTimer, useSleepTimer } from "./SleepTimer";
 export type { SleepMode, SleepTimerState, SleepTimerProps, UseSleepTimerOptions } from "./SleepTimer";
 export { VideoControls } from "./VideoControls";
 export type { VideoControlsProps } from "./VideoControls";
+// 7b: streaming browse
+export * from "./browse";

@@ -60,7 +60,7 @@ export const SECTIONS: Section[] = [
   { id: "calls", label: "Calls kit", blurb: "Incoming, voice, video and group calls, plus their controls and status.", match: (e) => e.area === "calls" && e.cat !== "3d" },
   { id: "commerce", label: "Commerce kit", blurb: "Browse, product, cart, checkout, orders, loyalty and stores, in ₹, € and $.", match: (e) => e.area === "commerce" && e.cat !== "3d" },
   { id: "dating", label: "Dating kit", blurb: "Discover, connect, profile editing, safety and plans.", match: (e) => e.area === "dating" && e.cat !== "3d" },
-  { id: "media", label: "Media kit", blurb: "Music and video playback on a real media element: mini player, Now Playing, queue, lyrics, outputs, sleep timer and video controls.", match: (e) => e.area === "media" && e.cat !== "3d" },
+  { id: "media", label: "Media kit", blurb: "Music and video playback on a real media element (mini player, Now Playing, queue, lyrics, outputs, sleep timer, video controls) and streaming browse (hero, rows, title pages, episodes, profiles, downloads).", match: (e) => e.area === "media" && e.cat !== "3d" },
   { id: "3d", label: "3D", blurb: "WebGL showpieces for React Three Fiber and Three.js, each with a 2D fallback.", match: (e) => e.cat === "3d" },
 ];
 const sectionOf = (e: Entry) => SECTIONS.find((s) => s.match(e))!;
