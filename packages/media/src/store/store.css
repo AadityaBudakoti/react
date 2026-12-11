@@ -60,7 +60,7 @@
 .lkm-get__sizer > span { grid-area: 1 / 1; padding: 0 18px; white-space: nowrap; }
 .lkm-get__face {
   grid-area: 1 / 1; position: relative; display: grid; place-items: center; justify-self: center;
-  width: 100%; height: var(--h); border-radius: var(--lk-radius-pill); background: var(--lk-fill);
+  width: 100%; height: var(--h); border-radius: var(--lk-radius-pill); background: color-mix(in srgb, var(--lk-fill) 80%, transparent);
   transition: width 0.32s cubic-bezier(0.3, 1.3, 0.5, 1), background-color 0.2s;
 }
 .lkm-get__face[data-circle] { width: var(--h); background: transparent; }
@@ -72,7 +72,7 @@
 .lkm-get[data-state="confirm"] .lkm-get__face { background: var(--lk-green-fill); }
 .lkm-get[data-state="confirm"] .lkm-get__btn { color: var(--lk-green-on-fill); }
 .lkm-get[data-state="error"] .lkm-get__btn { color: var(--lk-red-on-tint); }
-.lkm-get[data-state="open"] .lkm-get__face, .lkm-get[data-state="update"] .lkm-get__face { background: var(--lk-fill); }
+.lkm-get[data-state="open"] .lkm-get__face, .lkm-get[data-state="update"] .lkm-get__face { background: color-mix(in srgb, var(--lk-fill) 80%, transparent); }
 .lkm-get[data-variant="filled"][data-state="open"] .lkm-get__btn, .lkm-get[data-variant="filled"][data-state="update"] .lkm-get__btn { color: var(--lk-blue-on-fill); }
 .lkm-get[data-variant="filled"][data-state="open"] .lkm-get__face, .lkm-get[data-variant="filled"][data-state="update"] .lkm-get__face { background: var(--lkm-get-fill, var(--lkm-get, var(--lk-blue-fill))); }
 .lkm-get__label { display: inline-flex; align-items: center; gap: 4px; padding: 0 14px; white-space: nowrap; }
@@ -91,7 +91,7 @@
 .lkm-get__glyph[data-cloud] { width: 32px; }
 .lkm-get__iap { color: var(--lk-text-secondary); font: 500 10px/1.1 var(--lk-font); white-space: nowrap; }
 .lkm-get[data-variant="glass"] .lkm-get__iap { color: rgb(255 255 255 / 0.85); }
-@media (hover: hover) { .lkm-get__btn:hover:not(:disabled) .lkm-get__face:not([data-circle]) { filter: brightness(0.96); } }
+@media (hover: hover) { .lkm-get[data-variant="filled"] .lkm-get__btn:hover:not(:disabled) .lkm-get__face:not([data-circle]) { filter: brightness(1.08); } .lkm-get[data-variant="tinted"] .lkm-get__btn:hover:not(:disabled) .lkm-get__face:not([data-circle]) { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lkm-get-c) 40%, transparent); } }
 .lkm-get__btn:active:not(:disabled) .lkm-get__face { transform: scale(0.95); }
 
 /* ---------- lockup */

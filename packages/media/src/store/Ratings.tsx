@@ -84,14 +84,14 @@ export interface StoreReviewCardProps {
   review: StoreReview;
   /** Locale for the date. Default "en-IN". */
   locale?: string;
-  /** Heading level of the review title. Default 4. */
-  headingLevel?: 3 | 4 | 5;
+  /** Heading level of the review title. Default 3. */
+  headingLevel?: 2 | 3 | 4 | 5;
   /** Extra class on the root element. */
   className?: string;
 }
 
 /** A review card: stars, title, date, author, text clamped with “more”, and the developer's response. */
-export function StoreReviewCard({ review: r, locale = "en-IN", headingLevel = 4, className }: StoreReviewCardProps) {
+export function StoreReviewCard({ review: r, locale = "en-IN", headingLevel = 3, className }: StoreReviewCardProps) {
   const [open, setOpen] = useState(false);
   const id = useId();
   const H = `h${headingLevel}` as "h4";

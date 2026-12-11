@@ -1694,7 +1694,7 @@ export function StoreRatingsDemo() {
   return (
     <div className="pvx-col">
       <StoreRatings average={a.rating} count={a.ratingCount} distribution={a.ratingDist} />
-      <div className="pvx-reviews">{reviewsFor(a.id).map((r) => <StoreReviewCard key={r.id} review={r} />)}</div>
+      <div className="pvx-reviews">{reviewsFor(a.id).map((r) => <StoreReviewCard key={r.id} review={r} headingLevel={2} />)}</div>
       <div><button type="button" className="lkm-btn" data-size="sm" onClick={() => setOpen(true)}>Write a Review</button></div>
       <StoreRatings />
       <WriteReviewSheet open={open} onOpenChange={setOpen} appName={a.name} onSubmit={(d) => toast({ title: "Review sent", description: `${d.rating} stars (demo)`, kind: "success" })} />
@@ -2114,9 +2114,9 @@ export function StoreAppDemo({ thumb }: DemoProps) {
           ))}
         </nav>
       )}
-      <main ref={pane} className="pvx-pane" data-tabs={narrow || undefined}>
+      <div ref={pane} className="pvx-pane" data-tabs={narrow || undefined} role="region" aria-label={`Store: ${la ? la.name : g ? g.title : STORE_TABS.find((x) => x.id === tab)?.label}`}>
         {body}
-      </main>
+      </div>
       {narrow && (
         <nav className="pvs-tabs pvx-tabs" aria-label="Store">
           {STORE_TABS.map((t) => (
