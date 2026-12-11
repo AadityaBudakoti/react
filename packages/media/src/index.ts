@@ -36,3 +36,5 @@ export { VideoControls } from "./VideoControls";
 export type { VideoControlsProps } from "./VideoControls";
 // 7b: streaming browse
 export * from "./browse";
+// 7c: stores and games (store, library, account)
+export * from "./store";
