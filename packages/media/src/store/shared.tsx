@@ -2,8 +2,9 @@
  * Store model and small shared pieces (batch 7c): the app/game record the store components read,
  * price/size/count formatting, the rounded app icon and read-only stars. Safe on the server.
  */
-import { useState, type CSSProperties } from "react";
-import { cx, formatBytes } from "@lib/react";
+import { useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { cx, formatBytes, useIsoLayoutEffect } from "@lib/react";
 import { initialsOf } from "@lib/core";
 import { MediaIcon } from "../icons";
 import { formatPrice, placeholderColor } from "../browse/shared";
@@ -200,4 +201,33 @@ export function Stars({ value, size = 12, className }: StarsProps) {
 /** "#3 in Productivity" or null. */
 export function rankText(a: Pick<StoreApp, "rank" | "category">): string | null {
   return a.rank && a.category ? `#${a.rank} in ${a.category}` : a.rank ? `#${a.rank}` : null;
+}
+
+/* ------------------------------------------------------------------ contained overlays */
+
+/** Props for `InBounds`. */
+export interface InBoundsProps {
+  /** Portal into the nearest `[data-lks-bounds]` frame; otherwise render in place. */
+  contained?: boolean;
+  /** The overlay. */
+  children: ReactNode;
+}
+
+/**
+ * Places a `contained` overlay (sheet, lightbox, story) in the nearest `[data-lks-bounds]` frame
+ * (a phone mock-up, an app window) so it covers what you see, not a scrolling list or a card that
+ * happens to be a containing block. Same convention as the dating and commerce kits.
+ */
+export function InBounds({ contained, children }: InBoundsProps) {
+  const a = useRef<HTMLSpanElement>(null);
+  const [host, setHost] = useState<HTMLElement | null>(null);
+  useIsoLayoutEffect(() => {
+    if (contained) setHost(a.current?.closest<HTMLElement>("[data-lks-bounds]") ?? null);
+  }, [contained]);
+  return (
+    <>
+      <span ref={a} hidden />
+      {contained && host ? createPortal(children, host) : children}
+    </>
+  );
 }

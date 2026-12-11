@@ -11,7 +11,7 @@ import { cx, useControllableState, useReducedMotion } from "@lib/react";
 import { MediaIcon } from "../icons";
 import { placeholderColor, useModalFocus, useMounted } from "../browse/shared";
 import { AppLockup } from "./Lockups";
-import type { StoreApp } from "./shared";
+import { InBounds, type StoreApp } from "./shared";
 
 /** Card layout. */
 export type EditorialKind = "feature" | "app-of-day" | "game-of-day" | "collection" | "tip";
@@ -64,7 +64,7 @@ export interface EditorialCardProps {
   renderAction?: (app: StoreApp) => ReactNode;
   /** Opens an app's page. */
   onSelectApp?: (app: StoreApp) => void;
-  /** The story fills the nearest positioned ancestor instead of the viewport. */
+  /** Render inside the nearest `[data-lks-bounds]` frame (a phone mock-up, an app window) instead of over the whole viewport. */
   contained?: boolean;
   /** Heading level of the card title. Default 2. */
   headingLevel?: 2 | 3;
@@ -193,7 +193,7 @@ export function EditorialCard({ story: s, open: openProp, defaultOpen = false, o
           <button ref={btn} type="button" className="lkm-today__open" tabIndex={-1} />
         </div>
       )}
-      {contained ? story : mounted ? createPortal(story, document.body) : null}
+      {contained ? <InBounds contained>{story}</InBounds> : mounted ? createPortal(story, document.body) : null}
     </article>
   );
 }

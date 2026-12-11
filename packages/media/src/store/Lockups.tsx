@@ -8,7 +8,7 @@ import { createPortal } from "react-dom";
 import { cx, useReducedMotion } from "@lib/react";
 import { MediaIcon } from "../icons";
 import { Announcer, focusItem, useAnnouncer, useModalFocus, useMounted, useRove } from "../browse/shared";
-import { AppIcon, appSpoken, type StoreApp, type StoreScreenshot } from "./shared";
+import { AppIcon, appSpoken, InBounds, type StoreApp, type StoreScreenshot } from "./shared";
 
 /* ================================================================== lockup */
 
@@ -187,7 +187,7 @@ export interface ScreenshotGalleryProps {
   shots: StoreScreenshot[];
   /** App name for the names (“Screenshot 2 of 6, Lumen Notes”). */
   appName: string;
-  /** Fill the nearest positioned ancestor with the lightbox instead of the viewport. */
+  /** Render inside the nearest `[data-lks-bounds]` frame (a phone mock-up, an app window) instead of over the whole viewport. */
   contained?: boolean;
   /** Extra class on the root element. */
   className?: string;
@@ -286,7 +286,7 @@ function Lightbox({ shots, index, onIndex, appName, contained, onClose, returnTo
       </div>
     </div>
   );
-  if (contained) return box;
+  if (contained) return <InBounds contained>{box}</InBounds>;
   return mounted ? createPortal(box, document.body) : null;
 }
 

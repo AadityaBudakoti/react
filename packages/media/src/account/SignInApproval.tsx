@@ -7,6 +7,7 @@ import { useEffect, useId, useRef, type CSSProperties, type ReactNode } from "re
 import { BottomSheet, cx, useControllableState, useNow } from "@lib/react";
 import { MediaIcon, type MediaIconName } from "../icons";
 import { Announcer, useAnnouncer } from "../browse/shared";
+import { InBounds } from "../store/shared";
 
 /** Generic device kinds (drawn as plain outline icons). */
 export type DeviceKind = "phone" | "tablet" | "laptop" | "desktop" | "tv" | "console";
@@ -53,7 +54,7 @@ export interface SignInApprovalProps {
   open?: boolean;
   /** Called with false when the sheet is dismissed (it does not deny the request). */
   onOpenChange?: (open: boolean) => void;
-  /** Sheet fills the nearest positioned ancestor. */
+  /** Render inside the nearest `[data-lks-bounds]` frame (a phone mock-up, an app window) instead of over the whole viewport. */
   contained?: boolean;
   /** Clock (ms). Default a live clock after mount. */
   now?: number;
@@ -173,9 +174,11 @@ export function SignInApproval({ request: r, expiresAt, status: statusProp, onSt
   );
   if (variant === "sheet")
     return (
-      <BottomSheet open={open} onOpenChange={(o) => onOpenChange?.(o)} title="New sign-in request" detents={[0.86]} contained={contained} className="lkm-sia__sheet">
-        {body}
-      </BottomSheet>
+      <InBounds contained={contained}>
+        <BottomSheet open={open} onOpenChange={(o) => onOpenChange?.(o)} title="New sign-in request" detents={[0.86]} contained={contained} className="lkm-sia__sheet">
+          {body}
+        </BottomSheet>
+      </InBounds>
     );
   return (
     <section className="lkm-sia__card" aria-labelledby={hid}>

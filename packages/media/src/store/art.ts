@@ -59,7 +59,7 @@ function motif(i: number, ink: string, r: () => number): string {
     case 5: // nested rounded squares
       return `<g ${s} stroke-width="14"><rect x="58" y="58" width="140" height="140" rx="34"/><rect x="92" y="92" width="72" height="72" rx="18" opacity=".7"/></g><circle cx="128" cy="128" r="10" fill="${ink}"/>`;
     case 6: // leaf of two arcs
-      return `<path d="M70 186C70 110 116 70 186 70c0 76-40 116-116 116z" fill="${ink}"/><path d="M78 178 170 86" ${s} stroke-width="8" stroke="#000" opacity=".18"/>`;
+      return `<path d="M70 186C70 110 116 70 186 70c0 76-40 116-116 116z" fill="${ink}"/><path d="M78 178 170 86" fill="none" stroke="#000" stroke-linecap="round" stroke-width="8" opacity=".18"/>`;
     case 7: // chevrons
       return `<g ${s} stroke-width="18"><path d="M70 92l36 36-36 36"/><path d="M118 92l36 36-36 36" opacity=".7"/><path d="M166 92l20 20" opacity=".45"/><path d="M166 164l20-20" opacity=".45"/></g>`;
     case 8: // sun rays (offset, not centred)

@@ -7,7 +7,7 @@ import { useId, useRef, useState, type CSSProperties, type FormEvent } from "rea
 import { BottomSheet, cx, Field, TextInput, Textarea } from "@lib/react";
 import { MediaIcon } from "../icons";
 import { longDate } from "../browse/shared";
-import { compactCount, fullNumber, ratingText, Stars } from "./shared";
+import { compactCount, fullNumber, InBounds, ratingText, Stars } from "./shared";
 
 /* ================================================================== summary */
 
@@ -187,7 +187,7 @@ export interface WriteReviewSheetProps {
   initialRating?: number;
   /** Called with the review on Send. The sheet closes afterwards. */
   onSubmit?: (draft: ReviewDraft) => void;
-  /** Fill the nearest positioned ancestor (a phone frame) instead of the viewport. */
+  /** Render inside the nearest `[data-lks-bounds]` frame (a phone mock-up, an app window) instead of over the whole viewport. */
   contained?: boolean;
   /** Extra class on the sheet. */
   className?: string;
@@ -196,9 +196,11 @@ export interface WriteReviewSheetProps {
 /** Write a Review: stars (required), title and text, Send. Errors show on Send and focus the stars. */
 export function WriteReviewSheet({ open, onOpenChange, appName, initialRating = 0, onSubmit, contained, className }: WriteReviewSheetProps) {
   return (
-    <BottomSheet open={open} onOpenChange={onOpenChange} title="Write a Review" detents={[0.92]} contained={contained} className={cx("lkm-wr", className)}>
-      {open && <ReviewForm key={initialRating} appName={appName} initialRating={initialRating} onSubmit={(d) => { onSubmit?.(d); onOpenChange(false); }} onCancel={() => onOpenChange(false)} />}
-    </BottomSheet>
+    <InBounds contained={contained}>
+      <BottomSheet open={open} onOpenChange={onOpenChange} title="Write a Review" detents={[0.92]} contained={contained} className={cx("lkm-wr", className)}>
+        {open && <ReviewForm key={initialRating} appName={appName} initialRating={initialRating} onSubmit={(d) => { onSubmit?.(d); onOpenChange(false); }} onCancel={() => onOpenChange(false)} />}
+      </BottomSheet>
+    </InBounds>
   );
 }
 
