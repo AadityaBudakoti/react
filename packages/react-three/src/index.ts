@@ -22,3 +22,5 @@ export { ProductSpin3D, GlassCard3D, CartDrop3D } from "./showpieces/Commerce3D"
 export type { ProductSpin3DProps, ProductSpin3DFaces, GlassCard3DProps, CartDrop3DProps } from "./showpieces/Commerce3D";
 export { ActionDiscs3D, MatchBurst3D } from "./showpieces/Dating3D";
 export type { ActionDiscs3DProps, Disc, DiscGlyph, MatchBurst3DProps } from "./showpieces/Dating3D";
+export { CoverFlow3D, RecordDisc3D, GameShelf3D } from "./showpieces/Media3D";
+export type { CoverFlow3DProps, CoverFlowItem, RecordDisc3DProps, GameShelf3DProps, ShelfGame } from "./showpieces/Media3D";
