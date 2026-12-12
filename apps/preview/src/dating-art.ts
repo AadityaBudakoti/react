@@ -1,4 +1,5 @@
 /** Demo only: illustrated portraits and scenes (no real people). Deterministic per seed. */
+import { photoOr } from "@photos";
 
 type Scene = "sunset" | "beach" | "city" | "forest" | "studio" | "cafe" | "snow" | "dusk";
 type Hair = "short" | "long" | "bun" | "curly" | "buzz" | "wavy";
@@ -75,8 +76,16 @@ export function portrait(o: PortraitOpts): string {
   return url(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${sceneBack(o.scene, W, H)}${people}</svg>`);
 }
 
-/** Things-not-people photos: a dog, a coffee, a plate, mountains, a guitar. */
+/**
+ * Things-not-people photos: a dog, a coffee, a plate, mountains, a guitar, a plant.
+ * Stock photos in the gallery build (src/photos/dating-*.webp; "guitar" is a ukulele),
+ * this generated art in the single-file preview and as the fallback.
+ */
 export function thing(kind: "dog" | "coffee" | "plate" | "mountains" | "guitar" | "plant"): string {
+  return photoOr(`dating-${kind}`, thingArt(kind));
+}
+
+function thingArt(kind: "dog" | "coffee" | "plate" | "mountains" | "guitar" | "plant"): string {
   const W = 600;
   const H = 750;
   const bg: Record<string, [string, string]> = { dog: ["#cfe8d5", "#f3faf4"], coffee: ["#e8d6c4", "#f8efe6"], plate: ["#f3d7c6", "#fff3ea"], mountains: ["#9cc3e8", "#eaf4fc"], guitar: ["#2c2a3a", "#55506e"], plant: ["#dfe8cf", "#f6f9ef"] };

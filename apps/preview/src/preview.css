@@ -126,3 +126,12 @@ body {
   background: var(--lk-blue-tint); color: var(--lk-blue-on-tint); font-size: 15px; font-weight: 500;
 }
 .pv-file input:focus-visible + span { outline: 3px solid var(--lk-focus); outline-offset: 2px; }
+
+/* ---- stock photos (gallery build only; see src/photos) ----
+   The generated product art is a cut-out that floats on the tile; photos are full
+   frames, so they fill their box edge to edge instead. Keyed on the file type, so the
+   single-file preview (SVG art) is untouched. */
+.lkc-cat__tile img[src$=".webp"] { width: 100%; height: 100%; object-fit: cover; filter: none; }
+.lkc-line__img[src$=".webp"], .lkc-ocard__thumbs img[src$=".webp"] { padding: 0; object-fit: cover; }
+:is(.lkc-search__opt, .lkc-compare__prod, .lkc-savelist__product, .lkc-ret__check, .lkc-list__collage) img[src$=".webp"] { object-fit: cover; padding: 0; }
+.lkc-card[data-variant="compact"] .lkc-card__media img[src$=".webp"] { padding: 0; }

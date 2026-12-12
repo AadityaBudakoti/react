@@ -243,6 +243,13 @@ code { font: 13px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .g-props table, .g-pkgs { width: 100%; border-collapse: collapse; font: 14px/1.45 var(--lk-font); }
 .g-props th, .g-props td, .g-pkgs th, .g-pkgs td { padding: 10px 14px; text-align: start; vertical-align: top; border-bottom: 0.5px solid var(--g-hair); }
 .g-props tr:last-child > *, .g-pkgs tr:last-child > * { border-bottom: 0; }
+/* Docs: photo credits (collapsed list) */
+.g-credits { border: 0.5px solid var(--g-hair); border-radius: var(--lk-radius-md); font: 14px/1.5 var(--lk-font); }
+.g-credits > summary { cursor: pointer; padding: 10px 14px; font-weight: 600; border-radius: var(--lk-radius-md); }
+.g-credits > summary:focus-visible { outline: var(--lk-focus-width) solid var(--lk-focus); outline-offset: var(--lk-focus-offset); }
+.g-credits ul { margin: 0; padding: 4px 14px 12px 32px; columns: 2 300px; column-gap: 28px; }
+.g-credits li { break-inside: avoid; padding: 3px 0; }
+.g-credits__use { color: var(--lk-text-secondary); }
 .g-props thead th, .g-pkgs thead th { color: var(--lk-text-secondary); font-weight: 500; font-size: 13px; background: color-mix(in srgb, var(--lk-fill) 50%, transparent); }
 .g-props tbody th { white-space: nowrap; font-weight: 400; }
 .g-props tbody th code { font-weight: 600; }

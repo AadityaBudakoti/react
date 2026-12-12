@@ -39,6 +39,8 @@ The preview app is a **component gallery** (`apps/preview/src/gallery`): a sideb
 
 Adding a component to the gallery: write a demo function in `gallery/demos/<kit>.tsx` and one entry in `gallery/meta/<kit>.ts`.
 
+Demo photos (products, food, places, lifestyle scenes; never people) are stock photos from [Pexels](https://www.pexels.com) under the Pexels License, credited in `apps/preview/src/photos/CREDITS.md` and on the gallery's Docs page. They load in the gallery build only; the single-file preview shows generated art in their place.
+
 The original batch pages are still there as Showcases, and directly with `?view=dating`, `?view=shop`, `?view=calls`, `?view=social`, `?view=collab`, `?view=review`, `?view=editor` or `?view=components` (the e2e and accessibility suites use these).
 
 ## Using the packages in an app

@@ -30,6 +30,9 @@ export default defineConfig({
       "@aadi-ui/commerce": r("../../packages/commerce/src/index.ts"),
       "@aadi-ui/dating": r("../../packages/dating/src/index.ts"),
       "@aadi-ui/media": r("../../packages/media/src/index.ts"),
+      // Stock photos are gallery-only: here they resolve to "none", so the inlined
+      // single file stays small and shows the generated art (see src/photos/index.ts).
+      "@photos": r("./src/photos/off.ts"),
     },
     dedupe: ["react", "react-dom", "three"],
   },
