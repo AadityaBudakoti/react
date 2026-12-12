@@ -250,11 +250,23 @@ export function TabsDemo() {
 export function DialogDemo() {
   const [open, setOpen] = useState(false);
   const [confirm, setConfirm] = useState(false);
+  const [details, setDetails] = useState(false);
   const { toast } = useToast();
   return (
     <div style={row}>
       <Button variant="tinted" onClick={() => setOpen(true)}>Open dialog</Button>
       <Button variant="destructive" onClick={() => setConfirm(true)}>Delete…</Button>
+      <Button variant="plain" onClick={() => setDetails(true)}>Details</Button>
+      {/* Rendered only while shown: the dialog mounts already open. */}
+      {details && (
+        <Dialog
+          open
+          onOpenChange={(o) => !o && setDetails(false)}
+          title="Storage details"
+          description="Photos 41 GB, apps 23 GB, system 18 GB."
+          footer={<Button onClick={() => setDetails(false)}>Done</Button>}
+        />
+      )}
       <Dialog
         open={open}
         onOpenChange={setOpen}

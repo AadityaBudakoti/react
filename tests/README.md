@@ -31,6 +31,7 @@ Each takes the engine as an argument (`chromium`, `webkit` or `firefox`) and pri
 | `review_3b.py` | Batch 3b: comments, suggestions, versions, insert, layout |
 | `editor_3a.py` | Batch 3a editor kit |
 | `components_2.py` | Batches 1–2 components |
+| `dialog_mount.py` | Dialog rendered already open (only while shown): opens modal, takes focus, locks scroll, closes by Esc, backdrop and button, gives focus and scroll back, opens again |
 | `segmented_control.py` | Segmented control layout in all views and widths (runs all three engines) |
 | `a11y_202.py`, `a11y_21.py`, `a11y_22.py`, `a11y_24.py`, `a11y_6.py`, `a11y_5.py [a\|b\|c\|all]`, `a11y_4c.py`, `a11y_4ab.py`, `a11y_3c.py`, `a11y_3b.py` | axe audits in light and dark across many open states; expect `TOTAL 0` |
 | `consumer_app.py` | The packed packages inside a real app (see below) |
