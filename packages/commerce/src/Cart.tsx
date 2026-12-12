@@ -142,7 +142,7 @@ export function CartLineItem({ line, onQuantityChange, onQtyChange: onQtyChangeD
           }
         }}
       >
-        <img className="lkc-line__img" src={p.image} alt="" />
+        <img className="lkc-line__img" src={p.image} alt="" loading="lazy" decoding="async" />
         <div className="lkc-line__body">
           <p className="lkc-line__title" id={titleId}>
             {p.brand && <span className="lkc-line__brand">{p.brand} </span>}

@@ -14,6 +14,8 @@ import type { ShowcaseView, Theme } from "../App";
 import { byId, componentDocs, entries, packagesOf, preload, sourceOf } from "./registry";
 import { highlight, snippetFor } from "./code";
 import { AREAS, CATEGORIES, FRAMEWORKS, areaLabel, catLabel, type Area, type Category, type Entry, type Framework } from "./types";
+import { PHOTOS_ON } from "@photos";
+import { PEXELS_LICENSE_URL, PEXELS_URL, photoCredits } from "../photos/credits";
 import "./gallery.css";
 
 const GITHUB = "https://github.com/AadityaBudakoti/react";
@@ -1259,6 +1261,7 @@ function Docs() {
     { id: "d-motion", label: "Motion" },
     { id: "d-tailwind", label: "Tailwind and your CSS" },
     { id: "d-packages", label: "Packages" },
+    { id: "d-photos", label: "Photo credits" },
   ];
   const active = useScrollSpy(toc.map((t) => t.id));
   return (
@@ -1322,6 +1325,7 @@ function Docs() {
             </table>
           </div>
         </section>
+        <PhotoCredits />
       </article>
       <aside className="g-toc" aria-label="On this page">
         <p className="g-toc__h">On this page</p>
@@ -1339,6 +1343,34 @@ function Docs() {
         </LayoutGroup>
       </aside>
     </div>
+  );
+}
+
+/** Docs: who took the demo photos. One row per Pexels photo (a photo can appear in several crops). */
+function PhotoCredits() {
+  const photos = [...new Map(photoCredits.map((c) => [c.id, c])).values()].map((c) => ({ ...c, uses: photoCredits.filter((x) => x.id === c.id).map((x) => x.where) }));
+  return (
+    <section id="d-photos" className="g-doc__sec">
+      <h2>Photo credits</h2>
+      <p className="g-p">
+        <a href={PEXELS_URL} target="_blank" rel="noreferrer">Photos provided by Pexels</a>
+      </p>
+      <p className="g-p g-p--muted">
+        The product, food, place and lifestyle photos in the shop, social and dating demos are used under the <a href={PEXELS_LICENSE_URL} target="_blank" rel="noreferrer">Pexels License</a>. People (faces, avatars, profiles) are generated art.
+        {!PHOTOS_ON && " This single-file preview shows the generated art in their place; the photos load in the gallery build."}
+      </p>
+      <details className="g-credits">
+        <summary>{photos.length} photos, {photoCredits.length} crops</summary>
+        <ul>
+          {photos.map((c) => (
+            <li key={c.id}>
+              <a href={c.url} target="_blank" rel="noreferrer">{c.photographer ? `Photo by ${c.photographer} on Pexels` : "Photo on Pexels"}</a>
+              <span className="g-credits__use"> · {[...new Set(c.uses)].join(", ")}</span>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </section>
   );
 }
 

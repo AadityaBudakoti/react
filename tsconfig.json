@@ -45,6 +45,9 @@
       ],
       "@aadi-ui/media": [
         "packages/media/src/index.ts"
+      ],
+      "@photos": [
+        "apps/preview/src/photos/index.ts"
       ]
     },
     "resolveJsonModule": true

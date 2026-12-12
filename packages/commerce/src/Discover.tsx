@@ -292,7 +292,7 @@ export function ShopSearch({ value, onValueChange, onChange: onChangeDeprecated,
                 onClick={() => pick(s)}
                 onMouseEnter={() => setActive(s.i)}
               >
-                {s.image ? <img src={s.image} alt="" /> : <ShopIcon name={s.kind === "recent" ? "clock" : s.kind === "trending" ? "fire" : "search"} size={16} />}
+                {s.image ? <img src={s.image} alt="" decoding="async" /> : <ShopIcon name={s.kind === "recent" ? "clock" : s.kind === "trending" ? "fire" : "search"} size={16} />}
                 <span className="lkc-search__optlabel">
                   {s.label}
                   {s.detail && <span className="lkc-search__optdetail"> {s.detail}</span>}
@@ -338,7 +338,7 @@ export function CategoryGrid({ items, onSelect, columns = 4, label = "Categories
         <li key={c.id}>
           <button type="button" className="lkc-cat" onClick={() => onSelect(c)}>
             <span className="lkc-cat__tile" style={{ ["--tint" as string]: c.tint ?? "var(--lkc-fill)" }} aria-hidden="true">
-              {c.image ? <img src={c.image} alt="" loading="lazy" /> : c.icon ? <ShopIcon name={c.icon} size={28} /> : null}
+              {c.image ? <img src={c.image} alt="" loading="lazy" decoding="async" /> : c.icon ? <ShopIcon name={c.icon} size={28} /> : null}
             </span>
             <span className="lkc-cat__label">{c.label}</span>
           </button>
