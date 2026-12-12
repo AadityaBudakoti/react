@@ -47,7 +47,7 @@ import {
   type RingState,
   type Vote,
 } from "@aadi-ui/social";
-import { NOW, Scene, chats as initialChats, comments as initialComments, gridItems, initialPosts, me, notifGroups, people, reels, storyUsers, suggestions as initialSuggestions, thread as initialThread } from "../../social-model";
+import { NOW, Scene, ScenePhoto, chats as initialChats, comments as initialComments, gridItems, initialPosts, me, notifGroups, people, reels, storyUsers, suggestions as initialSuggestions, thread as initialThread } from "../../social-model";
 import type { DemoProps } from "../types";
 
 
@@ -366,7 +366,7 @@ export function VerticalVideoDemo() {
             following={!!following[r.author.id]}
             onFollow={() => setFollowing((f) => ({ ...f, [r.author.id]: true }))}
           >
-            <Scene seed={r.seed} />
+            <ScenePhoto name={r.photo} seed={r.seed} />
           </VerticalVideo>
         )}
       />

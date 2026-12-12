@@ -298,7 +298,7 @@ export function WishlistCollections({ lists, onOpen, onCreate, onShare, classNam
           <li key={l.id} className="lkc-list">
             <button type="button" className="lkc-list__open" onClick={() => onOpen(l)}>
               <span className="lkc-list__collage" aria-hidden="true">
-                {[0, 1, 2, 3].map((i) => (l.items[i] ? <img key={i} src={l.items[i]!.image} alt="" /> : <span key={i} className="lkc-list__empty" />))}
+                {[0, 1, 2, 3].map((i) => (l.items[i] ? <img key={i} src={l.items[i]!.image} alt="" loading="lazy" decoding="async" /> : <span key={i} className="lkc-list__empty" />))}
               </span>
               <span className="lkc-list__name">{l.name}</span>
               <span className="lkc-list__count">
@@ -394,7 +394,7 @@ export function SaveToListSheet({ open, onOpenChange, product, lists, inLists, o
         <div className="lkc-savelist">
           {product && (
             <p className="lkc-savelist__product">
-              <img src={product.image} alt="" /> {product.title}
+              <img src={product.image} alt="" loading="lazy" decoding="async" /> {product.title}
             </p>
           )}
           {lists.map((l) => (

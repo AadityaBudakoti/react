@@ -42,7 +42,8 @@ import {
 import { Phone } from "./SocialDemo";
 import { Checks, Section } from "./pv-ui";
 import { CATALOGUE, PRICE_MAX, QUICK, UNDER, productsFor, tagsOf } from "./shop-model";
-import { art, catArt } from "./shop-art";
+import { art, catArt, productArt } from "./shop-art";
+import { PHOTOS_ON } from "@photos";
 
 /* ---------------------------------------------------------------- shared cart */
 export function useCart() {
@@ -302,6 +303,8 @@ function ProductPage({ currency }: { currency: Currency }) {
   const img = useRef<HTMLDivElement>(null);
   const hue = colour === "blue" ? 180 : colour === "black" ? 200 : 0;
   const filt = colour === "black" ? "brightness(.55) saturate(.4)" : colour === "blue" ? `hue-rotate(${hue}deg) saturate(1.6)` : "none";
+  // The photo is a white pair: tint the whole shot for the other colours (demo only).
+  const photoFilt = colour === "black" ? "brightness(.62) saturate(.5) contrast(1.1)" : colour === "blue" ? "sepia(.55) hue-rotate(170deg) saturate(2.4)" : "none";
   const promo = currency === "INR" ? { code: "STRIDE200", title: "Flat ₹200 off", detail: "On orders above ₹2,999", save: 200 } : currency === "USD" ? { code: "STRIDE10", title: "$10 off", detail: "On orders over $75", save: 10 } : { code: "STRIDE10", title: "€10 off", detail: "On orders over €70", save: 10 };
   return (
     <div className="sd-app shp-app">
@@ -323,7 +326,21 @@ function ProductPage({ currency }: { currency: Currency }) {
           >
             {[0, 1, 2].map((i) => (
               <div key={i} className="shp-gallery__slide" aria-hidden={slide !== i || undefined}>
-                <img src={art.sneaker} alt={i === 0 ? `${p.title}, side view` : i === 1 ? "Sole detail" : "Pair from above"} style={{ filter: filt, transform: i === 1 ? "scaleX(-1) rotate(-8deg)" : i === 2 ? "rotate(12deg) scale(.9)" : undefined }} />
+                {PHOTOS_ON ? (
+                  // One studio photo: the pair, then two close crops of it (laces, heel).
+                  <img
+                    src={productArt("sneaker")}
+                    alt={i === 0 ? `${p.title}, pair on a colourful background` : i === 1 ? "Laces and zigzag stitching, close up" : "Heel and sole, close up"}
+                    width={800}
+                    height={800}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    decoding="async"
+                    className="shp-gallery__photo"
+                    style={{ filter: photoFilt, transform: i === 1 ? "scale(1.9)" : i === 2 ? "scale(2.2)" : undefined, transformOrigin: i === 1 ? "58% 38%" : i === 2 ? "94% 70%" : undefined }}
+                  />
+                ) : (
+                  <img src={art.sneaker} alt={i === 0 ? `${p.title}, side view` : i === 1 ? "Sole detail" : "Pair from above"} style={{ filter: filt, transform: i === 1 ? "scaleX(-1) rotate(-8deg)" : i === 2 ? "rotate(12deg) scale(.9)" : undefined }} />
+                )}
               </div>
             ))}
           </div>

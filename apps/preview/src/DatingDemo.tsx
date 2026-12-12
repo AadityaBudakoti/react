@@ -277,7 +277,7 @@ function Gallery({ units, voice }: { units: DistanceUnit; voice: string }) {
         <p>Question small, answer large. Any action can sit in the corner.</p>
         <PromptCard prompt={{ id: "x", question: "I'll fall for you if", answer: "You send me a song before you send me a meme." }} />
       </div>
-      <div className="sd-card dt-floatcard" style={{ backgroundImage: `linear-gradient(rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.05) 60%), url("${thing("mountains")}")` }}>
+      <div className="sd-card dt-floatcard" style={{ backgroundImage: `linear-gradient(rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.32)), url("${thing("mountains")}")` }}>
         <h3>ActionRow, floating</h3>
         <p className="dt-onphoto">Frosted discs over a photo; Like is biggest. Arrow keys move along the row; one Tab stop.</p>
         <ActionRow

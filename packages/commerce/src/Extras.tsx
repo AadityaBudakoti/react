@@ -68,7 +68,7 @@ export function CompareTable({ products, attributes, onRemove, caption = "Compar
               <td className="lkc-compare__corner" />
               {products.map((p) => (
                 <th key={p.id} scope="col" className="lkc-compare__prod">
-                  <img src={p.image} alt="" />
+                  <img src={p.image} alt="" loading="lazy" decoding="async" />
                   <span className="lkc-compare__name">{p.title}</span>
                   <span className="lkc-compare__price">{shop.format(p.price)}</span>
                   {onRemove && (
@@ -433,7 +433,7 @@ export function ReviewCard({ review: r, helpful, onHelpful, onReport, headingLev
       {r.photos && r.photos.length > 0 && (
         <div className="lkc-review__photos">
           {r.photos.map((p, i) => (
-            <img key={i} src={p} alt={`Photo ${i + 1} from ${r.author}`} />
+            <img key={i} src={p} alt={`Photo ${i + 1} from ${r.author}`} loading="lazy" decoding="async" />
           ))}
         </div>
       )}
