@@ -16,6 +16,8 @@ Read this first when picking the project up in a new chat or as a new contributo
 
 The kit is **aadi ui**, always written in lowercase (renamed from the working name "LK UI" on 2026-12-12). Packages are `@aadi-ui/*` (formerly `@lib/*`). The CSS prefix stays `lk-` / `--lk-*` (and `lks-`, `lkc-`, `lkd-`, `lkm-`): it's internal, never shown, and renaming it would touch thousands of lines for no user-visible gain. Before publishing, register the `@aadi-ui` org on npm.
 
+Symbol: the glass "a" (concept D, chosen 2026-12-12): a frosted lens resting on a solid stem, on a teal→blue→indigo tile. Files: `docs/brand/aadi-ui-symbol.svg` (full colour) and `docs/brand/aadi-ui-mono.svg` (one colour, `currentColor`). The gallery header and favicon use the same drawing.
+
 ## Design rules
 
 - **Apple aesthetic throughout** (iPhone / iOS for social): system font stack, frosted glass bars and sheets, springy motion, 44 px touch targets, large titles, action sheets.

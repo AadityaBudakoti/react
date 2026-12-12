@@ -1,3 +1,5 @@
+<p><img src="docs/brand/aadi-ui-symbol.svg" width="72" height="72" alt="" /></p>
+
 # aadi ui
 
 A React + Three.js UI library.
