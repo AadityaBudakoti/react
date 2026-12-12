@@ -111,7 +111,7 @@ export function ActionRowDemo() {
   const { toast } = useToast();
   const [liked, setLiked] = useState(0);
   return (
-    <div style={{ ...col, justifyItems: "center", padding: "40px 20px", borderRadius: 24, backgroundImage: `linear-gradient(rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.05) 60%), url("${thing("mountains")}")`, backgroundSize: "cover", color: "#fff", width: "min(420px, 100%)" }}>
+    <div style={{ ...col, justifyItems: "center", padding: "40px 20px", borderRadius: 24, backgroundImage: `linear-gradient(rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.32)), url("${thing("mountains")}")`, backgroundSize: "cover", color: "#fff", width: "min(420px, 100%)" }}>
       <ActionRow
         variant="float"
         onLockedPress={() => toast({ title: "Needs a plan" })}

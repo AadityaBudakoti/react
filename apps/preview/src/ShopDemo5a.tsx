@@ -336,7 +336,7 @@ function ProductPage({ currency }: { currency: Currency }) {
                     loading={i === 0 ? "eager" : "lazy"}
                     decoding="async"
                     className="shp-gallery__photo"
-                    style={{ filter: photoFilt, transform: i === 1 ? "scale(1.9)" : i === 2 ? "scale(2.1)" : undefined, transformOrigin: i === 1 ? "58% 38%" : i === 2 ? "88% 52%" : undefined }}
+                    style={{ filter: photoFilt, transform: i === 1 ? "scale(1.9)" : i === 2 ? "scale(2.2)" : undefined, transformOrigin: i === 1 ? "58% 38%" : i === 2 ? "94% 70%" : undefined }}
                   />
                 ) : (
                   <img src={art.sneaker} alt={i === 0 ? `${p.title}, side view` : i === 1 ? "Sole detail" : "Pair from above"} style={{ filter: filt, transform: i === 1 ? "scaleX(-1) rotate(-8deg)" : i === 2 ? "rotate(12deg) scale(.9)" : undefined }} />
