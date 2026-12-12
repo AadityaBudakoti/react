@@ -227,7 +227,7 @@ export function OrderCard({ id, status, when, items, total, onOpen, onTrack, onR
       <div className="lkc-ocard__row">
         <span className="lkc-ocard__thumbs" aria-hidden="true">
           {items.slice(0, 4).map((it) => (
-            <img key={it.id} src={it.image} alt="" />
+            <img key={it.id} src={it.image} alt="" loading="lazy" decoding="async" />
           ))}
           {items.length > 4 && <span className="lkc-ocard__more">+{items.length - 4}</span>}
         </span>
@@ -349,7 +349,7 @@ export function ReturnRequest({ items, reasons, refundOptions, pickupOptions, on
             <li key={it.id} className="lkc-ret__item" data-locked={it.locked ? "" : undefined}>
               <label className="lkc-ret__check">
                 <input type="checkbox" checked={q > 0} disabled={!!it.locked} onChange={(e) => (setV((s) => ({ ...s, items: { ...s.items, [it.id]: e.target.checked ? 1 : 0 } })), setErr(""))} />
-                <img src={it.image} alt="" />
+                <img src={it.image} alt="" loading="lazy" decoding="async" />
                 <span className="lkc-ret__itemtext">
                   <span className="lkc-ret__itemtitle">{it.title}</span>
                   <span className="lkc-ret__itemsub">{it.locked ?? `${shop.format(it.price)} · bought ${it.qty}`}</span>

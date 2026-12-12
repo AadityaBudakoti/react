@@ -1,4 +1,9 @@
-/** Demo data: made-up people and posts. Artwork is generated (no photos). */
+/**
+ * Demo data: made-up people and posts. People are always generated (avatars); post,
+ * grid, reel and story scenes are stock photos in the gallery build (see src/photos)
+ * and generated scenes in the single-file preview.
+ */
+import { photo, photoAltOf } from "@photos";
 import type { ChatMessage, ChatSummary, CommentData, GridItem, LiveComment, MediaItem, NotificationGroup, PostData, SocialPerson, StoryUser, Suggestion } from "@aadi-ui/social";
 
 export const me: SocialPerson = { id: "me", name: "Alex Moreno", handle: "alex.moreno", color: "#5e5ce6" };
@@ -53,13 +58,20 @@ export function Scene({ seed }: { seed: number }) {
   );
 }
 
-const media = (seed: number, alt: string, extra: Partial<MediaItem> = {}): MediaItem => ({
-  id: `m${seed}`,
-  alt,
-  background: bg(seed),
-  children: <Scene seed={seed} />,
-  ...extra,
-});
+/** A scene photo filling its box (decorative: the surrounding element carries the alt text). */
+export function ScenePhoto({ name, seed }: { name: string; seed: number }) {
+  const src = photo(name);
+  if (!src) return <Scene seed={seed} />;
+  return <img src={src} alt="" loading="lazy" decoding="async" draggable={false} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />;
+}
+
+/** Post media: the photo `name` when there is one (with its own alt), else a generated scene. */
+const media = (seed: number, name: string, alt: string, extra: Partial<MediaItem> = {}): MediaItem => {
+  const src = photo(name);
+  return src
+    ? { id: `m${seed}`, alt: photoAltOf(name) ?? alt, background: bg(seed), src, ...extra }
+    : { id: `m${seed}`, alt, background: bg(seed), children: <Scene seed={seed} />, ...extra };
+};
 
 const H = 3600e3, D = 24 * H;
 export const NOW = Date.UTC(2026, 11, 7, 10, 30);
@@ -72,7 +84,7 @@ export const initialPosts: PostData[] = [
     time: NOW - 2 * H,
     location: "Lake Harmon",
     text: "First light over the water this morning. Five a.m. alarms are worth it about once a year and this was the day. #sunrise #slowmornings\nShot on a borrowed camera — thank you @theopark 🙏",
-    media: [media(2, "Sunrise over a still lake with hills"), media(8, "Orange sky with a low sun"), media(5, "Pink clouds above the hills"), media(9, "Purple dusk sky")],
+    media: [media(2, "social-lake", "Sunrise over a still lake with hills"), media(8, "social-sea-sunset", "Orange sky with a low sun"), media(5, "social-pink-clouds", "Pink clouds above the hills"), media(9, "social-dusk", "Purple dusk sky")],
     likes: 12844,
     liked: false,
     saved: false,
@@ -85,7 +97,7 @@ export const initialPosts: PostData[] = [
     author: P.kenji,
     time: NOW - 7 * H,
     text: "Shop update: the oak stool is finally done. Three weekends, one splinter, zero regrets.",
-    media: [media(11, "Light wooden stool in a workshop", { aspect: 1 })],
+    media: [media(11, "social-stool", "Light wooden stool in a workshop", { aspect: 1 })],
     likes: 342,
     liked: true,
     saved: false,
@@ -98,7 +110,7 @@ export const initialPosts: PostData[] = [
     time: NOW - 1 * D,
     sponsored: true,
     text: "Trails for every pace. New routes added this week.",
-    media: [media(3, "Green valley trail", { kind: "video", aspect: 4 / 5 })],
+    media: [media(3, "social-valley", "Green valley trail", { kind: "video", aspect: 4 / 5 })],
     likes: 1_204_331,
     liked: false,
     saved: true,
@@ -112,7 +124,7 @@ export const initialPosts: PostData[] = [
     time: NOW - 3 * D,
     location: "Studio",
     text: "Sketchbook dump. Which one should I paint next? Comment a number 👇",
-    media: [media(6, "Pastel sketch 1"), media(0, "Red sketch 2"), media(7, "Green sketch 3")],
+    media: [media(6, "social-sketches", "Pastel sketch 1"), media(0, "social-watercolours", "Red sketch 2"), media(7, "social-paints", "Green sketch 3")],
     likes: 1,
     liked: false,
     saved: false,
@@ -156,36 +168,40 @@ export const notifGroups: NotificationGroup[] = [
   },
 ];
 
+const GRID = ["chai", "tea-hills", "thali", "river", "palms", "skyline", "peaks", "chai-tray", "tea-garden", "rooftops", "pav", "misty", "boats", "golden-peak", "river-dusk"];
+const REELS = ["waterfall", "city-lights", "coffee", "pink-sky", "palms", "tower", "ukulele", "orange-clouds", "plant"];
 export const gridItems: GridItem[] = Array.from({ length: 15 }, (_, i) => ({
   id: `g${i}`,
-  alt: `Post ${i + 1}`,
+  alt: photoAltOf(`grid-${GRID[i]}`) ?? `Post ${i + 1}`,
   background: bg(i * 5 + 1, 140 + i * 13),
+  src: photo(`grid-${GRID[i]}`),
   kind: i % 5 === 1 ? "carousel" : i % 4 === 3 ? "video" : "image",
   pinned: i < 2,
 }));
 export const reelItems: GridItem[] = Array.from({ length: 9 }, (_, i) => ({
   id: `r${i}`,
-  alt: `Reel ${i + 1}`,
+  alt: photoAltOf(`reel-${REELS[i]}`) ?? `Reel ${i + 1}`,
   background: bg(i * 3 + 2, 200),
+  src: photo(`reel-${REELS[i]}`),
   views: [12800, 1_400_000, 532, 88_100, 4100, 901, 23_000, 7, 640_000][i]!,
 }));
 
 /* ---------------- stories ---------------- */
 
-const seg = (n: number, alt: string, duration = 4500) => ({ id: `s${n}`, alt, duration, background: bg(n, 175), children: <Scene seed={n + 40} /> });
+const seg = (n: number, name: string, alt: string, duration = 4500) => ({ id: `s${n}`, alt: photoAltOf(name) ?? alt, duration, background: bg(n, 175), children: <ScenePhoto name={name} seed={n + 40} /> });
 export const storyUsers: StoryUser[] = [
-  { person: P.mira, time: NOW - 3 * H, segments: [seg(2, "Lake at dawn"), seg(8, "Coffee on the dock"), seg(5, "Hills in mist")] },
-  { person: P.ananya, time: NOW - 5 * H, closeFriends: true, segments: [seg(6, "Pencil sketch in progress"), seg(0, "Paints on a table")] },
-  { person: P.theo, time: NOW - 9 * H, segments: [seg(9, "City lights at night")] },
-  { person: P.kenji, time: NOW - 14 * H, segments: [seg(11, "Workshop bench"), seg(3, "Finished stool")] },
-  { person: P.ava, time: NOW - 20 * H, segments: [seg(1, "Beach at noon")] },
+  { person: P.mira, time: NOW - 3 * H, segments: [seg(2, "story-lake-dawn", "Lake at dawn"), seg(8, "story-coffee", "Coffee on the dock"), seg(5, "story-mist", "Hills in mist")] },
+  { person: P.ananya, time: NOW - 5 * H, closeFriends: true, segments: [seg(6, "story-sketch", "Pencil sketch in progress"), seg(0, "story-paints", "Paints on a table")] },
+  { person: P.theo, time: NOW - 9 * H, segments: [seg(9, "story-city-night", "City lights at night")] },
+  { person: P.kenji, time: NOW - 14 * H, segments: [seg(11, "story-stool-street", "Workshop bench"), seg(3, "story-stool", "Finished stool")] },
+  { person: P.ava, time: NOW - 20 * H, segments: [seg(1, "story-beach", "Beach at noon")] },
 ];
 
 /* ---------------- reels ---------------- */
 export const reels = [
-  { id: "v1", author: P.lucas, caption: "Ten seconds of the calmest place I know. Sound on. #nature #calm", sound: "Lucas Ferreira · original audio", likes: 48_200, liked: false, comments: 512, shares: 1_310, background: bg(3, 180), seed: 3 },
-  { id: "v2", author: P.ava, caption: "Live from the rooftop 🌇 come say hi", likes: 9_100, liked: false, comments: 233, background: bg(8, 200), seed: 8, live: true },
-  { id: "v3", author: P.kenji, caption: "Oak stool, start to finish in 15 seconds. Plans in bio. #woodworking #diy #makersgonnamake", sound: "Workshop Beats · Kenji Sato", likes: 1_204_000, liked: true, comments: 8_840, shares: 22_100, background: bg(11, 160), seed: 11 },
+  { id: "v1", author: P.lucas, caption: "Ten seconds of the calmest place I know. Sound on. #nature #calm", sound: "Lucas Ferreira · original audio", likes: 48_200, liked: false, comments: 512, shares: 1_310, background: bg(3, 180), seed: 3, photo: "reelv-valley" },
+  { id: "v2", author: P.ava, caption: "Live from the rooftop 🌇 come say hi", likes: 9_100, liked: false, comments: 233, background: bg(8, 200), seed: 8, photo: "reelv-rooftop", live: true },
+  { id: "v3", author: P.kenji, caption: "Oak stool, start to finish in 15 seconds. Plans in bio. #woodworking #diy #makersgonnamake", sound: "Workshop Beats · Kenji Sato", likes: 1_204_000, liked: true, comments: 8_840, shares: 22_100, background: bg(11, 160), seed: 11, photo: "reelv-stool" },
 ];
 export const liveSeed: LiveComment[] = [
   { id: "l1", person: P.sam, text: "the light right now!!" },

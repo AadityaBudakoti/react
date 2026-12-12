@@ -588,7 +588,7 @@ export function MiniCartBar({ count, total, onView, eta, thumbs = [], label = "V
             {thumbs.length > 0 && (
               <span className="lkc-minicart__thumbs" aria-hidden="true">
                 {thumbs.slice(-3).map((t, i) => (
-                  <img key={`${t}-${i}`} src={t} alt="" />
+                  <img key={`${t}-${i}`} src={t} alt="" decoding="async" />
                 ))}
               </span>
             )}

@@ -45,7 +45,7 @@ import {
   type PostData,
   type Vote,
 } from "@aadi-ui/social";
-import { NOW, Scene, chats as initialChats, comments as initialComments, gridItems, initialPosts, liveLines, liveSeed, me, notifGroups, people, reelItems, reels, storyUsers, suggestions as initialSuggestions, thread as initialThread } from "./social-model";
+import { NOW, Scene, ScenePhoto, chats as initialChats, comments as initialComments, gridItems, initialPosts, liveLines, liveSeed, me, notifGroups, people, reelItems, reels, storyUsers, suggestions as initialSuggestions, thread as initialThread } from "./social-model";
 import { Section, Checks } from "./pv-ui";
 import "./social-demo.css";
 
@@ -387,7 +387,7 @@ function ReelPage({ r, active, muted, setMuted, following, onFollow, onComments 
       onFollow={onFollow}
       live={r.live ? { viewers: 1834, comments: list, onSend: (t) => setList((l) => [...l.slice(-8), { id: `${Date.now()}`, person: me, text: t }]) } : undefined}
     >
-      <Scene seed={r.seed} />
+      <ScenePhoto name={r.photo} seed={r.seed} />
     </VerticalVideo>
   );
 }

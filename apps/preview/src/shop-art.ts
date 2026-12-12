@@ -1,7 +1,10 @@
 /**
- * Demo only: original flat product illustrations as SVG data URLs (no photos, no
- * brands). Soft gradients and one shadow each, so they read like studio shots.
+ * Demo only: original flat product illustrations as SVG data URLs (no brands). Soft
+ * gradients and one shadow each, so they read like studio shots. In the gallery build
+ * `productArt`/`catArt` are stock photos (see src/photos) and these are the fallback.
  */
+import { photoAltOf, photoOr } from "@photos";
+
 const url = (body: string) => `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">${body}</svg>`)}`;
 const grad = (id: string, a: string, b: string, dir = "0 0 0 1") => {
   const [x1, y1, x2, y2] = dir.split(" ");
@@ -55,16 +58,23 @@ export const art = {
     <path d="M200 140c-40-30-120-10-115 75 5 80 60 130 115 105 55 25 110-25 115-105 5-85-75-105-115-75z" fill="url(#a)"/><path d="M200 140c0-30 10-50 30-60" stroke="#6b4f1d" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M215 105c25-20 55-15 60 0-25 20-50 15-60 0z" fill="#2f9e44"/>`),
 };
 
+export type ArtKey = keyof typeof art;
+
+/** A product's picture: its stock photo in the gallery build, else the illustration. */
+export const productArt = (k: ArtKey): string => photoOr(`shop-${k}`, art[k]);
+/** What the product photo shows, for `imageAlt` (undefined when it is the illustration). */
+export const productAlt = (k: ArtKey): string | undefined => photoAltOf(`shop-${k}`);
+
 /** Category tiles. */
 export const catArt = {
-  dairy: art.milk,
-  fruit: art.bananas,
-  veg: art.tomato,
-  snacks: art.chips,
-  drinks: art.juice,
-  bakery: art.bread,
-  care: art.soap,
-  beauty: art.serum,
+  dairy: photoOr("cat-dairy", art.milk),
+  fruit: photoOr("cat-fruit", art.bananas),
+  veg: photoOr("cat-veg", art.tomato),
+  snacks: photoOr("cat-snacks", art.chips),
+  drinks: photoOr("cat-drinks", art.juice),
+  bakery: photoOr("cat-bakery", art.bread),
+  care: photoOr("cat-care", art.soap),
+  beauty: photoOr("cat-beauty", art.serum),
 };
 
 /** Four sides (plus top) of a headphones box, for ProductSpin3D. Sized so textures are crisp. */
