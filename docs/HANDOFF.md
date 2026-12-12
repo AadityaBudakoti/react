@@ -14,7 +14,7 @@ Read this first when picking the project up in a new chat or as a new contributo
 
 ## Name
 
-The kit is **Aadi UI** (renamed from the working name "LK UI" on 2026-12-12). Packages are `@aadi-ui/*` (formerly `@lib/*`). The CSS prefix stays `lk-` / `--lk-*` (and `lks-`, `lkc-`, `lkd-`, `lkm-`): it's internal, never shown, and renaming it would touch thousands of lines for no user-visible gain. Before publishing, register the `@aadi-ui` org on npm.
+The kit is **aadi ui**, always written in lowercase (renamed from the working name "LK UI" on 2026-12-12). Packages are `@aadi-ui/*` (formerly `@lib/*`). The CSS prefix stays `lk-` / `--lk-*` (and `lks-`, `lkc-`, `lkd-`, `lkm-`): it's internal, never shown, and renaming it would touch thousands of lines for no user-visible gain. Before publishing, register the `@aadi-ui` org on npm.
 
 ## Design rules
 

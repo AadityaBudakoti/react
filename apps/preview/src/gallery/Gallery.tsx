@@ -174,7 +174,7 @@ function Shell({ settings: s, set }: { settings: Settings; set: SetSetting }) {
   const first = useRef(true);
   useEffect(() => {
     const t = route.page === "component" ? byId.get(route.id)?.title : route.page === "section" ? SECTIONS.find((x) => x.id === route.id)?.label : route.page === "showcase" ? SHOWCASES.find((x) => x.id === route.id)?.title : { home: "", components: "All components", showcases: "Showcases", docs: "Getting started" }[route.page];
-    document.title = t ? `${t} · Aadi UI` : "Aadi UI: components for React and Three.js";
+    document.title = t ? `${t} · aadi ui` : "aadi ui: components for React and Three.js";
     setDrawer(false);
     if (first.current) {
       first.current = false;
@@ -319,11 +319,11 @@ function HistoryNav() {
 
 function Logo() {
   return (
-    <a href="#/" className="g-logo" aria-label="Aadi UI home">
+    <a href="#/" className="g-logo" aria-label="aadi ui home">
       <span className="g-logo__mark" aria-hidden="true">
         <svg viewBox="0 0 32 32"><defs><linearGradient id="g-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#5ac8fa" /><stop offset=".5" stopColor="#5e5ce6" /><stop offset="1" stopColor="#ff2d55" /></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#g-lg)" /><path d="M9 23.5 16 8.5l7 15M11.7 18h8.6" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </span>
-      <span className="g-logo__text">Aadi UI</span>
+      <span className="g-logo__text">aadi ui</span>
       <span className="g-logo__tag">preview</span>
     </a>
   );
