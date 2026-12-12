@@ -1,4 +1,4 @@
-# Aadi UI
+# aadi ui
 
 A React + Three.js UI library.
 
