@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <title>aadi ui</title>
+  <defs>
+    <linearGradient id="aadi-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ec5ce"/><stop offset=".55" stop-color="#3a7bd5"/><stop offset="1" stop-color="#5b4bdb"/></linearGradient>
+    <linearGradient id="aadi-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>
+  </defs>
+  <path d="M32 0C51 0 64 0 64 32S51 64 32 64 0 64 0 32 13 0 32 0Z" fill="url(#aadi-bg)"/>
+  <rect x="37" y="21" width="12" height="30" rx="6" fill="#fff"/>
+  <circle cx="25" cy="36" r="14.5" fill="url(#aadi-glass)" fill-opacity=".72"/>
+  <path d="M14 30a12.5 12.5 0 0 1 9.5-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="25" cy="36" r="14.5" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.6"/>
+</svg>

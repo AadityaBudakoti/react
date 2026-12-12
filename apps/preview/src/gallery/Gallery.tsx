@@ -321,7 +321,7 @@ function Logo() {
   return (
     <a href="#/" className="g-logo" aria-label="aadi ui home">
       <span className="g-logo__mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32"><defs><linearGradient id="g-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#5ac8fa" /><stop offset=".5" stopColor="#5e5ce6" /><stop offset="1" stopColor="#ff2d55" /></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#g-lg)" /><path d="M9 23.5 16 8.5l7 15M11.7 18h8.6" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        <svg viewBox="0 0 64 64"><defs><linearGradient id="g-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#2ec5ce" /><stop offset=".55" stopColor="#3a7bd5" /><stop offset="1" stopColor="#5b4bdb" /></linearGradient><linearGradient id="g-lglass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".95" /><stop offset="1" stopColor="#fff" stopOpacity=".55" /></linearGradient></defs><path d="M32 0C51 0 64 0 64 32S51 64 32 64 0 64 0 32 13 0 32 0Z" fill="url(#g-lg)" /><rect x="37" y="21" width="12" height="30" rx="6" fill="#fff" /><circle cx="25" cy="36" r="14.5" fill="url(#g-lglass)" fillOpacity=".72" /><path d="M14 30a12.5 12.5 0 0 1 9.5-7" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" /><circle cx="25" cy="36" r="14.5" fill="none" stroke="#fff" strokeOpacity=".9" strokeWidth="1.6" /></svg>
       </span>
       <span className="g-logo__text">aadi ui</span>
       <span className="g-logo__tag">preview</span>
