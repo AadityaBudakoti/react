@@ -79,10 +79,10 @@ The non-people demo photos in the gallery are stock photos from [Pexels](https:/
 | `story-beach.webp` | [35916766](https://www.pexels.com/photo/scenic-palm-lined-coastline-in-goa-india-35916766/) | *not recorded* | Social: story | Pexels License |
 | `reelv-valley.webp` | [13376898](https://www.pexels.com/photo/green-mountains-under-thick-fog-13376898/) | *not recorded* | Social: reel | Pexels License |
 | `reelv-rooftop.webp` | [14845309](https://www.pexels.com/photo/aerial-view-of-illuminated-buildings-in-city-at-sunset-14845309/) | *not recorded* | Social: reel | Pexels License |
-| `reelv-stool.webp` | [3236265](https://www.pexels.com/photo/brown-wooden-stool-3236265/) | *not recorded* | Social: reel | Pexels License |
+| `reelv-stool.webp` | [17565342](https://www.pexels.com/photo/single-wooden-stool-17565342/) | *not recorded* | Social: reel | Pexels License |
 | `dating-dog.webp` | [9313626](https://www.pexels.com/photo/a-cute-puppy-sitting-on-the-lawn-9313626/) | thirdman94 | Dating: interest photo | Pexels License |
 | `dating-coffee.webp` | [22129725](https://www.pexels.com/photo/cup-of-coffee-on-a-wooden-table-22129725/) | Renata Meneses | Dating: interest photo | Pexels License |
 | `dating-plate.webp` | [32797056](https://www.pexels.com/photo/traditional-indian-vegetarian-thali-meal-32797056/) | *not recorded* | Dating: interest photo | Pexels License |
-| `dating-mountains.webp` | [38385122](https://www.pexels.com/photo/snow-covered-peaks-in-manali-india-38385122/) | *not recorded* | Dating: interest photo | Pexels License |
+| `dating-mountains.webp` | [36966952](https://www.pexels.com/photo/dhauladhar-mountains-at-sunrise-dharamshala-view-36966952/) | *not recorded* | Dating: interest photo | Pexels License |
 | `dating-guitar.webp` | [13095270](https://www.pexels.com/photo/acoustic-guitar-leaning-against-the-wall-in-sunlight-13095270/) | *not recorded* | Dating: interest photo | Pexels License |
 | `dating-plant.webp` | [12014192](https://www.pexels.com/photo/monstera-plant-in-white-ceramic-pot-12014192/) | Laura Spina | Dating: interest photo | Pexels License |

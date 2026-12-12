@@ -58,11 +58,21 @@ export function Scene({ seed }: { seed: number }) {
   );
 }
 
-/** A scene photo filling its box (decorative: the surrounding element carries the alt text). */
+const fill = { position: "absolute", inset: 0, width: "100%", height: "100%" } as const;
+/**
+ * A scene photo filling its box (decorative: the surrounding element carries the alt
+ * text), else the generated scene. Photos get a soft top and bottom shade so the white
+ * controls and captions laid over them keep their contrast on bright skies and walls.
+ */
 export function ScenePhoto({ name, seed }: { name: string; seed: number }) {
   const src = photo(name);
   if (!src) return <Scene seed={seed} />;
-  return <img src={src} alt="" loading="lazy" decoding="async" draggable={false} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />;
+  return (
+    <span style={fill}>
+      <img src={src} alt="" loading="lazy" decoding="async" draggable={false} style={{ ...fill, objectFit: "cover", display: "block" }} />
+      <span aria-hidden="true" style={{ ...fill, background: "linear-gradient(rgb(0 0 0 / 0.32), transparent 26%, transparent 62%, rgb(0 0 0 / 0.38))" }} />
+    </span>
+  );
 }
 
 /** Post media: the photo `name` when there is one (with its own alt), else a generated scene. */
