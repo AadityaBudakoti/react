@@ -49,7 +49,7 @@ export function makeProfiles(): DatingProfile[] {
       photos: [
         { id: "m1", src: portrait({ scene: "sunset", skin: "#c68c5c", hair: "long", hairColor: "#2a1a14", shirt: "#f2efe9" }), alt: "Maya smiling at sunset on a hilltop" },
         ...extras("maya", [["trail", "Maya walking up a rocky mountain trail, seen from behind"], ["boots", "Her worn hiking boots on a pine-needle trail"], ["camera", "Maya photographing city lights at dusk, seen from behind"]]),
-        { id: "m2", src: thing("dog"), alt: "Her dog, a golden mix, looking at the camera" },
+        { id: "m2", src: thing("dog"), alt: "Her dog, looking at the camera" },
         { id: "m3", src: portrait({ scene: "cafe", skin: "#c68c5c", hair: "bun", hairColor: "#2a1a14", shirt: "#3b6ea8", x: -0.4 }), alt: "Maya in a café with her hair up" },
         { id: "m4", src: thing("mountains"), alt: "Snowy mountains from a trail" },
       ],

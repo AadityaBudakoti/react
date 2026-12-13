@@ -179,7 +179,7 @@ export const notifGroups: NotificationGroup[] = [
 ];
 
 const GRID = ["chai", "tea-hills", "thali", "river", "palms", "skyline", "peaks", "chai-tray", "tea-garden", "rooftops", "pav", "misty", "boats", "golden-peak", "river-dusk"];
-const REELS = ["waterfall", "city-lights", "coffee", "pink-sky", "palms", "tower", "ukulele", "orange-clouds", "plant"];
+const REELS = ["backwaters", "city-lights", "coffee", "pink-sky", "kites", "tower", "diya", "orange-clouds", "plant"];
 export const gridItems: GridItem[] = Array.from({ length: 15 }, (_, i) => ({
   id: `g${i}`,
   alt: photoAltOf(`grid-${GRID[i]}`) ?? `Post ${i + 1}`,
