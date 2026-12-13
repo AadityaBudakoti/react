@@ -511,7 +511,7 @@ function Sidebar({ current }: { current: string }) {
               <div className="g-side__collapse" data-open={open}>
                 <ul id={listId} inert={!open}>
                   {!words.length && link(`#/s/${s.id}`, `s:${s.id}`, "Overview")}
-                  {items.map((e) => link(`#/c/${e.id}`, e.id, e.title, e.isNew ? <span className="g-dot" aria-label="new" /> : null))}
+                  {items.map((e) => link(`#/c/${e.id}`, e.id, e.title, null))}
                 </ul>
               </div>
             </div>
@@ -549,8 +549,6 @@ function Drawer({ open, onClose, children }: { open: boolean; onClose: () => voi
 /* ================================================================== home */
 function Home() {
   const featured = entries.filter((e) => e.featured).slice(0, 9);
-  // Newest batch first, featured first within a batch.
-  const fresh = entries.filter((e) => e.isNew).sort((a, b) => batchRank(b.batch) - batchRank(a.batch) || Number(b.featured) - Number(a.featured));
   const exportsCount = Object.keys(componentDocs).length;
   return (
     <>
@@ -594,10 +592,6 @@ function Home() {
         </ul>
       </section>
 
-      <section className="g-sec" aria-labelledby="g-new">
-        <Reveal><div className="g-sec__head"><h2 id="g-new">What’s new</h2><a href="#/components?cat=new" className="g-more">See what’s new</a></div></Reveal>
-        <CardGrid list={fresh.slice(0, 6)} />
-      </section>
 
       <section className="g-sec" aria-labelledby="g-feat">
         <Reveal><div className="g-sec__head"><h2 id="g-feat">Featured</h2></div></Reveal>
@@ -683,7 +677,7 @@ function SectionPage({ s }: { s: Section }) {
       <div className="g-pagehead">
         <h1 tabIndex={-1}>{s.label}</h1>
         <p className="g-sub">{s.blurb}</p>
-        <p className="g-pills"><span className="g-pill">{list.length} demos</span>{list.some((e) => e.isNew) && <span className="g-badge g-badge--new">{list.filter((e) => e.isNew).length} new</span>}</p>
+        <p className="g-pills"><span className="g-pill">{list.length} demos</span></p>
       </div>
       {cats.length > 1 && (
         <nav className="g-jump" aria-label="Jump to">
@@ -705,9 +699,7 @@ function SectionPage({ s }: { s: Section }) {
 }
 
 /* ================================================================== all components (index) */
-type Sort = "recommended" | "newest" | "az";
-const BATCH_ORDER = ["1–2", "2.0", "2.0.1", "2.0.2", "2.1", "2.2", "2.3", "2.4", "3a", "3b", "3c", "4ab", "4c", "5a", "5b", "5c", "6a", "6b", "6c", "7a", "7b", "7c"];
-const batchRank = (b: string) => Math.max(0, BATCH_ORDER.indexOf(b));
+type Sort = "recommended" | "az";
 
 function Index({ q }: { q: URLSearchParams }) {
   const [text, setText] = useState(q.get("q") ?? "");
@@ -723,7 +715,9 @@ function Index({ q }: { q: URLSearchParams }) {
   };
   const [localQ, setLocalQ] = useState(q);
   useEffect(() => setLocalQ(q), [q]);
-  const lc = (localQ.get("cat") ?? "all") as Category | "all" | "new";
+  // Old links may still say ?cat=new; there is no "new" filter any more, so they show everything.
+  const rawCat = localQ.get("cat") ?? "all";
+  const lc = (rawCat === "new" ? "all" : rawCat) as Category | "all";
   const la = (localQ.get("area") ?? "all") as Area | "all";
   const lf = (localQ.get("fw") ?? "all") as Framework | "all";
   const ls = (localQ.get("sort") ?? "recommended") as Sort;
@@ -733,13 +727,12 @@ function Index({ q }: { q: URLSearchParams }) {
 
   const base = useMemo(() => filterEntries(deferred, la, lf), [deferred, la, lf]);
   const shown = useMemo(() => {
-    let list = lc === "all" ? base : lc === "new" ? base.filter((e) => e.isNew) : base.filter((e) => e.cat === lc);
-    if (ls === "newest") list = [...list].sort((a, b) => batchRank(b.batch) - batchRank(a.batch) || a.order - b.order);
+    let list = lc === "all" ? base : base.filter((e) => e.cat === lc);
     if (ls === "az") list = [...list].sort((a, b) => a.title.localeCompare(b.title));
     return list;
   }, [base, lc, ls]);
-  const count = (c: Category | "all" | "new") => (c === "all" ? base.length : c === "new" ? base.filter((e) => e.isNew).length : base.filter((e) => e.cat === c).length);
-  const tabs: { id: Category | "all" | "new"; label: string }[] = [{ id: "all", label: "All" }, { id: "new", label: "New" }, ...CATEGORIES.map((c) => ({ id: c.id, label: c.label }))];
+  const count = (c: Category | "all") => (c === "all" ? base.length : base.filter((e) => e.cat === c).length);
+  const tabs: { id: Category | "all"; label: string }[] = [{ id: "all", label: "All" }, ...CATEGORIES.map((c) => ({ id: c.id, label: c.label }))];
   const filtersOn = la !== "all" || lf !== "all" || !!deferred;
   const reduced = useReducedMotion();
 
@@ -757,7 +750,7 @@ function Index({ q }: { q: URLSearchParams }) {
           <input type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="Filter by name, prop or tag" />
         </label>
         <SegmentedControl size="sm" aria-label="Renderer" value={lf} onValueChange={(v) => setQ("fw", v)} options={[{ value: "all", label: "All" }, ...FRAMEWORKS.map((f) => ({ value: f.id, label: f.label }))]} />
-        <SegmentedControl size="sm" aria-label="Sort" value={ls} onValueChange={(v) => setQ("sort", v)} options={[{ value: "recommended", label: "Recommended" }, { value: "newest", label: "Newest" }, { value: "az", label: "A–Z" }]} />
+        <SegmentedControl size="sm" aria-label="Sort" value={ls} onValueChange={(v) => setQ("sort", v)} options={[{ value: "recommended", label: "Recommended" }, { value: "az", label: "A–Z" }]} />
       </div>
 
       <div className="g-chips" role="group" aria-label="Kit">
@@ -787,7 +780,7 @@ function Index({ q }: { q: URLSearchParams }) {
 
       <p className="g-count" role="status">
         {shown.length} {shown.length === 1 ? "component" : "components"}
-        {lc !== "all" && lc !== "new" ? ` in ${catLabel(lc)}` : lc === "new" ? " new lately" : ""}
+        {lc !== "all" ? ` in ${catLabel(lc)}` : ""}
         {filtersOn && (
           <>
             {" · "}
@@ -861,7 +854,7 @@ function Card({ e }: { e: Entry }) {
           >
             <span ref={title} style={{ viewTransitionName: morphing ? "g-morph-title" : undefined }}>{e.title}</span>
           </a>
-          {e.isNew && <span className="g-badge g-badge--new">New</span>}
+          
         </h3>
         <p className="g-card__s">{e.summary}</p>
         <p className="g-card__meta">
@@ -1073,7 +1066,7 @@ function Detail({ e }: { e: Entry }) {
             <span className="g-pill">{catLabel(e.cat)}</span>
             {e.fw.map((f) => <span key={f} className="g-pill">{FRAMEWORKS.find((x) => x.id === f)!.long}</span>)}
             <span className="g-pill">Batch {e.batch}</span>
-            {e.isNew && <span className="g-badge g-badge--new">New</span>}
+            
           </p>
         </header>
 
