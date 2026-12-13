@@ -9,7 +9,9 @@
     "gallery:props": "node scripts/extract-props.mjs",
     "gallery": "node scripts/extract-props.mjs && pnpm --filter preview gallery",
     "gallery:dev": "node scripts/extract-props.mjs && pnpm --filter preview gallery:dev",
-    "gallery:build": "node scripts/extract-props.mjs && pnpm --filter preview gallery:build"
+    "gallery:build": "node scripts/extract-props.mjs && pnpm --filter preview gallery:build",
+    "release:check": "pnpm build && pnpm typecheck && pnpm -r publish --dry-run --no-git-checks",
+    "release": "pnpm build && pnpm -r publish"
   },
   "devDependencies": {
     "@types/react": "^19.3.3",

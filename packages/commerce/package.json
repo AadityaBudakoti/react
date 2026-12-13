@@ -1,7 +1,24 @@
 {
   "name": "@aadi-ui/commerce",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
+  "description": "aadi ui shopping components for React: product cards, bag, checkout, orders and wallet in ₹, € and $.",
+  "license": "MIT",
+  "author": "Aaditya Budakoti",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AadityaBudakoti/react.git",
+    "directory": "packages/commerce"
+  },
+  "homepage": "https://github.com/AadityaBudakoti/react/tree/main/packages/commerce#readme",
+  "bugs": {
+    "url": "https://github.com/AadityaBudakoti/react/issues"
+  },
+  "keywords": [
+    "react",
+    "ui",
+    "components",
+    "aadi-ui"
+  ],
   "type": "module",
   "main": "src/index.ts",
   "types": "src/index.ts",
@@ -16,6 +33,7 @@
     "postpack": "node ../../scripts/publish-fields.mjs remove"
   },
   "publishConfig": {
+    "access": "public",
     "main": "dist/index.js",
     "types": "dist/index.d.ts",
     "exports": {
@@ -32,6 +50,8 @@
     "motion": ">=11"
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ]
 }

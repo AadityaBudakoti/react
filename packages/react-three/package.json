@@ -1,7 +1,26 @@
 {
   "name": "@aadi-ui/react-three",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
+  "description": "aadi ui 3D components for React Three Fiber, each with a 2D fallback.",
+  "license": "MIT",
+  "author": "Aaditya Budakoti",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AadityaBudakoti/react.git",
+    "directory": "packages/react-three"
+  },
+  "homepage": "https://github.com/AadityaBudakoti/react/tree/main/packages/react-three#readme",
+  "bugs": {
+    "url": "https://github.com/AadityaBudakoti/react/issues"
+  },
+  "keywords": [
+    "react",
+    "ui",
+    "components",
+    "aadi-ui",
+    "three",
+    "3d"
+  ],
   "type": "module",
   "main": "src/index.ts",
   "types": "src/index.ts",
@@ -16,6 +35,7 @@
     "postpack": "node ../../scripts/publish-fields.mjs remove"
   },
   "publishConfig": {
+    "access": "public",
     "main": "dist/index.js",
     "types": "dist/index.d.ts",
     "exports": {
@@ -35,6 +55,8 @@
     "@react-three/uikit": ">=1"
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ]
 }

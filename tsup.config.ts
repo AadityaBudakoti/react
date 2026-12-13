@@ -20,8 +20,8 @@ export default defineConfig((opts) => ({
   // still tree-shakable by the app's bundler (sideEffects: ["*.css"]).
   treeshake: false,
   target: "es2020",
-  external: [/^react/, /^react-dom/, /^three/, /^@react-three\//, /^motion/, /^radix-ui/, /^@radix-ui\//, /^@lib\/(?!core\/styles\.css)/, /^@floating-ui\//],
-  noExternal: [/^@lib\/core\/styles\.css$/],
+  external: [/^react/, /^react-dom/, /^three/, /^@react-three\//, /^motion/, /^radix-ui/, /^@radix-ui\//, /^@aadi-ui\/(?!core\/styles\.css)/, /^@floating-ui\//],
+  noExternal: [/^@aadi-ui\/core\/styles\.css$/],
   banner: opts.env?.CLIENT ? { js: '"use client";' } : undefined,
   loader: { ".css": "css" },
   // Bundle the shared tokens/glass CSS into each React package's styles.css, so apps
@@ -30,7 +30,7 @@ export default defineConfig((opts) => ({
     {
       name: "inline-core-css",
       setup(build) {
-        build.onResolve({ filter: /^@lib\/core\/styles\.css$/ }, () => ({ path: coreCss }));
+        build.onResolve({ filter: /^@aadi-ui\/core\/styles\.css$/ }, () => ({ path: coreCss }));
       },
     },
   ],
