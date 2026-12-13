@@ -57,8 +57,8 @@ pnpm build
 for p in core three react react-three editor social commerce dating media; do (cd packages/$p && pnpm pack --pack-destination /tmp/packs); done
 ```
 
-Then make a Vite app using `consumer/package.json` and `consumer/main.jsx` (as `src/main.jsx`), `npm install` (delete `package-lock.json` and run `npm cache clean --force` after re-packing, or npm reuses the old tarballs), and:
+Then make a Vite app using `consumer/package.json` and `consumer/main.jsx` (as `src/main.jsx`), with `@vitejs/plugin-react` and `@tailwindcss/vite` in `vite.config.js` and a `src/app.css` of exactly `@layer theme, base, lk, components, utilities;` then `@import "tailwindcss";` (without the layer line, Tailwind classes can't override library styles and the "tailwind class overrides" check shows the library blue instead of red), `npm install` (delete `package-lock.json` and run `npm cache clean --force` after re-packing, or npm reuses the old tarballs), and:
 
 - `node ssr_202.mjs`, `node ssr_21.mjs`, `node ssr_22.mjs`, `node ssr_24.mjs`, `node ssr_7a.mjs`, `node ssr_7b.mjs`, `node ssr_7c.mjs` → render batches 2.0.2, 2.1, 2.2, 2.4, 7a, 7b and 7c (7c also checks the 3D pieces render their DOM fallback, never a canvas) from source (see each file's header); expect no warnings;
-- `node ssr.mjs` → expect `all server-rendered` and nothing on stderr (repeat with React 18 installed);
+- `node ssr.mjs` → expect `all server-rendered` and nothing on stderr. Repeat on React 18: `npm install react@18 react-dom@18 @react-three/fiber@8 @react-three/drei@9 --legacy-peer-deps` (fiber 9 and drei 10 need React 19);
 - `npm run build && npx vite preview --port 4173`, then `python3 e2e/consumer_app.py`.
