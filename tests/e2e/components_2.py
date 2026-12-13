@@ -205,7 +205,7 @@ async def main():
 
     # axe
     for scheme in ["light","dark"]:
-      await pg.emulate_media(color_scheme=scheme); await pg.wait_for_timeout(300)
+      await pg.emulate_media(color_scheme=scheme); await pg.wait_for_timeout(1200)  # let colour transitions finish
       await pg.add_script_tag(content=AXE)
       res=await pg.evaluate("async()=>{const r=await axe.run(document,{resultTypes:['violations']});return r.violations.map(v=>[v.id,v.nodes.length,v.nodes.slice(0,3).map(n=>n.target.join(' ')+' :: '+(n.any[0]?.message||'').slice(0,90))])}")
       ok(not res,f"axe {scheme}: {json.dumps(res)[:600]}")

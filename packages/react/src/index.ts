@@ -35,6 +35,8 @@ export { BarChart } from "./charts/BarChart";
 export type { BarChartProps, BarDatum, BarSeries } from "./charts/BarChart";
 export { DonutChart } from "./charts/DonutChart";
 export type { DonutChartProps, DonutDatum } from "./charts/DonutChart";
+export { Treemap, squarify } from "./charts/Treemap";
+export type { TreemapProps, TreemapNode, TreemapCategory } from "./charts/Treemap";
 export { AnimatedNumber } from "./motion/AnimatedNumber";
 export type { AnimatedNumberProps } from "./motion/AnimatedNumber";
 export { niceTicks, monotonePath } from "./charts/scale";

@@ -14,7 +14,7 @@ Read this first when picking the project up in a new chat or as a new contributo
 
 ## Name
 
-The kit is **aadi ui**, always written in lowercase (renamed from the working name "LK UI" on 2026-12-12). Packages are `@aadi-ui/*` (formerly `@lib/*`). The CSS prefix stays `lk-` / `--lk-*` (and `lks-`, `lkc-`, `lkd-`, `lkm-`): it's internal, never shown, and renaming it would touch thousands of lines for no user-visible gain. Before publishing, register the `@aadi-ui` org on npm.
+The kit is **aadi ui**, always written in lowercase (renamed from the working name "LK UI" on 2026-12-12). Packages are `@aadi-ui/*` (formerly `@aadi-ui/*`). The CSS prefix stays `lk-` / `--lk-*` (and `lks-`, `lkc-`, `lkd-`, `lkm-`): it's internal, never shown, and renaming it would touch thousands of lines for no user-visible gain. Before publishing, register the `@aadi-ui` org on npm.
 
 Symbol: the glass "a" (concept D, chosen 2026-12-12): a frosted lens resting on a solid stem, on a teal→blue→indigo tile. Files: `docs/brand/aadi-ui-symbol.svg` (full colour) and `docs/brand/aadi-ui-mono.svg` (one colour, `currentColor`). The gallery header and favicon use the same drawing.
 
@@ -89,6 +89,7 @@ Every new component (2.1, 2.2, 2.4 and later) follows these. Old components were
 | **6c** | **Dating: photo grid (drag + menu reorder), prompt editor, completeness ring, report flow, share my date, safety toolkit, selfie verification, mood, rating feedback, boost timer, plan cards; 3D: deck depth (CSS 3D), `ActionDiscs3D`, `MatchBurst3D`** | Done, approved |
 | **2.0** | **Gallery v2** (Untitled-style grouped sidebar, overview pages, code-split `pnpm gallery`, view transitions and morphs) and the **motion layer** in `@aadi-ui/react`: `Reveal`, `Stagger`, `useViewTransition`, `useScrollSpy` | Done, approved |
 | **2.0.1** | **Charts for CacheFlow:** grouped `BarChart` (`series`, lit column, list callout, legend, stable `id`s so new bars grow in and others slide), `DonutChart` (separated round-capped segments, minimum slot for tiny shares, hover/keys swap the centre to name, value and share; 2.2's donut was folded into it as options: `variant="pie"`, `minShare`/`maxSlices`/`otherLabel`, `locale`, `value`/`onValueChange` by id), `AnimatedNumber` | Done, approved |
+| **2.0.2** | **Treemap for CacheFlow’s Space map:** zoomable squarified `Treemap` (`path`/`onPathChange`, `selected`/`onSelectedChange`, `depth` 1–2 with folders drawn inside folders, one-folder chains shown as “Users › you”, “N smaller items” tile, `categories` colours + legend that picks one out, details strip with `renderDetail`, breadcrumb and Up, RTL) | Done, awaiting review |
 | **2.1** | **Form basics: field/label/hint/error, text input, textarea, input with add-ons, select, combobox, multi-select, radio group, checkbox group, date and range pickers, time picker, OTP, phone, file upload, error summary, example form** | Done, awaiting review |
 | **2.2** | **App shell and data: header and sidebar navigation, breadcrumbs, pagination, data table, accordion, alerts, empty states, skeletons, progress, tree view, more charts** | Done, awaiting review |
 | **2.3** | **Consistency audit: one prop naming scheme (old names kept as deprecated aliases), shared helpers moved down to `@aadi-ui/core`/`@aadi-ui/react`, radius/focus/disabled/glass tokens, bug fixes, JSDoc on every prop, `XxxProps` for every component** | Done, awaiting review |
@@ -161,6 +162,15 @@ At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violat
 - **Captions** are drawn by `VideoControls` from the element's text tracks (mode `hidden` + `cuechange`), so they sit above the bar and look the same in every engine. Menus are inside the player (not portalled) so they work in full screen.
 - **Preview media:** audio is rendered with `OfflineAudioContext` into WAV blobs at load; the video is a 20 s clip from `scripts/make-media.mjs` (ffmpeg, committed in `apps/preview/src/media-assets/`, inlined in the single-file build); artwork is canvas PNGs; captions are `VTTCue`s added in script.
 - Shared edits: `ember` gradient palette in `@aadi-ui/core`; Media kit section, area and palette in the gallery; `.g-doc__sec h2` no longer styles headings inside a live preview.
+
+### 2.0.2 notes
+
+- Checks: `treemap_202.py` 46/46 in Chromium, WebKit and Firefox; `a11y_202.py` 0 light and dark across 6 states (picked, legend pinned, opened, smaller items, empty); `consumer/ssr_202.mjs` 6 cases render with no warnings; `components_2.py` 72/72, `shell_22.py` 99/99 and `a11y_22.py` 0 after the shared `charts.css` change.
+- Each tile is a wrapper (colour, position, nested tiles) holding a `.lk-treemap__hit` button with only the tile's own text, so the accessible name starts with exactly what's drawn (“Space Racer, 25.0 GB, folder, …”). Putting nested tiles inside the button failed axe's label-content-name-mismatch.
+- Legend dimming fades the fill toward the page colour and keeps the text at full contrast (opacity failed 4.5:1).
+- Arrow keys move by screen position, so they stay physical in RTL (the layout itself is mirrored).
+- Zoom animates transforms only: the new layer grows out of the tile it came from (or the old one shrinks back into its tile). Data changes slide tiles with `x`/`y`; sizes jump.
+- Only top-level tiles are in the tab order; nested ones are reached by opening their folder. Every child of the open folder is in the hidden table, including the ones gathered into “smaller items”.
 
 ### 2.0.1 notes
 
