@@ -174,7 +174,7 @@ export function Avatar({ person, size, className }: AvatarProps) {
   return (
     <span className={cx("lk-avatar", className)} style={{ width: size, height: size, ["--lk-avatar-ring" as string]: person.color ?? "transparent" }}>
       {person.image && !broken ? (
-        <img src={person.image} alt="" onError={() => setBroken(true)} draggable={false} />
+        <img src={person.image} alt="" width={size} height={size} loading="lazy" decoding="async" onError={() => setBroken(true)} draggable={false} />
       ) : (
         <span className="lk-avatar__initials" aria-hidden="true" style={{ fontSize: Math.round(size * 0.36) }}>
           {initials(person.name)}

@@ -3,6 +3,7 @@
  * browser's built-in (deprecated but universal) execCommand. The kit itself is
  * engine-agnostic: in a real app these callbacks would call Tiptap, Lexical, etc.
  */
+import { face } from "@photos";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button, ContextMenu, MenuBar, Switch, Checkbox, NumberField, SegmentedControl, DropdownMenu, TooltipProvider, useToast } from "@aadi-ui/react";
 import {
@@ -59,11 +60,11 @@ const SLASH_ITEMS: SlashItem[] = [
 ];
 
 const PEOPLE = [
-  { id: "1", name: "Aanya Sharma", color: "#ff9500" },
-  { id: "2", name: "Rohan Mehta", color: "#34c759" },
-  { id: "3", name: "Meera Iyer", color: "#af52de" },
-  { id: "4", name: "Kabir Singh", color: "#007aff" },
-  { id: "5", name: "李明", color: "#ff2d55" },
+  { id: "1", name: "Aanya Sharma", color: "#ff9500", image: face("aanya") },
+  { id: "2", name: "Rohan Mehta", color: "#34c759", image: face("rohan") },
+  { id: "3", name: "Meera Iyer", color: "#af52de", image: face("meera") },
+  { id: "4", name: "Kabir Singh", color: "#007aff", image: face("kabir") },
+  { id: "5", name: "李明", color: "#ff2d55", image: face("li-ming") },
 ];
 
 export function EditorDemo() {

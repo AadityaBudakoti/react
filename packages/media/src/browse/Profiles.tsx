@@ -40,14 +40,19 @@ const AV: [string, string][] = [
 export interface ProfileAvatarProps {
   /** Seed: the same seed draws the same face. */
   seed: string | number;
+  /** A photo to show instead (lazy-loaded); the generated face shows if it is missing or fails to load. */
+  src?: string;
   /** Edge in px. Default 96. */
   size?: number;
   /** Extra class on the root element. */
   className?: string;
 }
 
-/** A generated, friendly avatar (rounded square, gradient, simple face). Decorative. */
-export function ProfileAvatar({ seed, size = 96, className }: ProfileAvatarProps) {
+/** A generated, friendly avatar (rounded square, gradient, simple face), or `src` when given. Decorative. */
+export function ProfileAvatar({ seed, src, size = 96, className }: ProfileAvatarProps) {
+  const [broken, setBroken] = useState<string | null>(null);
+  if (src && broken !== src)
+    return <img className={cx("lkm-av", className)} src={src} alt="" width={size} height={size} loading="lazy" decoding="async" draggable={false} onError={() => setBroken(src)} />;
   const h = typeof seed === "number" ? Math.abs(seed) * 7919 + 13 : hashString(seed);
   const [a, b] = AV[h % AV.length]!;
   const eyes = (h >>> 4) % 3;
@@ -184,7 +189,7 @@ export function ProfilePicker({ profiles, onSelect, onAdd, max = 5, editing, def
           <li key={p.id} className="lkm-pp__item">
             <button type="button" className="lkm-pp__tile" onClick={() => choose(p)}>
               <span className="lkm-pp__face">
-                {p.avatar ? <img src={p.avatar} alt="" draggable={false} /> : <ProfileAvatar seed={p.seed ?? p.id} />}
+                <ProfileAvatar seed={p.seed ?? p.id} src={p.avatar} />
                 {edit && (
                   <span className="lkm-pp__edit" aria-hidden="true">
                     <MediaIcon name="pencil" size={28} />
@@ -238,7 +243,7 @@ export function ProfilePicker({ profiles, onSelect, onAdd, max = 5, editing, def
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.18 }}
           >
-            <ProfileAvatar seed={panel.p.seed ?? panel.p.id} size={64} />
+            <ProfileAvatar seed={panel.p.seed ?? panel.p.id} src={panel.p.avatar} size={64} />
             {panel.kind === "pin" ? (
               <>
                 <h3 id={`${hid}-d`} className="lkm-pp__dh">Enter your PIN to watch as {panel.p.name}</h3>

@@ -81,6 +81,8 @@ export function ProfileCard3D({
   const visible = useVisible(wrap);
   const [ready, setReady] = useState(false);
   const [lost, setLost] = useState(false);
+  // A photo that fails to load falls back to initials.
+  const [brokenAvatar, setBrokenAvatar] = useState<string | null>(null);
   const pointer = useRef({ x: 0.5, y: 0.5, on: false });
   const swipe = useRef<{ id: number; x: number; y: number } | null>(null);
   const height = Math.round(width * RATIO);
@@ -137,7 +139,7 @@ export function ProfileCard3D({
         <div className="lk-pcard__dom" data-flipped={flipped || undefined} data-reduced={reduced || undefined} style={{ ["--c0" as string]: colors[1], ["--c1" as string]: colors[2], ["--c2" as string]: colors[3] }}>
           <section className="lk-pcard__face lk-pcard__front" aria-hidden={flipped || undefined}>
             <span className="lk-pcard__avatar" style={{ background: person.color ?? colors[2] }}>
-              {person.avatar ? <img src={person.avatar} alt="" /> : <span aria-hidden="true">{initials(person.name)}</span>}
+              {person.avatar && brokenAvatar !== person.avatar ? <img src={person.avatar} alt="" loading="lazy" decoding="async" onError={() => setBrokenAvatar(person.avatar!)} /> : <span aria-hidden="true">{initials(person.name)}</span>}
             </span>
             <div className="lk-pcard__panel">
               <h3 className="lk-pcard__name" id={`${id}-name`}>

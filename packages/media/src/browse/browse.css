@@ -647,3 +647,6 @@
 .lkm-still__p { margin: 0; color: var(--lk-text-secondary); font: 400 15px/1.4 var(--lk-font); }
 .lkm-still__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
 }
+
+/* ProfileAvatar with a photo: the same rounded square as the generated face. */
+img.lkm-av { display: block; border-radius: 22%; object-fit: cover; }

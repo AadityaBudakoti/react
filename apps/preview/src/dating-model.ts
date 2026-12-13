@@ -1,6 +1,20 @@
-/** Demo only: made-up people, drawn as illustrations. */
-import type { DatingProfile } from "@aadi-ui/dating";
+/**
+ * Demo only: made-up people. Each profile's main picture (and every face) is generated art; the
+ * gallery build adds stock "extra" photos after it that never show an identifiable face (people
+ * from behind, at a distance or in silhouette, or just hands). A real stranger's face is never
+ * presented as a dating profile with an invented name, age and bio.
+ */
+import type { DatingPhoto, DatingProfile } from "@aadi-ui/dating";
+import { photo } from "@photos";
 import { portrait, thing } from "./dating-art";
+
+/** Extra photos for a profile (gallery build only; none in the single-file preview). */
+function extras(profile: string, items: [key: string, alt: string][]): DatingPhoto[] {
+  return items.flatMap(([key, alt]) => {
+    const src = photo(`dating-${profile}-${key}`);
+    return src ? [{ id: `${profile}-${key}`, src, alt }] : [];
+  });
+}
 
 export const INTERESTS: Record<string, string> = {
   hiking: "Hiking",
@@ -34,6 +48,7 @@ export function makeProfiles(): DatingProfile[] {
       members: [{ name: "Maya", age: 27, pronouns: "she/her" }],
       photos: [
         { id: "m1", src: portrait({ scene: "sunset", skin: "#c68c5c", hair: "long", hairColor: "#2a1a14", shirt: "#f2efe9" }), alt: "Maya smiling at sunset on a hilltop" },
+        ...extras("maya", [["trail", "Maya walking up a rocky mountain trail, seen from behind"], ["boots", "Her worn hiking boots on a pine-needle trail"], ["camera", "Maya photographing city lights at dusk, seen from behind"]]),
         { id: "m2", src: thing("dog"), alt: "Her dog, a golden mix, looking at the camera" },
         { id: "m3", src: portrait({ scene: "cafe", skin: "#c68c5c", hair: "bun", hairColor: "#2a1a14", shirt: "#3b6ea8", x: -0.4 }), alt: "Maya in a café with her hair up" },
         { id: "m4", src: thing("mountains"), alt: "Snowy mountains from a trail" },
@@ -69,6 +84,7 @@ export function makeProfiles(): DatingProfile[] {
       ],
       photos: [
         { id: "r1", src: portrait({ scene: "beach", skin: "#f0c7a4", hair: "short", hairColor: "#7a4a22", shirt: "#e46a4a", with: { skin: "#8d5a3b", hair: "curly", hairColor: "#1b1210", shirt: "#2e7d6b" } }), alt: "Robin and Sky together on a beach" },
+        ...extras("robin-sky", [["beach", "Robin and Sky walking along a beach at sunset, in silhouette"], ["dough", "Their hands kneading dough together"], ["chess", "A hand moving a piece in their game of chess"]]),
         { id: "r2", src: thing("plate"), alt: "A colourful plate of food they cooked" },
         { id: "r3", src: portrait({ scene: "city", skin: "#8d5a3b", hair: "curly", hairColor: "#1b1210", shirt: "#d8c35a" }), alt: "Sky on a rooftop at night" },
       ],
@@ -92,6 +108,7 @@ export function makeProfiles(): DatingProfile[] {
       members: [{ name: "Arjun", age: 30, pronouns: "he/him" }],
       photos: [
         { id: "a1", src: portrait({ scene: "forest", skin: "#a8714a", hair: "short", hairColor: "#141010", shirt: "#4a6b3a" }), alt: "Arjun on a forest trail" },
+        ...extras("arjun", [["guitar", "Arjun's hands strumming an acoustic guitar"], ["cycling", "Arjun cycling up a road through green hills, seen from behind"], ["train", "Sitting at an open train door as green fields rush past"]]),
         { id: "a2", src: thing("guitar"), alt: "An acoustic guitar against a wall" },
         { id: "a3", src: portrait({ scene: "studio", skin: "#a8714a", hair: "short", hairColor: "#141010", shirt: "#1d1d1f", scale: 1.1 }), alt: "Arjun in a plain studio portrait" },
       ],
@@ -112,6 +129,7 @@ export function makeProfiles(): DatingProfile[] {
       members: [{ name: "Leah", age: 26 }],
       photos: [
         { id: "l1", src: portrait({ scene: "snow", skin: "#f3d2bf", hair: "wavy", hairColor: "#c46a2a", shirt: "#b23a48" }), alt: "Leah in the snow wearing a red jacket" },
+        ...extras("leah", [["yoga", "Leah meditating by the sea at sunrise, in silhouette"], ["reading", "A green mug of coffee held over an open book"], ["street", "Leah walking down a lamplit cobbled street at night, seen from behind"]]),
         { id: "l2", src: thing("coffee"), alt: "A flat white with latte art" },
       ],
       prompts: [{ id: "y1", question: "Green flags I look for", answer: "Remembers how I take my coffee. Asks a second question." }],
@@ -127,6 +145,7 @@ export function makeProfiles(): DatingProfile[] {
       members: [{ name: "Kenji", age: 33, pronouns: "he/him" }],
       photos: [
         { id: "k1", src: portrait({ scene: "dusk", skin: "#e8c39e", hair: "buzz", hairColor: "#1a1a1a", shirt: "#6b5bd6" }), alt: "Kenji at dusk by the river" },
+        ...extras("kenji", [["noodles", "Chopsticks lifting fresh noodles from a bowl he made"], ["palette", "Kenji's hands with a fine brush and a watercolour palette"], ["camera", "Kenji photographing an orange dusk sky, in silhouette"]]),
         { id: "k2", src: thing("plant"), alt: "A big leafy plant in a clay pot" },
       ],
       prompts: [{ id: "z1", question: "The key to my heart is", answer: "Homemade ramen and terrible puns. Mostly the puns." }],
@@ -140,7 +159,10 @@ export function makeProfiles(): DatingProfile[] {
     {
       id: "zara",
       members: [{ name: "Zara", age: 28, pronouns: "she/her" }],
-      photos: [{ id: "z1", src: portrait({ scene: "city", skin: "#6b4128", hair: "curly", hairColor: "#0f0b09", shirt: "#f2b134" }), alt: "Zara in the city at night" }],
+      photos: [
+        { id: "z1", src: portrait({ scene: "city", skin: "#6b4128", hair: "curly", hairColor: "#0f0b09", shirt: "#f2b134" }), alt: "Zara in the city at night" },
+        ...extras("zara", [["concert", "Zara's raised hands in the crowd at a concert"], ["gallery", "Zara in a gallery facing a wall of framed pictures"], ["travel", "Zara with a red backpack looking out from a carved sandstone fort"]]),
+      ],
       prompts: [{ id: "w1", question: "Dating me is like", answer: "A playlist on shuffle: you'll like more of it than you expect." }],
       distanceKm: 6,
       interests: ["music", "art", "travel", "films"],
