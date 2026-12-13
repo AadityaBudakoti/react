@@ -3,6 +3,7 @@
  * invented; icons, screenshots, covers and badges are generated SVG (deterministic per id, made on
  * first use so a 500-game library costs nothing until a card is on screen). Codes are demo-only.
  */
+import { face } from "@photos";
 import {
   appIconArt,
   generatedArt,
@@ -232,14 +233,14 @@ export function achievementsFor(g: LibraryGame): Achievement[] {
 }
 
 export const FRIENDS: GameFriend[] = [
-  { id: "f1", name: "Kabir", seed: "kabir", status: "in-game", hours: 210 },
-  { id: "f2", name: "Meera", seed: "meera", status: "online", hours: 44.5 },
-  { id: "f3", name: "Tomás", seed: "tomas", status: "offline", hours: 3 },
+  { id: "f1", name: "Kabir", seed: "kabir", avatar: face("kabir"), status: "in-game", hours: 210 },
+  { id: "f2", name: "Meera", seed: "meera", avatar: face("meera"), status: "online", hours: 44.5 },
+  { id: "f3", name: "Tomás", seed: "tomas", avatar: face("tomas"), status: "offline", hours: 3 },
 ];
 export const ACTIVITY: GameActivity[] = [
   { id: "a1", who: "You", text: "unlocked “Thermal Rider”", time: NOW - 2 * 3600_000 },
-  { id: "a2", who: "Kabir", text: "set a new best time on Ash Coast", time: NOW - 1 * DAY },
-  { id: "a3", who: "Meera", text: "started playing", time: NOW - 4 * DAY },
+  { id: "a2", who: "Kabir", avatar: face("kabir"), text: "set a new best time on Ash Coast", time: NOW - 1 * DAY },
+  { id: "a3", who: "Meera", avatar: face("meera"), text: "started playing", time: NOW - 4 * DAY },
 ];
 export const DLC: GameDlc[] = [
   { id: "d1", name: "Ash Coast region", owned: true, installed: true, size: 3.1 * GB },

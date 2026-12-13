@@ -2,6 +2,7 @@
  * Demo-only document model for the batch 3b preview: a few pages of blocks made
  * of runs. Just enough to drive the review / insert / layout UI for real.
  */
+import { face } from "@photos";
 import type { BorderPreset, BreakKind, CropRect, FieldValue, Indents, Person, WrapMode } from "@aadi-ui/editor";
 
 export type Run =
@@ -134,9 +135,9 @@ export function deriveChanges(doc: Doc): DerivedChange[] {
 // ------------------------------------------------------------------ people
 export const people: Record<string, Person> = {
   me: { id: "me", name: "Aaditya B.", color: "#0a84ff" },
-  priya: { id: "priya", name: "Priya Sharma", color: "#ff375f" },
-  marcus: { id: "marcus", name: "Marcus Chen", color: "#30d158" },
-  elena: { id: "elena", name: "Elena Ruiz", color: "#ff9f0a" },
+  priya: { id: "priya", name: "Priya Sharma", color: "#ff375f", image: face("priya") },
+  marcus: { id: "marcus", name: "Marcus Chen", color: "#30d158", image: face("marcus") },
+  elena: { id: "elena", name: "Elena Ruiz", color: "#ff9f0a", image: face("elena") },
 };
 
 // ------------------------------------------------------------------ image

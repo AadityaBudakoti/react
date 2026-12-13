@@ -1,23 +1,23 @@
 /**
- * Demo data: made-up people and posts. People are always generated (avatars); post,
- * grid, reel and story scenes are stock photos in the gallery build (see src/photos)
- * and generated scenes in the single-file preview.
+ * Demo data: made-up people and posts. In the gallery build people get stock portrait
+ * avatars and post, grid, reel and story scenes are stock photos (see src/photos); the
+ * single-file preview shows initials and generated scenes.
  */
-import { photo, photoAltOf } from "@photos";
+import { face, photo, photoAltOf } from "@photos";
 import type { ChatMessage, ChatSummary, CommentData, GridItem, LiveComment, MediaItem, NotificationGroup, PostData, SocialPerson, StoryUser, Suggestion } from "@aadi-ui/social";
 
-export const me: SocialPerson = { id: "me", name: "Alex Moreno", handle: "alex.moreno", color: "#5e5ce6" };
+export const me: SocialPerson = { id: "me", name: "Alex Moreno", handle: "alex.moreno", color: "#5e5ce6", avatar: face("alex") };
 export const people: Record<string, SocialPerson> = {
-  mira: { id: "mira", name: "Mira Holt", handle: "mira.holt", color: "#ff375f", verified: true },
-  theo: { id: "theo", name: "Theo Park", handle: "theopark", color: "#0a84ff" },
-  ananya: { id: "ananya", name: "Ananya Rao", handle: "ananya.draws", color: "#ff9f0a" },
-  lucas: { id: "lucas", name: "Lucas Ferreira", handle: "lucasf", color: "#30d158" },
-  noor: { id: "noor", name: "Noor Haddad", handle: "noor.h", color: "#bf5af2" },
-  kenji: { id: "kenji", name: "Kenji Sato", handle: "kenji.makes", color: "#64d2ff" },
-  ava: { id: "ava", name: "Ava Brooks", handle: "avabrooks", color: "#ff6482", verified: true },
-  sam: { id: "sam", name: "Sam Rivera", handle: "samriv", color: "#ffd60a" },
-  lena: { id: "lena", name: "Lena Novak", handle: "lena.nvk", color: "#ac8e68" },
-  omar: { id: "omar", name: "Omar Siddiq", handle: "omar.s", color: "#32ade6" },
+  mira: { id: "mira", name: "Mira Holt", handle: "mira.holt", color: "#ff375f", verified: true, avatar: face("mira") },
+  theo: { id: "theo", name: "Theo Park", handle: "theopark", color: "#0a84ff", avatar: face("theo") },
+  ananya: { id: "ananya", name: "Ananya Rao", handle: "ananya.draws", color: "#ff9f0a", avatar: face("ananya") },
+  lucas: { id: "lucas", name: "Lucas Ferreira", handle: "lucasf", color: "#30d158", avatar: face("lucas") },
+  noor: { id: "noor", name: "Noor Haddad", handle: "noor.h", color: "#bf5af2", avatar: face("noor") },
+  kenji: { id: "kenji", name: "Kenji Sato", handle: "kenji.makes", color: "#64d2ff", avatar: face("kenji") },
+  ava: { id: "ava", name: "Ava Brooks", handle: "avabrooks", color: "#ff6482", verified: true, avatar: face("ava") },
+  sam: { id: "sam", name: "Sam Rivera", handle: "samriv", color: "#ffd60a", avatar: face("sam-rivera") },
+  lena: { id: "lena", name: "Lena Novak", handle: "lena.nvk", color: "#ac8e68", avatar: face("lena") },
+  omar: { id: "omar", name: "Omar Siddiq", handle: "omar.s", color: "#32ade6", avatar: face("omar") },
   wild: { id: "wild", name: "Northbound Studio", handle: "northbound", color: "#1c1c1e", verified: true },
 };
 const P = people as Record<string, SocialPerson> & { mira: SocialPerson; theo: SocialPerson; ananya: SocialPerson; lucas: SocialPerson; noor: SocialPerson; kenji: SocialPerson; ava: SocialPerson; sam: SocialPerson; lena: SocialPerson; omar: SocialPerson; wild: SocialPerson };
@@ -201,9 +201,9 @@ export const reelItems: GridItem[] = Array.from({ length: 9 }, (_, i) => ({
 const seg = (n: number, name: string, alt: string, duration = 4500) => ({ id: `s${n}`, alt: photoAltOf(name) ?? alt, duration, background: bg(n, 175), children: <ScenePhoto name={name} seed={n + 40} /> });
 export const storyUsers: StoryUser[] = [
   { person: P.mira, time: NOW - 3 * H, segments: [seg(2, "story-lake-dawn", "Lake at dawn"), seg(8, "story-coffee", "Coffee on the dock"), seg(5, "story-mist", "Hills in mist")] },
-  { person: P.ananya, time: NOW - 5 * H, closeFriends: true, segments: [seg(6, "story-sketch", "Pencil sketch in progress"), seg(0, "story-paints", "Paints on a table")] },
+  { person: P.ananya, time: NOW - 5 * H, closeFriends: true, segments: [seg(6, "story-monsoon", "Pencil sketch in progress"), seg(0, "story-temple", "Paints on a table")] },
   { person: P.theo, time: NOW - 9 * H, segments: [seg(9, "story-city-night", "City lights at night")] },
-  { person: P.kenji, time: NOW - 14 * H, segments: [seg(11, "story-stool-street", "Workshop bench"), seg(3, "story-stool", "Finished stool")] },
+  { person: P.kenji, time: NOW - 14 * H, segments: [seg(11, "story-station", "Workshop bench"), seg(3, "story-rooftop", "Finished stool")] },
   { person: P.ava, time: NOW - 20 * H, segments: [seg(1, "story-beach", "Beach at noon")] },
 ];
 
@@ -211,7 +211,7 @@ export const storyUsers: StoryUser[] = [
 export const reels = [
   { id: "v1", author: P.lucas, caption: "Ten seconds of the calmest place I know. Sound on. #nature #calm", sound: "Lucas Ferreira · original audio", likes: 48_200, liked: false, comments: 512, shares: 1_310, background: bg(3, 180), seed: 3, photo: "reelv-valley" },
   { id: "v2", author: P.ava, caption: "Live from the rooftop 🌇 come say hi", likes: 9_100, liked: false, comments: 233, background: bg(8, 200), seed: 8, photo: "reelv-rooftop", live: true },
-  { id: "v3", author: P.kenji, caption: "Oak stool, start to finish in 15 seconds. Plans in bio. #woodworking #diy #makersgonnamake", sound: "Workshop Beats · Kenji Sato", likes: 1_204_000, liked: true, comments: 8_840, shares: 22_100, background: bg(11, 160), seed: 11, photo: "reelv-stool" },
+  { id: "v3", author: P.kenji, caption: "Oak stool, start to finish in 15 seconds. Plans in bio. #woodworking #diy #makersgonnamake", sound: "Workshop Beats · Kenji Sato", likes: 1_204_000, liked: true, comments: 8_840, shares: 22_100, background: bg(11, 160), seed: 11, photo: "reelv-woodwork" },
 ];
 export const liveSeed: LiveComment[] = [
   { id: "l1", person: P.sam, text: "the light right now!!" },

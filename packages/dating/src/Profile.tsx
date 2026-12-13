@@ -357,7 +357,7 @@ export function DatingProfileCard({ profile: p, units = "km", onSendLike, onPass
     const idx = pi++;
     blocks.push(
       <figure key={`ph${ph.id}`} className="lkd-pcard__photo">
-        <img src={ph.src} alt={ph.alt} loading={idx > 0 ? "lazy" : undefined} />
+        <img src={ph.src} alt={ph.alt} loading={idx > 0 ? "lazy" : undefined} decoding="async" />
         {heart(`Like ${paired ? "their" : `${first}'s`} photo ${idx + 1}: ${ph.alt}`, { kind: "photo", photo: ph, index: idx })}
       </figure>,
     );

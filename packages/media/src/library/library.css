@@ -218,3 +218,6 @@
   .lkm-dm__row > .lkm-btn { margin-inline-start: auto; }
 }
 }
+
+/* ProfileAvatar with a photo: the same rounded square as the generated face. */
+img.lkm-av { display: block; border-radius: 22%; object-fit: cover; }

@@ -896,7 +896,7 @@ function StreamingHome({ profile, narrow, thumb, onSwitch }: { profile: StreamPr
                 </button>
               )}
               <button type="button" className="pvs-me" aria-label={`Profile: ${profile.name}. Switch profile`} onClick={onSwitch}>
-                <ProfileAvatar seed={profile.seed ?? profile.id} size={32} />
+                <ProfileAvatar seed={profile.seed ?? profile.id} src={profile.avatar} size={32} />
               </button>
             </>
           }
@@ -1333,7 +1333,7 @@ export function ProfilePickerDemo() {
     <div className="pvs-who pvs-whobox">
       {who ? (
         <div className="pvm-col" style={{ justifyItems: "center", padding: 40 }}>
-          <ProfileAvatar seed={who.seed ?? who.id} size={96} />
+          <ProfileAvatar seed={who.seed ?? who.id} src={who.avatar} size={96} />
           <p className="pvs-rentt" data-testid="who">Watching as {who.name}</p>
           <button type="button" className="lkm-btn" data-kind="outline" onClick={() => setWho(null)}>
             Switch profile

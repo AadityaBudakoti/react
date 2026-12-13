@@ -35,6 +35,7 @@ import {
   type SocialPerson,
 } from "@aadi-ui/social";
 import { GlassTabBar3D, ProfileCard3D, ReactionBurst3D } from "@aadi-ui/react-three";
+import { face } from "@photos";
 import { me, people } from "./social-model";
 import { Phone } from "./SocialDemo";
 import { Section, Checks } from "./pv-ui";
@@ -44,7 +45,7 @@ import "./calls-demo.css";
 const P = people as Record<string, SocialPerson>;
 const p = (k: string) => P[k]!;
 const NOWISH = () => Date.now();
-const longName: SocialPerson = { id: "long", name: "Maximiliana Alexandra Featherstonehaugh-Wolfeschlegel", handle: "maxi.f", color: "#5856d6" };
+const longName: SocialPerson = { id: "long", name: "Maximiliana Alexandra Featherstonehaugh-Wolfeschlegel", handle: "maxi.f", color: "#5856d6", avatar: face("maxi") };
 
 /* ---------------------------------------------------------------- generated "camera" scene */
 export function CamScene({ person, seed = 1, still }: { person: SocialPerson; seed?: number; still?: boolean }) {
