@@ -9,6 +9,9 @@ export function photo(_name: string): string | undefined {
 export function photoOr(_name: string, fallback: string): string {
   return fallback;
 }
+export function face(_key: string): string | undefined {
+  return undefined;
+}
 export function photoAltOf(_name: string): string | undefined {
   return undefined;
 }

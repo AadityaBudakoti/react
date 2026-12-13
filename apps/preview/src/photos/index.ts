@@ -8,14 +8,14 @@
  */
 import { photoAlt } from "./credits";
 
-const files = import.meta.glob<string>("./*.webp", { eager: true, query: "?url", import: "default" });
+const files = import.meta.glob<string>("./**/*.webp", { eager: true, query: "?url", import: "default" });
 const byName = new Map<string, string>();
 for (const [path, url] of Object.entries(files)) byName.set(path.slice(2, -".webp".length), url);
 
 /** True in the gallery build, false in the single-file preview. */
 export const PHOTOS_ON = true;
 
-/** URL of a photo by name (file name without `.webp`), or undefined. */
+/** URL of a photo by name (path from this folder without `.webp`, e.g. "people/mira"), or undefined. */
 export function photo(name: string): string | undefined {
   return byName.get(name);
 }
@@ -31,6 +31,11 @@ export function photoOr(name: string, fallback: string): string {
   if (!url) return fallback;
   fallbacks.set(url, fallback);
   return url;
+}
+
+/** Portrait photo of a demo person (`people/<key>.webp`), or undefined (initials or generated art then). */
+export function face(key: string): string | undefined {
+  return byName.get(`people/${key}`);
 }
 
 /** Alt text for a photo, or undefined when photos are off. */

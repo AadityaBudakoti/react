@@ -34,6 +34,8 @@ export interface GameFriend {
   name: string;
   /** Avatar seed (generated avatar). */
   seed?: string | number;
+  /** Avatar image URL; the generated avatar shows if it is missing or fails to load. */
+  avatar?: string;
   /** Presence. */
   status?: "online" | "in-game" | "offline";
   /** Their hours in this game. */
@@ -46,6 +48,8 @@ export interface GameActivity {
   id: string;
   /** Who (“You”, a friend's name). */
   who: string;
+  /** Their avatar image URL (else a generated avatar from `who`). */
+  avatar?: string;
   /** What happened (“unlocked First Light”). */
   text: string;
   /** When (ms). */
@@ -227,7 +231,7 @@ export function GameDetail({ game: g, onAction, launchOptions = [], onLaunch, ac
               <ul className="lkm-gd__feed">
                 {activity.map((a) => (
                   <li key={a.id}>
-                    <ProfileAvatar seed={a.who} size={32} />
+                    <ProfileAvatar seed={a.who} src={a.avatar} size={32} />
                     <p><strong>{a.who}</strong> {a.text}<span className="lkm-gd__when">{lastPlayedText(a.time, t, locale)}</span></p>
                   </li>
                 ))}
@@ -308,7 +312,7 @@ export function GameDetail({ game: g, onAction, launchOptions = [], onLaunch, ac
               <ul className="lkm-gd__friends">
                 {friends.map((f) => (
                   <li key={f.id} data-status={f.status ?? "offline"}>
-                    <span className="lkm-gd__fav"><ProfileAvatar seed={f.seed ?? f.id} size={36} /></span>
+                    <span className="lkm-gd__fav"><ProfileAvatar seed={f.seed ?? f.id} src={f.avatar} size={36} /></span>
                     <span><strong>{f.name}</strong><span className="lkm-gd__dsub">{f.status === "in-game" ? "Playing now" : f.status === "online" ? "Online" : "Offline"}{f.hours != null ? ` · ${hoursText(f.hours, locale)}` : ""}</span></span>
                   </li>
                 ))}

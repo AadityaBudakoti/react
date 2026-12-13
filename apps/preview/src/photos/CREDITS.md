@@ -1,9 +1,12 @@
 # Photo credits
 
-The non-people demo photos in the gallery are stock photos from [Pexels](https://www.pexels.com), used under the [Pexels License](https://www.pexels.com/license/) (free to use and modify; attribution not required but given here). People (faces, avatars, dating profiles) stay generated art.
+The demo photos in the gallery are stock photos from [Pexels](https://www.pexels.com), used under the [Pexels License](https://www.pexels.com/license/) (free to use and modify; attribution not required but given here).
 
-- Downloaded one at a time from `images.pexels.com` (`?auto=compress&cs=tinysrgb&w=1200`), cropped to the aspect each component uses and saved as WebP (quality 72).
-- Checked by eye for logos, brand names and identifiable faces. Edits: crops only, plus the phone's blank screen filled with a gradient (`shop-phone.webp`).
+- **Avatars** (`people/*.webp`, 320×320, WebP quality 75): adult head-and-shoulders portraits for the social, calls, collab, editor, streaming-profile and store-friend people. One face per name across every kit.
+- **Dating:** each profile's main picture stays generated art (the owner will add AI-made faces). A real stranger's face is never shown as a dating profile with an invented name, age and bio, since that puts them in a context they did not agree to. The extra photos after the main picture (`dating-<profile>-*.webp`) show no identifiable face: people from behind, at a distance or in silhouette, or just hands.
+
+- Downloaded one at a time from `images.pexels.com` (`?auto=compress&cs=tinysrgb&w=1200`), cropped to the aspect each component uses and saved as WebP (quality 72; avatars 75).
+- Checked by eye for logos, brand names, text overlays, anyone who could be a minor, public figures and anything that shows a person in a bad light. Edits: crops only, plus the phone's blank screen filled with a gradient (`shop-phone.webp`).
 - **Photographer** is the name embedded in the photo file (EXIF "Artist"). Where the file carries none it says *not recorded*: the Pexels page linked in the row shows the name. Fill those in when you can (also in `credits.ts`).
 - The same data is in `credits.ts`; the gallery's Docs page renders it under "Photo credits".
 
@@ -71,18 +74,62 @@ The non-people demo photos in the gallery are stock photos from [Pexels](https:/
 | `story-lake-dawn.webp` | [2878019](https://www.pexels.com/photo/scenic-photo-of-lake-during-dawn-2878019/) | *not recorded* | Social: story | Pexels License |
 | `story-coffee.webp` | [1566308](https://www.pexels.com/photo/close-up-photo-of-white-teacup-1566308/) | Jubair Bin Iqbal | Social: story | Pexels License |
 | `story-mist.webp` | [34575129](https://www.pexels.com/photo/misty-green-hills-landscape-at-dawn-34575129/) | AMA JOURNEY | Social: story | Pexels License |
-| `story-sketch.webp` | [29233749](https://www.pexels.com/photo/creative-watercolor-painting-of-flowers-on-desk-29233749/) | *not recorded* | Social: story | Pexels License |
-| `story-paints.webp` | [9139307](https://www.pexels.com/photo/pink-flower-painting-9139307/) | *not recorded* | Social: story | Pexels License |
 | `story-city-night.webp` | [23534117](https://www.pexels.com/photo/illuminated-skyscrapers-by-the-river-at-night-23534117/) | *not recorded* | Social: story | Pexels License |
-| `story-stool-street.webp` | [17565342](https://www.pexels.com/photo/single-wooden-stool-17565342/) | *not recorded* | Social: story | Pexels License |
-| `story-stool.webp` | [36085626](https://www.pexels.com/photo/minimalist-wooden-stool-on-white-background-36085626/) | *not recorded* | Social: story | Pexels License |
 | `story-beach.webp` | [35916766](https://www.pexels.com/photo/scenic-palm-lined-coastline-in-goa-india-35916766/) | *not recorded* | Social: story | Pexels License |
 | `reelv-valley.webp` | [13376898](https://www.pexels.com/photo/green-mountains-under-thick-fog-13376898/) | *not recorded* | Social: reel | Pexels License |
 | `reelv-rooftop.webp` | [14845309](https://www.pexels.com/photo/aerial-view-of-illuminated-buildings-in-city-at-sunset-14845309/) | *not recorded* | Social: reel | Pexels License |
-| `reelv-stool.webp` | [17565342](https://www.pexels.com/photo/single-wooden-stool-17565342/) | *not recorded* | Social: reel | Pexels License |
 | `dating-dog.webp` | [9313626](https://www.pexels.com/photo/a-cute-puppy-sitting-on-the-lawn-9313626/) | thirdman94 | Dating: interest photo | Pexels License |
 | `dating-coffee.webp` | [22129725](https://www.pexels.com/photo/cup-of-coffee-on-a-wooden-table-22129725/) | Renata Meneses | Dating: interest photo | Pexels License |
 | `dating-plate.webp` | [32797056](https://www.pexels.com/photo/traditional-indian-vegetarian-thali-meal-32797056/) | *not recorded* | Dating: interest photo | Pexels License |
 | `dating-mountains.webp` | [36966952](https://www.pexels.com/photo/dhauladhar-mountains-at-sunrise-dharamshala-view-36966952/) | *not recorded* | Dating: interest photo | Pexels License |
 | `dating-guitar.webp` | [13095270](https://www.pexels.com/photo/acoustic-guitar-leaning-against-the-wall-in-sunlight-13095270/) | *not recorded* | Dating: interest photo | Pexels License |
 | `dating-plant.webp` | [12014192](https://www.pexels.com/photo/monstera-plant-in-white-ceramic-pot-12014192/) | Laura Spina | Dating: interest photo | Pexels License |
+| `people/alex.webp` | [6829575](https://www.pexels.com/photo/portrait-of-a-smiling-man-with-beard-6829575/) | *not recorded* | Social: avatar of Alex Moreno (you) | Pexels License |
+| `people/mira.webp` | [3763156](https://www.pexels.com/photo/close-up-portrait-photo-of-smiling-freckled-woman-in-red-top-3763156/) | *not recorded* | Social, calls: avatar of Mira Holt | Pexels License |
+| `people/theo.webp` | [7651810](https://www.pexels.com/photo/photo-of-a-man-in-gray-sweater-7651810/) | *not recorded* | Social, calls: avatar of Theo Park | Pexels License |
+| `people/ananya.webp` | [40815450](https://www.pexels.com/photo/portrait-of-a-woman-in-casual-fashion-outdoors-40815450/) | SatyamPixels | Social, calls: avatar of Ananya Rao | Pexels License |
+| `people/lucas.webp` | [41293838](https://www.pexels.com/photo/portrait-of-smiling-young-man-indoors-41293838/) | *not recorded* | Social, calls: avatar of Lucas Ferreira | Pexels License |
+| `people/noor.webp` | [19999995](https://www.pexels.com/photo/face-of-smiling-woman-in-hijab-19999995/) | SUEDA | Social, calls: avatar of Noor Haddad | Pexels License |
+| `people/kenji.webp` | [30535637](https://www.pexels.com/photo/portrait-of-a-smiling-man-indoors-30535637/) | *not recorded* | Social, calls: avatar of Kenji Sato | Pexels License |
+| `people/ava.webp` | [3766965](https://www.pexels.com/photo/portrait-photo-of-smiling-woman-with-freckles-standing-by-the-beach-3766965/) | *not recorded* | Social, calls: avatar of Ava Brooks | Pexels License |
+| `people/sam-rivera.webp` | [36116893](https://www.pexels.com/photo/warm-smiling-woman-in-golden-hour-sunlight-36116893/) | alef | Social, calls: avatar of Sam Rivera | Pexels License |
+| `people/lena.webp` | [12644996](https://www.pexels.com/photo/portrait-of-smiling-elderly-woman-12644996/) | *not recorded* | Social, calls: avatar of Lena Novak | Pexels License |
+| `people/omar.webp` | [39087408](https://www.pexels.com/photo/portrait-of-smiling-man-in-casual-shirt-39087408/) | GALIB RAHMAN NADIM | Social, calls: avatar of Omar Siddiq | Pexels License |
+| `people/priya.webp` | [39002915](https://www.pexels.com/photo/charming-portrait-of-smiling-indian-woman-outdoors-39002915/) | *not recorded* | Collab, editor review: avatar of Priya Sharma | Pexels License |
+| `people/marcus.webp` | [31268612](https://www.pexels.com/photo/professional-portrait-of-an-asian-man-in-studio-31268612/) | *not recorded* | Collab, editor review: avatar of Marcus Chen | Pexels License |
+| `people/elena.webp` | [37600418](https://www.pexels.com/photo/warm-and-inviting-portrait-of-a-smiling-woman-37600418/) | *not recorded* | Collab, editor review: avatar of Elena Ruiz | Pexels License |
+| `people/sam-okafor.webp` | [17059393](https://www.pexels.com/photo/close-up-portrait-of-a-young-man-smiling-17059393/) | *not recorded* | Collab, editor: avatar of Sam Okafor | Pexels License |
+| `people/jo.webp` | [8727533](https://www.pexels.com/photo/a-woman-smiling-8727533/) | *not recorded* | Collab: avatar of Jo Tanaka | Pexels License |
+| `people/aanya.webp` | [6576270](https://www.pexels.com/photo/photo-of-a-woman-smiling-6576270/) | *not recorded* | Editor: avatar of Aanya Sharma | Pexels License |
+| `people/meera.webp` | [6392977](https://www.pexels.com/photo/indian-female-student-near-laptop-and-notebook-at-table-6392977/) | *not recorded* | Editor (Meera Iyer), streaming profile and store friend (Meera) | Pexels License |
+| `people/rohan.webp` | [16170677](https://www.pexels.com/photo/smiling-man-in-shirt-and-eyeglasses-16170677/) | *not recorded* | Editor: avatar of Rohan Mehta | Pexels License |
+| `people/kabir.webp` | [4307869](https://www.pexels.com/photo/positive-bearded-young-indian-guy-in-turban-4307869/) | *not recorded* | Editor (Kabir Singh) and store friend (Kabir) | Pexels License |
+| `people/li-ming.webp` | [30975992](https://www.pexels.com/photo/professional-portrait-of-man-in-glasses-30975992/) | *not recorded* | Editor: avatar of 李明 (Li Ming) | Pexels License |
+| `people/asha.webp` | [40939852](https://www.pexels.com/photo/woman-in-floral-jacket-with-glasses-smiling-outdoors-40939852/) | PJC | Streaming: profile Asha | Pexels License |
+| `people/ravi.webp` | [36291553](https://www.pexels.com/photo/portrait-of-a-man-with-glasses-and-smile-36291553/) | SweeMing YOUNG | Streaming: profile Ravi | Pexels License |
+| `people/tomas.webp` | [12311514](https://www.pexels.com/photo/portrait-of-a-smiling-man-12311514/) | *not recorded* | Store: friend Tomás | Pexels License |
+| `people/maxi.webp` | [5990259](https://www.pexels.com/photo/elderly-woman-wearing-eyeglasses-5990259/) | *not recorded* | Calls: long-name caller (Maximiliana) | Pexels License |
+| `dating-maya-trail.webp` | [14631184](https://www.pexels.com/photo/woman-in-blue-jacket-walking-on-rocky-mountain-14631184/) | Jibaro Fotografia | Dating: Maya, extra photo | Pexels License |
+| `dating-maya-boots.webp` | [10433248](https://www.pexels.com/photo/close-up-of-hiking-boots-10433248/) | *not recorded* | Dating: Maya, extra photo | Pexels License |
+| `dating-maya-camera.webp` | [18971521](https://www.pexels.com/photo/back-view-of-a-woman-standing-on-the-background-of-blurry-city-lights-18971521/) | *not recorded* | Dating: Maya, extra photo | Pexels License |
+| `dating-robin-sky-beach.webp` | [14320583](https://www.pexels.com/photo/silhouette-of-a-couple-walking-on-the-beach-during-sunset-14320583/) | *not recorded* | Dating: Robin and Sky, extra photo | Pexels License |
+| `dating-robin-sky-dough.webp` | [8902016](https://www.pexels.com/photo/close-up-of-hands-during-baking-8902016/) | *not recorded* | Dating: Robin and Sky, extra photo | Pexels License |
+| `dating-robin-sky-chess.webp` | [4019015](https://www.pexels.com/photo/a-person-playing-chess-4019015/) | *not recorded* | Dating: Robin and Sky, extra photo | Pexels License |
+| `dating-arjun-guitar.webp` | [22679283](https://www.pexels.com/photo/hands-of-man-playing-guitar-22679283/) | CATADO | Dating: Arjun, extra photo | Pexels License |
+| `dating-arjun-cycling.webp` | [258045](https://www.pexels.com/photo/rear-view-of-man-on-mountain-road-against-sky-258045/) | *not recorded* | Dating: Arjun, extra photo | Pexels License |
+| `dating-arjun-train.webp` | [18831835](https://www.pexels.com/photo/legs-of-people-standing-and-sitting-near-train-door-18831835/) | *not recorded* | Dating: Arjun, extra photo | Pexels License |
+| `dating-leah-yoga.webp` | [5928615](https://www.pexels.com/photo/silhouette-of-woman-doing-yoga-on-the-beach-5928615/) | *not recorded* | Dating: Leah, extra photo | Pexels License |
+| `dating-leah-reading.webp` | [6627215](https://www.pexels.com/photo/person-holding-coffee-mug-and-opened-book-6627215/) | *not recorded* | Dating: Leah, extra photo | Pexels License |
+| `dating-leah-street.webp` | [333963](https://www.pexels.com/photo/back-view-of-a-woman-walking-on-street-at-night-333963/) | *not recorded* | Dating: Leah, extra photo | Pexels License |
+| `dating-kenji-noodles.webp` | [32449946](https://www.pexels.com/photo/hand-holding-freshly-cooked-noodles-over-bowl-32449946/) | *not recorded* | Dating: Kenji, extra photo | Pexels License |
+| `dating-kenji-palette.webp` | [7885464](https://www.pexels.com/photo/hands-holding-a-paintbrush-and-a-palette-7885464/) | *not recorded* | Dating: Kenji, extra photo | Pexels License |
+| `dating-kenji-camera.webp` | [12984738](https://www.pexels.com/photo/silhouette-of-a-man-photographing-with-a-camera-against-orange-sky-at-dusk-12984738/) | *not recorded* | Dating: Kenji, extra photo | Pexels License |
+| `dating-zara-concert.webp` | [1763067](https://www.pexels.com/photo/silhouette-of-people-in-front-of-stage-1763067/) | *not recorded* | Dating: Zara, extra photo | Pexels License |
+| `dating-zara-gallery.webp` | [4279811](https://www.pexels.com/photo/unrecognizable-woman-near-wall-with-collection-of-pictures-in-gallery-4279811/) | *not recorded* | Dating: Zara, extra photo | Pexels License |
+| `dating-zara-travel.webp` | [7263959](https://www.pexels.com/photo/a-woman-carrying-a-red-backpack-7263959/) | *not recorded* | Dating: Zara, extra photo | Pexels License |
+| `story-monsoon.webp` | [18305493](https://www.pexels.com/photo/raindrops-on-window-glass-18305493/) | *not recorded* | Social: story | Pexels License |
+| `story-temple.webp` | [14721498](https://www.pexels.com/photo/temples-in-city-at-night-14721498/) | *not recorded* | Social: story | Pexels License |
+| `story-station.webp` | [35697770](https://www.pexels.com/photo/quiet-indian-railway-station-at-dawn-35697770/) | *not recorded* | Social: story | Pexels License |
+| `story-rooftop.webp` | [9680250](https://www.pexels.com/photo/city-buildings-and-houses-during-golden-hour-9680250/) | *not recorded* | Social: story | Pexels License |
+| `reelv-woodwork.webp` | [5974251](https://www.pexels.com/photo/think-shavings-of-wood-on-workbench-5974251/) | *not recorded* | Social: reel | Pexels License |
+| `shop-watch.webp` | [545066](https://www.pexels.com/photo/adult-black-boy-close-up-545066/) | *not recorded* | Shop: product watch | Pexels License |

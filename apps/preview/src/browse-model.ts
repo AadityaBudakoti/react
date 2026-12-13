@@ -1,8 +1,9 @@
 /**
  * Preview content for the streaming browse kit (batch 7b). Every title, studio and person is
- * invented; all art is generated SVG (deterministic per id, so server and client match), drawn
+ * invented; all art is generated SVG (the gallery build gives the adult profiles stock portrait avatars) (deterministic per id, so server and client match), drawn
  * on first use. The trailer and the player use the 7a generated clip.
  */
+import { face } from "@photos";
 import { generatedArt, titleArt, type BrowseTitle, type ContinueItem, type DownloadItem, type Episode, type MoodTile, type Season, type StreamProfile } from "@aadi-ui/media";
 
 type Raw = Omit<BrowseTitle, "poster" | "backdrop" | "still" | "square" | "logo"> & { noArt?: boolean; logo?: boolean };
@@ -147,9 +148,9 @@ export function nightFerrySeasons(): Season[] {
 
 /* ------------------------------------------------------------------ other data */
 export const PROFILES: StreamProfile[] = [
-  { id: "asha", name: "Asha", seed: "asha" },
-  { id: "ravi", name: "Ravi", seed: "ravi-2" },
-  { id: "meera", name: "Meera", seed: "meera", locked: true },
+  { id: "asha", name: "Asha", seed: "asha", avatar: face("asha") },
+  { id: "ravi", name: "Ravi", seed: "ravi-2", avatar: face("ravi") },
+  { id: "meera", name: "Meera", seed: "meera", locked: true, avatar: face("meera") },
   { id: "kids", name: "Kids", seed: "kids-7", kids: true },
 ];
 export const PROFILE_PIN = "2580";
