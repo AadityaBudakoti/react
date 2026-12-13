@@ -6,7 +6,7 @@ A React + Three.js UI library.
 
 Open-source UI components for React DOM, React Three Fiber and plain Three.js, with an Apple-style look: frosted glass, smooth spring animations, magnetic hover and motion trails where they mean something. Everything works with Reduce Motion and Reduce Transparency, with a keyboard, and with screen readers.
 
-> Status: pre-release (0.0.0). Packages are private and not published to npm yet. They are named `@aadi-ui/*`; register the `@aadi-ui` scope on npm before the first publish.
+> Status: 0.1.0, the first public release. Packages are published to npm under the `@aadi-ui` scope (MIT). Release steps are in [docs/PUBLISHING-npm.md](docs/PUBLISHING-npm.md).
 
 ## Packages
 
@@ -70,3 +70,7 @@ See [`tests/README.md`](tests/README.md): browser tests in Chromium, WebKit (Saf
 ## Contributing / continuing the work
 
 [`docs/HANDOFF.md`](docs/HANDOFF.md) has the design rules, conventions, what's done and what's next.
+
+## Licence
+
+MIT © 2026 Aaditya Budakoti. See [LICENSE](LICENSE).

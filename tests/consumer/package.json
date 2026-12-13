@@ -6,11 +6,11 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@aadi-ui/core": "file:/tmp/packs/aadi-ui-core-0.0.0.tgz",
-    "@aadi-ui/editor": "file:/tmp/packs/aadi-ui-editor-0.0.0.tgz",
-    "@aadi-ui/react": "file:/tmp/packs/aadi-ui-react-0.0.0.tgz",
-    "@aadi-ui/react-three": "file:/tmp/packs/aadi-ui-react-three-0.0.0.tgz",
-    "@aadi-ui/three": "file:/tmp/packs/aadi-ui-three-0.0.0.tgz",
+    "@aadi-ui/core": "file:/tmp/packs/aadi-ui-core-0.1.0.tgz",
+    "@aadi-ui/editor": "file:/tmp/packs/aadi-ui-editor-0.1.0.tgz",
+    "@aadi-ui/react": "file:/tmp/packs/aadi-ui-react-0.1.0.tgz",
+    "@aadi-ui/react-three": "file:/tmp/packs/aadi-ui-react-three-0.1.0.tgz",
+    "@aadi-ui/three": "file:/tmp/packs/aadi-ui-three-0.1.0.tgz",
     "@react-three/drei": "*",
     "@react-three/fiber": "*",
     "@react-three/uikit": "*",
@@ -20,10 +20,10 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "three": "*",
-    "@aadi-ui/social": "file:/tmp/packs/aadi-ui-social-0.0.0.tgz",
-    "@aadi-ui/commerce": "file:/tmp/packs/aadi-ui-commerce-0.0.0.tgz",
-    "@aadi-ui/dating": "file:/tmp/packs/aadi-ui-dating-0.0.0.tgz",
-    "@aadi-ui/media": "file:/tmp/packs/aadi-ui-media-0.0.0.tgz"
+    "@aadi-ui/social": "file:/tmp/packs/aadi-ui-social-0.1.0.tgz",
+    "@aadi-ui/commerce": "file:/tmp/packs/aadi-ui-commerce-0.1.0.tgz",
+    "@aadi-ui/dating": "file:/tmp/packs/aadi-ui-dating-0.1.0.tgz",
+    "@aadi-ui/media": "file:/tmp/packs/aadi-ui-media-0.1.0.tgz"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4",
@@ -32,9 +32,9 @@
     "vite": "*"
   },
   "overrides": {
-    "@aadi-ui/core": "file:/tmp/packs/aadi-ui-core-0.0.0.tgz",
-    "@aadi-ui/three": "file:/tmp/packs/aadi-ui-three-0.0.0.tgz",
-    "@aadi-ui/react": "file:/tmp/packs/aadi-ui-react-0.0.0.tgz",
-    "@aadi-ui/social": "file:/tmp/packs/aadi-ui-social-0.0.0.tgz"
+    "@aadi-ui/core": "file:/tmp/packs/aadi-ui-core-0.1.0.tgz",
+    "@aadi-ui/three": "file:/tmp/packs/aadi-ui-three-0.1.0.tgz",
+    "@aadi-ui/react": "file:/tmp/packs/aadi-ui-react-0.1.0.tgz",
+    "@aadi-ui/social": "file:/tmp/packs/aadi-ui-social-0.1.0.tgz"
   }
 }
