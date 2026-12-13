@@ -62,14 +62,14 @@ The demo photos in the gallery are stock photos from [Pexels](https://www.pexels
 | `grid-peaks.webp` | [38385122](https://www.pexels.com/photo/snow-covered-peaks-in-manali-india-38385122/) | *not recorded* | Social: profile grid | Pexels License |
 | `grid-golden-peak.webp` | [36966952](https://www.pexels.com/photo/dhauladhar-mountains-at-sunrise-dharamshala-view-36966952/) | *not recorded* | Social: profile grid | Pexels License |
 | `grid-misty.webp` | [26743156](https://www.pexels.com/photo/dense-forest-on-hills-26743156/) | *not recorded* | Social: profile grid | Pexels License |
-| `reel-waterfall.webp` | [13376898](https://www.pexels.com/photo/green-mountains-under-thick-fog-13376898/) | *not recorded* | Social: reel cover | Pexels License |
-| `reel-palms.webp` | [35916766](https://www.pexels.com/photo/scenic-palm-lined-coastline-in-goa-india-35916766/) | *not recorded* | Social: reel cover | Pexels License |
+| `reel-backwaters.webp` | [14568458](https://www.pexels.com/photo/boathouse-sailing-on-the-tropical-bay-at-dusk-14568458/) | *not recorded* | Social: reel cover | Pexels License |
+| `reel-kites.webp` | [41335345](https://www.pexels.com/photo/colorful-kite-festival-under-clear-blue-sky-41335345/) | Vikram Aditya | Social: reel cover | Pexels License |
 | `reel-tower.webp` | [12826230](https://www.pexels.com/photo/apartment-buildings-in-a-city-in-india-12826230/) | *not recorded* | Social: reel cover | Pexels License |
 | `reel-city-lights.webp` | [18048286](https://www.pexels.com/photo/cityscape-of-mumbai-at-night-18048286/) | *not recorded* | Social: reel cover | Pexels License |
 | `reel-orange-clouds.webp` | [7521980](https://www.pexels.com/photo/sunset-sky-with-clouds-over-mountains-7521980/) | BC | Social: reel cover | Pexels License |
 | `reel-pink-sky.webp` | [13639243](https://www.pexels.com/photo/pink-sky-over-mountains-13639243/) | *not recorded* | Social: reel cover | Pexels License |
 | `reel-coffee.webp` | [20359824](https://www.pexels.com/photo/white-cup-of-coffee-on-a-wooden-table-20359824/) | *not recorded* | Social: reel cover | Pexels License |
-| `reel-ukulele.webp` | [13095270](https://www.pexels.com/photo/acoustic-guitar-leaning-against-the-wall-in-sunlight-13095270/) | *not recorded* | Social: reel cover | Pexels License |
+| `reel-diya.webp` | [31372002](https://www.pexels.com/photo/vibrant-indian-diya-lamp-during-festival-night-31372002/) | *not recorded* | Social: reel cover | Pexels License |
 | `reel-plant.webp` | [10894355](https://www.pexels.com/photo/monstera-plant-standing-on-windowsill-10894355/) | LUXXCREATIVE.COM | Social: reel cover | Pexels License |
 | `story-lake-dawn.webp` | [2878019](https://www.pexels.com/photo/scenic-photo-of-lake-during-dawn-2878019/) | *not recorded* | Social: story | Pexels License |
 | `story-coffee.webp` | [1566308](https://www.pexels.com/photo/close-up-photo-of-white-teacup-1566308/) | Jubair Bin Iqbal | Social: story | Pexels License |
