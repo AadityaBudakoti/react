@@ -2,7 +2,15 @@
 
 # aadi ui
 
-A React + Three.js UI library.
+[![npm](https://img.shields.io/npm/v/@aadi-ui/react?label=%40aadi-ui%2Freact&color=0070ee)](https://www.npmjs.com/package/@aadi-ui/react)
+[![licence: MIT](https://img.shields.io/badge/licence-MIT-0070ee)](LICENSE)
+[![gallery](https://img.shields.io/badge/gallery-live-0070ee)](https://aadityabudakoti.github.io/react/)
+
+A React + Three.js UI library. **[See every component live →](https://aadityabudakoti.github.io/react/)**
+
+```bash
+npm install @aadi-ui/react motion radix-ui
+```
 
 Open-source UI components for React DOM, React Three Fiber and plain Three.js, with an Apple-style look: frosted glass, smooth spring animations, magnetic hover and motion trails where they mean something. Everything works with Reduce Motion and Reduce Transparency, with a keyboard, and with screen readers.
 

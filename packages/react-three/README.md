@@ -2,6 +2,8 @@
 
 # @aadi-ui/react-three
 
+[![npm](https://img.shields.io/npm/v/@aadi-ui/react-three?color=0070ee)](https://www.npmjs.com/package/@aadi-ui/react-three) [![gallery](https://img.shields.io/badge/gallery-live-0070ee)](https://aadityabudakoti.github.io/react/)
+
 aadi ui 3D components for React Three Fiber, each with a 2D fallback.
 
 Part of [aadi ui](https://github.com/AadityaBudakoti/react), a React + Three.js UI library with an Apple-style look. Everything works with Reduce Motion and Reduce Transparency, with a keyboard, and with screen readers.

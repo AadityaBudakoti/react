@@ -2,6 +2,8 @@
 
 # @aadi-ui/react
 
+[![npm](https://img.shields.io/npm/v/@aadi-ui/react?color=0070ee)](https://www.npmjs.com/package/@aadi-ui/react) [![gallery](https://img.shields.io/badge/gallery-live-0070ee)](https://aadityabudakoti.github.io/react/)
+
 aadi ui React components: buttons, forms, dialogs, menus, app shell, data, charts and motion effects, with an Apple-style glass look.
 
 Part of [aadi ui](https://github.com/AadityaBudakoti/react), a React + Three.js UI library with an Apple-style look. Everything works with Reduce Motion and Reduce Transparency, with a keyboard, and with screen readers.
