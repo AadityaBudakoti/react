@@ -62,7 +62,7 @@ export const SECTIONS: Section[] = [
   { id: "calls", label: "Calls kit", blurb: "Incoming, voice, video and group calls, plus their controls and status.", match: (e) => e.area === "calls" && e.cat !== "3d" },
   { id: "commerce", label: "Commerce kit", blurb: "Browse, product, cart, checkout, orders, loyalty and stores, in ₹, € and $.", match: (e) => e.area === "commerce" && e.cat !== "3d" },
   { id: "dating", label: "Dating kit", blurb: "Discover, connect, profile editing, safety and plans.", match: (e) => e.area === "dating" && e.cat !== "3d" },
-  { id: "media", label: "Media kit", blurb: "Music and video playback on a real media element (mini player, Now Playing, queue, lyrics, outputs, sleep timer, video controls) and streaming browse (hero, rows, title pages, episodes, profiles, downloads).", match: (e) => e.area === "media" && e.cat !== "3d" },
+  { id: "media", label: "Media kit", blurb: "Music and video players, streaming browse, app stores and game libraries, all on a real media element.", match: (e) => e.area === "media" && e.cat !== "3d" },
   { id: "3d", label: "3D", blurb: "WebGL showpieces for React Three Fiber and Three.js, each with a 2D fallback.", match: (e) => e.cat === "3d" },
 ];
 const sectionOf = (e: Entry) => SECTIONS.find((s) => s.match(e))!;
@@ -549,7 +549,8 @@ function Drawer({ open, onClose, children }: { open: boolean; onClose: () => voi
 /* ================================================================== home */
 function Home() {
   const featured = entries.filter((e) => e.featured).slice(0, 9);
-  const fresh = entries.filter((e) => e.isNew).sort((a, b) => Number(b.featured) - Number(a.featured));
+  // Newest batch first, featured first within a batch.
+  const fresh = entries.filter((e) => e.isNew).sort((a, b) => batchRank(b.batch) - batchRank(a.batch) || Number(b.featured) - Number(a.featured));
   const exportsCount = Object.keys(componentDocs).length;
   return (
     <>
@@ -570,7 +571,7 @@ function Home() {
             <dl className="g-stats">
               <div><dt>Components</dt><dd>{exportsCount}</dd></div>
               <div><dt>Live demos</dt><dd>{entries.length}</dd></div>
-              <div><dt>Kits</dt><dd>6</dd></div>
+              <div><dt>Kits</dt><dd>{SECTIONS.length}</dd></div>
               <div><dt>Renderers</dt><dd>3</dd></div>
             </dl>
           </Reveal>
@@ -594,7 +595,7 @@ function Home() {
       </section>
 
       <section className="g-sec" aria-labelledby="g-new">
-        <Reveal><div className="g-sec__head"><h2 id="g-new">New in phase 2</h2><a href="#/components?cat=new" className="g-more">See what’s new</a></div></Reveal>
+        <Reveal><div className="g-sec__head"><h2 id="g-new">What’s new</h2><a href="#/components?cat=new" className="g-more">See what’s new</a></div></Reveal>
         <CardGrid list={fresh.slice(0, 6)} />
       </section>
 
@@ -629,10 +630,17 @@ function Home() {
 
 const KIT_ART: Record<string, keyof typeof gradientPalettes> = { effects: "dusk", foundations: "aurora", base: "sea", editor: "graphite", social: "dusk", calls: "graphite", commerce: "aurora", dating: "dusk", media: "ember", "3d": "sea" };
 const KIT_GLYPH: Record<string, Category> = { effects: "effects", foundations: "foundations", base: "buttons", editor: "menus", social: "media", calls: "screens", commerce: "cards", dating: "cards", media: "media", "3d": "3d" };
+/** Kits with an icon of their own, so no two kit cards share one. */
+const KIT_OWN_GLYPH: Record<string, ReactNode> = {
+  social: <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" />,
+  calls: <path d="M6.6 3.5h2.6l1.4 4-2 1.4a11 11 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" />,
+  commerce: <><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" /><path d="M9 10V7a3 3 0 0 1 6 0v3" /></>,
+  dating: <path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z" />,
+};
 function KitArt({ id }: { id: string }) {
   return (
     <span className="g-kit__art" aria-hidden="true" style={{ background: paletteToCssFallback(gradientPalettes[KIT_ART[id] ?? "aurora"]) }}>
-      <CatGlyph c={KIT_GLYPH[id] ?? "buttons"} />
+      {KIT_OWN_GLYPH[id] ? <span className="g-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{KIT_OWN_GLYPH[id]}</svg></span> : <CatGlyph c={KIT_GLYPH[id] ?? "buttons"} />}
     </span>
   );
 }
@@ -698,7 +706,7 @@ function SectionPage({ s }: { s: Section }) {
 
 /* ================================================================== all components (index) */
 type Sort = "recommended" | "newest" | "az";
-const BATCH_ORDER = ["1–2", "2.0", "2.1", "2.2", "2.3", "2.4", "3a", "3b", "3c", "4ab", "4c", "5a", "5b", "5c", "6a", "6b", "6c", "7a"];
+const BATCH_ORDER = ["1–2", "2.0", "2.0.1", "2.0.2", "2.1", "2.2", "2.3", "2.4", "3a", "3b", "3c", "4ab", "4c", "5a", "5b", "5c", "6a", "6b", "6c", "7a", "7b", "7c"];
 const batchRank = (b: string) => Math.max(0, BATCH_ORDER.indexOf(b));
 
 function Index({ q }: { q: URLSearchParams }) {
@@ -779,7 +787,7 @@ function Index({ q }: { q: URLSearchParams }) {
 
       <p className="g-count" role="status">
         {shown.length} {shown.length === 1 ? "component" : "components"}
-        {lc !== "all" && lc !== "new" ? ` in ${catLabel(lc)}` : lc === "new" ? " new in phase 2" : ""}
+        {lc !== "all" && lc !== "new" ? ` in ${catLabel(lc)}` : lc === "new" ? " new lately" : ""}
         {filtersOn && (
           <>
             {" · "}
