@@ -2,6 +2,8 @@
 
 # @aadi-ui/social
 
+[![npm](https://img.shields.io/npm/v/@aadi-ui/social?color=0070ee)](https://www.npmjs.com/package/@aadi-ui/social) [![gallery](https://img.shields.io/badge/gallery-live-0070ee)](https://aadityabudakoti.github.io/react/)
+
 aadi ui social and messaging components for React: feed, stories, chat, composer and calls.
 
 Part of [aadi ui](https://github.com/AadityaBudakoti/react), a React + Three.js UI library with an Apple-style look. Everything works with Reduce Motion and Reduce Transparency, with a keyboard, and with screen readers.

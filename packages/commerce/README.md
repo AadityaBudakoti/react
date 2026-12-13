@@ -2,6 +2,8 @@
 
 # @aadi-ui/commerce
 
+[![npm](https://img.shields.io/npm/v/@aadi-ui/commerce?color=0070ee)](https://www.npmjs.com/package/@aadi-ui/commerce) [![gallery](https://img.shields.io/badge/gallery-live-0070ee)](https://aadityabudakoti.github.io/react/)
+
 aadi ui shopping components for React: product cards, bag, checkout, orders and wallet in ₹, € and $.
 
 Part of [aadi ui](https://github.com/AadityaBudakoti/react), a React + Three.js UI library with an Apple-style look. Everything works with Reduce Motion and Reduce Transparency, with a keyboard, and with screen readers.

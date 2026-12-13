@@ -2,6 +2,8 @@
 
 # @aadi-ui/editor
 
+[![npm](https://img.shields.io/npm/v/@aadi-ui/editor?color=0070ee)](https://www.npmjs.com/package/@aadi-ui/editor) [![gallery](https://img.shields.io/badge/gallery-live-0070ee)](https://aadityabudakoti.github.io/react/)
+
 aadi ui document editor kit for React: toolbar, inspector, tables, equations, comments, versions and collaboration UI.
 
 Part of [aadi ui](https://github.com/AadityaBudakoti/react), a React + Three.js UI library with an Apple-style look. Everything works with Reduce Motion and Reduce Transparency, with a keyboard, and with screen readers.

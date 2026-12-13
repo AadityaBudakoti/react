@@ -2,6 +2,8 @@
 
 # @aadi-ui/media
 
+[![npm](https://img.shields.io/npm/v/@aadi-ui/media?color=0070ee)](https://www.npmjs.com/package/@aadi-ui/media) [![gallery](https://img.shields.io/badge/gallery-live-0070ee)](https://aadityabudakoti.github.io/react/)
+
 aadi ui music, video, streaming and store components for React.
 
 Part of [aadi ui](https://github.com/AadityaBudakoti/react), a React + Three.js UI library with an Apple-style look. Everything works with Reduce Motion and Reduce Transparency, with a keyboard, and with screen readers.
