@@ -59,7 +59,7 @@ export function Avatar({ person, size = 40, ring = "none", online, uploading, cl
         data-initials={photo ? undefined : initialsOf(person.name)}
         style={{ width: inner, height: inner, background: photo ? undefined : person.color ?? "#6e6e73", color: photo ? undefined : inkOn(person.color ?? "#6e6e73"), fontSize: inner * 0.38 }}
       >
-        {photo ? <img src={photo} alt="" draggable={false} onError={() => setBroken(photo)} /> : null}
+        {photo ? <img src={photo} alt="" width={inner} height={inner} loading="lazy" decoding="async" draggable={false} onError={() => setBroken(photo)} /> : null}
       </span>
       {online && <span className="lks-avatar__dot" style={{ width: Math.max(8, size * 0.26), height: Math.max(8, size * 0.26) }} />}
       {ring === "live" && <span className="lks-avatar__live" style={{ fontSize: Math.max(8, size * 0.16) }}>LIVE</span>}

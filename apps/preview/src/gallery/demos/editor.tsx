@@ -1,4 +1,5 @@
 /** Gallery demos: @aadi-ui/editor (batches 3a–3c). The kit is UI only: wire the callbacks to Tiptap, Lexical, ProseMirror or your own engine. */
+import { face } from "@photos";
 import { useMemo, useRef, useState } from "react";
 import { Button, useToast } from "@aadi-ui/react";
 import {
@@ -129,15 +130,15 @@ const rectOf = (el: Element | Range): Rect => {
 };
 const DAY = 86400000;
 const PEOPLE = [
-  { id: "1", name: "Aanya Sharma", color: "#ff9500" },
-  { id: "2", name: "Rohan Mehta", color: "#34c759" },
-  { id: "3", name: "Meera Iyer", color: "#af52de" },
-  { id: "4", name: "Kabir Singh", color: "#007aff" },
-  { id: "5", name: "李明", color: "#ff2d55" },
+  { id: "1", name: "Aanya Sharma", color: "#ff9500", image: face("aanya") },
+  { id: "2", name: "Rohan Mehta", color: "#34c759", image: face("rohan") },
+  { id: "3", name: "Meera Iyer", color: "#af52de", image: face("meera") },
+  { id: "4", name: "Kabir Singh", color: "#007aff", image: face("kabir") },
+  { id: "5", name: "李明", color: "#ff2d55", image: face("li-ming") },
 ];
 const ME: SharePerson = { id: "me", name: "Aaditya B.", email: "aaditya@northwind.com", color: "#0a84ff" };
-const PRIYA: SharePerson = { id: "priya", name: "Priya Sharma", email: "priya@northwind.com", color: "#ff375f" };
-const MARCUS: SharePerson = { id: "marcus", name: "Marcus Chen", email: "marcus@northwind.com", color: "#30d158" };
+const PRIYA: SharePerson = { id: "priya", name: "Priya Sharma", email: "priya@northwind.com", color: "#ff375f", image: face("priya") };
+const MARCUS: SharePerson = { id: "marcus", name: "Marcus Chen", email: "marcus@northwind.com", color: "#30d158", image: face("marcus") };
 
 /* ================================================================ 3a: chrome */
 export function TitleBarDemo() {
@@ -772,7 +773,7 @@ export function PermissionsDemo() {
     <div style={{ ...col, width: "min(460px, 100%)" }}>
       <PermissionBanner role="viewer" requested={requested} onRequestEdit={() => setRequested(true)} />
       <PermissionBanner role="commenter" />
-      {req && <AccessRequestCard person={{ id: "sam", name: "Sam Okafor", email: "sam@northwind.com", color: "#bf5af2" }} role="editor" message="I’d like to fix the numbers in the second paragraph." onApprove={() => setReq(false)} onDecline={() => setReq(false)} />}
+      {req && <AccessRequestCard person={{ id: "sam", name: "Sam Okafor", email: "sam@northwind.com", color: "#bf5af2", image: face("sam-okafor") }} role="editor" message="I’d like to fix the numbers in the second paragraph." onApprove={() => setReq(false)} onDecline={() => setReq(false)} />}
     </div>
   );
 }

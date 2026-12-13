@@ -1356,8 +1356,8 @@ function PhotoCredits() {
         <a href={PEXELS_URL} target="_blank" rel="noreferrer">Photos provided by Pexels</a>
       </p>
       <p className="g-p g-p--muted">
-        The product, food, place and lifestyle photos in the shop, social and dating demos are used under the <a href={PEXELS_LICENSE_URL} target="_blank" rel="noreferrer">Pexels License</a>. People (faces, avatars, profiles) are generated art.
-        {!PHOTOS_ON && " This single-file preview shows the generated art in their place; the photos load in the gallery build."}
+        The product, food, place, lifestyle and portrait photos in the shop, social, calls, collaboration, editor, streaming, store and dating demos are used under the <a href={PEXELS_LICENSE_URL} target="_blank" rel="noreferrer">Pexels License</a>. Avatars are adult portraits, one face per name across the kits. Dating profiles keep a generated main picture: a real person&rsquo;s face is never shown as a dating profile with an invented name, age and bio, so their extra photos show people from behind, at a distance, in silhouette or just their hands.
+        {!PHOTOS_ON && " This single-file preview shows the generated art and initials in their place; the photos load in the gallery build."}
       </p>
       <details className="g-credits">
         <summary>{photos.length} photos, {photoCredits.length} crops</summary>

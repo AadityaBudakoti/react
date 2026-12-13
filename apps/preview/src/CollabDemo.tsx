@@ -2,6 +2,7 @@
  * Demo only: batch 3c (collaboration, files, mobile, extras). Collaborators,
  * the network and file imports are simulated in the browser.
  */
+import { face } from "@photos";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Button, Dialog, SegmentedControl, TooltipProvider, useToast } from "@aadi-ui/react";
 import {
@@ -60,11 +61,11 @@ const DAY = 86400000;
 
 const P: Record<string, SharePerson> = {
   me: { id: "me", name: "Aaditya B.", email: "aaditya@northwind.com", color: "#0a84ff" },
-  priya: { id: "priya", name: "Priya Sharma", email: "priya@northwind.com", color: "#ff375f" },
-  marcus: { id: "marcus", name: "Marcus Chen", email: "marcus@northwind.com", color: "#30d158" },
-  elena: { id: "elena", name: "Elena Ruiz", email: "elena@northwind.com", color: "#ff9f0a" },
-  sam: { id: "sam", name: "Sam Okafor", email: "sam@northwind.com", color: "#bf5af2" },
-  jo: { id: "jo", name: "Jo Tanaka", email: "jo.tanaka@gmail.com", color: "#64d2ff" },
+  priya: { id: "priya", name: "Priya Sharma", email: "priya@northwind.com", color: "#ff375f", image: face("priya") },
+  marcus: { id: "marcus", name: "Marcus Chen", email: "marcus@northwind.com", color: "#30d158", image: face("marcus") },
+  elena: { id: "elena", name: "Elena Ruiz", email: "elena@northwind.com", color: "#ff9f0a", image: face("elena") },
+  sam: { id: "sam", name: "Sam Okafor", email: "sam@northwind.com", color: "#bf5af2", image: face("sam-okafor") },
+  jo: { id: "jo", name: "Jo Tanaka", email: "jo.tanaka@gmail.com", color: "#64d2ff", image: face("jo") },
 };
 
 const PARAS: string[] = [

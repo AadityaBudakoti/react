@@ -696,7 +696,7 @@ export function CallBackdrop({ person, dim = 0.35, className }: CallBackdropProp
   const color = person.color ?? "#3a3a3c";
   return (
     <span className={cx("lks-cbackdrop", className)} aria-hidden="true" style={{ ["--cb-c" as string]: color, ["--cb-dim" as string]: dim }}>
-      {person.avatar ? <img src={person.avatar} alt="" draggable={false} /> : <span className="lks-cbackdrop__wash" />}
+      {person.avatar ? <img src={person.avatar} alt="" loading="lazy" decoding="async" draggable={false} /> : <span className="lks-cbackdrop__wash" />}
     </span>
   );
 }
