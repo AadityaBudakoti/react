@@ -1,0 +1,45 @@
+name: Bug report
+description: A component looks or behaves wrong
+labels: [bug]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      placeholder: "e.g. SwipeDeck from @aadi-ui/dating"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you expected and what you saw. A screenshot or short recording helps.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal code to reproduce
+      render: tsx
+  - type: checkboxes
+    id: settings
+    attributes:
+      label: Settings in use
+      options:
+        - label: Dark theme
+        - label: Reduce Motion
+        - label: Reduce Transparency
+        - label: RTL
+        - label: Server rendering (Next.js etc.)
+  - type: input
+    id: env
+    attributes:
+      label: Browser, OS and React version
+      placeholder: "Chrome 131 on Windows 11, React 19.1"
