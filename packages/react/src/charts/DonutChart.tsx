@@ -325,7 +325,7 @@ export function DonutChart({
         </ul>
       )}
       <div className="lk-sr-only" aria-live="polite">{announce}</div>
-      <table className="lk-sr-only">
+      <div className="lk-sr-only"><table>
         <caption>{title}</caption>
         <tbody>
           {items.map((d) => (
@@ -341,7 +341,7 @@ export function DonutChart({
             <td>100%</td>
           </tr>
         </tbody>
-      </table>
+      </table></div>
       {excluded.length > 0 && <p className="lk-sr-only">{`Not shown (negative or not a number): ${excluded.join(", ")}.`}</p>}
     </figure>
   );

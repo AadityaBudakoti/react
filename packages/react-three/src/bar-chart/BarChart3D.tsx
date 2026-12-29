@@ -68,7 +68,7 @@ export function BarChart3D({ data, title, tone = "blue", formatValue = (v) => v.
   return (
     <figure ref={wrap} className={cx("lk-bars3d", className)} style={{ ...style, height }} data-tone={tone}>
       <figcaption className="lk-sr-only">{title}</figcaption>
-      <table className="lk-sr-only">
+      <div className="lk-sr-only"><table>
         <caption>{title}</caption>
         <tbody>
           {clean.map((d, i) => (
@@ -78,7 +78,7 @@ export function BarChart3D({ data, title, tone = "blue", formatValue = (v) => v.
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
       <Canvas
         aria-hidden="true"
         frameloop={visible ? "demand" : "never"}

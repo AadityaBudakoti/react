@@ -24,6 +24,7 @@
   "types": "src/index.ts",
   "dependencies": {
     "@aadi-ui/core": "workspace:*",
+    "@aadi-ui/icons": "workspace:*",
     "@aadi-ui/react": "workspace:*",
     "@aadi-ui/social": "workspace:*"
   },

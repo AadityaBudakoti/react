@@ -112,13 +112,13 @@ export const meta: Meta[] = [
   },
   {
     id: "line-chart", fn: "LineChartDemo", title: "Line chart", summary: "Multiple series with a crosshair tooltip, point-by-point keyboard reading, gaps for missing data, legend toggles and an area variant.",
-    cat: "data", components: ["react/LineChart"], stage: "wide", height: 440, isNew: true, tags: ["chart", "graph", "trend", "area chart", "time series"],
+    cat: "charts", components: ["react/LineChart"], stage: "wide", height: 440, isNew: true, tags: ["chart", "graph", "trend", "area chart", "time series"],
     notes: ["Missing points break the line instead of dropping to zero", "Negative values go below a visible zero line", "Smooth curves never overshoot the data (monotone)", "Each series has its own point shape, so they can be told apart without colour", "Tooltip flips to the other side near the edge", "Lines draw in once; with Reduce Motion they just appear"],
     a11y: ["← → read every series at that point; Home End jump", "Hidden data table with every series, even hidden ones", "Spoken summary per series (start, end, highest), optionally shown"],
   },
   {
     id: "pie-chart", fn: "DonutChartDemo", title: "Pie and grouped donut", summary: "The same DonutChart with small slices grouped into “Other”, locale formats, and a pie variant.",
-    cat: "data", components: ["react/DonutChart"], stage: "wide", height: 340, isNew: true, tags: ["chart", "pie", "share", "breakdown"],
+    cat: "charts", components: ["react/DonutChart"], stage: "wide", height: 340, isNew: true, tags: ["chart", "pie", "share", "breakdown"],
     notes: ["One component: this is DonutChart (see “Donut chart”) with minShare, maxSlices, locale and variant=\"pie\"", "Slices under minShare (or past maxSlices) become one “Other” slice; a single small slice stays itself", "Zero values are listed at 0% but not drawn; negatives are left out and noted", "All zero: an empty ring and “—”, never a divide-by-zero", "Percentages round sensibly (0.4% stays visible)"],
     a11y: ["Arrow keys move between slices and read “Groceries: ₹9,400, 21%”", "Hidden data table includes what “Other” contains"],
   },

@@ -1,0 +1,59 @@
+@layer lk {
+.lk-icon { flex: none; }
+[dir="rtl"] .lk-icon--mirror { transform: scaleX(-1); }
+
+.lk-ai { flex: none; overflow: visible; --e: cubic-bezier(0.3, 1.3, 0.4, 1); transition: transform 600ms cubic-bezier(0.3, 0.8, 0.2, 1); }
+.lk-ai * { transform-box: view-box; transform-origin: 12px 12px; }
+.lk-ai g, .lk-ai path, .lk-ai circle { transition: transform 320ms var(--e), opacity 160ms ease, stroke-dashoffset 300ms ease; }
+
+.lk-ai-draw { stroke-dasharray: 1 1.2; stroke-dashoffset: 1.1; opacity: 0; }
+.lk-ai[data-on] .lk-ai-draw { stroke-dashoffset: 0; opacity: 1; transition-delay: 80ms; }
+
+.lk-ai[data-on] .lk-ai-m1 { transform: translateY(5.5px) rotate(45deg); }
+.lk-ai[data-on] .lk-ai-m2 { transform: scaleX(0.2); opacity: 0; }
+.lk-ai[data-on] .lk-ai-m3 { transform: translateY(-5.5px) rotate(-45deg); }
+.lk-ai .lk-ai-m1 { transform-origin: 12px 6.5px; }
+.lk-ai .lk-ai-m3 { transform-origin: 12px 17.5px; }
+
+.lk-ai[data-on] .lk-ai-turn45 { transform: rotate(135deg); }
+.lk-ai[data-on] .lk-ai-flip { transform: scaleY(-1); }
+
+.lk-ai-swap-b { transform: scale(0.5); opacity: 0; }
+.lk-ai[data-on] .lk-ai-swap-a { transform: scale(0.5); opacity: 0; }
+.lk-ai[data-on] .lk-ai-swap-b { transform: none; opacity: 1; }
+
+.lk-ai[data-on] .lk-ai-drop { transform: translateY(7px); opacity: 0; }
+
+.lk-ai .lk-ai-bite { transform: translate(9px, -9px); }
+.lk-ai[data-on] .lk-ai-bite { transform: none; }
+.lk-ai[data-on] .lk-ai-orb { transform: scale(1.6); }
+.lk-ai[data-on] .lk-ai-rays { transform: rotate(45deg) scale(0.4); opacity: 0; }
+
+.lk-ai-fill { transform: scale(0.2); opacity: 0; }
+.lk-ai[data-on] .lk-ai-fill { transform: none; opacity: 1; }
+.lk-ai[data-live][data-on] .lk-ai-pop { animation: lk-ai-pop 420ms ease; }
+@keyframes lk-ai-pop { 35% { transform: scale(1.22); } 70% { transform: scale(0.95); } }
+
+.lk-ai .lk-ai-ring { transform-origin: 12px 4px; }
+.lk-ai .lk-ai-clapper { transform-origin: 12px 4px; }
+.lk-ai[data-live] .lk-ai-ring { animation: lk-ai-ring-a 800ms ease; }
+.lk-ai[data-live] .lk-ai-clapper { animation: lk-ai-clap-a 800ms ease; }
+.lk-ai[data-live][data-odd] .lk-ai-ring { animation-name: lk-ai-ring-b; }
+.lk-ai[data-live][data-odd] .lk-ai-clapper { animation-name: lk-ai-clap-b; }
+@keyframes lk-ai-ring-a { 15% { transform: rotate(14deg); } 35% { transform: rotate(-12deg); } 55% { transform: rotate(7deg); } 75% { transform: rotate(-4deg); } }
+@keyframes lk-ai-ring-b { 15% { transform: rotate(14deg); } 35% { transform: rotate(-12deg); } 55% { transform: rotate(7deg); } 75% { transform: rotate(-4deg); } }
+@keyframes lk-ai-clap-a { 20% { transform: rotate(-7deg); } 40% { transform: rotate(7deg); } 60% { transform: rotate(-4deg); } }
+@keyframes lk-ai-clap-b { 20% { transform: rotate(-7deg); } 40% { transform: rotate(7deg); } 60% { transform: rotate(-4deg); } }
+
+.lk-ai[data-on] .lk-ai-waves { transform: translateX(-3px) scale(0.8); opacity: 0; }
+.lk-ai .lk-ai-shackle { transform: translateY(-2.2px); }
+.lk-ai[data-on] .lk-ai-shackle { transform: none; }
+.lk-ai .lk-ai-lid { transform-origin: 20px 6.5px; }
+.lk-ai[data-on] .lk-ai-lid { transform: translateY(-1.5px) rotate(18deg); }
+.lk-ai-track { opacity: 0.25; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lk-ai, .lk-ai * { transition: none !important; animation: none !important; }
+}
+[data-lk-motion="reduce"] .lk-ai, [data-lk-motion="reduce"] .lk-ai * { transition: none !important; animation: none !important; }
+}

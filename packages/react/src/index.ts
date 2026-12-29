@@ -67,3 +67,28 @@ export type { ToolbarGroupProps } from "./primitives/Toolbar";
 export * from "./forms";
 export * from "./shell";
 export * from "./effects";
+// Batch 8b (special-purpose buttons)
+export * from "./actions";
+// Batch 8d (layout, boards, more charts, scheduling, product pieces)
+export { ResizablePanel, ResizablePanels } from "./layout/ResizablePanels";
+export type { ResizablePanelProps, ResizablePanelsProps } from "./layout/ResizablePanels";
+export { HoverCard, ScrollArea } from "./layout/Layout";
+export type { HoverCardProps, ScrollAreaProps } from "./layout/Layout";
+export { KanbanBoard, SortableList } from "./boards/Boards";
+export type { KanbanBoardProps, KanbanColumn, SortableListProps } from "./boards/Boards";
+export { ActivityRings, CalendarHeatmap, Gauge, Heatmap, RadarChart, ScatterChart } from "./plots/Plots";
+export type { ActivityRing, ActivityRingsProps, CalendarHeatmapProps, GaugeProps, GaugeZone, HeatmapProps, RadarChartProps, RadarSeries, ScatterChartProps, ScatterPoint } from "./plots/Plots";
+export { EventCalendar } from "./schedule/EventCalendar";
+export type { CalendarEvent, CalendarView, EventCalendarProps } from "./schedule/EventCalendar";
+export { Gantt } from "./schedule/Gantt";
+export type { GanttProps, GanttTask } from "./schedule/Gantt";
+export { QRCode } from "./product/QRCode";
+export type { QRCodeProps } from "./product/QRCode";
+export { encodeQR } from "./product/qr";
+export type { QRLevel } from "./product/qr";
+export { SignaturePad } from "./product/SignaturePad";
+export type { SignatureHandle, SignaturePadProps } from "./product/SignaturePad";
+export { Tour } from "./product/Tour";
+export type { TourProps, TourStep } from "./product/Tour";
+export { CookieBanner, OnboardingChecklist, PricingTable } from "./product/Product";
+export type { ChecklistTask, CookieBannerProps, CookieCategory, OnboardingChecklistProps, PricingPlan, PricingTableProps } from "./product/Product";

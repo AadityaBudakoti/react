@@ -46,6 +46,15 @@
       "@aadi-ui/media": [
         "packages/media/src/index.ts"
       ],
+      "@aadi-ui/icons": [
+        "packages/icons/src/index.ts"
+      ],
+      "@aadi-ui/shaders": [
+        "packages/shaders/src/index.ts"
+      ],
+      "@aadi-ui/civic": [
+        "packages/civic/src/index.ts"
+      ],
       "@photos": [
         "apps/preview/src/photos/index.ts"
       ]

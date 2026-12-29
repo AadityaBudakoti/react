@@ -93,9 +93,9 @@ code { font: 13px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .g-glyph svg { width: 24px; height: 24px; }
 .g-glyph[data-cat="buttons"], .g-glyph[data-cat="feedback"] { background: var(--lk-green-tint); color: var(--lk-green-on-tint); }
 .g-glyph[data-cat="forms"], .g-glyph[data-cat="screens"] { background: var(--lk-orange-tint); color: var(--lk-orange-on-tint); }
-.g-glyph[data-cat="overlays"], .g-glyph[data-cat="3d"] { background: var(--lk-purple-tint); color: var(--lk-purple-on-tint); }
+.g-glyph[data-cat="overlays"], .g-glyph[data-cat="layout"], .g-glyph[data-cat="shaders"], .g-glyph[data-cat="3d"] { background: var(--lk-purple-tint); color: var(--lk-purple-on-tint); }
 .g-glyph[data-cat="media"], .g-glyph[data-cat="cards"], .g-glyph[data-cat="effects"] { background: var(--lk-pink-tint); color: var(--lk-pink-on-tint); }
-.g-glyph[data-cat="data"], .g-glyph[data-cat="foundations"] { background: var(--lk-teal-tint); color: var(--lk-teal-on-tint); }
+.g-glyph[data-cat="data"], .g-glyph[data-cat="charts"], .g-glyph[data-cat="scheduling"], .g-glyph[data-cat="icons"], .g-glyph[data-cat="foundations"] { background: var(--lk-teal-tint); color: var(--lk-teal-on-tint); }
 
 .g-why { padding: 36px; border-radius: 30px; background: var(--g-card); box-shadow: 0 0 0 0.5px var(--g-hair); }
 .g-why__list { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; }
@@ -434,3 +434,8 @@ code { font: 13px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .g-header__in { width: min(1480px, 100%); padding-inline: 18px; box-sizing: border-box; }
 .g-header__in .g-logo { margin-inline-end: 28px; }
 @media (min-width: 1001px) { .g-header__in .g-logo { width: 228px; margin-inline-end: 8px; } }
+
+/* Phones: keep the header inside the screen (the padding above assumes a wide one). */
+@media (max-width: 440px) { .g-header__in { padding-inline: 8px; gap: 0; } }
+/* 360 px phones: the header doesn’t fit in every browser. Back and forward go, since the browser has its own. */
+@media (max-width: 380px) { .g-histnav { display: none; } }

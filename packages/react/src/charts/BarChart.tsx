@@ -323,7 +323,7 @@ export function BarChart({
         </ul>
       )}
       <div className="lk-sr-only" aria-live="polite">{announce}</div>
-      <table className="lk-sr-only">
+      <div className="lk-sr-only"><table>
         <caption>{title}</caption>
         {grouped && (
           <thead>
@@ -345,7 +345,7 @@ export function BarChart({
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     </figure>
   );
 }

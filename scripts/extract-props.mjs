@@ -8,7 +8,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const pkgs = ["react", "react-three", "editor", "social", "commerce", "dating", "media"];
+const pkgs = ["react", "react-three", "editor", "social", "commerce", "dating", "media", "icons", "shaders", "civic"];
 const files = pkgs.map((p) => resolve(root, `packages/${p}/src/index.ts`));
 
 const cfgPath = resolve(root, "tsconfig.json");
@@ -49,6 +49,8 @@ for (const [i, file] of files.entries()) {
   for (let sym of checker.getExportsOfModule(mod)) {
     const name = sym.getName();
     if (!/^[A-Z]/.test(name)) continue;
+    // One entry for the icon set, not one per glyph.
+    if (pkgs[i] === "icons" && !["Icon", "AnimatedIcon"].includes(name)) continue;
     if (sym.flags & ts.SymbolFlags.Alias) sym = checker.getAliasedSymbol(sym);
     if (!(sym.flags & (ts.SymbolFlags.Function | ts.SymbolFlags.Variable))) continue;
     const decl = sym.valueDeclaration;

@@ -1,0 +1,51 @@
+{
+  "name": "@aadi-ui/icons",
+  "version": "0.1.0",
+  "description": "aadi ui icons: original outline, duotone and filled icons in three weights, plus animated ones, including Indian civic life and payments.",
+  "license": "MIT",
+  "author": "Aaditya Budakoti",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AadityaBudakoti/react.git",
+    "directory": "packages/icons"
+  },
+  "homepage": "https://github.com/AadityaBudakoti/react/tree/main/packages/icons#readme",
+  "bugs": {
+    "url": "https://github.com/AadityaBudakoti/react/issues"
+  },
+  "keywords": [
+    "react",
+    "aadi-ui",
+    "icons",
+    "svg",
+    "india"
+  ],
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "build": "tsup --config ../../tsup.config.ts --env.CLIENT 1",
+    "prepack": "node ../../scripts/publish-fields.mjs add",
+    "postpack": "node ../../scripts/publish-fields.mjs remove"
+  },
+  "publishConfig": {
+    "access": "public",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./styles.css": "./dist/index.css"
+    }
+  },
+  "peerDependencies": {
+    "react": ">=18.2"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ]
+}

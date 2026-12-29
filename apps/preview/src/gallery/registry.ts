@@ -12,6 +12,11 @@ import * as mediaMeta from "./meta/media";
 import * as formsMeta from "./meta/forms";
 import * as shellMeta from "./meta/shell";
 import * as effectsMeta from "./meta/effects";
+import * as actionsMeta from "./meta/actions";
+import * as generalMeta from "./meta/general";
+import * as iconsMeta from "./meta/icons";
+import * as shadersMeta from "./meta/shaders";
+import * as civicMeta from "./meta/civic";
 
 export interface PropDoc {
   name: string;
@@ -37,12 +42,17 @@ type DemoModule = Record<string, unknown>;
  */
 const files: { key: string; meta: { meta: Meta[]; defaults: FileDefaults }; load: () => Promise<DemoModule>; src: () => Promise<string> }[] = [
   { key: "core", meta: coreMeta, load: () => import("./demos/core"), src: () => import("./demos/core.tsx?raw").then((m) => m.default) },
+  { key: "actions", meta: actionsMeta, load: () => import("./demos/actions"), src: () => import("./demos/actions.tsx?raw").then((m) => m.default) },
   { key: "forms", meta: formsMeta, load: () => import("./demos/forms"), src: () => import("./demos/forms.tsx?raw").then((m) => m.default) },
   { key: "shell", meta: shellMeta, load: () => import("./demos/shell"), src: () => import("./demos/shell.tsx?raw").then((m) => m.default) },
+  { key: "general", meta: generalMeta, load: () => import("./demos/general"), src: () => import("./demos/general.tsx?raw").then((m) => m.default) },
   { key: "effects", meta: effectsMeta, load: () => import("./demos/effects"), src: () => import("./demos/effects.tsx?raw").then((m) => m.default) },
+  { key: "icons", meta: iconsMeta, load: () => import("./demos/icons"), src: () => import("./demos/icons.tsx?raw").then((m) => m.default) },
+  { key: "shaders", meta: shadersMeta, load: () => import("./demos/shaders"), src: () => import("./demos/shaders.tsx?raw").then((m) => m.default) },
   { key: "editor", meta: editorMeta, load: () => import("./demos/editor"), src: () => import("./demos/editor.tsx?raw").then((m) => m.default) },
   { key: "social", meta: socialMeta, load: () => import("./demos/social"), src: () => import("./demos/social.tsx?raw").then((m) => m.default) },
   { key: "calls", meta: callsMeta, load: () => import("./demos/calls"), src: () => import("./demos/calls.tsx?raw").then((m) => m.default) },
+  { key: "civic", meta: civicMeta, load: () => import("./demos/civic"), src: () => import("./demos/civic.tsx?raw").then((m) => m.default) },
   { key: "commerce", meta: commerceMeta, load: () => import("./demos/commerce"), src: () => import("./demos/commerce.tsx?raw").then((m) => m.default) },
   { key: "dating", meta: datingMeta, load: () => import("./demos/dating"), src: () => import("./demos/dating.tsx?raw").then((m) => m.default) },
   { key: "media", meta: mediaMeta, load: () => import("./demos/media"), src: () => import("./demos/media.tsx?raw").then((m) => m.default) },

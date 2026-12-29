@@ -55,11 +55,14 @@ interface Section {
 }
 export const SECTIONS: Section[] = [
   { id: "foundations", label: "Foundations", blurb: "Colour, glass and motion: the base everything else is built on.", match: (e) => e.cat === "foundations" },
-  { id: "base", label: "Base components", blurb: "Buttons, form controls, overlays, menus, navigation, feedback and data display for any app.", match: (e) => e.area === "core" && e.cat !== "3d" && e.cat !== "foundations" && e.cat !== "effects" },
+  { id: "base", label: "Base components", blurb: "Buttons, form controls, overlays, menus, navigation, layout, charts, scheduling and feedback for any app.", match: (e) => e.area === "core" && e.cat !== "3d" && e.cat !== "foundations" && e.cat !== "effects" },
+  { id: "icons", label: "Icons", blurb: "294 original icons in three weights, outline, duotone and filled, plus animated ones. Includes Indian civic life and payments.", match: (e) => e.area === "icons" },
+  { id: "shaders", label: "Shaders", blurb: "Animated backgrounds, liquid glass and image effects. No three.js, one shared WebGL context, and a still fallback for each.", match: (e) => e.area === "shaders" },
   { id: "effects", label: "Motion & effects", blurb: "Text animations, backgrounds, spotlight cards, marquees and scroll effects. Calm by default, still under Reduce Motion.", match: (e) => e.cat === "effects" },
   { id: "editor", label: "Editor kit", blurb: "Everything around a document editor: chrome, review, insert, layout, collaboration, files and mobile.", match: (e) => e.area === "editor" && e.cat !== "3d" },
   { id: "social", label: "Social kit", blurb: "Feeds, stories, reels, profiles and messaging.", match: (e) => e.area === "social" && e.cat !== "3d" },
   { id: "calls", label: "Calls kit", blurb: "Incoming, voice, video and group calls, plus their controls and status.", match: (e) => e.area === "calls" && e.cat !== "3d" },
+  { id: "civic", label: "Civic", blurb: "Report a problem, follow it, see your ward, and read notices and services. English and Hindi built in, made for Indian cities and districts.", match: (e) => e.area === "civic" },
   { id: "commerce", label: "Commerce kit", blurb: "Browse, product, cart, checkout, orders, loyalty and stores, in ₹, € and $.", match: (e) => e.area === "commerce" && e.cat !== "3d" },
   { id: "dating", label: "Dating kit", blurb: "Discover, connect, profile editing, safety and plans.", match: (e) => e.area === "dating" && e.cat !== "3d" },
   { id: "media", label: "Media kit", blurb: "Music and video players, streaming browse, app stores and game libraries, all on a real media element.", match: (e) => e.area === "media" && e.cat !== "3d" },
@@ -555,8 +558,8 @@ function Home() {
       <GradientHero className="g-hero">
         <div className="g-hero__in">
           <Reveal appear y={10}><p className="g-eyebrow">Open source · React, React Three Fiber and Three.js</p></Reveal>
-          <Reveal appear delay={60} y={16}><h1 tabIndex={-1}>Interfaces that feel like they shipped with the device.</h1></Reveal>
-          <Reveal appear delay={140}><p className="g-lede">{exportsCount} components with Apple’s liquid glass, spring motion and every edge case handled: keyboard, screen readers, RTL, Reduce Motion and slow phones.</p></Reveal>
+          <Reveal appear delay={60} y={16}><h1 tabIndex={-1}>React components that feel built into the device.</h1></Reveal>
+          <Reveal appear delay={140}><p className="g-lede">{exportsCount} components with Apple-style glass and spring motion. Keyboard, screen reader, right-to-left and Reduce Motion support is built in.</p></Reveal>
           <Reveal appear delay={200}>
             <div className="g-hero__cta">
               <Button size="lg" onClick={() => (location.hash = "#/components")} trailingIcon={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>}>
@@ -622,10 +625,11 @@ function Home() {
   );
 }
 
-const KIT_ART: Record<string, keyof typeof gradientPalettes> = { effects: "dusk", foundations: "aurora", base: "sea", editor: "graphite", social: "dusk", calls: "graphite", commerce: "aurora", dating: "dusk", media: "ember", "3d": "sea" };
-const KIT_GLYPH: Record<string, Category> = { effects: "effects", foundations: "foundations", base: "buttons", editor: "menus", social: "media", calls: "screens", commerce: "cards", dating: "cards", media: "media", "3d": "3d" };
+const KIT_ART: Record<string, keyof typeof gradientPalettes> = { icons: "graphite", shaders: "ember", effects: "dusk", foundations: "aurora", base: "sea", editor: "graphite", social: "dusk", calls: "graphite", commerce: "aurora", civic: "sea", dating: "dusk", media: "ember", "3d": "sea" };
+const KIT_GLYPH: Record<string, Category> = { icons: "icons", shaders: "shaders", effects: "effects", foundations: "foundations", base: "buttons", editor: "menus", social: "media", calls: "screens", commerce: "cards", civic: "screens", dating: "cards", media: "media", "3d": "3d" };
 /** Kits with an icon of their own, so no two kit cards share one. */
 const KIT_OWN_GLYPH: Record<string, ReactNode> = {
+  civic: <><path d="M4 20h16M5.5 20v-8M10 20v-8M14 20v-8M18.5 20v-8" /><path d="M3.5 12h17L12 5z" /></>,
   social: <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" />,
   calls: <path d="M6.6 3.5h2.6l1.4 4-2 1.4a11 11 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" />,
   commerce: <><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" /><path d="M9 10V7a3 3 0 0 1 6 0v3" /></>,
@@ -652,6 +656,11 @@ function CatGlyph({ c }: { c: Category }) {
     data: <><path d="M5 19V11M10 19V6M15 19v-5M20 19V9" /></>,
     cards: <><rect x="3" y="4" width="8" height="16" rx="2.5" /><rect x="13" y="4" width="8" height="7" rx="2.5" /><rect x="13" y="13" width="8" height="7" rx="2.5" /></>,
     media: <><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m10 9 5 3-5 3z" /></>,
+    charts: <><path d="M4 4v14a2 2 0 0 0 2 2h14" /><path d="m7.5 14 3.5-4.5 3 2.5L19 6.5" /></>,
+    layout: <><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16M9 12h12" /></>,
+    scheduling: <><rect x="3.5" y="5" width="17" height="15" rx="3" /><path d="M3.5 10h17M8 3v4M16 3v4M8 14h4" /></>,
+    icons: <><circle cx="7.5" cy="7.5" r="4" /><rect x="13" y="3.5" width="8" height="8" rx="2" /><path d="m7.5 13.5 4 7h-8z" /><path d="M17 13.5v7M13.5 17h7" /></>,
+    shaders: <><rect x="3" y="4" width="18" height="16" rx="4" /><path d="M3 13c3-4 6 3 9 0s6-4 9-1M3 17c3-3 6 2 9 0s6-3 9-1" /></>,
     screens: <><rect x="7" y="2.5" width="10" height="19" rx="3" /><path d="M11 18.5h2" /></>,
     "3d": <><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z" /><path d="m4 7.5 8 4.5 8-4.5M12 12v9" /></>,
   };
@@ -1299,7 +1308,7 @@ function Docs() {
           <h2>Tailwind and your own CSS</h2>
           <p className="g-p">All library CSS lives in the <code>lk</code> cascade layer, so your unlayered styles always win. With Tailwind v4, declare the order once:</p>
           <CodeBlock code={snippets.tailwind} language="css" languages={[{ value: "css", label: "CSS" }]} lineNumbers={false} className="g-code g-code--short">{snippets.tailwind}</CodeBlock>
-          <p className="g-p g-p--muted">Class names are prefixed <code>lk-</code> (<code>lks-</code> social, <code>lkc-</code> commerce, <code>lkd-</code> dating, <code>lkm-</code> media), so they won’t clash with yours.</p>
+          <p className="g-p g-p--muted">Class names are prefixed <code>lk-</code> (<code>lks-</code> social, <code>lkc-</code> commerce, <code>lkd-</code> dating, <code>lkm-</code> media, <code>lkv-</code> civic), so they won’t clash with yours.</p>
         </section>
         <section id="d-packages" className="g-doc__sec">
           <h2>Packages</h2>

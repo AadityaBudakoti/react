@@ -348,7 +348,7 @@ export function LineChart({
       <div className="lk-sr-only" aria-live="polite">
         {announce}
       </div>
-      <table className="lk-sr-only">
+      <div className="lk-sr-only"><table>
         <caption>{title}</caption>
         <thead>
           <tr>
@@ -370,7 +370,7 @@ export function LineChart({
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     </figure>
   );
 }

@@ -21,8 +21,11 @@ Open-source UI components for React DOM, React Three Fiber and plain Three.js, w
 | Package | What's in it |
 | --- | --- |
 | `@aadi-ui/core` | Design tokens (`--lk-*` CSS variables), colour tones, glass surfaces, base styles |
+| `@aadi-ui/icons` | 294 original icons in three weights (outline, duotone, filled) and 15 animated ones, including Indian civic life, payments and transport |
+| `@aadi-ui/civic` | Civic components in English and Hindi: complaint form with photos and location, tracking, ward maps, officers, public notices, services and helplines |
+| `@aadi-ui/shaders` | Shader backgrounds (mesh gradient, silk, caustics, thermal, metaballs, fog) and image effects (liquid glass lens, ripple, transitions, dither, foil) on one shared WebGL context, without three.js |
 | `@aadi-ui/three` | Plain Three.js pieces (gradient renderer) |
-| `@aadi-ui/react` | Buttons, tabs, switch, checkbox, slider, range slider, dialog, toasts, command palette, menus, tooltips, toolbar, segmented control, number field, bottom sheet, stat card, sparkline, bar chart, tilt card, magnetic hover; forms (field, inputs, select, combobox, date/time pickers, OTP, phone, file upload); app shell and data (sidebar, header nav, breadcrumbs, pagination, data table, tree view, line and donut charts, alerts, progress); motion and effects (text reveals, aurora, spotlight cards, bento, marquee, floating dock, scroll effects) |
+| `@aadi-ui/react` | Buttons, tabs, switch, checkbox, slider, range slider, dialog, toasts, command palette, menus, tooltips, toolbar, segmented control, number field, bottom sheet, stat card, sparkline, bar chart, tilt card, magnetic hover; forms (field, inputs, select, combobox, date/time pickers, OTP, phone, file upload); app shell and data (sidebar, header nav, breadcrumbs, pagination, data table, tree view, line and donut charts, alerts, progress); motion and effects (text reveals, aurora, spotlight cards, bento, marquee, floating dock, scroll effects); action buttons (hold, slide, status, download, split, floating, voice, peel); resizable panels, kanban and sortable lists; heatmaps, gauge, radar, scatter, activity rings; event calendar and Gantt; tour, checklist, pricing, cookie banner, QR code, signature |
 | `@aadi-ui/react-three` | 3D components with 2D fallbacks: gradient hero, particle text, 3D bar chart, model viewer, glass panel, glass tab bar, reaction burst, 3D profile card, product spin, glass card, cart drop, 3D action discs, match burst, cover flow, record disc, game shelf (lazy-loaded scenes) |
 | `@aadi-ui/editor` | Document editor kit: title bar, toolbar, menus, inspector, find/replace, ruler, tables, equations (KaTeX), comments and suggestions, version history, collaboration (cursors, presence, sharing), file browser, import/export, mobile keyboard bar and selection handles, diff view, code blocks |
 | `@aadi-ui/social` | Social and messaging UI: tab bar, large-title nav bar, posts, likes, reactions, votes, media carousel, stories, vertical video and live, profiles, follow buttons, notifications, comments, chat list, message thread, composer with voice notes, call controls, incoming/voice/video/group call screens, return-to-call bar, call history |
@@ -69,7 +72,7 @@ import { Button } from "@aadi-ui/react";
   @import "tailwindcss";
   ```
 - **Theming:** set `data-lk-theme="light" | "dark"` on `<html>` (or follow the system), `data-lk-transparency="reduce"` for solid surfaces, and wrap the app in `<LibProvider reducedMotion="user">`.
-- Class names are prefixed `lk-` (`lks-` in the social package, `lkc-` in commerce, `lkd-` in dating, `lkm-` in media) so they won't clash with yours.
+- Class names are prefixed `lk-` (`lks-` in the social package, `lkc-` in commerce, `lkd-` in dating, `lkm-` in media, `lkv-` in civic) so they won't clash with yours.
 
 ## Tests
 

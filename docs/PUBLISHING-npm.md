@@ -37,6 +37,12 @@ Checked before this guide was written:
 
 ---
 
+> **Batch 9 adds a twelfth, `@aadi-ui/civic`** (core, icons, react). Publish it with the others.
+>
+> **From batch 8 there are eleven packages.** `@aadi-ui/icons` (no dependencies) and `@aadi-ui/shaders` (core, react) are new, and social, commerce, dating and media now depend on icons. Bump all eleven to the same new version (0.2.0) and publish them together.
+
+---
+
 ## Rules (the helper must follow these)
 
 1. **Never type a password, a 2FA code, a recovery code or a token.** When a page asks for one, stop and say: "Please enter this yourself, then tell me to continue."

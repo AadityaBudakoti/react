@@ -66,24 +66,57 @@ importers:
 
   apps/preview:
     dependencies:
+      '@aadi-ui/civic':
+        specifier: workspace:*
+        version: link:../../packages/civic
       '@aadi-ui/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@aadi-ui/icons':
+        specifier: workspace:*
+        version: link:../../packages/icons
       '@aadi-ui/react':
         specifier: workspace:*
         version: link:../../packages/react
       '@aadi-ui/react-three':
         specifier: workspace:*
         version: link:../../packages/react-three
+      '@aadi-ui/shaders':
+        specifier: workspace:*
+        version: link:../../packages/shaders
       katex:
         specifier: ^0.16.47
         version: 0.16.47
+
+  packages/civic:
+    dependencies:
+      '@aadi-ui/core':
+        specifier: workspace:*
+        version: link:../core
+      '@aadi-ui/icons':
+        specifier: workspace:*
+        version: link:../icons
+      '@aadi-ui/react':
+        specifier: workspace:*
+        version: link:../react
+      motion:
+        specifier: '>=11'
+        version: 15.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: '>=18.2'
+        version: 19.3.1
+      react-dom:
+        specifier: '>=18.2'
+        version: 19.3.1(react@19.3.1)
 
   packages/commerce:
     dependencies:
       '@aadi-ui/core':
         specifier: workspace:*
         version: link:../core
+      '@aadi-ui/icons':
+        specifier: workspace:*
+        version: link:../icons
       '@aadi-ui/react':
         specifier: workspace:*
         version: link:../react
@@ -107,6 +140,9 @@ importers:
       '@aadi-ui/core':
         specifier: workspace:*
         version: link:../core
+      '@aadi-ui/icons':
+        specifier: workspace:*
+        version: link:../icons
       '@aadi-ui/react':
         specifier: workspace:*
         version: link:../react
@@ -148,11 +184,20 @@ importers:
         specifier: ^0.16.8
         version: 0.16.8
 
+  packages/icons:
+    dependencies:
+      react:
+        specifier: '>=18.2'
+        version: 19.3.1
+
   packages/media:
     dependencies:
       '@aadi-ui/core':
         specifier: workspace:*
         version: link:../core
+      '@aadi-ui/icons':
+        specifier: workspace:*
+        version: link:../icons
       '@aadi-ui/react':
         specifier: workspace:*
         version: link:../react
@@ -214,11 +259,32 @@ importers:
         specifier: '>=0.160'
         version: 0.187.0
 
+  packages/shaders:
+    dependencies:
+      '@aadi-ui/core':
+        specifier: workspace:*
+        version: link:../core
+      '@aadi-ui/react':
+        specifier: workspace:*
+        version: link:../react
+      motion:
+        specifier: '>=11'
+        version: 15.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: '>=18.2'
+        version: 19.3.1
+      react-dom:
+        specifier: '>=18.2'
+        version: 19.3.1(react@19.3.1)
+
   packages/social:
     dependencies:
       '@aadi-ui/core':
         specifier: workspace:*
         version: link:../core
+      '@aadi-ui/icons':
+        specifier: workspace:*
+        version: link:../icons
       '@aadi-ui/react':
         specifier: workspace:*
         version: link:../react

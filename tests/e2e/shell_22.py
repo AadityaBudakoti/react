@@ -219,7 +219,7 @@ async def run(engine):
         cost = pg.get_by_role("button", name="Costs")
         await cost.click(); await pg.wait_for_timeout(150)
         ok("line chart: legend toggle hides series", await cost.get_attribute("aria-pressed") == "false" and await pg.locator(".lk-lchart__series").count() == 2)
-        ok("line chart: hidden data table", await pg.locator(".lk-lchart table.lk-sr-only tbody tr").count() == 12)
+        ok("line chart: hidden data table", await pg.locator(".lk-lchart .lk-sr-only tbody tr").count() == 12)
         await go("pie-chart", 1200)
         dplot = pg.get_by_role("group", name=re.compile("^Spending by category"))
         await dplot.focus(); await pg.keyboard.press("ArrowRight"); await pg.wait_for_timeout(120)

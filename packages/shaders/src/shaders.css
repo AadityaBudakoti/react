@@ -1,0 +1,28 @@
+@layer lk {
+.lk-shader { position: relative; overflow: hidden; isolation: isolate; }
+.lk-shader__canvas, .lk-shader__fallback, .lk-shader__css { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.lk-shader__canvas { opacity: 0; transition: opacity 320ms ease; }
+.lk-shader[data-ready] > .lk-shader__canvas { opacity: 1; }
+.lk-shader__fallback { z-index: -1; }
+.lk-shader__content { position: relative; }
+.lk-shader--bg { width: 100%; height: 100%; }
+.lk-shader--bg > .lk-shader__content { height: 100%; }
+.lk-shader--scrim > .lk-shader__content { background: linear-gradient(to top, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.18) 60%, rgba(0, 0, 0, 0.08)); }
+
+.lk-shimg { position: relative; overflow: hidden; width: 100%; border-radius: var(--lk-radius-lg); background: var(--lk-fill); }
+.lk-shimg > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lk-shimg > .lk-shader { position: absolute; inset: 0; pointer-events: none; }
+.lk-shimg > .lk-shader > .lk-shader__canvas { transition: none; }
+
+.lk-foil { position: relative; display: inline-block; border-radius: var(--lk-radius-card); overflow: hidden; isolation: isolate; }
+.lk-foil__layer { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: hard-light; }
+
+.lk-lens { touch-action: pan-y; }
+.lk-lens__handle { position: absolute; display: grid; place-items: center; box-sizing: border-box; padding: 0; border: 0; background: none; color: #fff; transform: translate(-50%, -50%); }
+.lk-lens__handle.lk-glass { position: absolute; background: var(--lk-glass-surface); color: var(--lk-text); }
+button.lk-lens__handle { cursor: grab; touch-action: none; }
+button.lk-lens__handle:active { cursor: grabbing; }
+
+@media (forced-colors: active) { .lk-shader__canvas, .lk-foil__layer { display: none; } }
+@media (prefers-reduced-motion: reduce) { .lk-shader__canvas { transition: none; } }
+}

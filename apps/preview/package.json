@@ -11,8 +11,11 @@
   },
   "dependencies": {
     "@aadi-ui/core": "workspace:*",
+    "@aadi-ui/icons": "workspace:*",
     "@aadi-ui/react": "workspace:*",
     "@aadi-ui/react-three": "workspace:*",
+    "@aadi-ui/civic": "workspace:*",
+    "@aadi-ui/shaders": "workspace:*",
     "katex": "^0.16.47"
   }
 }

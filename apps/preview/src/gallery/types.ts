@@ -1,7 +1,7 @@
 import type { ComponentType } from "react";
 
-export type Category = "foundations" | "effects" | "buttons" | "forms" | "navigation" | "menus" | "overlays" | "feedback" | "data" | "cards" | "media" | "screens" | "3d";
-export type Area = "core" | "editor" | "social" | "calls" | "commerce" | "dating" | "media";
+export type Category = "foundations" | "effects" | "buttons" | "forms" | "navigation" | "menus" | "overlays" | "feedback" | "data" | "cards" | "media" | "screens" | "3d" | "charts" | "layout" | "scheduling" | "icons" | "shaders";
+export type Area = "core" | "editor" | "social" | "calls" | "commerce" | "dating" | "media" | "icons" | "shaders" | "civic";
 export type Framework = "react" | "r3f" | "three";
 
 /** How the preview is framed. */
@@ -81,11 +81,16 @@ export const CATEGORIES: { id: Category; label: string; blurb: string }[] = [
   { id: "menus", label: "Menus & toolbars", blurb: "Menus, toolbars and command surfaces." },
   { id: "overlays", label: "Overlays", blurb: "Dialogs, sheets, popovers and tooltips." },
   { id: "feedback", label: "Feedback", blurb: "Toasts, banners and status." },
-  { id: "data", label: "Data display", blurb: "Numbers, charts, tables and timelines." },
+  { id: "data", label: "Data display", blurb: "Numbers, tables, badges and trees." },
+  { id: "charts", label: "Charts", blurb: "Bars, lines, parts of a whole, heatmaps, gauges and rings." },
+  { id: "layout", label: "Layout & boards", blurb: "Panels, scroll areas, boards and sortable lists." },
+  { id: "scheduling", label: "Scheduling", blurb: "Calendars and timelines." },
   { id: "cards", label: "Cards & lists", blurb: "Cards, rows, feeds and browsers." },
   { id: "media", label: "Media", blurb: "Stories, video, voice and photos." },
   { id: "screens", label: "Screens", blurb: "Whole screens and multi-step flows." },
   { id: "effects", label: "Effects", blurb: "Text animations, backgrounds, spotlight cards, marquees and scroll effects. Calm by default." },
+  { id: "icons", label: "Icons", blurb: "Static and animated icons." },
+  { id: "shaders", label: "Shaders", blurb: "Animated backgrounds and image effects on the GPU, each with a still fallback." },
   { id: "3d", label: "3D", blurb: "WebGL showpieces, each with a 2D fallback." },
 ];
 
@@ -97,6 +102,9 @@ export const AREAS: { id: Area; label: string }[] = [
   { id: "commerce", label: "Commerce" },
   { id: "dating", label: "Dating" },
   { id: "media", label: "Media" },
+  { id: "icons", label: "Icons" },
+  { id: "shaders", label: "Shaders" },
+  { id: "civic", label: "Civic" },
 ];
 
 export const FRAMEWORKS: { id: Framework; label: string; long: string }[] = [

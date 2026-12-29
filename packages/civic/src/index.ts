@@ -1,0 +1,22 @@
+// @aadi-ui/civic — complaints, wards, officers, notices and services (batch 9), in English and Hindi.
+import "@aadi-ui/core/styles.css";
+export { CivicProvider, useCivic, LanguageSwitch, DEFAULT_LANGUAGES } from "./lang";
+export type { CivicProviderProps, CivicContextValue, CivicDate, CivicLanguage, LanguageSwitchProps, LocalText } from "./lang";
+export { en as civicEnglish, hi as civicHindi } from "./strings";
+export type { CivicKey, CivicStrings } from "./strings";
+export type { CivicPhoto, Complaint, ComplaintCategory, ComplaintDraft, ComplaintEvent, ComplaintEventKind, ComplaintStatus, PhotoItem, Place, SimilarReport, WardArea, WardShape } from "./types";
+export { EvidencePhotos, cleanPhoto } from "./Photos";
+export type { EvidencePhotosProps } from "./Photos";
+export { LocationField, EMPTY_PLACE } from "./Location";
+export type { LocationFieldProps } from "./Location";
+export { WardMap, rankSteps } from "./WardMap";
+export type { WardMapProps, MapPin } from "./WardMap";
+export { ComplaintStatusBadge, Deadline, ComplaintCard, CopyButton } from "./Status";
+export type { ComplaintStatusBadgeProps, DeadlineProps, ComplaintCardProps, CopyButtonProps } from "./Status";
+export { ComplaintForm, ComplaintReceipt, CategoryPicker, SimilarReports, EmergencyNote } from "./Form";
+export type { ComplaintFormProps, ComplaintReceiptProps, ComplaintResult, CategoryPickerProps, SimilarReportsProps, EmergencyNoteProps } from "./Form";
+export { ComplaintTracker, ResolutionReview } from "./Tracker";
+export type { ComplaintTrackerProps, ResolutionReviewProps, ResolutionReason } from "./Tracker";
+export { OfficerCard, PublicNotice, ServiceGuide, HelplineList, officeState } from "./Info";
+export type { OfficerCardProps, OfficerRef, OfficeHours, PublicNoticeProps, NoticeFile, ServiceGuideProps, ServiceDocument, HelplineListProps, Helpline } from "./Info";
+export { findWard, findAadhaar, indianMobile } from "./utils";

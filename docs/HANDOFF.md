@@ -98,7 +98,13 @@ Every new component (2.1, 2.2, 2.4 and later) follows these. Old components were
 | **7b** | **Media: streaming browse (TV/Netflix style): hero rotator with muted trailer, content rows (poster, landscape, square, hover/focus preview card), Top 10, continue watching, coming soon, title page (page or morphing modal), episodes, My List, Remind me, rating, maturity and quality badges, rent/buy, profile picker with PIN, category bar, mood tiles, downloads, search, next-episode countdown, “still watching?”, generated art; Streaming app showcase** | Done, awaiting review |
 | **7c** | **Media: stores and games (`store/`, `library/`, `account/`): Get button (all states), app listing (screenshots + lightbox, What’s New, ratings & reviews + write-review sheet, privacy labels, IAP, related shelves), Today cards (morphing story), top charts, store search, collections; game library (500 games, virtualised grid/list, sort, filters, search, recent shelf), library collections (incl. dynamic), game page, download monitor; sign-in approval, devices, two-factor setup; 3D: `CoverFlow3D`, `RecordDisc3D`, `GameShelf3D`; Store & games showcase** | Done, awaiting review (phase 7 complete pending review) |
 | Photos | Pexels stock photos for the non-people demo art in the gallery build (shop products and categories, social posts/grid/reels/stories, dating things), credits file and Docs section; single-file preview keeps generated art | Done, awaiting review |
-| 8 | From “Later”: real-device pass (iOS Safari, mid-range Android) and the packed React 18 SSR run across batches 4c–7c | **Next** |
+| **8a** | **Icons (`@aadi-ui/icons`): 294 glyphs in 15 groups (100+ new, incl. civic India, payments, travel, health, weather), outline/duotone/filled, three weights, 15 animated icons, `icon()` for custom ones** | Done, awaiting review |
+| **8b** | **Action buttons: `HoldButton`, `SlideToConfirm`, `StatusButton`, `DownloadButton`, `SplitButton`, `ButtonGroup`, `FloatingActions`, `ScrollToTop`, `ThemeToggle`, `ProviderButton`, `VoiceButton`, `PeelReveal`** | Done, awaiting review |
+| **8c** | **Shaders (`@aadi-ui/shaders`): 6 backgrounds, 5 image effects, `ShaderCanvas` / `ShaderSurface`** | Done, awaiting review |
+| **8d** | **General: `ResizablePanels`, `ScrollArea`, `HoverCard`, `KanbanBoard`, `SortableList`, `Heatmap`, `CalendarHeatmap`, `Gauge`, `RadarChart`, `ScatterChart`, `ActivityRings`, `EventCalendar`, `Gantt`, `Tour`, `OnboardingChecklist`, `PricingTable`, `CookieBanner`, `QRCode`, `SignaturePad`** | Done, awaiting review |
+| **9** | **Civic (`@aadi-ui/civic`, `lkv-`): `CivicProvider` + `LanguageSwitch` (English, Hindi, or your own text), `ComplaintForm`, `CategoryPicker`, `EvidencePhotos`, `LocationField`, `SimilarReports`, `ComplaintReceipt`, `ComplaintTracker`, `ResolutionReview`, `ComplaintCard`, `Deadline`, `WardMap`, `OfficerCard`, `PublicNotice`, `ServiceGuide`, `HelplineList`, sample ward portal** | Done, awaiting review |
+| Later | 3D (globe with arcs, map pins, image ring, dice and coin), then packs: landing pages, health, AI | **Next** |
+| Later | Real-device pass (iOS Safari, mid-range Android) and the packed React 18 SSR run across batches 4c–7c | **Next** |
 
 At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violations (light and dark), 122 components server-render on React 18 and 19 with no warnings, consumer app (React 19 + Tailwind v4) OK in all three engines.
 
@@ -115,6 +121,28 @@ At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violat
 7b: `media_7b.py` 166/166 in Chromium (incl. 4 frame-cost checks), 162/162 in WebKit and Firefox (no skips); `a11y_7b.py` 0 violations light and dark across 19 pages and 40 open states; `ssr_7b.mjs` 50 cases render from source with no warnings; `pnpm build` OK; gallery smoke `bad: 0`; re-run after 7b: `media_7a` 123/123 (Chromium, WebKit), `a11y_7a` 0, `components_2` 72/72.
 
 7c: `media_7c.py` 154/154 in Chromium (incl. 5 frame-cost checks), 149/149 in WebKit and Firefox (no skips); `a11y_7c.py` 0 violations light and dark across 18 pages and 64 open states; `ssr_7c.mjs` 52 cases render from source with no React warnings (Node prints a `THREE_CJS_DEPRECATED` notice when Vite loads `@aadi-ui/react-three` from source; not from our code); `pnpm build` OK; gallery smoke `bad: 0`. Re-run after 7c: `media_7a` 123/123, `media_7b` 166/166, `a11y_7a` 0, `a11y_7b` 0, `components_2` 72/72 (one dark-mode contrast flake on the first run, green on rerun; nothing in `@aadi-ui/react`/`@aadi-ui/core` changed), `dating_6bc` 85/85 (Chromium).
+
+### Batch 9 notes
+
+- **Edge cases first:** `docs/CIVIC-edge-cases.md` was written before the code and says, for each case, whether the component or the app using it handles it. Keep it up to date.
+- **Text:** every label is in `packages/civic/src/strings.ts`, English and Hindi side by side; `unit_9.mjs` fails if Hindi misses a label or a `{value}`. The Hindi hasn't been read by a second native speaker.
+- **Dates:** `lang.tsx` works everything out in one time zone (`Asia/Kolkata`). A plain "2026-12-29" is that calendar day everywhere. Hindi times say the part of the day.
+- **Never filing twice:** `ComplaintForm` sends the same `clientId` on every try. The server must treat a repeated `clientId` as the same complaint.
+- **Photos:** `cleanPhoto` redraws to JPEG on a canvas, which drops EXIF. If a file can't be decoded it's refused, never passed through.
+- **Ward map:** plain SVG, GeoJSON in, equirectangular projection (fine for a city or district, not a country). Colour steps by rank. No map data, government symbols or phone numbers are included.
+- **Tone tokens default to blue** at `:root`, so anything toned only sometimes needs a neutral rule for `:not([data-tone])` (see `civic.css`).
+- **Verification:** `kit_9.py` 71/71 in Chromium, WebKit and Firefox; `--axe` 0 violations in both languages and themes, including every form step; `unit_9.mjs` 41/41; `ssr_9.mjs` 80 cases on React 18 and 19. Batch 8 was also run in WebKit (46/46), Firefox (44/44, no WebGL there so shader checks are skipped) and React 18. **Not run:** real phones, real GPS and cameras, screen readers by ear, and a street-map library through `renderMap`.
+
+### Batch 8 notes
+
+- **Icons:** all glyph data lives in `packages/icons/src/glyphs/`. The social, commerce, dating and media kits import their data from there (their own `Icon`, `ShopIcon`, `DatingIcon`, `MediaIcon` components and names are unchanged). After editing a glyph run `pnpm icons`, which rewrites `generated.tsx` (one tree-shakable component per glyph) and `set.ts`. The editor kit and the form controls keep their own 20 px sets (a different optical size). The gallery's props extractor lists only `Icon` and `AnimatedIcon`, so glyphs don't inflate the component count.
+- **Shaders:** one hidden WebGL context (`SharedGL` in `engine.ts`) draws each surface and copies it into that surface's own 2D canvas. Uniforms are set by name from the program's active uniforms. `uDpr` turns CSS px into canvas px. Quality steps down after about half a second of slow frames.
+- **Boards:** `boards/drag.ts` is shared by `SortableList` and `KanbanBoard`. A clone follows the pointer, the real item marks the slot, and the order reaches the caller once, on drop. On touch, dragging starts from the grip only.
+- **QR:** own encoder (`product/qr.ts`, byte mode, versions 1–40), checked by decoding 33 codes at all four levels with zxing.
+- **Gallery:** new sections Icons and Shaders; new categories Charts (the older charts moved there), Layout & boards, Scheduling. Hero text now says what the kit is and no longer claims "every edge case".
+- **Fixed on the way:** 6 px sideways overflow of the gallery header on phones; hidden chart tables no longer widen the page (`div.lk-sr-only > table`).
+- **Verification (Chromium; WebKit, Firefox and React 18 came with batch 9):** `kit_8.py` 46/46; `kit_8.py --axe` 0 violations, light and dark, across all 45 new pages; `ssr_8.mjs` 67 cases, 0 problems (React 19); re-run green: components_2 72/72, shell_22 99/99, treemap 46/46, social_4ab 111/111, calls_4c 92/92, shop_5a 67/67, shop_5b 64/64, dating_6a 61/61, dating_6bc 85/85, media_7a 123/123, media_7c 154/154. **Not run:** real phones, and the shaders on a real GPU (tested on a software renderer).
+- **Release:** `@aadi-ui/icons` is a new dependency of social, commerce, dating and media, so publish everything together at a new version (0.2.0), not only the new packages.
 
 ### 7c notes
 

@@ -731,7 +731,7 @@ export function Treemap({
       )}
 
       <div className="lk-sr-only" aria-live="polite">{announce}</div>
-      <table className="lk-sr-only">
+      <div className="lk-sr-only"><table>
         <caption>{`${title}: ${view.label}`}</caption>
         <thead>
           <tr>
@@ -752,7 +752,7 @@ export function Treemap({
               </tr>
             ))}
         </tbody>
-      </table>
+      </table></div>
     </figure>
   );
 }
