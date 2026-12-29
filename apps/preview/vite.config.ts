@@ -32,6 +32,7 @@ export default defineConfig({
       "@aadi-ui/media": r("../../packages/media/src/index.ts"),
       "@aadi-ui/icons": r("../../packages/icons/src/index.ts"),
       "@aadi-ui/shaders": r("../../packages/shaders/src/index.ts"),
+      "@aadi-ui/landing": r("../../packages/landing/src/index.ts"),
       "@aadi-ui/civic": r("../../packages/civic/src/index.ts"),
       // Stock photos are gallery-only: here they resolve to "none", so the inlined
       // single file stays small and shows the generated art (see src/photos/index.ts).

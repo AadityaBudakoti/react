@@ -52,6 +52,9 @@
       "@aadi-ui/shaders": [
         "packages/shaders/src/index.ts"
       ],
+      "@aadi-ui/landing": [
+        "packages/landing/src/index.ts"
+      ],
       "@aadi-ui/civic": [
         "packages/civic/src/index.ts"
       ],

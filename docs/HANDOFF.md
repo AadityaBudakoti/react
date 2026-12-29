@@ -104,7 +104,8 @@ Every new component (2.1, 2.2, 2.4 and later) follows these. Old components were
 | **8d** | **General: `ResizablePanels`, `ScrollArea`, `HoverCard`, `KanbanBoard`, `SortableList`, `Heatmap`, `CalendarHeatmap`, `Gauge`, `RadarChart`, `ScatterChart`, `ActivityRings`, `EventCalendar`, `Gantt`, `Tour`, `OnboardingChecklist`, `PricingTable`, `CookieBanner`, `QRCode`, `SignaturePad`** | Done, approved |
 | **9** | **Civic (`@aadi-ui/civic`, `lkv-`): `CivicProvider` + `LanguageSwitch` (English, Hindi, or your own text), `ComplaintForm`, `CategoryPicker`, `EvidencePhotos`, `LocationField`, `SimilarReports`, `ComplaintReceipt`, `ComplaintTracker`, `ResolutionReview`, `ComplaintCard`, `Deadline`, `WardMap`, `OfficerCard`, `PublicNotice`, `ServiceGuide`, `HelplineList`, sample ward portal** | Done, approved |
 | **10** | **3D set: `Globe3D`, `PinMap3D`, `Dice3D`, `CoinFlip3D` (`@aadi-ui/react-three`), `ImageRing` (`@aadi-ui/react`, plain CSS 3D)** | Done, awaiting review |
-| Later | Packs: landing pages, health, AI | **Next** |
+| **11** | **Landing pages (`@aadi-ui/landing`, `lkl-`): `LandingHeader`, `Hero`, `SectionHeading`, `LogoStrip`, `FeatureRows`, `FeatureTabs`, `HowItWorks`, `BeforeAfter`, `VideoEmbed`, `StatBand`, `Testimonials`, `TeamGrid`, `PlanCompare`, `PriceEstimator`, `SignupForm`, `Countdown`, `CallToAction`, `StickyCta`, `SiteFooter`, two full sample pages** | Done, awaiting review |
+| Later | Packs: health, AI | **Next** |
 | Later | Real-device pass (iOS Safari, mid-range Android) and the packed React 18 SSR run across batches 4c–7c | **Next** |
 
 At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violations (light and dark), 122 components server-render on React 18 and 19 with no warnings, consumer app (React 19 + Tailwind v4) OK in all three engines.
@@ -122,6 +123,16 @@ At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violat
 7b: `media_7b.py` 166/166 in Chromium (incl. 4 frame-cost checks), 162/162 in WebKit and Firefox (no skips); `a11y_7b.py` 0 violations light and dark across 19 pages and 40 open states; `ssr_7b.mjs` 50 cases render from source with no warnings; `pnpm build` OK; gallery smoke `bad: 0`; re-run after 7b: `media_7a` 123/123 (Chromium, WebKit), `a11y_7a` 0, `components_2` 72/72.
 
 7c: `media_7c.py` 154/154 in Chromium (incl. 5 frame-cost checks), 149/149 in WebKit and Firefox (no skips); `a11y_7c.py` 0 violations light and dark across 18 pages and 64 open states; `ssr_7c.mjs` 52 cases render from source with no React warnings (Node prints a `THREE_CJS_DEPRECATED` notice when Vite loads `@aadi-ui/react-three` from source; not from our code); `pnpm build` OK; gallery smoke `bad: 0`. Re-run after 7c: `media_7a` 123/123, `media_7b` 166/166, `a11y_7a` 0, `a11y_7b` 0, `components_2` 72/72 (one dark-mode contrast flake on the first run, green on rerun; nothing in `@aadi-ui/react`/`@aadi-ui/core` changed), `dating_6bc` 85/85 (Chromium).
+
+### Batch 11 notes
+
+- **Nothing starts hidden.** No entrance effect may begin at `opacity: 0`: pictures ease in with CSS `animation-timeline: view()` where the browser has it, and are simply there where it doesn't. `ssr_11.mjs` fails if the server HTML hides anything.
+- **Colour:** set `--lkl-accent`, `--lkl-on-accent` and `--lkl-link` (and `--lkl-panel` for tinted boxes) on a wrapper. The accent pair and the link colour each need 4.5:1; a bright accent like the sample's marigold needs a darker link colour in light mode.
+- **Layouts follow their own width** (container queries), not the screen's. `PlanCompare` hides the other plans' cells below 640 px; group headings use one cell per plan, because a `colSpan` over hidden columns leaves an empty strip.
+- **Prices** are worked out in paise in `rules.ts`. `priceFor` returns null past the last tier.
+- **SignupForm** has a hidden field for bots. That and the checks in the browser are a convenience: validate on the server too, and confirm the address by email.
+- **VideoEmbed** contacts YouTube only after play. The sample id is a public open film (Big Buck Bunny).
+- **Verification:** `kit_11.py` 45/45 in Chromium, WebKit and Firefox; `--axe` 0 violations on every page at 1300 and 390 px, light and dark; `unit_11.mjs` 13/13; `ssr_11.mjs` 33 cases on React 18 and 19. **Not run:** real phones, a real mailing-list service.
 
 ### Batch 10 notes
 

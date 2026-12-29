@@ -34044,5 +34044,1041 @@
    }
   ],
   "inheritsDom": false
+ },
+ "landing/CallToAction": {
+  "name": "CallToAction",
+  "pkg": "@aadi-ui/landing",
+  "props": [
+   {
+    "name": "title",
+    "type": "ReactNode",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "text",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "actions",
+    "type": "LandingAction[]",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "image",
+    "type": "LandingImage",
+    "required": false,
+    "default": null,
+    "description": "Picture behind it."
+   },
+   {
+    "name": "level",
+    "type": "Level",
+    "required": false,
+    "default": "2",
+    "description": "Heading level. Default 2."
+   },
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": "Anything under the text, such as a sign-up form."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "landing/Hero": {
+  "name": "Hero",
+  "pkg": "@aadi-ui/landing",
+  "props": [
+   {
+    "name": "title",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "The one thing you do, in plain words. Long ones step down in size."
+   },
+   {
+    "name": "text",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "actions",
+    "type": "LandingAction[]",
+    "required": false,
+    "default": null,
+    "description": "One or two actions."
+   },
+   {
+    "name": "note",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": "Small line under the actions (\"Free for 14 days. No card needed.\")."
+   },
+   {
+    "name": "layout",
+    "type": "\"split\" | \"cover\" | \"stack\"",
+    "required": false,
+    "default": "\"split\"",
+    "description": "\"split\" puts the picture beside the words, \"stack\" below them, \"cover\" behind them. Default \"split\"."
+   },
+   {
+    "name": "image",
+    "type": "LandingImage",
+    "required": false,
+    "default": null,
+    "description": "Picture."
+   },
+   {
+    "name": "media",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": "Anything else in place of the picture: a live component, a video."
+   },
+   {
+    "name": "level",
+    "type": "Level",
+    "required": false,
+    "default": "1",
+    "description": "Heading level. Default 1. Use 2 if the page already has an h1."
+   },
+   {
+    "name": "focus",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Which part of a cover picture to keep in view (\"50% 20%\")."
+   },
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "landing/LandingHeader": {
+  "name": "LandingHeader",
+  "pkg": "@aadi-ui/landing",
+  "props": [
+   {
+    "name": "brand",
+    "type": "ReactNode",
+    "required": true,
+    "default": null,
+    "description": "Your name or logo."
+   },
+   {
+    "name": "brandHref",
+    "type": "string",
+    "required": false,
+    "default": "\"/\"",
+    "description": "Address of the brand link. Default \"/\"."
+   },
+   {
+    "name": "links",
+    "type": "{ label: string; href: string; current?: boolean | undefined; }[]",
+    "required": false,
+    "default": "[]",
+    "description": null
+   },
+   {
+    "name": "action",
+    "type": "LandingAction",
+    "required": false,
+    "default": null,
+    "description": "The main action, always visible."
+   },
+   {
+    "name": "over",
+    "type": "boolean",
+    "required": false,
+    "default": null,
+    "description": "Sit over a cover hero: see-through at the top, solid once scrolled."
+   },
+   {
+    "name": "sticky",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Stay at the top while scrolling. Default true."
+   },
+   {
+    "name": "labels",
+    "type": "Partial<{ menu: string; close: string; nav: string; }>",
+    "required": false,
+    "default": null,
+    "description": "Names of the menu button."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "landing/SectionHeading": {
+  "name": "SectionHeading",
+  "pkg": "@aadi-ui/landing",
+  "props": [
+   {
+    "name": "title",
+    "type": "ReactNode",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "text",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": "One or two sentences under it."
+   },
+   {
+    "name": "level",
+    "type": "Level",
+    "required": false,
+    "default": "2",
+    "description": "Heading level. Default 2."
+   },
+   {
+    "name": "align",
+    "type": "\"center\" | \"start\"",
+    "required": false,
+    "default": "\"start\"",
+    "description": "\"start\" (default) or \"center\"."
+   },
+   {
+    "name": "actions",
+    "type": "LandingAction[]",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "id",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Id for the heading, so a section can point to it."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "landing/StickyCta": {
+  "name": "StickyCta",
+  "pkg": "@aadi-ui/landing",
+  "props": [
+   {
+    "name": "action",
+    "type": "LandingAction",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "text",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": "Short text beside the button (\"From ₹3,200 a night\")."
+   },
+   {
+    "name": "after",
+    "type": "RefObject<Element | null>",
+    "required": true,
+    "default": null,
+    "description": "The main button's section: the bar shows once this has scrolled away."
+   },
+   {
+    "name": "until",
+    "type": "RefObject<Element | null>",
+    "required": false,
+    "default": null,
+    "description": "The bar goes again when this is on screen, e.g. the footer."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "landing/BeforeAfter": {
+  "name": "BeforeAfter",
+  "pkg": "@aadi-ui/landing",
+  "props": [
+   {
+    "name": "before",
+    "type": "LandingImage",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "after",
+    "type": "LandingImage",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "labels",
+    "type": "{ before: string; after: string; }",
+    "required": false,
+    "default": "{ before: \"Before\", after: \"After\" }",
+    "description": "Words on the pictures. Default \"Before\" and \"After\"."
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "What's being compared; names the slider."
+   },
+   {
+    "name": "defaultPosition",
+    "type": "number",
+    "required": false,
+    "default": "50",
+    "description": "Where the divider starts, 0–100. Default 50."
+   },
+   {
+    "name": "ratio",
+    "type": "number",
+    "required": false,
+    "default": "1.6",
+    "description": "Width divided by height. Default 1.6."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "landing/FeatureRows": {
+  "name": "FeatureRows",
+  "pkg": "@aadi-ui/landing",
+  "props": [
+   {
+    "name": "rows",
+    "type": "FeatureRow[]",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "alternate",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Swap sides on every other row. Default true."
+   },
+   {
+    "name": "level",
+    "type": "Level",
+    "required": false,
+    "default": "3",
+    "description": "Heading level. Default 3."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "landing/FeatureTabs": {
+  "name": "FeatureTabs",
+  "pkg": "@aadi-ui/landing",
+  "props": [
+   {
+    "name": "tabs",
+    "type": "FeatureTab[]",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "Accessible name of the tab list."
+   },
+   {
+    "name": "defaultValue",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "First tab shown. Default the first."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "landing/HowItWorks": {
+  "name": "HowItWorks",
+  "pkg": "@aadi-ui/landing",
+  "props": [
+   {
+    "name": "steps",
+    "type": "{ title: string; text: ReactNode; image?: LandingImage | undefined; }[]",
+    "required": true,
+    "default": null,
+    "description": "Steps in order."
+   },
+   {
+    "name": "level",
+    "type": "Level",
+    "required": false,
+    "default": "3",
+    "description": "Heading level. Default 3."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "landing/LogoStrip": {
+  "name": "LogoStrip",
+  "pkg": "@aadi-ui/landing",
+  "props": [
+   {
+    "name": "logos",
+    "type": "{ name: string; src?: string | undefined; href?: string | undefined; }[]",
+    "required": true,
+    "default": null,
+    "description": "Who. Without a picture the name is set as text."
+   },
+   {
+    "name": "title",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "Line above (\"Used every day by\"). Also names the list."
+   },
+   {
+    "name": "moving",
+    "type": "boolean",
+    "required": false,
+    "default": null,
+    "description": "Slide slowly when there are many. Off by default; never with Reduce Motion."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "landing/VideoEmbed": {
+  "name": "VideoEmbed",
+  "pkg": "@aadi-ui/landing",
+  "props": [
+   {
+    "name": "title",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "What the video is; names the button and the player."
+   },
+   {
+    "name": "poster",
+    "type": "LandingImage",
+    "required": true,
+    "default": null,
+    "description": "Still picture before it plays."
+   },
+   {
+    "name": "src",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Video file."
+   },
+   {
+    "name": "youtube",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "YouTube video id. Uses the no-cookie address."
+   },
+   {
+    "name": "captions",
+    "type": "{ src: string; lang: string; label: string; }",
+    "required": false,
+    "default": null,
+    "description": "Subtitles file (.vtt) for `src`."
+   },
+   {
+    "name": "length",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Length, shown on the poster (\"2 min\")."
+   },
+   {
+    "name": "ratio",
+    "type": "number",
+    "required": false,
+    "default": "16 / 9",
+    "description": "Width divided by height. Default 16/9."
+   },
+   {
+    "name": "playLabel",
+    "type": "string",
+    "required": false,
+    "default": "\"Play\"",
+    "description": "Text before the title in the button's name. Default \"Play\"."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "landing/StatBand": {
+  "name": "StatBand",
+  "pkg": "@aadi-ui/landing",
+  "props": [
+   {
+    "name": "stats",
+    "type": "{ value: string; label: ReactNode; source?: string | undefined; }[]",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "landing/TeamGrid": {
+  "name": "TeamGrid",
+  "pkg": "@aadi-ui/landing",
+  "props": [
+   {
+    "name": "people",
+    "type": "{ name: string; role: string; photo?: LandingImage | undefined; text?: string | undefined; href?: string | undefined; }[]",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "level",
+    "type": "Level",
+    "required": false,
+    "default": "3",
+    "description": "Heading level of each name. Default 3."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "landing/Testimonials": {
+  "name": "Testimonials",
+  "pkg": "@aadi-ui/landing",
+  "props": [
+   {
+    "name": "items",
+    "type": "Testimonial[]",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "layout",
+    "type": "\"row\" | \"wall\"",
+    "required": false,
+    "default": "\"wall\"",
+    "description": "\"wall\" (default) fits quotes of any length together; \"row\" slides sideways. One quote alone is always set large."
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "required": false,
+    "default": "\"What people say\"",
+    "description": "Accessible name. Default \"What people say\"."
+   },
+   {
+    "name": "labels",
+    "type": "Partial<{ more: string; less: string; previous: string; next: string; }>",
+    "required": false,
+    "default": null,
+    "description": "Words, to translate them."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "landing/Countdown": {
+  "name": "Countdown",
+  "pkg": "@aadi-ui/landing",
+  "props": [
+   {
+    "name": "to",
+    "type": "string | number | Date",
+    "required": true,
+    "default": null,
+    "description": "The real moment, with its time zone (\"2027-01-26T10:00:00+05:30\"). It's the same for everyone and can't restart."
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "What happens then (\"Bookings open\")."
+   },
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": "Shown once it has passed."
+   },
+   {
+    "name": "seconds",
+    "type": "boolean",
+    "required": false,
+    "default": null,
+    "description": "Show seconds. Default false: they rush people and rarely help."
+   },
+   {
+    "name": "locale",
+    "type": "string",
+    "required": false,
+    "default": "\"en-IN\"",
+    "description": null
+   },
+   {
+    "name": "timeZone",
+    "type": "string",
+    "required": false,
+    "default": "\"Asia/Kolkata\"",
+    "description": "Time zone the date is written in. Default \"Asia/Kolkata\"."
+   },
+   {
+    "name": "units",
+    "type": "Partial<Record<\"hours\" | \"days\" | \"minutes\" | \"seconds\", [string, string]>>",
+    "required": false,
+    "default": null,
+    "description": "Words, to translate them: one and many."
+   },
+   {
+    "name": "now",
+    "type": "number",
+    "required": false,
+    "default": null,
+    "description": "Current time in ms, for tests and previews."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "landing/PlanCompare": {
+  "name": "PlanCompare",
+  "pkg": "@aadi-ui/landing",
+  "props": [
+   {
+    "name": "plans",
+    "type": "{ id: string; name: string; price?: string | undefined; action?: LandingAction | undefined; }[]",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "groups",
+    "type": "{ name: string; rows: { label: string; hint?: string | undefined; values: Record<string, string | boolean | undefined>; }[]; }[]",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "Names the table (\"Compare plans\")."
+   },
+   {
+    "name": "defaultPlan",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Plan shown first on phones. Default the first."
+   },
+   {
+    "name": "labels",
+    "type": "Partial<{ yes: string; no: string; choose: string; feature: string; }>",
+    "required": false,
+    "default": null,
+    "description": "Words, to translate them."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "landing/PriceEstimator": {
+  "name": "PriceEstimator",
+  "pkg": "@aadi-ui/landing",
+  "props": [
+   {
+    "name": "label",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "Question over the slider (\"How many students?\")."
+   },
+   {
+    "name": "tiers",
+    "type": "PriceTier[]",
+    "required": true,
+    "default": null,
+    "description": "Prices by quantity. End with `upTo: null` to allow any number."
+   },
+   {
+    "name": "mode",
+    "type": "\"volume\" | \"graduated\"",
+    "required": false,
+    "default": "\"graduated\"",
+    "description": "\"graduated\" (default): each unit at its own tier's price. \"volume\": all units at one price."
+   },
+   {
+    "name": "unit",
+    "type": "{ one: string; many: string; }",
+    "required": true,
+    "default": null,
+    "description": "Unit in words, one and many."
+   },
+   {
+    "name": "per",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "What the price is for (\"a month\")."
+   },
+   {
+    "name": "min",
+    "type": "number",
+    "required": false,
+    "default": "1",
+    "description": null
+   },
+   {
+    "name": "max",
+    "type": "number",
+    "required": false,
+    "default": "500",
+    "description": "Highest on the slider; a bigger number can still be typed. Default 500."
+   },
+   {
+    "name": "step",
+    "type": "number",
+    "required": false,
+    "default": "1",
+    "description": null
+   },
+   {
+    "name": "defaultValue",
+    "type": "number",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "onValueChange",
+    "type": "((quantity: number, total: number | null) => void)",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "currency",
+    "type": "string",
+    "required": false,
+    "default": "\"INR\"",
+    "description": "ISO currency code. Default \"INR\"."
+   },
+   {
+    "name": "locale",
+    "type": "string",
+    "required": false,
+    "default": "\"en-IN\"",
+    "description": null
+   },
+   {
+    "name": "note",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": "Tax and other small print (\"18% GST is added\")."
+   },
+   {
+    "name": "beyond",
+    "type": "{ text: string; action?: LandingAction | undefined; }",
+    "required": false,
+    "default": "{ text: \"Talk to us for a price\" }",
+    "description": "Shown past the last tier."
+   },
+   {
+    "name": "action",
+    "type": "LandingAction",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "labels",
+    "type": "Partial<{ working: string; exact: string; }>",
+    "required": false,
+    "default": null,
+    "description": "Words, to translate them."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "landing/SignupForm": {
+  "name": "SignupForm",
+  "pkg": "@aadi-ui/landing",
+  "props": [
+   {
+    "name": "onSubmit",
+    "type": "(email: string) => Promise<void | \"already\">",
+    "required": true,
+    "default": null,
+    "description": "Saves the address. Resolve \"already\" if it was on the list. Throw to say it didn't go through."
+   },
+   {
+    "name": "button",
+    "type": "string",
+    "required": false,
+    "default": "\"Sign up\"",
+    "description": "Button text. Default \"Sign up\"."
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "required": false,
+    "default": "\"Email\"",
+    "description": "Label of the field. Default \"Email\"."
+   },
+   {
+    "name": "showLabel",
+    "type": "boolean",
+    "required": false,
+    "default": null,
+    "description": "Show the label. Off, it's still there for screen readers. Default false."
+   },
+   {
+    "name": "consent",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": "A box to tick first, e.g. agreeing to emails. Starts unticked."
+   },
+   {
+    "name": "note",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": "Small print (\"One email when we open. Nothing else.\")."
+   },
+   {
+    "name": "labels",
+    "type": "Partial<{ placeholder: string; done: string; already: string; bad: string; failed: string; agree: string; typo: string; use: string; send…",
+    "required": false,
+    "default": null,
+    "description": "Words, to translate them."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "landing/SiteFooter": {
+  "name": "SiteFooter",
+  "pkg": "@aadi-ui/landing",
+  "props": [
+   {
+    "name": "brand",
+    "type": "ReactNode",
+    "required": true,
+    "default": null,
+    "description": "Your name or logo."
+   },
+   {
+    "name": "text",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": "A line about you, or an address."
+   },
+   {
+    "name": "columns",
+    "type": "{ title: string; links: { label: string; href: string; newTab?: boolean | undefined; }[]; }[]",
+    "required": false,
+    "default": "[]",
+    "description": null
+   },
+   {
+    "name": "social",
+    "type": "{ label: string; href: string; icon: ReactNode; }[]",
+    "required": false,
+    "default": "[]",
+    "description": "Icons or links to other places. Give each a name."
+   },
+   {
+    "name": "legal",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": "Last line: who owns it, registration numbers."
+   },
+   {
+    "name": "legalLinks",
+    "type": "{ label: string; href: string; }[]",
+    "required": false,
+    "default": "[]",
+    "description": "Links on the last line (Privacy, Terms)."
+   },
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": "Anything beside the brand, such as a language switch or sign-up form."
+   },
+   {
+    "name": "action",
+    "type": "LandingAction",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "required": false,
+    "default": "\"Footer\"",
+    "description": "Accessible name of the links. Default \"Footer\"."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
  }
 }

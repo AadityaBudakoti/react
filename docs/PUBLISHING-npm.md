@@ -37,6 +37,8 @@ Checked before this guide was written:
 
 ---
 
+> **Batch 11 adds a thirteenth, `@aadi-ui/landing`** (core, icons, react). Publish it with the others.
+>
 > **Batch 9 adds a twelfth, `@aadi-ui/civic`** (core, icons, react). Publish it with the others.
 >
 > **From batch 8 there are eleven packages.** `@aadi-ui/icons` (no dependencies) and `@aadi-ui/shaders` (core, react) are new, and social, commerce, dating and media now depend on icons. Bump all eleven to the same new version (0.2.0) and publish them together.

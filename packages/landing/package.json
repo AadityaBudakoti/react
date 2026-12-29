@@ -1,0 +1,57 @@
+{
+  "name": "@aadi-ui/landing",
+  "version": "0.1.0",
+  "description": "aadi ui landing page sections for React: heroes, feature rows, testimonials, plan comparison, price estimator, sign-up form, countdown, footer and more.",
+  "license": "MIT",
+  "author": "Aaditya Budakoti",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AadityaBudakoti/react.git",
+    "directory": "packages/landing"
+  },
+  "homepage": "https://github.com/AadityaBudakoti/react/tree/main/packages/landing#readme",
+  "bugs": {
+    "url": "https://github.com/AadityaBudakoti/react/issues"
+  },
+  "keywords": [
+    "react",
+    "ui",
+    "components",
+    "aadi-ui"
+  ],
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "@aadi-ui/core": "workspace:*",
+    "@aadi-ui/icons": "workspace:*",
+    "@aadi-ui/react": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsup --config ../../tsup.config.ts --env.CLIENT 1",
+    "prepack": "node ../../scripts/publish-fields.mjs add",
+    "postpack": "node ../../scripts/publish-fields.mjs remove"
+  },
+  "publishConfig": {
+    "access": "public",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+      },
+      "./styles.css": "./dist/index.css"
+    }
+  },
+  "peerDependencies": {
+    "react": ">=18.2",
+    "react-dom": ">=18.2",
+    "motion": ">=11"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ]
+}
