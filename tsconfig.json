@@ -52,6 +52,9 @@
       "@aadi-ui/shaders": [
         "packages/shaders/src/index.ts"
       ],
+      "@aadi-ui/ai": [
+        "packages/ai/src/index.ts"
+      ],
       "@aadi-ui/health": [
         "packages/health/src/index.ts"
       ],

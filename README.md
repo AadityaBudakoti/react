@@ -24,6 +24,7 @@ Open-source UI components for React DOM, React Three Fiber and plain Three.js, w
 | `@aadi-ui/icons` | 294 original icons in three weights (outline, duotone, filled) and 15 animated ones, including Indian civic life, payments and transport |
 | `@aadi-ui/landing` | Landing page sections: heroes, feature rows and tabs, testimonials, plan comparison, price estimator, sign-up form, countdown, footer, and two full sample pages in the gallery |
 | `@aadi-ui/health` | Family health in English and Hindi: profiles, medicines, readings, lab reports, records, vaccines, consent and an emergency card. Interface only: it never diagnoses |
+| `@aadi-ui/ai` | AI chat and agents: safe streamed replies, conversation, composer, tool calls, approvals, plans, sources, file changes and a voice orb. Any backend, any model |
 | `@aadi-ui/civic` | Civic components in English and Hindi: complaint form with photos and location, tracking, ward maps, officers, public notices, services and helplines |
 | `@aadi-ui/shaders` | Shader backgrounds (mesh gradient, silk, caustics, thermal, metaballs, fog) and image effects (liquid glass lens, ripple, transitions, dither, foil) on one shared WebGL context, without three.js |
 | `@aadi-ui/three` | Plain Three.js pieces (gradient renderer) |
@@ -74,7 +75,7 @@ import { Button } from "@aadi-ui/react";
   @import "tailwindcss";
   ```
 - **Theming:** set `data-lk-theme="light" | "dark"` on `<html>` (or follow the system), `data-lk-transparency="reduce"` for solid surfaces, and wrap the app in `<LibProvider reducedMotion="user">`.
-- Class names are prefixed `lk-` (`lks-` in the social package, `lkc-` in commerce, `lkd-` in dating, `lkm-` in media, `lkv-` in civic, `lkl-` in landing, `lkh-` in health) so they won't clash with yours.
+- Class names are prefixed `lk-` (`lks-` in the social package, `lkc-` in commerce, `lkd-` in dating, `lkm-` in media, `lkv-` in civic, `lkl-` in landing, `lkh-` in health, `lkai-` in ai) so they won't clash with yours.
 
 ## Tests
 

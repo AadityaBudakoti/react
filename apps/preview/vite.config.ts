@@ -32,6 +32,7 @@ export default defineConfig({
       "@aadi-ui/media": r("../../packages/media/src/index.ts"),
       "@aadi-ui/icons": r("../../packages/icons/src/index.ts"),
       "@aadi-ui/shaders": r("../../packages/shaders/src/index.ts"),
+      "@aadi-ui/ai": r("../../packages/ai/src/index.ts"),
       "@aadi-ui/health": r("../../packages/health/src/index.ts"),
       "@aadi-ui/landing": r("../../packages/landing/src/index.ts"),
       "@aadi-ui/civic": r("../../packages/civic/src/index.ts"),

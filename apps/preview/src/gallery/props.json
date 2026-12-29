@@ -35934,5 +35934,866 @@
    }
   ],
   "inheritsDom": false
+ },
+ "ai/AiProvider": {
+  "name": "AiProvider",
+  "pkg": "@aadi-ui/ai",
+  "props": [
+   {
+    "name": "labels",
+    "type": "Partial<{ copy: string; copied: string; copyFailed: string; copyCode: string; code: string; retry: string; edit: string; save: string; ca…",
+    "required": false,
+    "default": null,
+    "description": "Your own wording, or another language. Missing ones stay in English."
+   },
+   {
+    "name": "imageHosts",
+    "type": "string[]",
+    "required": false,
+    "default": null,
+    "description": "Sites whose pictures may load by themselves in replies. \".example.com\" allows subdomains. Default none: an address can carry private text out."
+   },
+   {
+    "name": "onLink",
+    "type": "((href: string) => boolean | void)",
+    "required": false,
+    "default": null,
+    "description": "Called before a link in a reply opens. Return false to stop it, e.g. to ask first."
+   },
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": true,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "ai/AiText": {
+  "name": "AiText",
+  "pkg": "@aadi-ui/ai",
+  "props": [
+   {
+    "name": "text",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "The reply so far, as Markdown. Pass the whole text each time, not the new part."
+   },
+   {
+    "name": "streaming",
+    "type": "boolean",
+    "required": false,
+    "default": "false",
+    "description": "More is coming: unfinished formatting is drawn as it will end up, with no stray marks."
+   },
+   {
+    "name": "sources",
+    "type": "AiSource[]",
+    "required": false,
+    "default": null,
+    "description": "Sources for numbers like [1]. A number with no source stays as plain text."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "ai/AiComposer": {
+  "name": "AiComposer",
+  "pkg": "@aadi-ui/ai",
+  "props": [
+   {
+    "name": "onSend",
+    "type": "(message: { text: string; files: File[]; }) => void | Promise<void>",
+    "required": true,
+    "default": null,
+    "description": "Sends it. Throw (or reject) if it didn't go: the text and files stay."
+   },
+   {
+    "name": "busy",
+    "type": "boolean",
+    "required": false,
+    "default": null,
+    "description": "A reply is arriving. The send button becomes Stop; you can go on typing."
+   },
+   {
+    "name": "onStop",
+    "type": "(() => void)",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "value",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "defaultValue",
+    "type": "string",
+    "required": false,
+    "default": "\"\"",
+    "description": null
+   },
+   {
+    "name": "onValueChange",
+    "type": "((text: string) => void)",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "placeholder",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "maxLength",
+    "type": "number",
+    "required": false,
+    "default": null,
+    "description": "Most characters. Going over is allowed while typing, not when sending."
+   },
+   {
+    "name": "accept",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Turns on files. Same format as an input's `accept` (\"image/*,.pdf\")."
+   },
+   {
+    "name": "maxFiles",
+    "type": "number",
+    "required": false,
+    "default": "5",
+    "description": "Default 5."
+   },
+   {
+    "name": "maxSize",
+    "type": "number",
+    "required": false,
+    "default": "10485760",
+    "description": "Bytes per file. Default 10 MB."
+   },
+   {
+    "name": "tools",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": "Extra buttons beside Add files, such as a model picker."
+   },
+   {
+    "name": "note",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": "A line underneath (\"AI can be wrong. Check what matters.\")."
+   },
+   {
+    "name": "disabled",
+    "type": "boolean",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "ai/AiConversation": {
+  "name": "AiConversation",
+  "pkg": "@aadi-ui/ai",
+  "props": [
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "busy",
+    "type": "boolean",
+    "required": false,
+    "default": null,
+    "description": "A reply is arriving. Used to tell screen readers when it starts and when it's ready."
+   },
+   {
+    "name": "sentKey",
+    "type": "string | number",
+    "required": false,
+    "default": null,
+    "description": "Change this when the person sends something (the message's id): the view goes to the bottom, wherever it was."
+   },
+   {
+    "name": "empty",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": "Shown while there are no messages."
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Name for screen readers."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "ai/AiMessage": {
+  "name": "AiMessage",
+  "pkg": "@aadi-ui/ai",
+  "props": [
+   {
+    "name": "from",
+    "type": "\"user\" | \"assistant\"",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "text",
+    "type": "string",
+    "required": false,
+    "default": "\"\"",
+    "description": "The text. Yours is shown exactly as typed; the AI's is formatted."
+   },
+   {
+    "name": "status",
+    "type": "\"error\" | \"done\" | \"streaming\" | \"stopped\" | \"cut\"",
+    "required": false,
+    "default": "\"done\"",
+    "description": "\"streaming\" while it arrives, \"stopped\" by the person, \"cut\" when it ran out of room, \"error\" when it failed."
+   },
+   {
+    "name": "error",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "What went wrong, in plain words."
+   },
+   {
+    "name": "name",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Name for the AI. Default \"Assistant\"."
+   },
+   {
+    "name": "files",
+    "type": "{ name: string; size?: number | undefined; }[]",
+    "required": false,
+    "default": null,
+    "description": "Files sent with it."
+   },
+   {
+    "name": "sources",
+    "type": "AiSource[]",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "onRetry",
+    "type": "(() => void)",
+    "required": false,
+    "default": null,
+    "description": "Ask again. Also shown after an error."
+   },
+   {
+    "name": "onContinue",
+    "type": "(() => void)",
+    "required": false,
+    "default": null,
+    "description": "Carry on after \"cut\"."
+   },
+   {
+    "name": "onEdit",
+    "type": "((text: string) => void)",
+    "required": false,
+    "default": null,
+    "description": "Change a message you sent. Everything after it is replaced."
+   },
+   {
+    "name": "feedback",
+    "type": "\"good\" | \"bad\" | null",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "onFeedback",
+    "type": "((value: \"good\" | \"bad\" | null) => void)",
+    "required": false,
+    "default": null,
+    "description": "Shows the thumbs. Pressing the chosen one again takes it back."
+   },
+   {
+    "name": "versions",
+    "type": "{ at: number; total: number; onChange: (at: number) => void; }",
+    "required": false,
+    "default": null,
+    "description": "Several replies to the same question. `at` starts at 0."
+   },
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": "Thinking, tool calls and approvals, shown above the text."
+   },
+   {
+    "name": "after",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": "Shown under the text."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "ai/AiStarters": {
+  "name": "AiStarters",
+  "pkg": "@aadi-ui/ai",
+  "props": [
+   {
+    "name": "items",
+    "type": "{ text: string; prompt?: string | undefined; icon?: ReactNode; }[]",
+    "required": true,
+    "default": null,
+    "description": "Things to ask."
+   },
+   {
+    "name": "onPick",
+    "type": "(prompt: string) => void",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "title",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": "Greeting above them."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "ai/AiApproval": {
+  "name": "AiApproval",
+  "pkg": "@aadi-ui/ai",
+  "props": [
+   {
+    "name": "title",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "What it wants to do, as a question (\"Send this message to Meera?\")."
+   },
+   {
+    "name": "details",
+    "type": "{ label: string; value: string; }[]",
+    "required": false,
+    "default": "[]",
+    "description": "Exactly what will happen, one line each. Shown in full, with hidden characters marked and secrets masked."
+   },
+   {
+    "name": "risk",
+    "type": "\"normal\" | \"high\"",
+    "required": false,
+    "default": "\"normal\"",
+    "description": "\"high\" for things that cost money, reach other people or can't be undone. Hides \"Always allow\"."
+   },
+   {
+    "name": "permanent",
+    "type": "boolean",
+    "required": false,
+    "default": null,
+    "description": "Say when it can't be undone."
+   },
+   {
+    "name": "suggestedBy",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Where the idea came from, if it wasn't the person (\"a web page it read\"). Leave out when the person asked for it."
+   },
+   {
+    "name": "alwaysLabel",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Names exactly what \"always\" covers (\"Always allow reading this folder\"). Leave out to offer only once."
+   },
+   {
+    "name": "allowLabel",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "The yes button. Default \"Allow once\"; better to name the act (\"Send message\")."
+   },
+   {
+    "name": "onDecide",
+    "type": "(answer: \"always\" | \"deny\" | \"once\", details: { label: string; value: string; }[]) => void | Promise<void>",
+    "required": true,
+    "default": null,
+    "description": "Called with the details that were on screen, so you can check that they're what runs. Throw if it didn't go through."
+   },
+   {
+    "name": "expiresAt",
+    "type": "number",
+    "required": false,
+    "default": null,
+    "description": "ms after which it no longer counts."
+   },
+   {
+    "name": "decided",
+    "type": "\"always\" | \"deny\" | \"once\" | null",
+    "required": false,
+    "default": null,
+    "description": "A decision already made."
+   },
+   {
+    "name": "settle",
+    "type": "number",
+    "required": false,
+    "default": "700",
+    "description": "ms for which presses are ignored after it appears or changes. Default 700."
+   },
+   {
+    "name": "now",
+    "type": "number",
+    "required": false,
+    "default": null,
+    "description": "Current time in ms, for tests and previews."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "ai/AiChanges": {
+  "name": "AiChanges",
+  "pkg": "@aadi-ui/ai",
+  "props": [
+   {
+    "name": "file",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "File name."
+   },
+   {
+    "name": "before",
+    "type": "string | null",
+    "required": true,
+    "default": null,
+    "description": "Text before. null for a new file."
+   },
+   {
+    "name": "after",
+    "type": "string | null",
+    "required": true,
+    "default": null,
+    "description": "Text after. null for a deleted file."
+   },
+   {
+    "name": "onKeep",
+    "type": "(() => void | Promise<void>)",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "onUndo",
+    "type": "(() => void | Promise<void>)",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "around",
+    "type": "number",
+    "required": false,
+    "default": "3",
+    "description": "Unchanged lines kept around each change. Default 3."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "ai/AiOrb": {
+  "name": "AiOrb",
+  "pkg": "@aadi-ui/ai",
+  "props": [
+   {
+    "name": "state",
+    "type": "\"off\" | \"idle\" | \"listening\" | \"thinking\" | \"speaking\"",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "level",
+    "type": "number",
+    "required": false,
+    "default": "0",
+    "description": "Loudness from 0 to 1, for listening and speaking."
+   },
+   {
+    "name": "size",
+    "type": "number",
+    "required": false,
+    "default": "120",
+    "description": "Size in px. Default 120."
+   },
+   {
+    "name": "showLabel",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Show the state in words underneath. Default true."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "ai/AiPlan": {
+  "name": "AiPlan",
+  "pkg": "@aadi-ui/ai",
+  "props": [
+   {
+    "name": "steps",
+    "type": "AiPlanStep[]",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "title",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "ai/AiQuestion": {
+  "name": "AiQuestion",
+  "pkg": "@aadi-ui/ai",
+  "props": [
+   {
+    "name": "question",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "options",
+    "type": "{ value: string; label: string; note?: string | undefined; }[]",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "multiple",
+    "type": "boolean",
+    "required": false,
+    "default": null,
+    "description": "Pick more than one."
+   },
+   {
+    "name": "other",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Offer a box for another answer. Default true."
+   },
+   {
+    "name": "onAnswer",
+    "type": "(values: string[], other: string) => void",
+    "required": true,
+    "default": null,
+    "description": "Called with the chosen values, and any typed answer."
+   },
+   {
+    "name": "onSkip",
+    "type": "(() => void)",
+    "required": false,
+    "default": null,
+    "description": "Shows a Skip button."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "ai/AiSources": {
+  "name": "AiSources",
+  "pkg": "@aadi-ui/ai",
+  "props": [
+   {
+    "name": "sources",
+    "type": "AiSource[]",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "defaultOpen",
+    "type": "boolean",
+    "required": false,
+    "default": "false",
+    "description": null
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "ai/AiThinking": {
+  "name": "AiThinking",
+  "pkg": "@aadi-ui/ai",
+  "props": [
+   {
+    "name": "text",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "The AI's notes, if you show them. Without it there's nothing to open."
+   },
+   {
+    "name": "active",
+    "type": "boolean",
+    "required": false,
+    "default": null,
+    "description": "Still thinking."
+   },
+   {
+    "name": "took",
+    "type": "number",
+    "required": false,
+    "default": null,
+    "description": "How long it took, in ms."
+   },
+   {
+    "name": "defaultOpen",
+    "type": "boolean",
+    "required": false,
+    "default": "false",
+    "description": null
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "ai/AiToolCall": {
+  "name": "AiToolCall",
+  "pkg": "@aadi-ui/ai",
+  "props": [
+   {
+    "name": "title",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "What it's doing, in plain words (\"Searching homestays\"). Not the function's name."
+   },
+   {
+    "name": "status",
+    "type": "AiToolStatus",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "icon",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "summary",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "One line on the result (\"12 found\")."
+   },
+   {
+    "name": "input",
+    "type": "unknown",
+    "required": false,
+    "default": null,
+    "description": "What was sent. Values under names like password or token are masked."
+   },
+   {
+    "name": "output",
+    "type": "unknown",
+    "required": false,
+    "default": null,
+    "description": "What came back. Shown as plain text, never as formatting."
+   },
+   {
+    "name": "error",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "What went wrong, in plain words."
+   },
+   {
+    "name": "took",
+    "type": "number",
+    "required": false,
+    "default": null,
+    "description": "How long it took, in ms."
+   },
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": "Your own view of the result, always visible."
+   },
+   {
+    "name": "defaultOpen",
+    "type": "boolean",
+    "required": false,
+    "default": "false",
+    "description": null
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "ai/AiUsage": {
+  "name": "AiUsage",
+  "pkg": "@aadi-ui/ai",
+  "props": [
+   {
+    "name": "used",
+    "type": "number",
+    "required": true,
+    "default": null,
+    "description": "Tokens used."
+   },
+   {
+    "name": "max",
+    "type": "number",
+    "required": false,
+    "default": null,
+    "description": "Most it can hold. Leave out if you don't know."
+   },
+   {
+    "name": "parts",
+    "type": "{ label: string; value: number; }[]",
+    "required": false,
+    "default": null,
+    "description": "What's using it."
+   },
+   {
+    "name": "cost",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Cost so far, already written (\"₹4.20\")."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
  }
 }

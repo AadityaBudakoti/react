@@ -40,6 +40,8 @@ Checked before this guide was written:
 > **Batch 11 adds a thirteenth, `@aadi-ui/landing`** (core, icons, react). Publish it with the others.
 
 > **Batch 12 adds a fourteenth, `@aadi-ui/health`** (core, icons, react). Publish it with the others.
+
+> **Batch 13 adds a fifteenth, `@aadi-ui/ai`** (core, icons, react). Publish it with the others.
 >
 > **Batch 9 adds a twelfth, `@aadi-ui/civic`** (core, icons, react). Publish it with the others.
 >

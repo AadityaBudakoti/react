@@ -1,0 +1,15 @@
+.b13 { width: 100%; max-width: 640px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.b13[data-wide] { max-width: 960px; }
+.b13 > .lk-seg { justify-self: center; max-width: 100%; }
+.b13-card { padding: 24px; border-radius: 24px; background: var(--lk-surface); box-shadow: 0 0 0 1px color-mix(in srgb, var(--lk-text) 9%, transparent); min-width: 0; }
+.b13-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.b13-app { display: flex; flex-direction: column; height: min(760px, 86vh); min-height: 520px; border-radius: 28px; overflow: hidden; background: var(--lk-surface); box-shadow: 0 0 0 1px color-mix(in srgb, var(--lk-text) 10%, transparent), 0 20px 60px rgb(0 0 0 / 0.07); }
+.b13-app[data-short] { height: 460px; min-height: 0; }
+.b13-app > header { display: flex; align-items: center; justify-content: space-between; min-height: 58px; padding: 6px 12px 6px 20px; border-bottom: 1px solid color-mix(in srgb, var(--lk-text) 8%, transparent); font: 600 16px/1.4 var(--lk-font); color: var(--lk-text); }
+.b13-app > .lkai-conv { flex: 1; }
+.b13-app .lkai-conv__in { max-width: 760px; margin-inline: auto; }
+.b13-app .lkai-conv__in > .lkai-starters { padding-top: 60px; }
+.b13-app > .lkai-composer { width: 100%; max-width: 760px; margin-inline: auto; padding: 8px 16px 14px; }
+.b13-stays { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+.b13-stays li { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-top: 1px solid color-mix(in srgb, var(--lk-text) 9%, transparent); }
+.b13-stays small { display: block; color: var(--lk-text-secondary); }

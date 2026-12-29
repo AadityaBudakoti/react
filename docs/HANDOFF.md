@@ -103,9 +103,10 @@ Every new component (2.1, 2.2, 2.4 and later) follows these. Old components were
 | **8c** | **Shaders (`@aadi-ui/shaders`): 6 backgrounds, 5 image effects, `ShaderCanvas` / `ShaderSurface`** | Done, approved |
 | **8d** | **General: `ResizablePanels`, `ScrollArea`, `HoverCard`, `KanbanBoard`, `SortableList`, `Heatmap`, `CalendarHeatmap`, `Gauge`, `RadarChart`, `ScatterChart`, `ActivityRings`, `EventCalendar`, `Gantt`, `Tour`, `OnboardingChecklist`, `PricingTable`, `CookieBanner`, `QRCode`, `SignaturePad`** | Done, approved |
 | **9** | **Civic (`@aadi-ui/civic`, `lkv-`): `CivicProvider` + `LanguageSwitch` (English, Hindi, or your own text), `ComplaintForm`, `CategoryPicker`, `EvidencePhotos`, `LocationField`, `SimilarReports`, `ComplaintReceipt`, `ComplaintTracker`, `ResolutionReview`, `ComplaintCard`, `Deadline`, `WardMap`, `OfficerCard`, `PublicNotice`, `ServiceGuide`, `HelplineList`, sample ward portal** | Done, approved |
-| **10** | **3D set: `Globe3D`, `PinMap3D`, `Dice3D`, `CoinFlip3D` (`@aadi-ui/react-three`), `ImageRing` (`@aadi-ui/react`, plain CSS 3D)** | Done, awaiting review |
-| **11** | **Landing pages (`@aadi-ui/landing`, `lkl-`): `LandingHeader`, `Hero`, `SectionHeading`, `LogoStrip`, `FeatureRows`, `FeatureTabs`, `HowItWorks`, `BeforeAfter`, `VideoEmbed`, `StatBand`, `Testimonials`, `TeamGrid`, `PlanCompare`, `PriceEstimator`, `SignupForm`, `Countdown`, `CallToAction`, `StickyCta`, `SiteFooter`, two full sample pages** | Done, awaiting review |
-| **12** | **Health (`@aadi-ui/health`, `lkh-`), English and Hindi: `HealthProvider`, `FamilySwitcher`, `ViewingBar`, `PatientBanner`, `EmergencyCard`, `MedicineToday`, `AsNeeded`, `Prescription`, `ReadingEntry`, `ReadingTrend`, `LabReport`, `RecordTimeline`, `VaccineList`, `ShareRecords`, `AccessList`, `AbhaField`, and a sample family app** | Done, awaiting review |
+| **10** | **3D set: `Globe3D`, `PinMap3D`, `Dice3D`, `CoinFlip3D` (`@aadi-ui/react-three`), `ImageRing` (`@aadi-ui/react`, plain CSS 3D)** | Done, committed |
+| **11** | **Landing pages (`@aadi-ui/landing`, `lkl-`): `LandingHeader`, `Hero`, `SectionHeading`, `LogoStrip`, `FeatureRows`, `FeatureTabs`, `HowItWorks`, `BeforeAfter`, `VideoEmbed`, `StatBand`, `Testimonials`, `TeamGrid`, `PlanCompare`, `PriceEstimator`, `SignupForm`, `Countdown`, `CallToAction`, `StickyCta`, `SiteFooter`, two full sample pages** | Done, committed |
+| **12** | **Health (`@aadi-ui/health`, `lkh-`), English and Hindi: `HealthProvider`, `FamilySwitcher`, `ViewingBar`, `PatientBanner`, `EmergencyCard`, `MedicineToday`, `AsNeeded`, `Prescription`, `ReadingEntry`, `ReadingTrend`, `LabReport`, `RecordTimeline`, `VaccineList`, `ShareRecords`, `AccessList`, `AbhaField`, and a sample family app** | Done, committed |
+| **13** | **AI (`@aadi-ui/ai`, `lkai-`): `AiProvider`, `AiText`, `AiConversation`, `AiMessage`, `AiComposer`, `AiStarters`, `AiThinking`, `AiToolCall`, `AiApproval`, `AiQuestion`, `AiPlan`, `AiSources`, `AiChanges`, `AiUsage`, `AiOrb`, and a sample assistant** | Done, committed |
 | Later | Packs: health, AI | **Next** |
 | Later | Real-device pass (iOS Safari, mid-range Android) and the packed React 18 SSR run across batches 4c–7c | **Next** |
 
@@ -124,6 +125,15 @@ At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violat
 7b: `media_7b.py` 166/166 in Chromium (incl. 4 frame-cost checks), 162/162 in WebKit and Firefox (no skips); `a11y_7b.py` 0 violations light and dark across 19 pages and 40 open states; `ssr_7b.mjs` 50 cases render from source with no warnings; `pnpm build` OK; gallery smoke `bad: 0`; re-run after 7b: `media_7a` 123/123 (Chromium, WebKit), `a11y_7a` 0, `components_2` 72/72.
 
 7c: `media_7c.py` 154/154 in Chromium (incl. 5 frame-cost checks), 149/149 in WebKit and Firefox (no skips); `a11y_7c.py` 0 violations light and dark across 18 pages and 64 open states; `ssr_7c.mjs` 52 cases render from source with no React warnings (Node prints a `THREE_CJS_DEPRECATED` notice when Vite loads `@aadi-ui/react-three` from source; not from our code); `pnpm build` OK; gallery smoke `bad: 0`. Re-run after 7c: `media_7a` 123/123, `media_7b` 166/166, `a11y_7a` 0, `a11y_7b` 0, `components_2` 72/72 (one dark-mode contrast flake on the first run, green on rerun; nothing in `@aadi-ui/react`/`@aadi-ui/core` changed), `dating_6bc` 85/85 (Chromium).
+
+### Batch 13 notes
+
+- **A reply is text from a stranger.** `md.ts` returns a plain tree, so there is no HTML to clean. Never add `dangerouslySetInnerHTML`. Links pass `safeHref`; pictures load by themselves only from `imageHosts`; `linkMismatch` names the real site.
+- **Streaming:** `splitReply` cuts a reply where a block safely ends, so finished parts keep their DOM. `live` parsing hides half-arrived marks. `unit_13.mjs` checks every moment of a long reply, and hostile text for speed (keep every search linear: note the `none` set).
+- **`AiApproval`** ignores yes for the first 700 ms and again whenever the details change. No always works. The server must hold the action and run exactly the details `onDecide` returns.
+- **Stop and Send need different keys** in `AiComposer`. Without them React reuses the button, it becomes `type="submit"` mid-press, and pressing Stop sends the draft.
+- **Not included:** maths, code colours, Mermaid, a model connection.
+- **Verification:** `kit_13.py` 77/77 in WebKit, 78/78 in Chromium, 76/76 in Firefox (the count differs by what each engine can test); `--axe` 0; `unit_13.mjs` 134/134; `ssr_13.mjs` 59 cases on React 18 and 19. **Not run:** real phones, a real model, real Hindi or Japanese keyboards, a screen reader by ear.
 
 ### Batch 12 notes
 

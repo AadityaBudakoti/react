@@ -10,6 +10,7 @@
     "gallery:dev": "vite -c vite.gallery.config.ts"
   },
   "dependencies": {
+    "@aadi-ui/ai": "workspace:*",
     "@aadi-ui/core": "workspace:*",
     "@aadi-ui/icons": "workspace:*",
     "@aadi-ui/react": "workspace:*",
