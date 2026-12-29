@@ -17,6 +17,7 @@ import * as generalMeta from "./meta/general";
 import * as iconsMeta from "./meta/icons";
 import * as shadersMeta from "./meta/shaders";
 import * as civicMeta from "./meta/civic";
+import * as three10Meta from "./meta/three10";
 
 export interface PropDoc {
   name: string;
@@ -56,6 +57,7 @@ const files: { key: string; meta: { meta: Meta[]; defaults: FileDefaults }; load
   { key: "commerce", meta: commerceMeta, load: () => import("./demos/commerce"), src: () => import("./demos/commerce.tsx?raw").then((m) => m.default) },
   { key: "dating", meta: datingMeta, load: () => import("./demos/dating"), src: () => import("./demos/dating.tsx?raw").then((m) => m.default) },
   { key: "media", meta: mediaMeta, load: () => import("./demos/media"), src: () => import("./demos/media.tsx?raw").then((m) => m.default) },
+  { key: "three10", meta: three10Meta, load: () => import("./demos/three10"), src: () => import("./demos/three10.tsx?raw").then((m) => m.default) },
   { key: "three", meta: threeMeta, load: () => import("./demos/three"), src: () => import("./demos/three.tsx?raw").then((m) => m.default) },
 ];
 

@@ -1,0 +1,20 @@
+@layer lk {
+.lk-imgring { display: grid; gap: 10px; width: 100%; font-family: var(--lk-font); color: var(--lk-text); }
+.lk-imgring__stage { position: relative; overflow: hidden; overflow: clip; overflow-clip-margin: 12px; perspective: 1100px; perspective-origin: 50% 36%; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.lk-imgring__stage:active { cursor: grabbing; }
+.lk-imgring ul { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; }
+.lk-imgring li { position: absolute; left: 50%; top: 22px; width: var(--w); aspect-ratio: var(--r); margin-left: calc(var(--w) / -2); transform-style: preserve-3d; }
+.lk-imgring li button { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: var(--lk-radius-card); overflow: hidden; background: #2c2c2e; color: #fff; cursor: inherit; filter: brightness(var(--_dim, 1)); -webkit-tap-highlight-color: transparent; }
+.lk-imgring li button[aria-current] { cursor: pointer; }
+.lk-imgring li[data-far] button { pointer-events: none; }
+.lk-imgring li img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; pointer-events: none; }
+.lk-imgring li span { display: grid; place-items: center; height: 100%; padding: 16px; box-sizing: border-box; font: 500 16px/1.4 var(--lk-font); }
+.lk-imgring li button:focus-visible { outline: var(--lk-focus-width) solid var(--lk-focus); outline-offset: var(--lk-focus-offset); }
+.lk-imgring__foot { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.lk-imgring__foot p { flex: 0 1 260px; min-width: 0; margin: 0; text-align: center; font-size: 16px; line-height: 1.45; }
+.lk-imgring__foot button { display: grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--lk-fill); color: var(--lk-text); cursor: pointer; }
+.lk-imgring__foot button:disabled { opacity: var(--lk-disabled-opacity); cursor: default; }
+.lk-imgring__foot button:focus-visible { outline: var(--lk-focus-width) solid var(--lk-focus); outline-offset: var(--lk-focus-offset); }
+.lk-imgring__foot svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+[dir="rtl"] .lk-imgring__foot svg { transform: scaleX(-1); }
+}

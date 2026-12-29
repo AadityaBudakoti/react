@@ -3833,6 +3833,83 @@
   ],
   "inheritsDom": false
  },
+ "react/ImageRing": {
+  "name": "ImageRing",
+  "pkg": "@aadi-ui/react",
+  "props": [
+   {
+    "name": "images",
+    "type": "RingImage[]",
+    "required": true,
+    "default": null,
+    "description": "Pictures in order."
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "Accessible name (\"Places we've been\")."
+   },
+   {
+    "name": "value",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Id of the picture in front (controlled)."
+   },
+   {
+    "name": "defaultValue",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "onValueChange",
+    "type": "((id: string) => void)",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "onSelect",
+    "type": "((image: RingImage) => void)",
+    "required": false,
+    "default": null,
+    "description": "Called when the picture in front is pressed."
+   },
+   {
+    "name": "itemWidth",
+    "type": "number",
+    "required": false,
+    "default": "220",
+    "description": "Width of a picture in px; it shrinks on narrow screens. Default 220."
+   },
+   {
+    "name": "ratio",
+    "type": "number",
+    "required": false,
+    "default": "0.75",
+    "description": "Width divided by height. Default 0.75 (portrait)."
+   },
+   {
+    "name": "labels",
+    "type": "Partial<{ previous: string; next: string; }>",
+    "required": false,
+    "default": null,
+    "description": "Names of the two buttons."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
  "react/Field": {
   "name": "Field",
   "pkg": "@aadi-ui/react",
@@ -13020,6 +13097,335 @@
     "required": false,
     "default": null,
     "description": "Extra class on the root element."
+   }
+  ],
+  "inheritsDom": false
+ },
+ "react-three/Globe3D": {
+  "name": "Globe3D",
+  "pkg": "@aadi-ui/react-three",
+  "props": [
+   {
+    "name": "places",
+    "type": "GlobePlace[]",
+    "required": true,
+    "default": null,
+    "description": "Places with pins. Ones with impossible coordinates are left out."
+   },
+   {
+    "name": "arcs",
+    "type": "GlobeArc[]",
+    "required": false,
+    "default": "[]",
+    "description": "Lines between places, by id. Lines to unknown places, or from a place to itself, are left out."
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "Accessible name (\"Where our teams are\")."
+   },
+   {
+    "name": "value",
+    "type": "string | null",
+    "required": false,
+    "default": null,
+    "description": "Chosen place id (controlled). The globe turns to it."
+   },
+   {
+    "name": "defaultValue",
+    "type": "string | null",
+    "required": false,
+    "default": "null",
+    "description": null
+   },
+   {
+    "name": "onValueChange",
+    "type": "((id: string) => void)",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "spin",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Turn slowly by itself. Never with Reduce Motion. Default true."
+   },
+   {
+    "name": "size",
+    "type": "number",
+    "required": false,
+    "default": "460",
+    "description": "Widest it gets, in px. Default 460."
+   },
+   {
+    "name": "tone",
+    "type": "\"blue\" | \"green\" | \"red\" | \"orange\" | \"purple\"",
+    "required": false,
+    "default": "\"blue\"",
+    "description": "Colour of pins and lines. Default \"blue\"."
+   },
+   {
+    "name": "defaultView",
+    "type": "{ lng: number; lat: number; }",
+    "required": false,
+    "default": "{ lng: 78, lat: 18 }",
+    "description": "Longitude and latitude facing the viewer at first. Default India."
+   },
+   {
+    "name": "labels",
+    "type": "Partial<{ pause: string; play: string; previous: string; next: string; hint: string; route: (from: string, to: string) => string; }>",
+    "required": false,
+    "default": null,
+    "description": "Words for the buttons and the line list, to translate them."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "react-three/PinMap3D": {
+  "name": "PinMap3D",
+  "pkg": "@aadi-ui/react-three",
+  "props": [
+   {
+    "name": "areas",
+    "type": "MapArea[]",
+    "required": true,
+    "default": null,
+    "description": "Areas (wards, districts) in GeoJSON coordinates. None are included."
+   },
+   {
+    "name": "pins",
+    "type": "MapPin3D[]",
+    "required": false,
+    "default": "[]",
+    "description": "Pins on top. Ones with impossible coordinates are left out."
+   },
+   {
+    "name": "values",
+    "type": "Record<string, number | null | undefined>",
+    "required": false,
+    "default": null,
+    "description": "Number per area id: higher stands taller and darker. Missing or null is grey and flat, \"No data\"."
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "What it shows (\"Open complaints\"). Also its accessible name."
+   },
+   {
+    "name": "formatValue",
+    "type": "((n: number) => string)",
+    "required": false,
+    "default": null,
+    "description": "Words for a value. Default: the number."
+   },
+   {
+    "name": "value",
+    "type": "string | null",
+    "required": false,
+    "default": null,
+    "description": "Chosen area id (controlled)."
+   },
+   {
+    "name": "defaultValue",
+    "type": "string | null",
+    "required": false,
+    "default": "null",
+    "description": null
+   },
+   {
+    "name": "onValueChange",
+    "type": "((id: string) => void)",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "onPinSelect",
+    "type": "((pin: MapPin3D) => void)",
+    "required": false,
+    "default": null,
+    "description": "Called when a pin is pressed."
+   },
+   {
+    "name": "renderDetail",
+    "type": "((area: MapArea) => ReactNode)",
+    "required": false,
+    "default": null,
+    "description": "Extra content for the chosen area."
+   },
+   {
+    "name": "tone",
+    "type": "\"blue\" | \"green\" | \"red\" | \"orange\" | \"purple\"",
+    "required": false,
+    "default": "\"blue\"",
+    "description": "Colour. Default \"blue\"."
+   },
+   {
+    "name": "size",
+    "type": "number",
+    "required": false,
+    "default": "640",
+    "description": "Widest it gets, in px. Default 640."
+   },
+   {
+    "name": "labels",
+    "type": "Partial<{ noData: string; hint: string; left: string; right: string; keys: string; pins: string; }>",
+    "required": false,
+    "default": null,
+    "description": "Words, to translate them."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "react-three/CoinFlip3D": {
+  "name": "CoinFlip3D",
+  "pkg": "@aadi-ui/react-three",
+  "props": [
+   {
+    "name": "heads",
+    "type": "CoinFace",
+    "required": false,
+    "default": "{ label: \"Heads\" }",
+    "description": "Front of the coin. Default \"Heads\"."
+   },
+   {
+    "name": "tails",
+    "type": "CoinFace",
+    "required": false,
+    "default": "{ label: \"Tails\" }",
+    "description": "Back of the coin. Default \"Tails\"."
+   },
+   {
+    "name": "metal",
+    "type": "\"gold\" | \"silver\" | \"copper\"",
+    "required": false,
+    "default": "\"gold\"",
+    "description": "Metal. Default \"gold\"."
+   },
+   {
+    "name": "flip",
+    "type": "(() => \"heads\" | \"tails\" | Promise<\"heads\" | \"tails\">)",
+    "required": false,
+    "default": null,
+    "description": "Decide the flip yourself, e.g. on your server. Default: a fair random flip."
+   },
+   {
+    "name": "onFlip",
+    "type": "((side: \"heads\" | \"tails\") => void)",
+    "required": false,
+    "default": null,
+    "description": "Called when the coin has landed."
+   },
+   {
+    "name": "defaultValue",
+    "type": "\"heads\" | \"tails\"",
+    "required": false,
+    "default": "\"heads\"",
+    "description": null
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "default": "260",
+    "description": "Height in px. Default 260."
+   },
+   {
+    "name": "labels",
+    "type": "Partial<{ flip: string; result: (side: string) => string; flipping: string; failed: string; hint: string; }>",
+    "required": false,
+    "default": null,
+    "description": "Words, to translate them."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "react-three/Dice3D": {
+  "name": "Dice3D",
+  "pkg": "@aadi-ui/react-three",
+  "props": [
+   {
+    "name": "count",
+    "type": "number",
+    "required": false,
+    "default": "2",
+    "description": "How many dice, 1 to 6. Default 2."
+   },
+   {
+    "name": "color",
+    "type": "\"blue\" | \"red\" | \"black\" | \"white\"",
+    "required": false,
+    "default": "\"white\"",
+    "description": "Colour of the dice. Default \"white\"."
+   },
+   {
+    "name": "roll",
+    "type": "(() => number[] | Promise<number[]>)",
+    "required": false,
+    "default": null,
+    "description": "Decide the roll yourself, e.g. on your server. Must give one whole number from 1 to 6 per die. Default: a fair random roll."
+   },
+   {
+    "name": "onRoll",
+    "type": "((values: number[], total: number) => void)",
+    "required": false,
+    "default": null,
+    "description": "Called when the dice have landed."
+   },
+   {
+    "name": "defaultValue",
+    "type": "number[]",
+    "required": false,
+    "default": null,
+    "description": "Faces shown at first. Default 1, 2, 3…"
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "default": "220",
+    "description": "Height in px. Default 220."
+   },
+   {
+    "name": "labels",
+    "type": "Partial<{ roll: (n: number) => string; result: (values: number[], total: number) => string; rolling: string; failed: string; hint: string…",
+    "required": false,
+    "default": null,
+    "description": "Words, to translate them."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
    }
   ],
   "inheritsDom": false

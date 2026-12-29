@@ -92,3 +92,5 @@ export { Tour } from "./product/Tour";
 export type { TourProps, TourStep } from "./product/Tour";
 export { CookieBanner, OnboardingChecklist, PricingTable } from "./product/Product";
 export type { ChecklistTask, CookieBannerProps, CookieCategory, OnboardingChecklistProps, PricingPlan, PricingTableProps } from "./product/Product";
+export { ImageRing } from "./ring/ImageRing";
+export type { ImageRingProps, RingImage } from "./ring/ImageRing";

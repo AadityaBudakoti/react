@@ -1,0 +1,32 @@
+@layer lk {
+.lk-toss { display: grid; gap: 6px; width: 100%; font-family: var(--lk-font); color: var(--lk-text); }
+.lk-toss__stage { position: relative; display: grid; place-items: center; width: 100%; padding: 0; border: 0; border-radius: var(--lk-radius-card); background: none; color: inherit; cursor: pointer; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+.lk-toss__stage[aria-disabled] { cursor: default; }
+.lk-toss__stage:focus-visible { outline: var(--lk-focus-width) solid var(--lk-focus); outline-offset: -3px; }
+.lk-toss__gl { position: absolute; inset: 0; pointer-events: none; }
+.lk-toss__gl * { pointer-events: none !important; }
+.lk-toss[data-mode="2d"] .lk-toss__gl { opacity: 0; }
+.lk-toss__say { margin: 0; min-height: 26px; text-align: center; font-size: 17px; line-height: 1.5; font-weight: 500; }
+.lk-toss[data-state="idle"] .lk-toss__say, .lk-toss:is([data-state="asking"], [data-state="moving"]) .lk-toss__say { font-weight: 400; color: var(--lk-text-secondary); }
+.lk-toss__say[data-bad] { color: var(--lk-red-on-tint); }
+/* Without WebGL: CSS cubes and a CSS coin */
+.lk-dice { display: flex; gap: calc(var(--s) * 0.55); perspective: 900px; }
+.lk-dice__drop { display: block; width: var(--s); height: var(--s); perspective: 900px; }
+.lk-dice__drop[data-hop] { animation: lk-toss-hop 1.35s calc(var(--i, 0) * 55ms) both; }
+@keyframes lk-toss-hop { 0% { translate: 0 0; animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); } 28% { translate: 0 -62px; animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4); } 56% { translate: 0 0; animation-timing-function: ease-out; } 69% { translate: 0 -13px; animation-timing-function: ease-in; } 82%, 100% { translate: 0 0; } }
+.lk-dice__cube { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.3, 1); }
+.lk-dice__cube[data-still], .lk-coin[data-still] { transition: none; }
+.lk-dice__cube i { --_f: #fbfbfd; --_p: #1d1d1f; position: absolute; inset: 0; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); padding: 14%; box-sizing: border-box; border-radius: 7%; background: var(--_f); box-shadow: inset 0 0 calc(var(--s) * 0.16) rgb(0 0 0 / 0.16); backface-visibility: hidden; }
+.lk-dice[data-color="red"] i { --_f: #d3202a; --_p: #fff; } .lk-dice[data-color="blue"] i { --_f: #1766d6; --_p: #fff; } .lk-dice[data-color="black"] i { --_f: #232326; --_p: #fff; }
+.lk-dice__cube b { place-self: center; width: 66%; aspect-ratio: 1; border-radius: 50%; }
+.lk-dice__cube b[data-on] { background: var(--_p); }
+.lk-dice__cube i[data-f="1"] { transform: translateZ(calc(var(--s) / 2)); } .lk-dice__cube i[data-f="6"] { transform: rotateX(180deg) translateZ(calc(var(--s) / 2)); }
+.lk-dice__cube i[data-f="2"] { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); } .lk-dice__cube i[data-f="5"] { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+.lk-dice__cube i[data-f="3"] { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); } .lk-dice__cube i[data-f="4"] { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+.lk-coin { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 1.25s cubic-bezier(0.2, 0.7, 0.3, 1); }
+.lk-coin b { --_a: #f0b93a; --_b: #6d4604; position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 34% 26%, #fff8, transparent 46%), var(--_a); color: var(--_b); box-shadow: inset 0 0 0 calc(var(--s) * 0.035) color-mix(in srgb, var(--_a) 70%, #fff), inset 0 0 0 calc(var(--s) * 0.05) color-mix(in srgb, var(--_b) 50%, transparent), 0 10px 24px -8px rgb(0 0 0 / 0.4); font: 700 calc(var(--s) * 0.5)/1 var(--lk-font); backface-visibility: hidden; }
+.lk-coin b::before { content: attr(data-mark); }
+.lk-coin[data-metal="silver"] b { --_a: #d3d8de; --_b: #434b55; } .lk-coin[data-metal="copper"] b { --_a: #d98a5b; --_b: #5a2a12; }
+.lk-coin b:last-child { transform: rotateX(180deg); box-shadow: inset 0 0 0 calc(var(--s) * 0.035) color-mix(in srgb, var(--_a) 70%, #fff), inset 0 0 0 calc(var(--s) * 0.05) color-mix(in srgb, var(--_b) 50%, transparent), 0 -10px 24px -8px rgb(0 0 0 / 0.4); }
+@media (prefers-reduced-motion: reduce) { .lk-dice__drop[data-hop] { animation: none; } }
+}

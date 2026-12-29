@@ -1,0 +1,30 @@
+@layer lk {
+.lk-globe { --_sea: #e9eff7; --_dots: #7f93ab; --_ink: var(--lk-tone-fill); position: relative; display: grid; gap: 4px; width: 100%; margin-inline: auto; font-family: var(--lk-font); color: var(--lk-text); }
+[data-lk-theme="dark"] .lk-globe { --_sea: #16202e; --_dots: #6f8db3; }
+@media (prefers-color-scheme: dark) { :root:not([data-lk-theme="light"]) .lk-globe { --_sea: #16202e; --_dots: #6f8db3; } }
+.lk-globe__stage { position: relative; aspect-ratio: 1; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.lk-globe__stage:active { cursor: grabbing; }
+.lk-globe__glow { position: absolute; inset: 4.5%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--_ink) 26%, transparent) 82%, color-mix(in srgb, var(--_ink) 9%, transparent) 90%, transparent); pointer-events: none; }
+.lk-globe__flat, .lk-globe__gl { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lk-globe__gl * { pointer-events: none !important; }
+.lk-globe[data-mode="2d"] .lk-globe__gl { opacity: 0; }
+.lk-globe__places { position: absolute; left: 50%; top: 50%; margin: 0; padding: 0; list-style: none; }
+.lk-globe__places button { position: absolute; left: -14px; top: -14px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--lk-text); cursor: pointer; transition: opacity 0.2s; -webkit-tap-highlight-color: transparent; }
+.lk-globe__places i { width: 9px; height: 9px; border-radius: 50%; background: var(--_ink); box-shadow: 0 0 0 2px #fff, 0 1px 5px rgb(0 0 0 / 0.35); transition: scale 0.2s; }
+.lk-globe__places button:is(:hover, :focus-visible, [aria-current]) i { scale: 1.5; }
+.lk-globe__places button:focus-visible { outline: var(--lk-focus-width) solid var(--lk-focus); outline-offset: -1px; }
+.lk-globe__places button[data-back] { opacity: 0; pointer-events: none; }
+.lk-globe__places span { position: absolute; inset-inline-start: 26px; left: 26px; right: auto; padding: 4px 11px; border-radius: var(--lk-radius-pill); background: var(--lk-surface); box-shadow: 0 2px 10px rgb(0 0 0 / 0.2); font: 600 13px/1.5 var(--lk-font); white-space: nowrap; opacity: 0; transition: opacity 0.15s; pointer-events: none; }
+.lk-globe__places button[data-flip] span { left: auto; right: 26px; }
+.lk-globe__places button:is(:hover, :focus-visible, [aria-current]):not([data-back]) span { opacity: 1; }
+.lk-globe__places button:is(:hover, :focus-visible, [aria-current]) { z-index: 1; }
+.lk-globe__foot { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; }
+.lk-globe__foot p { display: grid; flex: 0 1 220px; min-width: 0; margin: 0; text-align: center; font-size: 16px; line-height: 1.4; }
+.lk-globe__foot b { font-weight: 600; }
+.lk-globe__foot span { font-size: 14px; color: var(--lk-text-secondary); }
+.lk-globe__btn, .lk-pmap__btn { display: grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: var(--lk-fill); color: var(--lk-text); cursor: pointer; }
+.lk-globe__btn:hover, .lk-pmap__btn:hover { background: var(--lk-fill-hover); }
+.lk-globe__btn:focus-visible, .lk-pmap__btn:focus-visible { outline: var(--lk-focus-width) solid var(--lk-focus); outline-offset: var(--lk-focus-offset); }
+:is(.lk-globe__btn, .lk-pmap__btn) svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lk-globe__solid { fill: currentColor; }
+}
