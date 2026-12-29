@@ -1,0 +1,11 @@
+.b12 { width: 100%; max-width: 520px; margin-inline: auto; }
+.b12[data-wide] { max-width: 1040px; }
+.b12 .lkh-root { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.b12__lang { display: flex; justify-content: center; }
+.b12-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; justify-items: stretch; }
+.b12-stack > .lk-seg { justify-self: center; max-width: 100%; }
+.b12-stack > .lkh-btn { justify-self: start; }
+.b12-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 16px; align-items: start; }
+.b12-app { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.b12-app__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 16px; align-items: start; }
+.b12-app__grid > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }

@@ -18,6 +18,7 @@ import * as iconsMeta from "./meta/icons";
 import * as shadersMeta from "./meta/shaders";
 import * as civicMeta from "./meta/civic";
 import * as landingMeta from "./meta/landing";
+import * as healthMeta from "./meta/health";
 import * as three10Meta from "./meta/three10";
 
 export interface PropDoc {
@@ -54,6 +55,7 @@ const files: { key: string; meta: { meta: Meta[]; defaults: FileDefaults }; load
   { key: "editor", meta: editorMeta, load: () => import("./demos/editor"), src: () => import("./demos/editor.tsx?raw").then((m) => m.default) },
   { key: "social", meta: socialMeta, load: () => import("./demos/social"), src: () => import("./demos/social.tsx?raw").then((m) => m.default) },
   { key: "calls", meta: callsMeta, load: () => import("./demos/calls"), src: () => import("./demos/calls.tsx?raw").then((m) => m.default) },
+  { key: "health", meta: healthMeta, load: () => import("./demos/health"), src: () => import("./demos/health.tsx?raw").then((m) => m.default) },
   { key: "landing", meta: landingMeta, load: () => import("./demos/landing"), src: () => import("./demos/landing.tsx?raw").then((m) => m.default) },
   { key: "civic", meta: civicMeta, load: () => import("./demos/civic"), src: () => import("./demos/civic.tsx?raw").then((m) => m.default) },
   { key: "commerce", meta: commerceMeta, load: () => import("./demos/commerce"), src: () => import("./demos/commerce.tsx?raw").then((m) => m.default) },

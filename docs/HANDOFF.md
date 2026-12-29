@@ -105,6 +105,7 @@ Every new component (2.1, 2.2, 2.4 and later) follows these. Old components were
 | **9** | **Civic (`@aadi-ui/civic`, `lkv-`): `CivicProvider` + `LanguageSwitch` (English, Hindi, or your own text), `ComplaintForm`, `CategoryPicker`, `EvidencePhotos`, `LocationField`, `SimilarReports`, `ComplaintReceipt`, `ComplaintTracker`, `ResolutionReview`, `ComplaintCard`, `Deadline`, `WardMap`, `OfficerCard`, `PublicNotice`, `ServiceGuide`, `HelplineList`, sample ward portal** | Done, approved |
 | **10** | **3D set: `Globe3D`, `PinMap3D`, `Dice3D`, `CoinFlip3D` (`@aadi-ui/react-three`), `ImageRing` (`@aadi-ui/react`, plain CSS 3D)** | Done, awaiting review |
 | **11** | **Landing pages (`@aadi-ui/landing`, `lkl-`): `LandingHeader`, `Hero`, `SectionHeading`, `LogoStrip`, `FeatureRows`, `FeatureTabs`, `HowItWorks`, `BeforeAfter`, `VideoEmbed`, `StatBand`, `Testimonials`, `TeamGrid`, `PlanCompare`, `PriceEstimator`, `SignupForm`, `Countdown`, `CallToAction`, `StickyCta`, `SiteFooter`, two full sample pages** | Done, awaiting review |
+| **12** | **Health (`@aadi-ui/health`, `lkh-`), English and Hindi: `HealthProvider`, `FamilySwitcher`, `ViewingBar`, `PatientBanner`, `EmergencyCard`, `MedicineToday`, `AsNeeded`, `Prescription`, `ReadingEntry`, `ReadingTrend`, `LabReport`, `RecordTimeline`, `VaccineList`, `ShareRecords`, `AccessList`, `AbhaField`, and a sample family app** | Done, awaiting review |
 | Later | Packs: health, AI | **Next** |
 | Later | Real-device pass (iOS Safari, mid-range Android) and the packed React 18 SSR run across batches 4c–7c | **Next** |
 
@@ -123,6 +124,17 @@ At the end of 4ab: 111/111 interaction checks in all three engines, 0 axe violat
 7b: `media_7b.py` 166/166 in Chromium (incl. 4 frame-cost checks), 162/162 in WebKit and Firefox (no skips); `a11y_7b.py` 0 violations light and dark across 19 pages and 40 open states; `ssr_7b.mjs` 50 cases render from source with no warnings; `pnpm build` OK; gallery smoke `bad: 0`; re-run after 7b: `media_7a` 123/123 (Chromium, WebKit), `a11y_7a` 0, `components_2` 72/72.
 
 7c: `media_7c.py` 154/154 in Chromium (incl. 5 frame-cost checks), 149/149 in WebKit and Firefox (no skips); `a11y_7c.py` 0 violations light and dark across 18 pages and 64 open states; `ssr_7c.mjs` 52 cases render from source with no React warnings (Node prints a `THREE_CJS_DEPRECATED` notice when Vite loads `@aadi-ui/react-three` from source; not from our code); `pnpm build` OK; gallery smoke `bad: 0`. Re-run after 7c: `media_7a` 123/123, `media_7b` 166/166, `a11y_7a` 0, `a11y_7b` 0, `components_2` 72/72 (one dark-mode contrast flake on the first run, green on rerun; nothing in `@aadi-ui/react`/`@aadi-ui/core` changed), `dating_6bc` 85/85 (Chromium).
+
+### Batch 12 notes
+
+- **It never judges health.** Ranges come from the lab, targets and limits from the prescriber, vaccine dates from the app. `VITALS.typo` in `rules.ts` only catches typing slips and is deliberately wide: a very ill person's reading must pass. Don't add a "normal" range.
+- **Unknown is never shown as fine.** `allergies` left out means "Not recorded", `[]` means "No known allergies". A dose with an unreadable time stays on the list. An unmarked dose is "Not marked", never "missed".
+- **`safeDose`** follows ISMP's advice (no trailing zero, a leading zero, units in full) and must never change an amount: `unit_12.mjs` checks 28,000 values. **`parsePattern`** refuses letter codes such as OD on purpose.
+- **Blood pressure has two targets** (`high`, `high2`). One band over both numbers makes a high lower number look fine.
+- **One person at a time:** key each person's screen by their id, so searches, marks and open questions don't carry over.
+- **Consent is only the interface.** The server must enforce what's shared and when it ends.
+- **Demo data is invented** (Examplol, Placebia, Example vaccine A). Keep real medicine names and schedules out of the gallery.
+- **Verification:** `kit_12.py` 79/79 in Chromium, WebKit and Firefox; `--axe` 0 violations at 1300 and 390 px, light and dark, both languages; `unit_12.mjs` 47/47; `ssr_12.mjs` 60 cases on React 18 and 19. **Not run:** real phones, a screen reader by ear, review by a clinician or a native Hindi reader.
 
 ### Batch 11 notes
 

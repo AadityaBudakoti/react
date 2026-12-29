@@ -72,6 +72,9 @@ importers:
       '@aadi-ui/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@aadi-ui/health':
+        specifier: workspace:*
+        version: link:../../packages/health
       '@aadi-ui/icons':
         specifier: workspace:*
         version: link:../../packages/icons
@@ -186,6 +189,27 @@ importers:
       '@types/katex':
         specifier: ^0.16.8
         version: 0.16.8
+
+  packages/health:
+    dependencies:
+      '@aadi-ui/core':
+        specifier: workspace:*
+        version: link:../core
+      '@aadi-ui/icons':
+        specifier: workspace:*
+        version: link:../icons
+      '@aadi-ui/react':
+        specifier: workspace:*
+        version: link:../react
+      motion:
+        specifier: '>=11'
+        version: 15.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: '>=18.2'
+        version: 19.3.1
+      react-dom:
+        specifier: '>=18.2'
+        version: 19.3.1(react@19.3.1)
 
   packages/icons:
     dependencies:

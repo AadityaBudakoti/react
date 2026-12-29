@@ -62,6 +62,7 @@ export const SECTIONS: Section[] = [
   { id: "editor", label: "Editor kit", blurb: "Everything around a document editor: chrome, review, insert, layout, collaboration, files and mobile.", match: (e) => e.area === "editor" && e.cat !== "3d" },
   { id: "social", label: "Social kit", blurb: "Feeds, stories, reels, profiles and messaging.", match: (e) => e.area === "social" && e.cat !== "3d" },
   { id: "calls", label: "Calls kit", blurb: "Incoming, voice, video and group calls, plus their controls and status.", match: (e) => e.area === "calls" && e.cat !== "3d" },
+  { id: "health", label: "Health", blurb: "Family profiles, medicines, readings, reports and consent. It never diagnoses: ranges and advice come from your lab and your doctor.", match: (e) => e.area === "health" },
   { id: "landing", label: "Landing pages", blurb: "Sections for a home page: heroes, features, proof, prices, sign-up and footer. Everything shows without waiting for JavaScript.", match: (e) => e.area === "landing" },
   { id: "civic", label: "Civic", blurb: "Report a problem, follow it, see your ward, and read notices and services. English and Hindi built in, made for Indian cities and districts.", match: (e) => e.area === "civic" },
   { id: "commerce", label: "Commerce kit", blurb: "Browse, product, cart, checkout, orders, loyalty and stores, in ₹, € and $.", match: (e) => e.area === "commerce" && e.cat !== "3d" },
@@ -626,10 +627,11 @@ function Home() {
   );
 }
 
-const KIT_ART: Record<string, keyof typeof gradientPalettes> = { icons: "graphite", shaders: "ember", effects: "dusk", foundations: "aurora", base: "sea", editor: "graphite", social: "dusk", calls: "graphite", commerce: "aurora", civic: "sea", landing: "dusk", dating: "dusk", media: "ember", "3d": "sea" };
-const KIT_GLYPH: Record<string, Category> = { icons: "icons", shaders: "shaders", effects: "effects", foundations: "foundations", base: "buttons", editor: "menus", social: "media", calls: "screens", commerce: "cards", civic: "screens", landing: "screens", dating: "cards", media: "media", "3d": "3d" };
+const KIT_ART: Record<string, keyof typeof gradientPalettes> = { icons: "graphite", shaders: "ember", effects: "dusk", foundations: "aurora", base: "sea", editor: "graphite", social: "dusk", calls: "graphite", commerce: "aurora", civic: "sea", landing: "dusk", health: "aurora", dating: "dusk", media: "ember", "3d": "sea" };
+const KIT_GLYPH: Record<string, Category> = { icons: "icons", shaders: "shaders", effects: "effects", foundations: "foundations", base: "buttons", editor: "menus", social: "media", calls: "screens", commerce: "cards", civic: "screens", landing: "screens", health: "screens", dating: "cards", media: "media", "3d": "3d" };
 /** Kits with an icon of their own, so no two kit cards share one. */
 const KIT_OWN_GLYPH: Record<string, ReactNode> = {
+  health: <><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.500 10c0 5.600-7.500 10-7.500 10z" /><path d="M7.500 12.500h2.500l1.300-2.500 1.700 4 1.200-1.500h2.300" /></>,
   landing: <><rect x="3.5" y="4" width="17" height="16" rx="3" /><path d="M7.5 8.5h9M9.5 11.5h5" /><rect x="8.5" y="14.5" width="7" height="2.6" rx="1.3" /></>,
   civic: <><path d="M4 20h16M5.5 20v-8M10 20v-8M14 20v-8M18.5 20v-8" /><path d="M3.5 12h17L12 5z" /></>,
   social: <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" />,
@@ -1310,7 +1312,7 @@ function Docs() {
           <h2>Tailwind and your own CSS</h2>
           <p className="g-p">All library CSS lives in the <code>lk</code> cascade layer, so your unlayered styles always win. With Tailwind v4, declare the order once:</p>
           <CodeBlock code={snippets.tailwind} language="css" languages={[{ value: "css", label: "CSS" }]} lineNumbers={false} className="g-code g-code--short">{snippets.tailwind}</CodeBlock>
-          <p className="g-p g-p--muted">Class names are prefixed <code>lk-</code> (<code>lks-</code> social, <code>lkc-</code> commerce, <code>lkd-</code> dating, <code>lkm-</code> media, <code>lkv-</code> civic, <code>lkl-</code> landing pages), so they won’t clash with yours.</p>
+          <p className="g-p g-p--muted">Class names are prefixed <code>lk-</code> (<code>lks-</code> social, <code>lkc-</code> commerce, <code>lkd-</code> dating, <code>lkm-</code> media, <code>lkv-</code> civic, <code>lkl-</code> landing pages, <code>lkh-</code> health), so they won’t clash with yours.</p>
         </section>
         <section id="d-packages" className="g-doc__sec">
           <h2>Packages</h2>

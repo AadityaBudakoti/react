@@ -15,6 +15,7 @@
     "@aadi-ui/react": "workspace:*",
     "@aadi-ui/react-three": "workspace:*",
     "@aadi-ui/civic": "workspace:*",
+    "@aadi-ui/health": "workspace:*",
     "@aadi-ui/landing": "workspace:*",
     "@aadi-ui/shaders": "workspace:*",
     "katex": "^0.16.47"

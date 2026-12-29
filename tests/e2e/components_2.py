@@ -148,6 +148,7 @@ async def main():
     assertive=await pg.evaluate("document.querySelector('[aria-live=assertive]').textContent")
     ok("connect" in assertive,"Error announced assertively")
     # hover pauses
+    await pg.locator(".lk-toast",has_text="Saved").first.wait_for(state="detached",timeout=8000)  # the first one must be gone, or hovering keeps both
     await pg.get_by_role("button",name="Success toast").click(); await pg.wait_for_timeout(200)
     await pg.locator(".lk-toasts__list").hover(); await pg.wait_for_timeout(6000)
     ok(await pg.locator(".lk-toast",has_text="Saved").count()==1,"Hover pauses auto-dismiss")

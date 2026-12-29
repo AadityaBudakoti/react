@@ -35080,5 +35080,859 @@
    }
   ],
   "inheritsDom": false
+ },
+ "health/HealthProvider": {
+  "name": "HealthProvider",
+  "pkg": "@aadi-ui/health",
+  "props": [
+   {
+    "name": "lang",
+    "type": "string",
+    "required": false,
+    "default": "\"en\"",
+    "description": "\"en\" and \"hi\" are built in. For any other language pass `strings` too. Default \"en\"."
+   },
+   {
+    "name": "locale",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Locale for dates and numbers. Default: the language with \"-IN\"."
+   },
+   {
+    "name": "timeZone",
+    "type": "string",
+    "required": false,
+    "default": "\"Asia/Kolkata\"",
+    "description": "Time zone days and dose times are worked out in. Default \"Asia/Kolkata\"."
+   },
+   {
+    "name": "strings",
+    "type": "Partial<{ optional: string; cancel: string; undo: string; tryAgain: string; years: string; year: string; months: string; month: string; d…",
+    "required": false,
+    "default": null,
+    "description": "Your own wording, or another language. Missing keys fall back to the built-in text."
+   },
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": true,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "health/EmergencyCard": {
+  "name": "EmergencyCard",
+  "pkg": "@aadi-ui/health",
+  "props": [
+   {
+    "name": "medicines",
+    "type": "HealthText[]",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "contacts",
+    "type": "{ name: string; relation?: HealthText | undefined; phone: string; }[]",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "ambulance",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Ambulance number for your area. None is built in."
+   },
+   {
+    "name": "qr",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Text for a QR code, such as an address that opens the full record. Anyone with the card can read it."
+   },
+   {
+    "name": "covered",
+    "type": "boolean",
+    "required": false,
+    "default": "true",
+    "description": "Hide everything but the name and calls until asked. Default true: phones get left on tables."
+   },
+   {
+    "name": "checked",
+    "type": "HealthDate",
+    "required": false,
+    "default": null,
+    "description": "When someone last checked these details. Over a year ago, it asks for another look."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "now",
+    "type": "number",
+    "required": false,
+    "default": null,
+    "description": "Current time in ms, for tests and previews."
+   },
+   {
+    "name": "person",
+    "type": "HealthPerson",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "blood",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Blood group. Leave out if it hasn't been tested or recorded."
+   },
+   {
+    "name": "allergies",
+    "type": "Allergy[]",
+    "required": false,
+    "default": null,
+    "description": "A list, `[]` for \"No known allergies\" (someone asked), or leave out for \"Not recorded\" (nobody has). These never look the same."
+   },
+   {
+    "name": "conditions",
+    "type": "HealthText[]",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "health/FamilySwitcher": {
+  "name": "FamilySwitcher",
+  "pkg": "@aadi-ui/health",
+  "props": [
+   {
+    "name": "people",
+    "type": "HealthPerson[]",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "value",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "Whose records are open."
+   },
+   {
+    "name": "onValueChange",
+    "type": "(id: string) => void",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "onAdd",
+    "type": "(() => void)",
+    "required": false,
+    "default": null,
+    "description": "Shows \"Add someone\"."
+   },
+   {
+    "name": "now",
+    "type": "number",
+    "required": false,
+    "default": null,
+    "description": "Current time in ms, for tests and previews."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "health/PatientBanner": {
+  "name": "PatientBanner",
+  "pkg": "@aadi-ui/health",
+  "props": [
+   {
+    "name": "person",
+    "type": "HealthPerson",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "blood",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Blood group. Leave out if it hasn't been tested or recorded."
+   },
+   {
+    "name": "allergies",
+    "type": "Allergy[]",
+    "required": false,
+    "default": null,
+    "description": "A list, `[]` for \"No known allergies\" (someone asked), or leave out for \"Not recorded\" (nobody has). These never look the same."
+   },
+   {
+    "name": "conditions",
+    "type": "HealthText[]",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "now",
+    "type": "number",
+    "required": false,
+    "default": null,
+    "description": "Current time in ms, for tests and previews."
+   },
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "health/ViewingBar": {
+  "name": "ViewingBar",
+  "pkg": "@aadi-ui/health",
+  "props": [
+   {
+    "name": "person",
+    "type": "HealthPerson",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "onBack",
+    "type": "() => void",
+    "required": true,
+    "default": null,
+    "description": "Back to the user's own records."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "health/AsNeeded": {
+  "name": "AsNeeded",
+  "pkg": "@aadi-ui/health",
+  "props": [
+   {
+    "name": "medicine",
+    "type": "Medicine",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "amount",
+    "type": "HealthText",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "reason",
+    "type": "HealthText",
+    "required": false,
+    "default": null,
+    "description": "What it's for (\"headache\")."
+   },
+   {
+    "name": "maxPerDay",
+    "type": "number",
+    "required": false,
+    "default": null,
+    "description": "Most in 24 hours, from the prescription."
+   },
+   {
+    "name": "hoursApart",
+    "type": "number",
+    "required": false,
+    "default": null,
+    "description": "Hours to leave between two, from the prescription."
+   },
+   {
+    "name": "taken",
+    "type": "HealthDate[]",
+    "required": true,
+    "default": null,
+    "description": "When it was taken."
+   },
+   {
+    "name": "onTake",
+    "type": "(at: number) => void | Promise<void>",
+    "required": true,
+    "default": null,
+    "description": "Records one taken now."
+   },
+   {
+    "name": "now",
+    "type": "number",
+    "required": false,
+    "default": null,
+    "description": "Current time in ms, for tests and previews."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "health/MedicineToday": {
+  "name": "MedicineToday",
+  "pkg": "@aadi-ui/health",
+  "props": [
+   {
+    "name": "doses",
+    "type": "Dose[]",
+    "required": true,
+    "default": null,
+    "description": "Today's doses. Shortly after midnight, include last night's too, so a second one close behind it is questioned."
+   },
+   {
+    "name": "onMark",
+    "type": "(id: string, status: \"taken\" | \"skipped\" | undefined, at: number) => void | Promise<void>",
+    "required": true,
+    "default": null,
+    "description": "Saves a mark, or its removal (status undefined). Return a promise; a failure puts it back and says so."
+   },
+   {
+    "name": "title",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Heading. Default \"Medicines today\"."
+   },
+   {
+    "name": "readOnly",
+    "type": "boolean",
+    "required": false,
+    "default": null,
+    "description": "Someone with view-only access: no buttons."
+   },
+   {
+    "name": "earlyBy",
+    "type": "number",
+    "required": false,
+    "default": "90",
+    "description": "Minutes before its time a dose can be marked without being asked. Default 90."
+   },
+   {
+    "name": "lateAfter",
+    "type": "number",
+    "required": false,
+    "default": "60",
+    "description": "Minutes after its time a dose is called \"Not marked\". Default 60."
+   },
+   {
+    "name": "askWithin",
+    "type": "number",
+    "required": false,
+    "default": "3",
+    "description": "Hours within which marking the same medicine twice is questioned. Default 3."
+   },
+   {
+    "name": "now",
+    "type": "number",
+    "required": false,
+    "default": null,
+    "description": "Current time in ms, for tests and previews."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "health/Prescription": {
+  "name": "Prescription",
+  "pkg": "@aadi-ui/health",
+  "props": [
+   {
+    "name": "items",
+    "type": "PrescribedItem[]",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "patient",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "Who it's for. Always shown."
+   },
+   {
+    "name": "doctor",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "detail",
+    "type": "HealthText",
+    "required": false,
+    "default": null,
+    "description": "Registration number, clinic."
+   },
+   {
+    "name": "date",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "oldAfter",
+    "type": "number",
+    "required": false,
+    "default": "6",
+    "description": "Months after which it's called old. Default 6."
+   },
+   {
+    "name": "now",
+    "type": "number",
+    "required": false,
+    "default": null,
+    "description": "Current time in ms, for tests and previews."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "health/ReadingEntry": {
+  "name": "ReadingEntry",
+  "pkg": "@aadi-ui/health",
+  "props": [
+   {
+    "name": "kind",
+    "type": "VitalKind",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "onSave",
+    "type": "(reading: Reading & { typed: { value: string; value2?: string | undefined; unit: string; }; }) => void | Promise<void>",
+    "required": true,
+    "default": null,
+    "description": "Saves the reading, always in the main unit, with what was typed alongside. Throw to say it wasn't saved."
+   },
+   {
+    "name": "defaultUnit",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Unit shown first. Default the kind's main one."
+   },
+   {
+    "name": "advise",
+    "type": "((reading: Reading) => { text: HealthText; tone?: \"red\" | \"orange\" | undefined; } | null)",
+    "required": false,
+    "default": null,
+    "description": "Something your doctors want said for certain readings. The pack has no opinions of its own."
+   },
+   {
+    "name": "now",
+    "type": "number",
+    "required": false,
+    "default": null,
+    "description": "Current time in ms, for tests and previews."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "health/ReadingTrend": {
+  "name": "ReadingTrend",
+  "pkg": "@aadi-ui/health",
+  "props": [
+   {
+    "name": "kind",
+    "type": "VitalKind",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "readings",
+    "type": "Reading[]",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "unit",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Unit to show in. Default the main one."
+   },
+   {
+    "name": "target",
+    "type": "{ low?: number | undefined; high?: number | undefined; low2?: number | undefined; high2?: number | undefined; by?: string | undefined; }",
+    "required": false,
+    "default": null,
+    "description": "What this person's doctor asked for, in the main unit. Without it, nothing is called high or low."
+   },
+   {
+    "name": "title",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "default": "200",
+    "description": "Height of the chart in px. Default 200."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "health/LabReport": {
+  "name": "LabReport",
+  "pkg": "@aadi-ui/health",
+  "props": [
+   {
+    "name": "title",
+    "type": "HealthText",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "patient",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "Who it's for. Always shown."
+   },
+   {
+    "name": "lab",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "collected",
+    "type": "HealthDate",
+    "required": false,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "status",
+    "type": "\"final\" | \"early\" | \"corrected\"",
+    "required": false,
+    "default": "\"final\"",
+    "description": "\"early\" may still change; \"corrected\" replaces one sent before."
+   },
+   {
+    "name": "results",
+    "type": "LabResult[]",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "health/RecordTimeline": {
+  "name": "RecordTimeline",
+  "pkg": "@aadi-ui/health",
+  "props": [
+   {
+    "name": "records",
+    "type": "HealthRecord[]",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "onOpen",
+    "type": "(id: string) => void",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "title",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Heading. Default \"Records\"."
+   },
+   {
+    "name": "limit",
+    "type": "number",
+    "required": false,
+    "default": "20",
+    "description": "Records shown before \"Show all\". Default 20."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "health/VaccineList": {
+  "name": "VaccineList",
+  "pkg": "@aadi-ui/health",
+  "props": [
+   {
+    "name": "vaccines",
+    "type": "Vaccine[]",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "patient",
+    "type": "string",
+    "required": true,
+    "default": null,
+    "description": "Who it's for. Always shown."
+   },
+   {
+    "name": "now",
+    "type": "number",
+    "required": false,
+    "default": null,
+    "description": "Current time in ms, for tests and previews."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "health/AbhaField": {
+  "name": "AbhaField",
+  "pkg": "@aadi-ui/health",
+  "props": [
+   {
+    "name": "value",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Digits only (controlled)."
+   },
+   {
+    "name": "defaultValue",
+    "type": "string",
+    "required": false,
+    "default": "\"\"",
+    "description": null
+   },
+   {
+    "name": "onValueChange",
+    "type": "((digits: string, complete: boolean) => void)",
+    "required": false,
+    "default": null,
+    "description": "Called with the digits typed so far, and whether there are 14."
+   },
+   {
+    "name": "error",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": "Error from your server (\"This number isn't registered\")."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "health/AccessList": {
+  "name": "AccessList",
+  "pkg": "@aadi-ui/health",
+  "props": [
+   {
+    "name": "grants",
+    "type": "AccessGrant[]",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "onStop",
+    "type": "(id: string) => void | Promise<void>",
+    "required": true,
+    "default": null,
+    "description": "Ends access at once. Throw to say it didn't happen."
+   },
+   {
+    "name": "now",
+    "type": "number",
+    "required": false,
+    "default": null,
+    "description": "Current time in ms, for tests and previews."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
+ },
+ "health/ShareRecords": {
+  "name": "ShareRecords",
+  "pkg": "@aadi-ui/health",
+  "props": [
+   {
+    "name": "to",
+    "type": "{ name: string; detail?: HealthText | undefined; verified?: boolean | undefined; }",
+    "required": true,
+    "default": null,
+    "description": "Who would see them."
+   },
+   {
+    "name": "purpose",
+    "type": "HealthText",
+    "required": true,
+    "default": null,
+    "description": "Their reason."
+   },
+   {
+    "name": "kinds",
+    "type": "ShareKind[]",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "asked",
+    "type": "string[]",
+    "required": false,
+    "default": "[]",
+    "description": "What they asked for. Marked in the list, but not ticked."
+   },
+   {
+    "name": "lengths",
+    "type": "ShareLength[]",
+    "required": false,
+    "default": "[\"oneDay\", \"oneWeek\", \"oneMonth\"]",
+    "description": "Lengths to offer. The shortest is chosen first. Default 24 hours, 1 week, 1 month."
+   },
+   {
+    "name": "onShare",
+    "type": "(choice: { kinds: string[]; until: number; includeNew: boolean; }) => void | Promise<void>",
+    "required": true,
+    "default": null,
+    "description": "Shares them. Throw to say it didn't happen."
+   },
+   {
+    "name": "onRefuse",
+    "type": "() => void | Promise<void>",
+    "required": true,
+    "default": null,
+    "description": null
+   },
+   {
+    "name": "now",
+    "type": "number",
+    "required": false,
+    "default": null,
+    "description": "Current time in ms, for tests and previews."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "required": false,
+    "default": null,
+    "description": null
+   }
+  ],
+  "inheritsDom": false
  }
 }

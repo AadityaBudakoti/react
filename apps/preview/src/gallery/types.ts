@@ -1,7 +1,7 @@
 import type { ComponentType } from "react";
 
 export type Category = "foundations" | "effects" | "buttons" | "forms" | "navigation" | "menus" | "overlays" | "feedback" | "data" | "cards" | "media" | "screens" | "3d" | "charts" | "layout" | "scheduling" | "icons" | "shaders";
-export type Area = "core" | "editor" | "social" | "calls" | "commerce" | "dating" | "media" | "icons" | "shaders" | "civic" | "landing";
+export type Area = "core" | "editor" | "social" | "calls" | "commerce" | "dating" | "media" | "icons" | "shaders" | "civic" | "landing" | "health";
 export type Framework = "react" | "r3f" | "three";
 
 /** How the preview is framed. */
@@ -106,6 +106,7 @@ export const AREAS: { id: Area; label: string }[] = [
   { id: "shaders", label: "Shaders" },
   { id: "civic", label: "Civic" },
   { id: "landing", label: "Landing pages" },
+  { id: "health", label: "Health" },
 ];
 
 export const FRAMEWORKS: { id: Framework; label: string; long: string }[] = [
